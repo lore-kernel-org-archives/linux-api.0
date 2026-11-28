@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1795896104;
-	b=uX61G0pnGuAzUGGEyIMp+ffpLRsnoh/YNG8ljg7uwAKEwFzmOMNZNGfBAeCBuqhMlaj9
-	 JCocqiyKFbN6DnWRv8c//HcF+kkVIHmGDYVhDzTNrhHu9F09OnUFSSyryOLQs6pyVTKmS
-	 JCL4jgBP5BXWVy9sj4hLg8GVY1pfmBhF/9Bn90C1bwu6px9qRtETg40IYdzwxeTiFI8bj
-	 8aXnScWAjIP8Bhbtpiwp/onA9sQKV0FNVaBcijmb3TnotoDxTP6ZLMWL5Z6rqQlPk1uNt
-	 IhSmtgi1nOiGHhCMGG236LFmmws3sbKKVcu2JdvYhG02iaFViR+zvrk4IMtZMk+980g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795896104;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
-	b=BnByMCxB2GfdpwMSpyuX0yB/TgvmAjibH1BNrTMTfzjaDAhMBya5dso9Ho5HxUrDthMR
-	 VqCQujdX5KDGZtSxIiphMXlGumKDBvyQy+/FeyE442cPjQxKgIb4A8BsIcU2vBlKt+ack
-	 qGQFUnpo0E2etKxWG/WqUlJiJVp2ItPq708X7Oavo6Vy3vyNXX8AW8gCnD45qvOs55xeE
-	 98gerHpWskf7DTRT21B/bVnrFwNjOzHVuIEuKwqC/Ny+W0QVZojjhd2ySPDPeSUDGulRT
-	 vNCd2XuvVjBwi/wi75m7qJwQ713zTTAonTNSBSoVuiHR7W8InKTXT/HCp5rlMIvfy9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JoXInyum;
-	arc=fail smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795898341;
+	b=iTkXqoSiLOo3y7Yx9aflp/HFE6bDxNK540BANuI3Ck9OjGxHISoFMGfeKuXl/BfdXKLl
+	 rgVdYIUUeBaDyiucSUyY4KBEIHYKgtHaP6R3DeQrpVK47wTaSzIe+a8+hC9sQp5jh2Pqj
+	 MTEFRZY72sWTxq6mb8QvQUfvcrhM1bim+1qET6sNjU7Y07dKYuFu71aVRoFW39G2kkiob
+	 JBlEid+J1Vbh1ujt/Ab4QS3bSWg9GauMGYrIvQWvk4WosSU/Wg/VOQkM0GMstv5LneGri
+	 qWs1O9xbJdwvASxPKoRMXIyzp49W/VKjl5CqiNBRLLE5RN+vGjI8sJu3deWzbdzkZ1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795898341;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
+	b=vNtcv1Vn7VwPzrw21jtMxZbZ0yY2KSTQKzS6fS9DEq5+qBeEfQ75H9K7PfCEM9gkOcUS
+	 BHKm0otLhCDumAJxQzxdmMu/bg9KI31K9GjC30dQ54h95xTif74ao+9LBQrhz99UIBaxe
+	 Ek1ejK3atF7AIDV7EHZw5ACtSoNMvUePXAzbm+fOUjDu/aIYUJLcgDEa6Aajc9l7nXy9o
+	 WbU9Czye54Gyfshqh/9TaCcfIniABdRbCOObdHDNf10nqvnYS6Ni39Z+3LCFp2DT/zSRE
+	 5dYBC4dKPHBTn7k6GDOb6MB+HGMxAmSCELHtygV2wmy4cVdHQ2Og2QQ7XeMbujQG6ng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqE0KswP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01A4606A326
-	for <linux-api@vger.kernel.org>; Sat, 28 Nov 2026 20:01:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01A4606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A6890606A31C;
+	Sat, 28 Nov 2026 20:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JoXInyum
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6860f867so432385e9.1
-        for <linux-api@vger.kernel.org>; Sat, 28 Nov 2026 12:01:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795896102; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pDYZdbC9QfxLbgfZetyzapqmr1/TcojALZ0nCAA6ULJ7oJDZ8lSRPIayA6JHXLGO+R
-         /afZBcAwSYNX0mogdITZEP987KiCYD+mRM4GO2uC21V0kQ1XAEItqDk9I2SQrV7ZLKmk
-         eYfMyjL04APo/11hOlmP5dGANWG4cCwSOIn2jBKwtbReY28vMi7UIgdHsvb7aXGSE9lr
-         krXCLx8N8Z0d2wJNvbS1SLvQw0ptbZoobOOvjaBEOuQIYCuVz3C1xr48a28fm8/75Jus
-         aQg8hO3r8C1AM94VTCkYl/iV0v4//RWVJ45vU7p8jBCJrSXF4JBIMQw36izxvHfPMp1Q
-         s8pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
-        fh=A/Kk9dw6ewRNdpeCP8ob9woyMZNBakiiX+90HjjvBgo=;
-        b=r9N0Ok3Xz1fRvL07FAfFL473JkTVtJ/KxIU8Ql7B9JojfTVKnhBJYgkZhO9ALtAS6r
-         fqYytHsjmXXd4RqajN2o1YzNI9YPh6M0BiAIDh1Ld/qAqnq+fcVctD4Y6ypJF2tFdzfx
-         ovFFSKMg4VsQc/VlA/Mu5PikGzHPGg1gKp9BzUljoUaYpc4QCZh9FroHja5piPeOcKvC
-         xrAzWS7jeq2u5VFkN7DJXctwPgmCphbtp76peU2u20XJATnihrDbE7Zw+Qo06j/PEqrj
-         dmwT+49PHlLwuLj8kWKNxQCZPn/UtwZzxTV7c3p0PFQI6OitwdQEqAEUKn+TvrAtdjwM
-         8Zrw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795896102; x=1796500902; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
-        b=JoXInyumb+tLsINckN3RI9lHjrsmG8tbzPo1bv/Crs0I805HwgCPqUOv6hoiWfc0WT
-         +eDxHszOqOeuFVL4zsfw6aedFcR2nF6pDTW2fZohqL3kdccMoq8MjpAKlpglcnQkDUqO
-         BE/yiIJGO9uNDHkwNkd6c4/M/BvJZCfp7jdrIu+T5HK6caQeLod8ghANKUTX6LU0gNhD
-         qmqiI5fm9SaTtMf2L88Je7gtxv4grf3TIZe0L91kghUoVSx3aH1EWPI69p+rl2FJCemB
-         D2Iw1xGV4q2/pwYq5bLS3mXYC6JISYpdhlM9OjteX2pMlW1w4rw64ifxiQumKW5GwJnZ
-         ocBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795896102; x=1796500902;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
-        b=KUqlwYnGdLHSgImp47CygmXE1kcNEUoKjU+cAMgGv8HYrn+yOzi7AGchehWowS4AqV
-         i/hNAuHxsiWTIhZpf0cyZMvkWmb/Wdyt2RIudgdUz8hayaEu+d/val+bZMoxRZla0lgZ
-         nPOLPB6IN22+ubS8EbFNjOImfYn6XwEYsAvhPwqDcuhJBmOAywFZ8z73Mj1LnkyNZJsz
-         M4p+Oa0CaK1Wv4GDayFTtfD97W6ii6BCqfUSB29/CEQJ+cULCZI2OyMn3mXnZswkENDH
-         i2nUbolfTztbkgY9RfHZcP9684h2zPe/oPGUXFOZOahuX8r49MOZQxWfkkCE7BJklfYx
-         19fA==
-X-Forwarded-Encrypted: i=1; AL+hErGQHFljhy1VkGmeh5GxC9H0E/oxjTzlmNaZhp/ub1M2XUbYuWXrpVldQM82uFmdk8iDc9W3cKh3zgU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jDq8pl7ntCd2lNuyXxrdnCwx451eYPe4tlkarGCYEuwC1sUdh
-	rx8rpmt+et0yrhbKnNHL1unmb//7+BoBUDYxSpd76AAzRk238E/gEJCDaAuO98ORBViV/QBR8hB
-	c7mqaFAFMCxJs+SEBr73niPnFrmmIE44v0AcALM44
-X-Gm-Gg: AZFdTZfgRpju96L8ZJHOH8FV/eTgoFCga+EwakxKNMfc11u6SOG/JMRWl4y+nnZgTkL
-	WzHZMvhhl+UxdRAr+HP2vuyZjHEdReC0qdnxERclYYXX8AFYbEv3oe8ztaJQ5walu2uKqGSieby
-	319cnvqST5E3sVOeSJLIKcmFV8tqaaO7s517RA+5Pe4Tl8Maf8niS0Gk/p6Bs3BM8JOKSQoKtRm
-	utzRAHoN0ppDwqN8zBGvXID+sEgsxsTlvSm+iDxKfXqGC/YX8O9t1zShcN4dH+1iUeXjjQGQomU
-	Cv5irYS9M/SrHwkLjspfjKmrCgTKdvy/mAaQzYUox3dag0N7VZmDoyV3slQAy/mN7HJZnU0tnjJ
-	hNWXFcUfo3CI08KG89qsIjtJMv/pPl2Mjs0zCg56+hcC9icckhP14Otnj7Z1FqfXmmE7azxAKUs
-	uKJ7DEjAEfP+28mVhj
-X-Received: by 2002:a05:600c:4e43:b0:4bb:6040:3726 with SMTP id
- 5b1f17b1804b1-4bb90bd9faemr8057495e9.5.1795896101816; Sat, 28 Nov 2026
- 12:01:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqE0KswP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B9941F000C1;
+	Sat, 28 Nov 2026 20:39:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795898341;
+	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AqE0KswPPPjxNTLA3Xf0ncqxNX42I99y2HzsWS9dmqN8f3E01TwlVpaYLHRRgb/JI
+	 mFx1+aEnJrUYDiW2YdRbCruH8cBHCes4U3Cq9gdUq4idVEY9l6TemZr+M6blBugM86
+	 wEBhXt2H6NdQRthvGkEfvH1zwBxhCbWoF5mMyO+cRm0+HYRBMIYr2q4bvZ3kSx9Pwa
+	 wI1nJ2ffOxnfYB6Anl2a+0lwOgKFyrhLEaWKeCq/CnYY2VMD5fAmBjZ5D/BQAOFepx
+	 j8ayR/peCwFX80sSYRQujuCFsEKUKlqVqPerlNMZgAxUovN6Q45n3pqoD+cRoUV757
+	 XHha9MnA+mnXw==
+Date: Sat, 28 Nov 2026 22:38:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
+	Jeff Layton <jlayton@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Message-ID: <aws74ZoYgKwql5q7@kernel.org>
+References: <20261122193539.3334213-1-jarkko@kernel.org>
+ <awYJnFNt9kkBqj59@kernel.org>
+ <awsVeNYhLWEhZYId@kernel.org>
+ <awsvKemo8ZZQGu7e@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -105,210 +82,57 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115160105.2507650-1-jiaqiyan@google.com> <20261115160105.2507650-2-jiaqiyan@google.com>
- <avvdFHtnw2BlE5Vq@chrisdown.name>
-In-Reply-To: <avvdFHtnw2BlE5Vq@chrisdown.name>
-From: Jiaqi Yan <jiaqiyan@google.com>
-Date: Sat, 28 Nov 2026 12:01:28 -0800
-X-Gm-Features: Aa3M54oLN1h6y64f-qo2CyZ0twaAUkYhIZG0NEXwKlPxgPS9dXuuqPOaq1hmY7g
-Message-ID: <CACw3F53Q-h0jHH_JChMqojp6R_Zwx4DuD_Mte3Ve5CWc=01Z8A@mail.gmail.com>
-Subject: Re: [PATCH v4 1/3] mm: memfd/hugetlb: memfd-based userspace HugeTLB
- MFR policy
-To: Chris Down <chris@chrisdown.name>
-Cc: linmiaohe@huawei.com, muchun.song@linux.dev, nao.horiguchi@gmail.com, 
-	william.roche@oracle.com, ljs@kernel.org, vbabka@kernel.org, 
-	tony.luck@intel.com, wangkefeng.wang@huawei.com, willy@infradead.org, 
-	akpm@linux-foundation.org, osalvador@suse.de, rientjes@google.com, 
-	duenwen@google.com, jthoughton@google.com, jgg@nvidia.com, ankita@nvidia.com, 
-	peterx@redhat.com, sidhartha.kumar@oracle.com, ziy@nvidia.com, 
-	skhan@linuxfoundation.org, corbet@lwn.net, david@kernel.org, 
-	dave.hansen@linux.intel.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awsvKemo8ZZQGu7e@kernel.org>
 
-On Mon, Nov 16, 2026 at 8:50=E2=80=AFPM Chris Down <chris@chrisdown.name> w=
-rote:
->
-> Hi Jiaqi,
->
-> This generally looks reasonable in principle, but some comments.
+On Sat, Nov 28, 2026 at 09:44:46PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Nov 28, 2026 at 07:55:08PM +0200, Jarkko Sakkinen wrote:
+> > On Wed, Nov 25, 2026 at 12:03:08AM +0200, Jarkko Sakkinen wrote:
+> > > 1. Rebased RFC v7 patches with refined LSM support and fixes to the
+> > >    known issues as of today:
+> > >    https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=userland
+> > > 2. SystemD patches:
+> > >    https://github.com/jarkkojs/systemd/commits/userland/
+> > 
+> > Bubblewrap: https://github.com/jarkkojs/bubblewrap/commits/userland
+> > 
+> > README.md update explains all this:
+> > 
+> > 	When supported by the running kernel, bubblewrap opportunistically uses
+> > 	userns_set_idmap() to configure user namespace ID mappings and
+> > 	userland_open() with CLONE_INTO_USERLAND to populate the sandbox mount
+> > 	namespace directly without pivot_root(), falling back to
+> > 	/proc/<pid>/{uid_map,setgroups,gid_map} and classic namespace cloning
+> > 	otherwise.
+> > 
+> > Podman ought to be similar wiring as SystemD so that does not have as
+> > much demonstrative value (but would be equally trivial to accomplish).
+> 
+> README.md update for Podman:
+> 
+> 	On Linux kernels supporting `userns_set_idmap(2)` and
+> 	`userland_open(2)`, Podman opportunistically configures user namespace
+> 	ID mappings via `userns_set_idmap(2)` (falling back to
+> 	`/proc/<pid>/{setgroups,uid_map,gid_map}` otherwise) and provides a
+> 	built-in `userland` runtime (`--runtime=userland`, also used
+> 	opportunistically for default pod infra containers with private user
+> 	namespaces) that populates detached mount namespaces and spawns
+> 	container processes directly via `CLONE_INTO_USERLAND` without an
+> 	embryonic init process.
+> 
+> https://github.com/jarkkojs/podman/commits/userland/
 
-Thanks a lot for these super helpful review, Chris! Below are
-what I have changed and tested locally over the past couple of weeks.
+You can clearly build an engineering practice for integration,
+given that they all follow the same pattern and do not fight
+with the old world.
 
->
-> Jiaqi Yan writes:
-> >+                      if (!mapping_mf_keep_ue_mapped(mapping)) {
-> >+                              ret =3D VM_FAULT_HWPOISON_LARGE |
-> >+                                    VM_FAULT_SET_HINDEX(hstate_index(h)=
-);
-> >+                              goto backout_unlocked;
-> >+                      }
->
-> This doesn't look right to me. For example, hugetlb_mfill_atomic_pte() al=
-so
-> checks folio_test_hwpoison(), so UFFDIO_CONTINUE on such a folio still fa=
-ils
-> with -EIO. Also, do_migrate_range() calls unmap_poisoned_folio() on any
-> mapped folio with HWPoison set, so offlining the memory block unmaps the
-> hugepage after all.
+These features clearly so signs of life so at least some of
+the feasible qualities should be part of Cells at minimum.
 
-Agreed, I am adding the support for both cases:
+That said, these features would WFM as they are. They cover
+the job. Not perfect but at least with ~2000 LOC there's a target
+fix instead having targets scattered everywhere in the kernel
+tree.
 
-- hugetlb_mfill_atomic_pte() won't fail with -EIO if the HWPoison
-  folio is in the page cache of an MFD_MF_KEEP_UE_MAPPED memfd,
-  which covers UFFDIO_CONTINUE. VMM during post-copy would need this.
-  A HWPoison anon folio from a private UFFDIO_COPY, however, still
-  fails with -EIO.
-
-- do_migrate_range() won't unmap_poisoned_folio() on a folio kept mapped
-  by MFD_MF_KEEP_UE_MAPPED. Such a folio is in use and no
-  longer migratable, so after do_migrate_range(), offlining the memory bloc=
-k now
-  fails with -EBUSY (dissolve_free_hugetlb_folios() fails on it) until user=
-space
-  releases the hugepage, the same as with a long-term pin. I think the
-  policy userspace opted into should win over hot-remove here, and I
-  will document it.
-
-Also added two new modes in hugetlb-mfr.c to cover both cases: "uffd"
-checks that
-UFFDIO_CONTINUE maps the HWPoison hugepage from a second mapping, and
-"offline" checks that offlining the memory block fails with EBUSY while
-the memory stays accessible.
-
->
-> >+      folio_put(folio);
-> >+
-> >+      /* Refcount now should be zero and ready to dissolve folio. */
-> >+      ret =3D dissolve_free_hugetlb_folio(folio);
-> >+      if (ret)
-> >+              pr_err("failed to dissolve hugetlb folio: %d\n", ret);
->
-> This isn't a good idea when somebody else still holds a reference, such a=
-s
-> a long term pin from io_uring or iommufd (Jason was asking about the latt=
-er
-> in [1]). dissolve_free_hugetlb_folio() returns -EBUSY, and when that last
-> reference goes away later, free_huge_folio() puts the folio on the free l=
-ist
-> with HWPoison still set. Now, while this sketchy page may well never be
-> handed out again, it is nevertheless counted in free_huge_pages, so a lat=
-er
-> mmap() can end up getting its reservation against it, and as a result, a
-> SIGBUS when it faults. That seems like a real problem for a VMM with
-> passthrough devices.
->
-> I didn't check in detail, but since the folio has to be dissolved when it=
-s
-> last reference goes, wherever that happens, perhaps one way to fix this
-> would be to do it from free_huge_folio() instead, and treat a HWPoison fo=
-lio
-> there much like a surplus one? That would cover the pinned case, and I th=
-ink
-> it would also let you drop filemap_offline_hwpoison_folio() and the
-> folio_batch changes in remove_inode_hugepages() entirely.
-
-Thanks for this great suggestion. Incorporated it into my next revision.
-free_huge_folio() now takes a HWPoison folio out of the pool and frees
-it with update_and_free_hugetlb_folio(), like it does for a surplus
-folio, instead of enqueuing it. With "mm/page_alloc: only free healthy
-pages in high-order folio" [2], only the healthy pages go back to the
-buddy allocator, and the HWPoison ones are taken off. The folio is
-never counted in free_huge_pages, whoever drops the last reference,
-including an unpin from iommufd or io_uring long after the memfd is
-gone. As you already pointed out, filemap_offline_hwpoison_folio() and the
-folio_batch changes in remove_inode_hugepages() are gone.
-
-This is not specific to MFD_MF_KEEP_UE_MAPPED: an anonymous
-HugeTLB folio pinned when memory_failure() runs hits the same problem
-today. So I am moving this change into the next version of [2], as a new
-patch on top of "only free healthy pages", and this series will still be
-based on it.
-
-During implementing your idea, I found two adjustments to memory_failure()
-have to came with it:
-
-- free_huge_folio() can run in atomic context, so with HVO the folio
-  is freed later by free_hpage_work. me_huge_page() used to drop its
-  refcount and then dissolve and check PageHWPoisonTakenOff(), which
-  could now report MF_FAILED (and make MADV_HWPOISON return -EBUSY)
-  for a page that gets isolated right after. My solution is to make
-me_huge_page()
-  test folio_put_testzero(): if it drops the last reference, it waits for
-  free_hpage_work and then checks PageHWPoisonTakenOff(); otherwise
-  someone (e.g. a pin) still holds the folio, and the result is
-  MF_FAILED as before.
-
-- If in get_huge_page_for_hwpoison(), folio_try_get() fails because the las=
-t
-  reference is being dropped concurrently, I am going to call it
-  MF_HUGETLB_FREEING, instead of MF_HUGETLB_FREED.
-  Unlike MF_HUGETLB_FREED, for MF_HUGETLB_FREEING
-  memory_failure() no longer locks and dissolves the folio, as it could rac=
-e
-  with someone else freeing the same folio to buddy. free_huge_folio() pick=
-s
-  its branch under hugetlb_lock, and hugetlb_update_hwpoison() already
-  marks the folio HWPoison under the same lock, so memory_failure() can let
-  the other pending free takes care of the foilo, and report MF_DELAYED.
-
-To provide coverage for long-term pins: the memory-failure selftest
-now gets anon_hugetlb_pinned (the hugepage is freed at unpin, and all
-remaining free hugepages can be reserved and faulted in without
-SIGBUS) and anon_hugetlb_surplus, and hugetlb-mfr gets a "pin" mode.
-The pin comes from an io_uring fixed buffer, or from gup_test
-(PIN_LONGTERM_TEST_START) when io_uring is not available.
-
->
-> >+              if (hugetlb_should_keep_hwpoison_mapped(folio, mapping))
-> >+                      /* A new raw HWPoison page in a still mapped huge=
-page. */
-> >+                      ret =3D MF_HUGETLB_IN_USED;
->
-> This also looks a little wrong, because a 2nd error now gets past here an=
-d
-> reaches the hwpoison_filter() check in try_memory_failure_hugetlb(), whic=
-h
-> calls folio_clear_hugetlb_hwpoison() when the page is filtered. That clea=
-rs
-> HWPoison for the whole folio, earlier errors included. I'd suggest instea=
-d
-> that it only undoes what this call added.
-
-Right, a filtered 2nd error would undo the earlier ones too. Undoing
-only what the current call added is doable: it needs to know whether
-the call set the folio's HWPoison flag, and to remove only its own
-raw_hwp_list entry.
-
-Considering hwpoison_filter() is a debugfs testing aid, I don't think the
-extra code is worth it for that; I simply skip hwpoison_filter() if a
-folio is of
-an MFD_MF_KEEP_UE_MAPPED memfd. If you think the filter should
-be supported, I can reconsider adding the precise undo.
-
-I drafted the next version and ran the new memory-failure and hugetlb-mfr
-selftests with HVO on and off, 1G (boot-time) and 2M (runtime) hugepages,
-errors injected with both corrupt-pfn and MADV_HWPOISON, and the HWPoison
-hugepage released by truncate, close of a sealed memfd, unpin (io_uring
-and gup_test) and after UFFDIO_CONTINUE; everything passes, including
-200 iterations of the anon HugeTLB test with HVO on.
-
-I still need to take a look at the comments from William and Miaohe; hopefu=
-lly
-I can get something ready to post as v5 by Chrismas Eve.
-
-Thanks!
-Jiaqi
-
->
-> Thanks!
->
-> Chris
->
-> [1] https://lore.kernel.org/r/20250120172626.GO5556@nvidia.com
-
-[2] https://lore.kernel.org/linux-mm/20261110053331.2708996-1-jiaqiyan@goog=
-le.com
+Br, Jarkko
