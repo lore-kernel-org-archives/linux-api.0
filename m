@@ -1,82 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795923508;
-	b=YB6IyjsaSPHZWYzR4jjEzRZci/EztcdIJnrTYfBqvTnnG+ypx92azlUgr9yUBQKaaW8I
-	 B356mv6G/hWm6JCl9U0PUo6GXg67Dz3k+GnK/xguB0qjkfvn5ziQmdqr4GlhUMeulpz+v
-	 JRV4OzNr1cMSSp/iobpADVCUUcP4/h3vI7lueY9A6dpdhHEZSGUH/yhEXsM4KmFi906Lk
-	 ZADnZbGN+AFS0H2zuhpzwyAupLc/2X0L2KAVm4S1GA7Z8h7sOEBl+G42ojhqbGq+2N9EC
-	 vi/etHiFKhr4ar0exDPBcR7wucFIW3tl2TZ4FAl1BamIkPWNHP4uI0w3jWMAaUTzHcA==
+	t=1795924036;
+	b=c2SPpP3jVvWnmKTzPWKqtHxhrq+8T4j9A0TpFX1Qc6VgQ/XrCT/sqnNfNJMHUPk+YBwQ
+	 HAxg7Y4GeW3S5ZEfyK1cUHDNd8P4lmRjJBuFShDnAZCurFuT8+lKbqS/chC5gB/ByxpS5
+	 DR4kj91eUCePpeSuPUCAhznAU7ZVPiVnx4KO85RrDgFOzpYO8G9PS/pJdZ4OfQAFvyjhS
+	 njO6IbaMH8OdJxjeRIbs+L5pY562eaOsFL+VwCY7YS50wBkVRYVqFF1DlUFyB7w37l5LD
+	 GIaMKiVGFygG9cZ0vU1r7tyGVh5V5tYJPVE12XO+B8wCgIZRpjSanYxRHnqXNAfLHSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795923508;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
-	b=UD2+G9axNR2gRRDlVrFjbbW0bRYM36pcktOH0A0nfZ4wUwsUFYzVQAYOX11deWCS/Cfm
-	 o4BFe7bCOSf2lzJvsdubNRLBrBqyUzx8Mt584RbJETVTJEbikkIUmqwue8elxxxY4C6ka
-	 ogZsoNcmdMflV/XtmFfoyOOgi6agI61n+hTZPgWwV0q90xO1zc3JEb0MaVALuWriNHzU0
-	 Rp1ge8STO66jLb5Jx6lN9SE/SpLIg268RXhv/g2mF4RQE94r31sRjNChbd4Fj3VNd17CR
-	 1ZF3S68cUiEmjliqKMiJjyC6LcVTNK4ORH2hWTYDrQ/9Q3nuoeFM0HCZRDN1AiosKQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
+	b=b9xL3ZsqtJ3ktzZF6UTNdaUCMKuqo37CHd7yUBbyUVy5LoInl1KKNz6va7DiTeeoCHO/
+	 aRtZc9DoqegH0uKLLvHzEEiJq3bsMMH74X0VBmykm1EXyREh2hYu1uuJ+pCnUObAsXfjv
+	 Pyo2US8F5L2Cy/1wmNsaMPFbh6OUA1Bart17+AP+aBXmr115C1z6cOWhPUMhFJDNqsl8c
+	 /zmQc71+G14lU9JXixA0ZYpEI7T5nm7eY3rMFAoS0yIq+WidSrC3nBDAFQsU/oBgroztt
+	 Nw28MY86SLEavBuJ8hBz+11PMVLZiytfT8bBHH9iJytraaRBRrfG/u8RQKcEws3LNKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Y985qc9Q;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 24AB2606A31C;
-	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9873606A33C
+	for <linux-api@vger.kernel.org>; Sun, 29 Nov 2026 03:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9873606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0AFBB1F00897;
-	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795923507;
-	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZeDNjA40/XSmfaRQ1pD5adwgES5Qd5kp3TE8i9exVFueuzL24sSapJiRU6I4YMhWZ
-	 XQBmpNJTucvRboka+1nnzNLHCkfa5gZuCr0hPFoUk1FzAj8qn6o+B05tfvUCWOJXXa
-	 KKvnuT9fPu1m9u1vyx1fN7Wvq/ysBiQA0MzE5ioXqWN6GBM5DzS3L2YXLFIg0RhJpL
-	 r9WC1OL9dbfEzcugYJoJXCJYSJ/oXuMDMc8EwCt4mfGVS2l7/f+nAWwb01p4C1JvC7
-	 cEyp2KCLv06S8/1WH9a5/aFJqxwaRHISmVYlTvZZKc5jqkf8Nq8ouyWRxLbpEzLGcX
-	 n9xNq6r1+1NCw==
-Date: Sun, 29 Nov 2026 05:38:23 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 00/29] userland: Userland containers
-Message-ID: <awueLxbxjAW3Trqn@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <awuPU1-MMtyDROlE@kernel.org>
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Y985qc9Q
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c336eab8so6027732eec.0
+        for <linux-api@vger.kernel.org>; Sat, 28 Nov 2026 19:47:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1795924035; x=1796528835; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
+        b=Y985qc9QTsi8XQicxRoAvwDdcVKtLkvwPYn4bwnvAMrsQmGdzWP9mJPn8gaVedqOSs
+         PquTBFP5XiZcx86C27/EeOvy7yW8PQ52IKi63EHQoXbeuzok26hmkuNrk5sUsNzIVgff
+         65y0jkYqvBh6TO5KY7Tv2ANCvYUmMs2+rELYGBH/klsN6yv5nY4318CTs+1k0SZCfWVX
+         VXd61LhxgVB8GgzLdfdkIj8JqcovwHW2YFrEhdjy4Bx+IYyp8I3mvSLULsxlyHbHxfqU
+         4Nq3egg4glmJZMkQ3KZpTsUYOQVuKgGF5f/jXLTHJh97C4S285npHVPeRqyET/1wpHZu
+         z4Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795924035; x=1796528835;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
+        b=Ety/MeRXsoINtM2B20U/yI6CVDifp27mzksV39uUnWibn1/NL1042P7nK/CzJ1HJz9
+         kw/qNA67abxGjw9edD6fmrQeQDyRLhwXvLD+9wKvaLk4Gi/azfmsfWwIzkXNsWkfZB78
+         Jr0h/giTByg2/alvqya2+Dbnt7lA2GNoUMjUg2Cjvp9n5BFOg/2g7fxIyRBM0/OYHkXo
+         xIxTsMzNJrW4GHy7+OxU/sQvafFOhF9lJeBvKBBTMPXodOkubJ4tks+YnEccgAcNAvkU
+         1s47N1Kt5ydg+MmpsdNcms5GETX103EMvy2TXUK+AJ4As3h/qmLw/lrgAc5aTmM/FsBM
+         KE7A==
+X-Forwarded-Encrypted: i=1; AL+hErEZN938Eca9vqlsQhh7vvy4RZ84x4O1Vxr3iNFKkNbBbgYG0d9UC20lZmQd1i6boR1gjkBDPY8ncRA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8UHa+EkAv2Igte8JLCofSkbCqeLex7oZ0FeHTL5bHat7BDfQM
+	fqnxZfkUlhlP9R8qsCxtukeEj3eIGFn823YKjomzErXE3/NsDmIhDYCMk2Vd7u/UIg==
+X-Gm-Gg: AZFdTZdKzARv9d4ggYWnXRCeF5jhdaP2N1BZt5M2gqTuvPdYFizRLoa/Qa+TB6qemhm
+	jPhlaxqhz5V0UDDt2mudB4jg3aHaXKGfj2X6vmhQ5Ss8rpz/OWLQtx8sjFCmTwhf5tHZU05N2zA
+	cYa/r+RQx6WFwIG6tlUZtprX6l5SdF37WMexVo7/KrixYvlQ5iuwiAVH3znObhAb/awvJYFu9kF
+	bCKmf3VAcE5fY+fcXEon5jnsaaATDdHra+rt+1XLPqzWdzHII4z0Bf5IWcrHW+jOSRRIyHwJnYy
+	dtW8l5Q+OdPDy0T0rFJxVdDQPkdIkVUewOUveHiYufFDAim6L19aWR307P32v/P0wQSnZ9oiI4m
+	XC1ZOuN7WJh5hwe78Bx3f1hwUDHBwRIW7rnADJUrzEOH1QzvPbc48NZ4S/1BXsjihkImSstmUvD
+	3mVLxY6Ps5EPCVS4vdJ+CeKMu9U/rfGqgjTXL4ZuLNpVIYUQcrzgiEuFkp6i/Exm2JO1fRJqCwS
+	V9fS8mYzrWhJDffvQobMl36ab+L3/KFYPlz96lLjEAsCBTT5UU7LZZA/dHz6n5N286KVYWDZsvv
+	KYKohSHYLM4+jWNOS/lnMPY6UYUmmFVlsU3cmeDH2ntRyHU=
+X-Received: by 2002:a05:7300:1911:b0:386:ea18:7868 with SMTP id 5a478bee46e88-386ea187930mr10680511eec.2.1795924034991;
+        Sat, 28 Nov 2026 19:47:14 -0800 (PST)
+Received: from smtpclient.apple ([76.14.8.147])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm91276018eec.6.2026.11.28.19.47.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 19:47:14 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -85,49 +90,37 @@ List-Subscribe: <mailto:linux-api+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awuPU1-MMtyDROlE@kernel.org>
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH v12] exfat: add EXFAT_IOC_COMBINE to append a file's clusters to another
+Date: Sat, 28 Nov 2026 19:47:02 -0800
+Message-Id: <6D1D35CB-7F92-4C56-A691-3D2F67B2597F@amacapital.net>
+References: <20261127183351.952174-1-shaopei_1012@163.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>,
+ exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Matthew Wilcox <willy@infradead.org>
+In-Reply-To: <20261127183351.952174-1-shaopei_1012@163.com>
+To: Shaopei Zhu <shaopei_1012@163.com>
+X-Mailer: iPhone Mail (24A446)
 
-On Sun, Nov 29, 2026 at 04:35:03AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 01:57:39AM +0200, Jarkko Sakkinen wrote:
-> > WIRING
-> > ======
-> > 
-> > Experimental userspace integrations probe userns_set_idmap() and
-> > userland_open() at runtime and fall back to
-> > /proc/<pid>/{setgroups,uid_map,gid_map} and classic namespace cloning on
-> > older kernels:
-> > 
-> > 1. SystemD: atomic ID mapping via userns_set_idmap(), systemd-nspawn
-> >    bootstrap via userland_open(), USERLAND_SHARE_NSFD,
-> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND), plus live
-> >    systemd-machined bind mounts and udev device hotplug.
-> >    https://github.com/jarkkojs/systemd/commits/userland
-> > 2. Bubblewrap: opportunistic userns_set_idmap() and direct sandbox mount
-> >    population via userland_open(), FSCONFIG_SET_USERLAND,
-> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND) without
-> >    pivot_root().
-> >    https://github.com/jarkkojs/bubblewrap/commits/userland
-> > 3. Podman: opportunistic userns_set_idmap() and a built-in "userland"
-> >    runtime (--runtime=userland, also used opportunistically for default
-> >    pod infra containers) backed by userland_open(), MOVE_MOUNT_T_MNTNS,
-> >    CLONE_INTO_USERLAND, waitid(P_USERLAND), and pidfd_send_signal().
-> >    https://github.com/jarkkojs/podman/commits/userland
-> 
-> Two important pratical consequences:
-> 
-> 1. Userland features can be upgraded gradually across OS stack.
-> 2. Given the self-contained nature of the syscalls, they are relatively
->    easy to backport e.g., for enterprise kernels.
 
-Also, container upgrades work naturally with this scheme as old and
-new versions can hang to their own userland fd's, and there's proper
-staging before the live state.
 
-This type of extreme fluidity made me like David's approach and makes
-me like this even more given vast improvement over that already great
-groundwork.
+> On Nov 27, 2026, at 10:35=E2=80=AFAM, Shaopei Zhu <shaopei_1012@163.com> w=
+rote:
+>=20
 
-Br, Jarkko
+>=20
+> exFAT has a single size and valid_size per file, so clusters can only
+> be appended at a cluster boundary of a fully initialized file.  The
+> destination is therefore first zero-filled up to the end of its last
+> cluster with exfat_extend_valid_size(), leaving a zero-filled gap
+> between the original and the appended data when its size is not
+> cluster aligned.  This keeps stale on-disk data out of the file and is
+> documented in the uapi header. =20
+
+This is weird behavior from an otherwise fairly reasonable API. How about re=
+jecting a request that would require inserting zeros into the middle of the r=
+esulting file instead of automatically inserting zeros?
+
+=E2=80=94Andy=
