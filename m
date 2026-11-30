@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022094;
-	b=k3ZHVSPuUKlzM6ED1OWF6+gS/aNrhYGhxwlOLCPxJN8MQxa5XK7rpdWvUinCEo9C5WVF
-	 Ry0jiGBEnkbcFJSBiuECYn/NYRt5weNw2YcTKWQ3YuT2p1BTrcVlgTC1wYqTzTTbBfUI3
-	 TMK2vtlxftfPCXrLsgtHVnYm0HpdxFtx3goLuCGpuXzXqPZ8/6O81bpNUfnA24wT4XMHF
-	 zhz15OtufZTDLlGhJbSHwVndP6RPS/BGnuvPJC8dCnHSmoYY0s2Gl0dEC6whdJqFDEikw
-	 u7LZiM6w2vzLkgLv+4EuJ8qXS7jFcL2FrXiOhUvjKD2sqTOewCl8yQLt2pb4BO2axOA==
+	t=1796027699;
+	b=pJ+HTLWcZLQALlW/GJ2TldneTMTdARDJIVi+p1+b5NdYEPvcmw+oLhu5T+bnBimglfMJ
+	 hq1R3KwndJM3CTj8FzjkFp+02/4UYGDxQAxq4hJ6BFNA65lXYB+sP1w4oiYcXFOELMDfF
+	 eU9+ihjkRI/2DuFlOLSClaA0wc/EDWhDyvGzRU+af2yVVgKQ6dfVvtMAEceuO+srHQYeh
+	 l+rW4sEHjlDVg2OJwO0UiS8mJlVR+Ug09TLipte2wdBfz3Dq8/peaNV6V/QMlYbaL13wA
+	 DZK2Xgg+pN2MunozF+HpXJ6qw7d7Dg6N4kxItGaUpTBpI5nE0NqWbWsWTKwMop5fdNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022094;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	b=E0chqKawBftDWdY5VboJNu15wuVlef0bcvcqfrxmcvKMeTP2lJxYSTv5I5JriNvPbS+H
-	 d3IRSMHRzzjW6BOrlfe8I3iRYwqVXoO0z928G6zvYWO/g9tzqbbEr0ehHXZ6HAuyv/wTg
-	 BU3W1BIxEhyQ62Jc5FGpT/nV2n6PpvZk/F4P/7euIsZg3qeVq5+mHdHVKRf4dDymMo6O7
-	 pRzJtrqsOb5Po0wTIZLmju0rvehQVPpFwcrVWFdZCy+WW7l5KpjaLzR2p816nVjOxnpf8
-	 9vrGNg46HmVuf+25PzsUtW5uDvrFhNL+z2Uw/TFiKDZqalxiJhWwOd9/E5IepFBTGgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027699;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Status:X-Anti-Virus-Server;
+	bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
+	b=1aSnbbV6Ys2YH1lWAertlDvW/8St0N6gSmEcF2shGD9q+RnK+Jz7610mDBxZ7b2LDwAl
+	 wBhIg5Tz5I5ue3QDyFK6Y/lzYh3pJEgs3QYo3A9SzASxvYRsJirTB7nPOgUKlj74d8Hlc
+	 nLXYpDs7Zw7xsj//DMUw+JdMnW7+XLCdsuFVfVtKxWlr+0oE0KzqZwadONohyJh8iJ0tg
+	 wDFtGgVo5bFBTv4KwIT0wX7UEYk8lXa0Yrt/pEGESPQqzXXaA9qYBn3LbHDdKU1oIJbLT
+	 TebRRA/ax/PNetOCJGkfU9GWxgj8R1S+QrhzhN1jIrB1XPNp6ztucbdySPxtX0uBUBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=pisnp.net;
+	spf=pass smtp.mailfrom=pisnp.net;
+	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=PyqJPP0z;
+	arc=none smtp.remote-ip=49.212.243.145
+Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4CC49606A31C;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 809D6606A31C
+	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 08:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 809D6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 04F4D1F00897;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022093;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XNhK8fknodkDoaWHtAWMGTItoqk+iQFMoqsmWDgo+W3ZvtiZRlxJOS7aSY/7qdynm
-	 RsEkDvyrPkkni4CK0wNz6Auat3YDshdAMx3R43cJXuB/St02BDpqnqy9QQhoWpr0l4
-	 XaLUwL5hhrJ6QaWObuQWTkbOHI9khxsqI/Q38nG67Atrfjbq63jENyaWWR0iv6D0X3
-	 iAD9DYlFnmg4rWhKg0BKNYvJYJQ4cuWbzwt50oAYw2Vntka/bfwQWaZ1mFB2vdPy+F
-	 qoslJXYaKj/1z7TGD0X8h3Y6iZAPmu8SXl7+1tpqpjEY5P3oEXmk9ATxJPDE24aEy4
-	 dDuUckzaaZWHg==
-Date: Mon, 30 Nov 2026 09:01:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw0fSTHHo9vMYyEH@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=PyqJPP0z
+Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YoM6026340;
+	Mon, 30 Nov 2026 17:34:50 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
+	(authenticated bits=0)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfN026202
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+	Mon, 30 Nov 2026 17:34:49 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+DKIM-Signature: a=rsa-sha256; bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
+        c=relaxed/relaxed; d=pisnp.net;
+        h=From:Message-ID:To:Subject:Date;
+        s=rs20260908; t=1796027690; v=1;
+        b=PyqJPP0zqwsOergsVkqEzlC8vae6iWPzHogSRQF/rARdehVuVS2PdWqJn3pzBC8n
+         LN6EKo17JxUPi6nqp4G4k+w3ax7so1cmQXsUYC/4JrABLLJQscGhPPBX2SdytS35
+         /73yplUChq0dEhcXVoN/nXb5v2vREhYNDy7ZUMYBuDS2cKEs738/DskNI2mmquH/
+         gbI5Slvq0U+GVRxZvxZ33ILh6SeNHaKKHPWDZiQnStMvHq/5tjNjF48/BVaKpAwH
+         G3Cub3d0FljpcLxQWY+A4g0IfC6jF38FNnSQDysax0g0dxGwcDmWvNOMSWxVPaee
+         JQz8ACCqzCYkEwI1ujQ6JA==
+From: Hirotaka Yamagata <hiro@pisnp.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
+        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+        Roman Gushchin <roman.gushchin@linux.dev>,
+        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+        Minchan Kim <minchan@kernel.org>,
+        Alexandre Marciano Gimenez <raging@google.com>,
+        Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Subject: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to v7.3-rc1
+Date: Mon, 30 Nov 2026 17:34:03 +0900
+Message-ID: <20261130083407.2669584-1-hiro@pisnp.net>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -89,124 +81,109 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw0cgk4LT71qxZj1@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Virus-Status: clean
+X-Anti-Virus-Server: fsav415.rs.sakura.ne.jp
 
-On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > Verify the userland_open() control object, namespace sharing,
-> > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > 
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > 
-> > > 
-> > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > 
-> > > 	$ make
-> > > 	  make help                 Show this help
-> > > 	  make list                 List available defconfigs
-> > > 	  make download             Prime the download cache
-> > > 	  make sdk                  Build and cache SDK toolchains
-> > > 	  make configure            Force <BOARD> configuration
-> > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > 	  make clean                Remove build artifacts
-> > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > 	  make lint                 Run linters
-> > > 
-> > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > environment because I needed something like that for testing lockdown
-> > > hibernate patches.
-> > > 
-> > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > BOARD=tpmdd_amd64" running the kselftest:
-> > > 
-> > > 	TAP version 13
-> > > 	1..1
-> > > 	kselftest: Running tests in userland
-> > > 	# timeout set to 45
-> > > 	# selftests: userland: test_smoke.sh
-> > > 	# TAP version 13
-> > > 	# 1..17
-> > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > 	ok 1 selftests: userland: test_smoke.sh
-> > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > 
-> > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > 
-> > > Generally I plan to make it model based stochastic test with seed
-> > > printed at start so that failures can be replayed.
-> > > 
-> > > I've used model based testing lately very successfully in my Landstrip
-> > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > format): https://github.com/landstrip/landstrip
-> > > 
-> > > It feels like right way to go so that the syscall interface can be
-> > > actually stressed.
-> > 
-> > It's also "crypto-ready" architecture. I.e. given that entities are
-> > inspired by confidential computing workloads, there's a clean staging
-> > phase, and that provides integration points for having cryptograhic
-> > measurement, if that is ever wanted. Obviously, that would be still
-> > non-trivial problem but architecture is doing best effort on helping
-> > to resolve it.
-> 
-> This could be useful actually in lockdown-hibernate. It could have
-> more zeroing host OS state mode as long as boostrap can decrypt
-> the container after powering up back from S4.
-> 
-> Unconsidered idea, and partly off-topic but had to write this down
-> as lockdown-hibernate is active review process.
-> 
-> I.e., possibly in addition to PCR 5 trampoline, it should have
-> "container mode".
+This RFC series revives and modernizes the volatile ranges patchset
+originally proposed by John Stultz and Minchan Kim [1].
 
-In container-S4-wakeup the same trampoline would be used but I'm
-thinking could you only sign a critical portion of the RAM and
-forget rest and wake up rest of the state from a container.
+Volatile ranges allow userspace caches holding regenerable data (such as
+decoded image bitmaps or other private caches) to mark private anonymous
+memory as safe for the kernel to discard under memory pressure,
+bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+which unmarks the range and returns 1 if any pages in the range were
+purged while volatile (or 0 if all pages remained intact).
 
-Might be a bad idea but highlights how important it would be for a
-container abstraction to be relatively opaque object so that other
-things like authentication and power management have also room for
-consideration.
+Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+calling MADV_NONVOLATILE before reuse gives userspace deterministic
+notification of whether cached data was lost without having to touch
+every page.
 
-I think where the design is going wrong all the time is to consider this
-as Linux namespaces feature while container is actually more like "soft
-arch" and the feature that I've been doing can be imagined as "soft
-kexec".
+If userspace instead accesses a purged page while the range is still
+volatile, the fault raises SIGBUS; after MADV_NONVOLATILE, the next
+access to it maps a zero page. Zero-filling on fault was considered,
+but this series chooses SIGBUS to catch missing MADV_NONVOLATILE calls
+and partially purged reads instead of silently seeing zeros, and to
+keep the optimistic read model from earlier series possible so readers
+can skip per-access MADV_NONVOLATILE/MADV_VOLATILE calls.
 
-Br, Jarkko
+Volatile pages share the regular anon LRU, so currently they are not
+purged when swap is disabled or full. Two alternatives were considered,
+but neither was satisfactory:
+- Keeping volatile pages on a separate LRU: changes eviction order and
+  creates balancing issues against page cache and swap.
+- Keeping a linked list of volatile pages only, in addition to the anon
+  LRU: allows scanning for volatile pages cheaply when swap is full, but
+  making pages volatile then requires scanning, which is expensive.
+
+As a future extension, finer-grained purge reporting could avoid
+regenerating an entire large buffer when only part of it was purged.
+Within madvise(2), up to 31 bits of a positive int return value could
+encode a coarse mask over N equal sub-ranges; configurable granularity
+or an arbitrary-length bitmap would instead call for a dedicated syscall
+taking an output bitmap pointer (similar to mincore(2)).
+
+Key changes from the earlier v14 series [1]:
+- Use PTE markers (PTE_MARKER_PURGED) instead of consuming a swap type.
+- Defer purging in shrink_folio_list() until after checking references
+  (immediately before folio_alloc_swap()), allowing frequently accessed
+  volatile pages to age normally via LRU/MGLRU.
+- Port VMA handling to Maple Tree and modern folio APIs.
+- Add a PGPURGE vmstat/memcg counter and a tracepoint.
+
+This series was evaluated with Chromium patched to back discardable
+memory with MADV_VOLATILE/MADV_NONVOLATILE, running the
+multiwindow-memory-stress benchmark from chromium/web-tests (30 tabs
+across 5 windows alongside 4 background Chromium instances in an 8 GiB
+VM with 8 GiB swap). Backing decoded image caches with volatile ranges
+reduced the software image decode count per run by 18.0% and total
+software image decode time per run by 24.9%
+(Renderer4.ImageDecodeTaskDurationUs.Software). Under slab_nomerge,
+VMA-related slab overhead (vm_area_struct, anon_vma_chain, anon_vma,
+maple_node) was +228 KiB mean (+1.55%, ~0.003% of ~7.2 GiB total
+Chromium PSS) and +76 KiB peak (+0.42%).
+
+[1] https://lore.kernel.org/lkml/1398806483-19122-1-git-send-email-john.stultz@linaro.org/
+    ("[PATCH 0/4] Volatile Ranges (v14 - madvise reborn edition!)")
+
+Hirotaka Yamagata (4):
+  mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA
+    handling
+  mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
+  mm/volatile: purge volatile anonymous folios during reclaim
+  mm/volatile: add PGPURGE vmstat counter and purge tracepoint
+
+ MAINTAINERS                            |   2 +
+ fs/proc/task_mmu.c                     |   1 +
+ include/linux/leafops.h                |  14 ++
+ include/linux/mm.h                     |  12 +
+ include/linux/mm_inline.h              |   5 +-
+ include/linux/mvolatile.h              |  48 ++++
+ include/linux/rmap.h                   |   1 +
+ include/linux/swapops.h                |  18 +-
+ include/linux/vm_event_item.h          |   1 +
+ include/trace/events/mmflags.h         |   7 +
+ include/trace/events/vmscan.h          |  24 ++
+ include/uapi/asm-generic/mman-common.h |   3 +
+ mm/Makefile                            |   2 +-
+ mm/khugepaged.c                        |  17 ++
+ mm/madvise.c                           |  29 +++
+ mm/memcontrol.c                        |   1 +
+ mm/memory.c                            |   5 +
+ mm/mprotect.c                          |   6 +-
+ mm/mseal.c                             |  20 ++
+ mm/mvolatile.c                         | 311 +++++++++++++++++++++++++
+ mm/rmap.c                              |  14 ++
+ mm/vmscan.c                            |  14 ++
+ mm/vmstat.c                            |   1 +
+ 23 files changed, 550 insertions(+), 6 deletions(-)
+ create mode 100644 include/linux/mvolatile.h
+ create mode 100644 mm/mvolatile.c
+
+
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+-- 
+2.56.0.611.g1030f0b940-goog
+
