@@ -1,88 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048094;
-	b=fc9Fg3S2JnhO4UcEZFWsulKbnET+fRVODn2hGTZM9vN2+X//AA3SnO1ZoBCayiKkTfBR
-	 L1ZW4fo1sZ2G3VzkSfzcVuTIUm5PqZaVE56fNCl4UGYuDuAQNHdHOzZ+S2oC+r0E7P9CN
-	 76ZcxGrzNV5nXjYEqJKjEi2TPkA14BK+BWxD6aXuUteO06781LgqsPvWb6BnXjsX1mXpN
-	 5YDAL1cO9o66utK23wnjO997rq6zU70nZu0smRSt1StbzQSDo48iRDTGD9c39fTxKLsCr
-	 kMRcmZpxA3uEhH3GkgAUmCFGYryA8z0XmOJ65+NMoYbCoT2VZN4wqHFLl2qWoBVY21w==
+	t=1796048402;
+	b=CyWb3f+v+r/gW+oIuoOeFpwO48vsfI6074k4MnzqB6G6wg1rHBaNg5we95SpW7wCsoDG
+	 YxzkVd6Fmt4ylJHkS6QwMVoYYckkrfpdozdAHiCOmUTXI1WieMUBTsXPm+FCaNcDaHdT/
+	 kGw+NkHB2xKQ7pAILtX6Dp42KSJ96DC1LsdTAZ2gigckEQH7m3+YcAQUYARhamSY76r5n
+	 a9emkYzsk5cPmhLvdWQNzqw531+1cSesKa0swJ72Uf3pz/0z87k/bg8Yj6DzDErLjffaN
+	 By4/Mr045+bGWyu0a1pkQsSKmUAGhoHmZfQAXTFfe8Z5C3D0k3dqTmkSwoFFq/wvHNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048094;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GQvpuy03j8Klknwts1zFN1vkCAF8SThjoMZP/l2YqGM=;
-	b=ok1iz18Zku56u0nTIUVOIKmcOIFDIKiSHX6DSPJGWGmqIeaMy/06FIqyuOyRTev1zgsV
-	 Q8Miwh5jgq6a3Ag2Pr0AQZZrU9LJ8WF2Y71uvt8+VSt7/nuEZtgfWaW/4sEVLjsQQ+d67
-	 KzBoIKN3r+eK9A9QrxmzR0ptlGilJ1X+qDW/fSudDcO8JYpNeuuIYP+m9NLCEGIjm/qXU
-	 YaPt0drcKdcjyngQcgPB8WIW3Illwc2y3CKcPM4/ur7m0fmmasD8PIa1o4Ir74tjAwvu7
-	 6KTK6uiUruTmYvJeuIGR1JXI1qBn8GMv6b4fKUCz1EFLZIlHHrBZQcJhcz/ru+55t+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
+	b=u60npki1pjcv76fFesUIlXoEZE59+gQj6aNpJoNVX/OpSMR5mwRcqrmH5K1B23aHjYux
+	 eiSYVMK0pI5RXUDyVImvX1Qa3mZOU7dmV9gAeP6tI7/DJ9diLNb8YPJBdBai6HNHnhJ3p
+	 uSqqv25byzATVgz7Yx2tSgCsbYvlOYtzoIGDNmoF4REUnOgREc4K7NFqJpv79j9n603ZB
+	 6a0mX1d/YE8LukRMzMO3/LU9IeHt3ghyDJ9f9W8+ZfRTh9OVMl3UNkfI4izg3sjFWzyUa
+	 7q9I/e1SX3k80OC6Zae0K9RHfH8xB+YPj5u9y28WeqR06ipn6fqhm8FvWojoC+Lmy+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+0WLN+k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mbbzFGlb;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02A4B606A327;
-	Mon, 30 Nov 2026 14:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D3E1606A696
+	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 14:20:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D3E1606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+0WLN+k
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A23F1F00896;
-	Mon, 30 Nov 2026 14:14:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048093;
-	bh=GQvpuy03j8Klknwts1zFN1vkCAF8SThjoMZP/l2YqGM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P+0WLN+khcdhML4mqtydlL10YsHJbsl+c6sX+cFBuwQPypyEzzl/q63WRTYeIDCzf
-	 YYyYyS9WAb3ne+mgGtNpsIIJz2/91/2ix9sPBoNYtVkFZRR2S9kci3KdBJRHYKDI76
-	 knj1GWyr2Lt2yNX0KMFW/6ySWccfv980lX94BgpXnBicxTV0wZFePkF0JMqIGLNo+9
-	 KJsmDi7qFitTeu7Dx6a2731JPCGr4hNhbxJNLe1ExcAj6wGD0uJaeyclqhlqZSa1Rv
-	 iMpMohl94SlnapqlTMfUz944dlts6pU5PU/g4XTYrZpXHrVihkAGbY8uCaxBsy3LGC
-	 M7EdhnGBha1vw==
-Date: Mon, 30 Nov 2026 16:14:49 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw2E2au2CkEBb3HY@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
- <aw0fSTHHo9vMYyEH@kernel.org>
- <aw1Ltw6fvcuDX2sq@kernel.org>
- <aw1omhddq3c-_gtM@kernel.org>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mbbzFGlb
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c14f3dab66so9925737e87.0
+        for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 06:20:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796048399; x=1796653199; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
+        b=mbbzFGlbDB6aqdvoPJNyusIVy2Jh5kB4fLFeg+jFtzrT9zSK1bT/OGeNKYYKqwf7mS
+         s65Ru0wAPyyYH0D9Usya7QQg+sDfCkTqWEFjix6MUDkl44v794pdGQlr0MX91bw3630m
+         dXBHLVN1n+fs7dADE7yGRN+D/nVimzY7CSCQEFKeMvVR4tFm7mTJX+rd4+eDJ2hYFF0X
+         jocHuX9YO4TG5eTcX2gEwqipjYaYnxoXgYzt8QutPRkVHZH0Smcvu2f9qAXWFO2zXNKh
+         U9totxxEIl4WarNF0NBqhxvZL3hNwTd70Z5udMNvm3VLN/jYjn9TihY84okuLIQgFUIf
+         92TQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048399; x=1796653199;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
+        b=k/h3XO+yzDarta39QhhoEwGPwAu2Grxd8xyQQMgvqoOc6oqMfphDO6vkiNa/KkOil1
+         u2tP3EqLHO93UZUpmgjvtZ2n0YTh6coaNOpJrMQGp4zksb3wJXTl6Q6iazSx1KKwdevN
+         GOcq6jued4N19JJMB0bqzGz4aTJ0MEhEQr1pTzcOCKbyOYgOjTNnXu3CnCCZ35RzyfWh
+         9t1N0NY5HAqMZBqCPoF1SrNvPo9ZpfCx0CDyhytnFje7c16iF1w4IHLVLUivB/ZELJad
+         5TesHP4vIRqcFP2TjnVecb1bM7rhpB696ShFCVYim1ReuszT39xvcHancdHTwVXw7rCF
+         wlUw==
+X-Forwarded-Encrypted: i=1; AL+hErHQ0WS4Wmc61KBdPk+SECXKGGu+HsBG401mPyHnJtij3gL9Cs254ZiFCmBSiWI1alAtKjZUmgbBfEQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91Pr01Z7tIWSpMQQAdyOX/moijo9+rBi9hNcjO+raly9pkHLuf
+	IWnpZjfCYZ7rS65EbX2Z2qzrxTKvEQz3LrA1UsJ6rQ9OP+1+3B1qIADXxj8f84BIJYk=
+X-Gm-Gg: AZFdTZfPdkCuJnFPNEMU7D64sel+VdL0pHBKl1aM6v65JClV5JiUFssSEdDFVbXtJKQ
+	bXTh8Amd66FVXY9e8BaA3K+02wq5HN9ha/uRFYBB3XmuCpYHIJ590rx2MdEq1lm3JpITSkvxbta
+	C8wbTOLjVfmrP/71xJeCOrUyoV3GLKkdIB4sNNDDHwUdh5cq5Hxb0S7cKgJDYv2Hgy4zekZykO1
+	kUaOYKWxdO7n0bqx+qRuGDsMmwqqn1iz/HfvXxsPlHnL6ku6/l143Im5Zsk6iUSIgqsTJd3AY2i
+	KM8J6TxXEZ3ns+J9I3ZbSd9fgj/4UiEo7CW8NHrMrOtK/4culZqmeiwFTloKkE5siFXmlK5jA0o
+	N5kDDt2XO9fI57eRc9GAumukSqzKcSTI4xuUC5yJM9mk1QgXIyPob3THJpeoNS2KePNeH+xoZVD
+	y6Z4kRF4KmTZjSYL7D2EfC8Uu8w22ZaJkbxsSbSWJ4XoqsuH0+I2fu+qkz3uxuIvWjEzLB5XJTJ
+	L0aYoNclKs8HuNfa5R4fHXT2UIOtpKbUoOLgUAekNNO9u0nS1zB2J5Vv57QfH20bhSUcQfRz0UK
+	TWZcepIJPUmNeIqRMR13rh2A/Rm94ZtjxcRJKb51
+X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937e with SMTP id 2adb3069b0e04-5c338ba9530mr3590064e87.13.1796048399105;
+        Mon, 30 Nov 2026 06:19:59 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf332c9sm8416352e87.7.2026.11.30.06.19.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:19:58 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:19:54 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <179573913907.519186.16798649738277789303.b4-review@b4>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -94,413 +110,220 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw1omhddq3c-_gtM@kernel.org>
+In-Reply-To: <179573913907.519186.16798649738277789303.b4-review@b4>
 
-On Mon, Nov 30, 2026 at 02:14:23PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> > > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > > > > Verify the userland_open() control object, namespace sharing,
-> > > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > > > > 
-> > > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > > > 
-> > > > > > 
-> > > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > > > > 
-> > > > > > 	$ make
-> > > > > > 	  make help                 Show this help
-> > > > > > 	  make list                 List available defconfigs
-> > > > > > 	  make download             Prime the download cache
-> > > > > > 	  make sdk                  Build and cache SDK toolchains
-> > > > > > 	  make configure            Force <BOARD> configuration
-> > > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > > > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > > > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > > > > 	  make clean                Remove build artifacts
-> > > > > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > > > > 	  make lint                 Run linters
-> > > > > > 
-> > > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > > > > environment because I needed something like that for testing lockdown
-> > > > > > hibernate patches.
-> > > > > > 
-> > > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > > > > BOARD=tpmdd_amd64" running the kselftest:
-> > > > > > 
-> > > > > > 	TAP version 13
-> > > > > > 	1..1
-> > > > > > 	kselftest: Running tests in userland
-> > > > > > 	# timeout set to 45
-> > > > > > 	# selftests: userland: test_smoke.sh
-> > > > > > 	# TAP version 13
-> > > > > > 	# 1..17
-> > > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > > > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > > > > 	ok 1 selftests: userland: test_smoke.sh
-> > > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > > > > 
-> > > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > > > > 
-> > > > > > Generally I plan to make it model based stochastic test with seed
-> > > > > > printed at start so that failures can be replayed.
-> > > > > > 
-> > > > > > I've used model based testing lately very successfully in my Landstrip
-> > > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > > > > format): https://github.com/landstrip/landstrip
-> > > > > > 
-> > > > > > It feels like right way to go so that the syscall interface can be
-> > > > > > actually stressed.
-> > > > > 
-> > > > > It's also "crypto-ready" architecture. I.e. given that entities are
-> > > > > inspired by confidential computing workloads, there's a clean staging
-> > > > > phase, and that provides integration points for having cryptograhic
-> > > > > measurement, if that is ever wanted. Obviously, that would be still
-> > > > > non-trivial problem but architecture is doing best effort on helping
-> > > > > to resolve it.
-> > > > 
-> > > > This could be useful actually in lockdown-hibernate. It could have
-> > > > more zeroing host OS state mode as long as boostrap can decrypt
-> > > > the container after powering up back from S4.
-> > > > 
-> > > > Unconsidered idea, and partly off-topic but had to write this down
-> > > > as lockdown-hibernate is active review process.
-> > > > 
-> > > > I.e., possibly in addition to PCR 5 trampoline, it should have
-> > > > "container mode".
-> > > 
-> > > In container-S4-wakeup the same trampoline would be used but I'm
-> > > thinking could you only sign a critical portion of the RAM and
-> > > forget rest and wake up rest of the state from a container.
-> > > 
-> > > Might be a bad idea but highlights how important it would be for a
-> > > container abstraction to be relatively opaque object so that other
-> > > things like authentication and power management have also room for
-> > > consideration.
-> > > 
-> > > I think where the design is going wrong all the time is to consider this
-> > > as Linux namespaces feature while container is actually more like "soft
-> > > arch" and the feature that I've been doing can be imagined as "soft
-> > > kexec".
-> > 
-> > I have now rudimentary model-based test. Initially it just generates a
-> > test case per category but before I push this I'll make it generate a
-> > bunch of test cases per category; each randomized per run.
-> > 
-> > I also pixel-perfected Cells-emulator quite a lot and it is much more
-> > comparable than the one in this patch set. These obviously exercise
-> > also kselftest/cells/userland stack. The test is now in fact in good
-> > shape enough that it would be easy to to make it even cross patch
-> > set compatible.
-> > 
-> > Example output:
-> > 
-> > 	TAP version 13
-> > 	1..1
-> > 	# timeout set to 120
-> > 	# selftests: userland: test_smoke.sh
-> > 	# TAP version 13
-> > 	# 1..6
-> > 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
-> > 	# ok 1 reproduce 
-> > 	# ok 2 lifecycle 
-> > 	# ok 3 idmap 
-> > 	# ok 4 mounts 
-> > 	# ok 5 cells 
-> > 	# # landlock: Landlock not enabled
-> > 	# ok 6 landlock # SKIP
-> > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > 	ok 1 selftests: userland: test_smoke.sh
-> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> 
-> Perhaps this should be named as userns_* something i.e. from
-> userland_open to userns_something() (userns_container()?). It's userns
-> subsystem "enough" feature so that I don't think it really even needs a
-> subsystem. Subsystem partitioning has not been considered much yet.
-> 
-> I just had a well-though solution for the long-running problem,
-> and wanted to address that. MAINTAINERS exists in the patch set
-> only because the current partitioning enforces to do so.
-> 
-> I wanted to address that because I'm not seeking for "influential power"
-> willingly or eagerly.
-> 
-> I look at different things in Linux, and namespaces is more alien world
-> to me. Sometimes it helps to look at alien topics because it enforced me
-> to play flipper with the sequencing to see what happens, what works and
-> what does not.
-> 
-> Informal reasoning is a great thing, isn't it? :-)
-> 
-> And I absolutely had to do all the wiring and Python-Cells because it
-> would be ultimately stupid (or trolling) to put out something like this
-> if you are not bullet proof on what you're saying about your work. Or
-> alternatively, be wrong but from honest grounds.
-> 
-> I extended tests to 16 per category (and will enable landlock):
-> 
-> 	TAP version 13
-> 	1..1
-> 	# timeout set to 120
-> 	# selftests: userland: test_smoke.sh
-> 	# TAP version 13
-> 	# 1..192
-> 	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
-> 	# ok 1 reproduce.00 
-> 	# ok 2 reproduce.01 
-> 	# ok 3 reproduce.02 
-> 	# ok 4 reproduce.03 
-> 	# ok 5 reproduce.04 
-> 	# ok 6 reproduce.05 
-> 	# ok 7 reproduce.06 
-> 	# ok 8 reproduce.07 
-> 	# ok 9 reproduce.08 
-> 	# ok 10 reproduce.09 
-> 	# ok 11 reproduce.10 
-> 	# ok 12 reproduce.11 
-> 	# ok 13 reproduce.12 
-> 	# ok 14 reproduce.13 
-> 	# ok 15 reproduce.14 
-> 	# ok 16 reproduce.15 
-> 	# ok 17 reproduce.16 
-> 	# ok 18 reproduce.17 
-> 	# ok 19 reproduce.18 
-> 	# ok 20 reproduce.19 
-> 	# ok 21 reproduce.20 
-> 	# ok 22 reproduce.21 
-> 	# ok 23 reproduce.22 
-> 	# ok 24 reproduce.23 
-> 	# ok 25 reproduce.24 
-> 	# ok 26 reproduce.25 
-> 	# ok 27 reproduce.26 
-> 	# ok 28 reproduce.27 
-> 	# ok 29 reproduce.28 
-> 	# ok 30 reproduce.29 
-> 	# ok 31 reproduce.30 
-> 	# ok 32 reproduce.31 
-> 	# ok 33 lifecycle.00 
-> 	# ok 34 lifecycle.01 
-> 	# ok 35 lifecycle.02 
-> 	# ok 36 lifecycle.03 
-> 	# ok 37 lifecycle.04 
-> 	# ok 38 lifecycle.05 
-> 	# ok 39 lifecycle.06 
-> 	# ok 40 lifecycle.07 
-> 	# ok 41 lifecycle.08 
-> 	# ok 42 lifecycle.09 
-> 	# ok 43 lifecycle.10 
-> 	# ok 44 lifecycle.11 
-> 	# ok 45 lifecycle.12 
-> 	# ok 46 lifecycle.13 
-> 	# ok 47 lifecycle.14 
-> 	# ok 48 lifecycle.15 
-> 	# ok 49 lifecycle.16 
-> 	# ok 50 lifecycle.17 
-> 	# ok 51 lifecycle.18 
-> 	# ok 52 lifecycle.19 
-> 	# ok 53 lifecycle.20 
-> 	# ok 54 lifecycle.21 
-> 	# ok 55 lifecycle.22 
-> 	# ok 56 lifecycle.23 
-> 	# ok 57 lifecycle.24 
-> 	# ok 58 lifecycle.25 
-> 	# ok 59 lifecycle.26 
-> 	# ok 60 lifecycle.27 
-> 	# ok 61 lifecycle.28 
-> 	# ok 62 lifecycle.29 
-> 	# ok 63 lifecycle.30 
-> 	# ok 64 lifecycle.31 
-> 	# ok 65 idmap.00 
-> 	# ok 66 idmap.01 
-> 	# ok 67 idmap.02 
-> 	# ok 68 idmap.03 
-> 	# ok 69 idmap.04 
-> 	# ok 70 idmap.05 
-> 	# ok 71 idmap.06 
-> 	# ok 72 idmap.07 
-> 	# ok 73 idmap.08 
-> 	# ok 74 idmap.09 
-> 	# ok 75 idmap.10 
-> 	# ok 76 idmap.11 
-> 	# ok 77 idmap.12 
-> 	# ok 78 idmap.13 
-> 	# ok 79 idmap.14 
-> 	# ok 80 idmap.15 
-> 	# ok 81 idmap.16 
-> 	# ok 82 idmap.17 
-> 	# ok 83 idmap.18 
-> 	# ok 84 idmap.19 
-> 	# ok 85 idmap.20 
-> 	# ok 86 idmap.21 
-> 	# ok 87 idmap.22 
-> 	# ok 88 idmap.23 
-> 	# ok 89 idmap.24 
-> 	# ok 90 idmap.25 
-> 	# ok 91 idmap.26 
-> 	# ok 92 idmap.27 
-> 	# ok 93 idmap.28 
-> 	# ok 94 idmap.29 
-> 	# ok 95 idmap.30 
-> 	# ok 96 idmap.31 
-> 	# ok 97 mounts.00 
-> 	# ok 98 mounts.01 
-> 	# ok 99 mounts.02 
-> 	# ok 100 mounts.03 
-> 	# ok 101 mounts.04 
-> 	# ok 102 mounts.05 
-> 	# ok 103 mounts.06 
-> 	# ok 104 mounts.07 
-> 	# ok 105 mounts.08 
-> 	# ok 106 mounts.09 
-> 	# ok 107 mounts.10 
-> 	# ok 108 mounts.11 
-> 	# ok 109 mounts.12 
-> 	# ok 110 mounts.13 
-> 	# ok 111 mounts.14 
-> 	# ok 112 mounts.15 
-> 	# ok 113 mounts.16 
-> 	# ok 114 mounts.17 
-> 	# ok 115 mounts.18 
-> 	# ok 116 mounts.19 
-> 	# ok 117 mounts.20 
-> 	# ok 118 mounts.21 
-> 	# ok 119 mounts.22 
-> 	# ok 120 mounts.23 
-> 	# ok 121 mounts.24 
-> 	# ok 122 mounts.25 
-> 	# ok 123 mounts.26 
-> 	# ok 124 mounts.27 
-> 	# ok 125 mounts.28 
-> 	# ok 126 mounts.29 
-> 	# ok 127 mounts.30 
-> 	# ok 128 mounts.31 
-> 	# ok 129 cells.00 
-> 	# ok 130 cells.01 
-> 	# ok 131 cells.02 
-> 	# ok 132 cells.03 
-> 	# ok 133 cells.04 
-> 	# ok 134 cells.05 
-> 	# ok 135 cells.06 
-> 	# ok 136 cells.07 
-> 	# ok 137 cells.08 
-> 	# ok 138 cells.09 
-> 	# ok 139 cells.10 
-> 	# ok 140 cells.11 
-> 	# ok 141 cells.12 
-> 	# ok 142 cells.13 
-> 	# ok 143 cells.14 
-> 	# ok 144 cells.15 
-> 	# ok 145 cells.16 
-> 	# ok 146 cells.17 
-> 	# ok 147 cells.18 
-> 	# ok 148 cells.19 
-> 	# ok 149 cells.20 
-> 	# ok 150 cells.21 
-> 	# ok 151 cells.22 
-> 	# ok 152 cells.23 
-> 	# ok 153 cells.24 
-> 	# ok 154 cells.25 
-> 	# ok 155 cells.26 
-> 	# ok 156 cells.27 
-> 	# ok 157 cells.28 
-> 	# ok 158 cells.29 
-> 	# ok 159 cells.30 
-> 	# ok 160 cells.31 
-> 	# # landlock: Landlock not enabled
-> 	# ok 161 landlock.00 # SKIP
-> 	# ok 162 landlock.01 # SKIP
-> 	# ok 163 landlock.02 # SKIP
-> 	# ok 164 landlock.03 # SKIP
-> 	# ok 165 landlock.04 # SKIP
-> 	# ok 166 landlock.05 # SKIP
-> 	# ok 167 landlock.06 # SKIP
-> 	# ok 168 landlock.07 # SKIP
-> 	# ok 169 landlock.08 # SKIP
-> 	# ok 170 landlock.09 # SKIP
-> 	# ok 171 landlock.10 # SKIP
-> 	# ok 172 landlock.11 # SKIP
-> 	# ok 173 landlock.12 # SKIP
-> 	# ok 174 landlock.13 # SKIP
-> 	# ok 175 landlock.14 # SKIP
-> 	# ok 176 landlock.15 # SKIP
-> 	# ok 177 landlock.16 # SKIP
-> 	# ok 178 landlock.17 # SKIP
-> 	# ok 179 landlock.18 # SKIP
-> 	# ok 180 landlock.19 # SKIP
-> 	# ok 181 landlock.20 # SKIP
-> 	# ok 182 landlock.21 # SKIP
-> 	# ok 183 landlock.22 # SKIP
-> 	# ok 184 landlock.23 # SKIP
-> 	# ok 185 landlock.24 # SKIP
-> 	# ok 186 landlock.25 # SKIP
-> 	# ok 187 landlock.26 # SKIP
-> 	# ok 188 landlock.27 # SKIP
-> 	# ok 189 landlock.28 # SKIP
-> 	# ok 190 landlock.29 # SKIP
-> 	# ok 191 landlock.30 # SKIP
-> 	# ok 192 landlock.31 # SKIP
-> 	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> 	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
-> 	ok 1 selftests: userland: test_smoke.sh
-> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> 
-> Not yet pushed. I think it could generate a test name just for the
-> output based on the sequence.
-> 
-> Just wanted to address maintainer part. Nope. Not that interested.
+Fri, Nov 27, 2026 at 01:25:39AM +0100, jgg@nvidia.com wrote:
+>> Add provider validation, instance registration and lifecycle management
+>> for the attestation family. Each instance is a device of the attestation
+>> class, with a node under /dev/attestation/, and embeds its CTLV
+>> instance and node.
+>> 
+>> The provider descriptor is one immutable evidence and MR contract; MR
+>> state follows in the next patch. The core object can be compile-checked
+>> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
+>> 
+>> Assisted-by: Cursor: GPT-5.6 Sol
+>> Assisted-by: Cursor: Claude Opus 5.5
+>> Signed-off-by: Jiri Pirko <jiri@nvidia.com>
+>> ---
+>> RFC->RFCv2:
+>> - gave attestation its own device, class and /dev/attestation/ nodes,
+>>   each a struct ctlv_device
+>> - dropped the goto from attestation_registry_insert()
+>> - noted that instance indexes are never reused
+>> - selected CRYPTO_HASH_INFO
+>> - selected CTLV instead of depending on it
+>> - kept each guard() on one line
+>> - dropped the journal from the Kconfig help
+>> - dropped read(), poll() and the event teardown
+>> - refused hash algorithms the hash-algo enum does not list
+>> - gave each evidence object a class and the formats it may have
+>> - dropped max_total_output_length
+>> - took each signed object's challenge lengths as a list, ascending
+>>   and disjoint
+>> - left the object count and challenge length limits to CTLV
+>> - added attestation_evidence_write(), for blobs of any length
+>> - let a request omit the challenge
+>> - separated the steps of the longer functions
+>> - took an MR's algorithms in any order, each once
+>> - let mr_extend get the digests of some of an MR's banks
+>> - required mr_read of a provider with MRs, as every MR can be read
+>> - said that an MR's extend cap is fixed
+>> - took the UAPI headers from include/uapi/ctlv/
+>> - named evidence objects by ID, and had the provider give each
+>>   result's format
+>> ---
+>>  MAINTAINERS                         |   1 +
+>>  drivers/attestation/Kconfig         |  12 +
+>>  drivers/attestation/Makefile        |   4 +
+>>  drivers/attestation/core/core.c     | 429 ++++++++++++++++++++++++++++
+>>  drivers/attestation/core/internal.h |  21 ++
+>
+>Traditionally subsystems put their core code in the top dir and
+>drivers in sub dirs, or loose in the main dir too. The really big big
+>subsystems use a subdir for core.
 
-Now kselftest run also generates also names of the tests on fly and
-output is more useful.
+Okay. Makes sense.
 
-This also led into finding a whole shebang of bugs that I'm fixing ATM.
-MDT fuzzing seems to be a winner for this type of feature. And since the
-runs are shuffled, they can from time to time squeeze out a bug or two.
 
-There's USERLAND_SEED for replay.
+>
+>I think in this case we should skip the core/ subdir. Linus has also
+>complained about the directory name stuttering like core/core.c in the
+>past.
+>
+>> [ ... 78 lines skipped ... ]
+>> +/* A reply carries only what hash-algo in ctlv-attestation.yaml lists. */
+>> +static bool attestation_algorithm_valid(enum hash_algo algorithm)
+>> +{
+>> +	return algorithm >= 0 && algorithm <= HASH_ALGO_SHA3_512 && hash_digest_size[algorithm] &&
+>> +	       hash_digest_size[algorithm] <= HASH_MAX_DIGESTSIZE;
+>
+><= HASH_ALGO_SHA3_512 should be < ARRAY_SIZE(hash_digest_size) ?
 
-This is still local (I'll address the bugs before pushing).
+Sure.
 
-For what it is worth, I would think that userns is the most logical
-location for this, as it is the frame structure.
 
-For example, userns_set_idmap() and userns_container() would sound like
-common sense names, and does not prevent naming the constants with just
-"CONTAINER"-prefix. I.e., then "CLONE_INTO_USERLAND" would be
-substituted with "CLONE_INTO_CONTAINER".
+>
+>> +}
+>> +
+>> +static int attestation_mr_props_validate(const struct attestation_provider *provider,
+>> +					 const struct attestation_mr_props *props)
+>> +{
+>> +	DECLARE_BITMAP(seen, HASH_ALGO__LAST) = {};
+>> +	size_t index;
+>> +
+>> +	if (!props || !props->name || !*props->name || strlen(props->name) > 128 ||
+>> +	    !props->algorithms || !props->algorithms_count || props->algorithms_count > 23)
+>> +		return -EINVAL;
+>
+>The magic numbers should come from someplace..
 
-Not clever but naming gets the message delivered (what it is).
+Agreed.
 
-Br, Jarkko
+>
+>> +	for (index = 0; index < props->algorithms_count; index++) {
+>> +		enum hash_algo algorithm = props->algorithms[index];
+>> +
+>> +		if (!attestation_algorithm_valid(algorithm) ||
+>> +		    __test_and_set_bit(algorithm, seen))
+>> +			return -EINVAL;
+>> +	}
+>> +	if (props->extendable && !provider->mr_extend)
+>> +		return -EINVAL;
+>> +	return 0;
+>> +}
+>> +
+>> +/* What device-get and evidence-get carry, as ctlv-attestation.yaml bounds it. */
+>> +#define ATTESTATION_EVIDENCE_OBJECTS_MAX 16
+>> +#define ATTESTATION_EVIDENCE_FORMATS_MAX 4
+>> +#define ATTESTATION_CHALLENGE_LENGTHS_MAX 8
+>> +#define ATTESTATION_CHALLENGE_MAX 4096
+>
+>> +/* Moves with each value appended to evidence-format. */
+>> +#define ATTESTATION_EVIDENCE_FORMAT_LAST CTLV_ATTESTATION_EVIDENCE_FORMAT_CCEL
+>
+>Should the general schema processor be checking these? Seems odd they
+>are just open coded here when it has the information..
+
+Agreed, The generator will emit the bounds the spec declares as
+constants, and the core will use those, so nothing is open coded and
+a regen follows the spec. The checks stay where they are, as they
+fail a provider at probe; the schema processor does check the same
+when a reply is built, but only then, and with a warning.
+
+
+>
+>> [ ... 110 lines skipped ... ]
+>> +static int attestation_registry_insert(struct attestation_dev *att)
+>> +{
+>> +	unsigned long index;
+>> +	void *old;
+>> +	int ret;
+>> +
+>> +	guard(mutex)(&attestation_registry_lock);
+>> +	if (attestation_next_index > UINT_MAX)
+>> +		return -ENOSPC;
+>> +	index = attestation_next_index;
+>> +	ret = xa_reserve(&attestation_instances, index, GFP_KERNEL);
+>
+>This is usually written as xa_alloc_cyclic()
+>
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	xa_lock(&attestation_instances);
+>> +	if (attestation_parent_exists(att->node.dev.parent)) {
+>
+>Why? What's the issue if a device wants a bunch of attestation end points?
+>
+>> [ ... 19 lines skipped ... ]
+>> +bool attestation_registered(struct attestation_dev *att)
+>> +{
+>> +	bool registered;
+>> +
+>> +	lockdep_assert_held(&att->lock);
+>> +	xa_lock(&attestation_instances);
+>> +	registered = xa_get_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
+>> +	xa_unlock(&attestation_instances);
+>
+>No need for the spinlock here
+>
+>> [ ... 50 lines skipped ... ]
+>> +static int attestation_op_pre(struct ctlv *ctlv, struct ctlv_op_ctx *ctx)
+>> +{
+>> +	struct attestation_dev *att = attestation_from_ctlv(ctlv);
+>> +
+>> +	mutex_lock(&att->lock);
+>> +	if (!attestation_registered(att)) {
+>> +		mutex_unlock(&att->lock);
+>> +		return -ENODEV;
+>> +	}
+>
+>I'm struggling to figure out why there is an xa mark, it doesn't seem
+>needed by anything?
+>
+>The revoke flow is already handled by the common code with:
+>
+>	scoped_guard(rwsem_read, &ctlv->registration_lock) {
+>		if (!ctlv->registered || !ctlv->family)
+>			return -ENODEV;
+>		ret = ctlv_op_exec(cfile, &exec, snapshot, &reply, &reply_len);
+>	}
+>
+>Why does it need two layers of the same thing?
+>
+>In fact, why does the xarray exist at all? Its only purpose is to
+>de-duplicate the parent, which seems pointless and not something a
+>subsystem should do. Seems like it can be removed. It is confusing
+>that the xarray gives an id but then the ctlv has an idr which then
+>gives a different id.
+
+You are right, nothing in this series needs it. It is there for
+in-kernel consumers, like IMA. It selects an instance by its parent
+and holds on to it by index. I'll take the registry out of this series
+and leave revoke to CTLV.
+
+After IMA is work will be posted, I'll look at finding the instance
+through the class device instead, so there is one ID and no limit on the
+endpoints of a parent.
+
+
+>
+>> [ ... 146 lines skipped ... ]
+>> +static void __exit attestation_module_exit(void)
+>> +{
+>> +	WARN_ON_ONCE(!xa_empty(&attestation_instances));
+>> +	xa_destroy(&attestation_instances);
+>> +	ctlv_device_class_unregister(&attestation_class);
+>> +}
+>> +
+>> +module_init(attestation_module_init);
+>> +module_exit(attestation_module_exit);
+>
+>subsys_init
+
+Okay. Thanks!
+
+>
+>-- 
+>Jason
