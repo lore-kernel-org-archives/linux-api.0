@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048688;
-	b=IDUHuLd5qJVq0tcVEcxwe+clYaeXZtKzzP5nFxmqyCGBy4Hbv1YTvLdCXOVQKW+PLHjM
-	 wDoLkDGbNhJo5uzDFuj/9lzOVsxDve6fXxXyM9kFuL3aXMLxfQ6YJP7udDR4cY+BpgVM0
-	 WoGZU8Ln6mPSS+Z+fgDR6isna3mq9pZcy2ANoRjSvO0QLtEOBtf0hvv2s/+HvzdxCmr6W
-	 RsCu55EpWYDXrAWrsn1M3Im3iIdxPe0CeksQz7tshyhltQFBwtB2VfCPyyT9emVnIFkyf
-	 EA1GkG0yptFU9Vdi9Ojqfc5z7w6fVdqfOIZxGgNkpjqSNz58p3129W+EyrHbhX/faRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048688;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052308;
+	b=U0i0XR3JzQ0cQlmd8ZsVXIyoWJMTH7M+T4ZzbtHcgQmmUBGTgpz9cFlFJcy+yW3oAVYI
+	 c3ozUPXCxFJtfm7XVFzXo03sfE5WoJJhbuSAIRzOw8afcjJOajMPjETszFvxDd6dhtx62
+	 RnauL/eQdVgUi5ir9rWiuWn1RPRJTBj77aLxL+PnrO2GOqHraroA+sJqIMMK5a0RiV5Hv
+	 wKZA/LVbXE6GtYfUtnDLBbBJg9BF3j+IlBrYCjGGdw9AC4Dk9EugT0DZZkEvvxRNJ2MOt
+	 etezcG00tPhTNc6zh1DBitH6eoAJDZzXjWSmE8nzgGNx9Jeiyn6IZSJWjtoKDI+gJWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3d0ZE6KvSgnJuJeRTGCDP+W6X5fff3xjYtSMSGGiXU0=;
-	b=IewIFg0A+SXAOVDMNapumwNeuGDBA54YLFCXXL7CeyOVOgaAiVqX0oMCZDNLY9M3MCuy
-	 8h7vgPK2eapYaIeG5FQX+CUXuQzNBsrB/nC6+IM2L1wK2aEYy64cOSvrfLMfQfCgzVOlL
-	 vL4qULBAJZwMk0U2L01R3A7OevWubZQlQ48fhFTnibrbPUWlIEr2JDW8vhjQJTR7mxIZg
-	 NkHqpBlYFkiqgORiZ0p6ombQcFj/LRe0CcFlelcDQ/9J9DLYj4t21Z4sxa3wFfFBHAhb7
-	 1ioMQ/zQwLVJKf6zCAt3WEcNF4DqVzOml9AW9ALsZz5GV/UKE1Bi2ftqqRbDoWMulQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+	b=RNj2DFOuijOgZMNk6G5am+0LyJRLgwCzGqylne+lDSztTxlCSzf3QoD5C/p3ZNEbTak0
+	 8OAJikVs3lW0faKBYxSlsAeQo0DW9fDDhrDVxpL5IP7metlE42ndLwPEJReUt3HspSMgi
+	 LB0ivQhzN8oF3Ed0AkykSxIzgVJaWKXU7k/NjAxkeyk8ykn/81uG6MKGn/lliZwf1f09F
+	 N5TPfiqx2qT4d0WGtQqTYxyGQtnVQ4nCYTtEQF5H3LGug8dnRrTaMqkuIyJEmHecGIpBx
+	 /1WPP+F6FPaboQFJJHtAC0fibz2XpaLCZE8J4C2DCtudzoNNCq9157l4w+diOjQjV+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gE39XgTH;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KJ1/MqUh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13087606A320
-	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 14:24:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13087606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F315E606A32E
+	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 15:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F315E606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gE39XgTH
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491846221ffso9298463f8f.3
-        for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 06:24:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJ1/MqUh
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so13275117a12.1
+        for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 07:25:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796052306; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dyQ13NnA2XrrLnr9xx8nCk5aDqJ2bi7FAIFfI2tRF9FP8oSgwJ+2pQaBB3RzbLquG4
+         GGB8PJv0NGNR8xAtv7e97Tf+x20UxG0ktdGwCAa7YpquR8SGlCL4R6Z7ipsV96PH/sup
+         f6CL6883M512l3ZrFPmsIx9FmfazSVih0eTTqnXEL8NnR5R75xWpcTcZuXlmLbHqbFxo
+         ZRVeh6TiVLfm/w+/SJinoDW3DsEM7S5A7Cf5vw5FdwHPZZZuFbqKeCpbp4DpD4i54NYf
+         nNB4q2S0/4sSs4w0LqM8GsdAa4jxZgGZYS8INpJZVoqbWKZpk9EVnUDMjI9evqrNNk6H
+         AN/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        fh=1MWH14dsFOD6IpKMKiQCvmvste4wHqLOD2xN9W0scpo=;
+        b=JQzFo/IejnNWrCZV5Ww1k3xMYiRJI3ir9/XN564MBdVKJtx6koX3kswscxOTt3dos5
+         e6Jl1rVfe5aHqb4HdSfNqn7wLgnL9X0R1ugAEwx49X3Bh2mymKlLfqXTPzFFPS1nXzBG
+         jdpwxpWmXpU+XUyMvFJj1ncduMsRPSJLrTQ2shWBtfUd8z7P2A399izEEwWoe2/CZeUa
+         c6pMltM+m1Cfy2d614h0cv6O7qGfwpKk4Zr10dkPZeARiJHpGyxpSHFaTugeOeAoPuHA
+         37QNe2J+bBxAuZyvojD/XMcnAVhdMP80PsA5XEIq/uJEyKHzo+NZ3CYrlhKJI1xbBB0O
+         Clng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796048685; x=1796653485; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3d0ZE6KvSgnJuJeRTGCDP+W6X5fff3xjYtSMSGGiXU0=;
-        b=gE39XgTHSlslM1YYh4IKKkuUWq9ubdBxbtrSfbiq6ABRtJRcVaWXZbCd2jLPI2zhqK
-         LXzgqaDiuZ9B/Un+JkohBo243OwuybKXtY6bieu4L/2Ae6QM9nJenOBjANYakx5sLrUE
-         8PX65tg0pVcPP8VkUTYwZ5Gs1GahWuOflhVWYeYSMUOak4Qa8FMdj/lxy03v62MCm8FP
-         gACRHFw5btiDcaUeD9eA+jNuYWgL7exMrgVdyuyvVroQ2GsztIVoqnctaWk1XfLSLSha
-         dOGcMjnrrJbofR7lJLfepuvNd7We32s3KdK5fHGxRlb+TKrce41c3aR9EDn5AsnSOTOs
-         3pyQ==
+        d=gmail.com; s=20260707; t=1796052306; x=1796657106; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        b=KJ1/MqUhvkaBlzn169apsPP8k+xofonOrMt+oB2QHyjmUbSkGNhpIJNE5EjdmNXsyu
+         SxKZ0uTXBG1953YcOq46UY4upAq7R+z/fsXUl/LLavbTh58m+JeTmvrJBx3nUKtYAHVs
+         4/ia2XWB1ThjmhgCC+amnmgzwpixssvAt0lnG2prbUuIfBifV+DI0VmvdT8swFEFrUk2
+         mW1TvZ7EirYgPQ3bO6XsvM5GtbfcOd+W4Rprh3neXR56jSvfVGfGS/GY3T/LZXxR29+8
+         mnXGCPX2zU6nDZZHtwufgu7oGD6QSEKsg9Q5ek0q653IWdfB5RhqBC3E+x9D3h3fRVUS
+         zO5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048685; x=1796653485;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3d0ZE6KvSgnJuJeRTGCDP+W6X5fff3xjYtSMSGGiXU0=;
-        b=l9ncye3dYnkBfF12CSuGDFcpVGTX5c6rh6edfGGeZOfWgrFP0RTp0pIluYD7bUFqbs
-         iGOfxfFwG6Ynm7kLTfY1G5et6Dlsz7I6vr8HTzUcIFaXGA3YPJa9reNbbsU1m+5r0gHG
-         JrOgfKhkWYPxscrfrFmOk+dOPaPc831CPeSXWMSxkQznOsKMQoqXJRPea8bLEugkqvHF
-         0g7+TSV0+wOqVgzy9Q6YAagdYuj8aisucmwTURVU/JVJKbt9mbDfv98iSpFz07T3nzY2
-         oyPxJaEsXRucrbIVQS99YR9OrRVda4oeO75Ebsetwdm6ccySelnOr0YsHDjmrDG/81eE
-         9oSA==
-X-Forwarded-Encrypted: i=1; AL+hErEyu2h7tneQwVK1m9G4q+Dn/vAvbgZho2t1KSiuzAKD7cV92PglS8EDJ4FTCLtK0uZt3toRPYZpXgA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EeooE8EI3witQbwEBGeLbllbAEiU4lriGW9SbVWw7+JadQ1bi
-	Q4Sc9NOk3lHIuAZJC7gKivdTiDQ9JQefBkAZV7JFqOFhzgGgm6P6IxoOZvJgle2dodc=
-X-Gm-Gg: AZFdTZdfRZyTXR2qq555+HdNCsgJB9bde6w0IjhDvrerxh+XI04ppCJgbZJCQOBVlyr
-	FF9TJyqMLutLtGEq0KEZUJpL/aC3iFjzio4PFkxPnbZEyliKWEI4dXC2Jvq9badmQNRxKA56JI7
-	dwisFnTp6iU/TchBHcM7s/0Uhv6Z/qGEwMBYPZwXWhhVz5/BpZmu5fzRq17GnJYtg3VsRhj7r9c
-	iQpPMl+U8RxvfSFn+EAy/o9JOxn7Q9G7CubLooY/j9Bc252M2GhBbT9exQoed8yoqCMC3a97V3H
-	/hpz5o14db+DxYgPcq7RahgX32Y1Gb6jMHdpaEJf2k4Q7IT3gmWebD9c7GKk20JUMF0A1v7FBcC
-	2WFW4kdrnaD+cz2fmcMdW7DdsaXv1EER+dIhF9N808gu0/ORKiNQwHsCahI/r/FVMTTfZZnRSMh
-	0PvEO1h1+226UAHOp8UDNcDysvzgAyIaeZ14ek1l9LkhYemFaNDpA5TLSPuavTYzUzeLv+d7upK
-	gyNYfvgpJ9cXCZP4I9WhD9J2bcN7yphZJzJkc42E6UD9BlGTt+OjuRyok4Nm/DtnG147i5tpaNu
-	iBCRPt5/VcTHz2NQetkEOe+870iPoK4W/+SLSMMziXn1isd8x2f0mvjqf9V+5Pw=
-X-Received: by 2002:a05:6000:29d5:b0:4aa:5833:c0fd with SMTP id ffacd0b85a97d-4abb58ec23cmr38758326f8f.52.1796048685406;
-        Mon, 30 Nov 2026 06:24:45 -0800 (PST)
-Received: from localhost.localdomain ([104.28.180.169])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm62407055f8f.56.2026.11.30.06.24.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:24:45 -0800 (PST)
-From: Eli Gavril <eli.gavril@gmail.com>
-To: Dipen Patel <dipenp@nvidia.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Kent Gibson <warthog618@gmail.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	timestamp@lists.linux.dev,
-	linux-gpio@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org
-Subject: [PATCH 3/3] gpiolib: cdev: report HTE timestamps in the CLOCK_REALTIME domain
-Date: Mon, 30 Nov 2026 16:24:35 +0200
-Message-ID: <20261130142435.1292201-4-eli.gavril@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130142435.1292201-1-eli.gavril@gmail.com>
-References: <20261130142435.1292201-1-eli.gavril@gmail.com>
+        d=1e100.net; s=20260707; t=1796052306; x=1796657106;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        b=HEHLCHVsRVWzEVs3Ehl19epFlD7BZXKQ5b1zOSj+JnsjnJ5xIotcFIQUrrOxNWen+T
+         uCF3B5oLPJRr8p3YH2m1zK3yKckv36g4/K8qHvNbKHyV6uBBQ7ozCAxQKIRnQobWzL1U
+         GPywCkdzuPHbtlZjvUhh6VJFylWJbh6qdyaYQB2bo+hHakk+pbsj1EvV/Cy2F/Tqr3tU
+         NpmRO+hhNXTCYmjNlRmlgZvm0JBaG55jMOKghHYFSpAoXqgP0G/iOpvrdA/BgSUVKEzi
+         Q237Rp8dwcmfTv8vg1RYGRnHZaGy70xgsNVn1tgieQQrEP+ucWAodxQV4dkjfuXF4azH
+         LEjA==
+X-Forwarded-Encrypted: i=1; AL+hErE8KfSV2bVGpQGlxUk6Y0bf115kjpBu3kouXi9Lvf0BOocHnjCaVpDDHi2CZlnymcMHkQchopOjeZE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+540RsWumnF2rEcbM1jcHdHeDhEF7tEXW8Mk3TJWIqG6ktmHl
+	7mlC3CouhKJJ2hQhuTqg/fA1fFDoiuqxpEH7J8fSeGaPDYCRva4ymCCyATxaZ5MckspRpMRqfue
+	J/JiXGT1MfXBC2b3+aALRxjYAaURs6oo=
+X-Gm-Gg: AZFdTZeNi8JIMt5ObfF5rZ1u7fIul9kvV6K/LVQXrdiRM/DNgWN9Mvkp/IDaiJcMax8
+	4zOoArvTIKfiIhOOj+4euCJgZTjnbAmZtiZCrIxv1y3eLidRL1CfWKVRFF0+nn9ijIatoOodw93
+	xaRAssruNBUBmEhAbbo2sJF2kvfjWuW3bosdWo4+LQS0uIyp7yGx69rjVnzkcRdw8qb02ZHoXBA
+	L10WLzR6dvTgHHq6Hq+XkkmaSkFxRcdQhIfrjUjgVy7UvBsYdu+Pee4hytXd+ZM7z+qDxoGo7Y7
+	uMYouCSCzgHIldFBKiK+LOXM+Cy7kzhnk2wexghrZd+uF4CG/7WWuftale1T/0sRag9R5zRSGah
+	ioqu106B9egSJlx+nqFiRqDH3Ra3MZp5ygJdtd8Mj6yUxN1a8kJ5PLYIpbvOt9d7GrIuIb63M0j
+	dO
+X-Received: by 2002:a05:6402:51cd:b0:6bb:db98:d956 with SMTP id
+ 4fb4d7f45d1cf-6bbdb98db2amr3291586a12.37.1796052305986; Mon, 30 Nov 2026
+ 07:25:05 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -108,106 +105,92 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-6-koray.fra@gmail.com>
+ <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb> <DN8LTF94TLFK.1NGER7L964334@gmail.com>
+In-Reply-To: <DN8LTF94TLFK.1NGER7L964334@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Mon, 30 Nov 2026 16:24:54 +0100
+X-Gm-Features: Aa3M54pgzv4GzH0FXNAsv9j3r6DHDWg4UG9COmhzHJtvEppiwG9oVaHLAWVsEIA
+Message-ID: <CAOQ4uxj4=Wocz0Kv0tYhj3f9FdPqyt5ET0aXTqkebe-eWt9DJQ@mail.gmail.com>
+Subject: Re: [PATCH v3 5/5] docs: add fileattr API documentation
+To: koraynilay <koray.fra@gmail.com>
+Cc: Andrey Albershteyn <aalbersh@redhat.com>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Hyunchul Lee <hyc.lee@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-HTE timestamps are in the provider's counter epoch, which user space
-cannot convert to wall-clock time.
+On Mon, Nov 30, 2026 at 3:10=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> On Mon Nov 30, 2026 at 2:33 PM CET, Andrey Albershteyn wrote:
+> > On 2026-11-29 03:42:33, koraynilay wrote:
+> >> Add documentation for the fileattr API.
+> >>
+> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> >> ---
+> >>  Documentation/filesystems/fileattr.rst | 530 ++++++++++++++++++++++++=
++
+> >>  Documentation/filesystems/index.rst    |   1 +
+> >>  Documentation/filesystems/vfs.rst      |  19 +-
+> >>  include/uapi/linux/fs.h                |  28 +-
+> >>  4 files changed, 568 insertions(+), 10 deletions(-)
+> >>  create mode 100644 Documentation/filesystems/fileattr.rst
+> >>
+> >> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/fi=
+lesystems/fileattr.rst
+> >> new file mode 100644
+> >> index 000000000000..9e3515dc4517
+> >> --- /dev/null
+> >> +++ b/Documentation/filesystems/fileattr.rst
+> >> @@ -0,0 +1,530 @@
+> >> +.. SPDX-License-Identifier: GPL-2.0
+> >> +
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +Fileattr API
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +Overview
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +The fileattr API provides a modern way (instead of the older
+> >> +``FS_IOC_[GS]ETFLAGS`` and ``FS_IOC_FS[GS]ETXATTR`` ioctls) to query =
+and modify inode
+> >> +flags (like immutable and append-only).
+> >
+> > Note, there're man-pages for file_getattr()/file_setattr() merged
+> > for a next release [1] and [2]. The `struct file_attr` man page is
+> > already merged in 6.20 [3].
+>
+> Ah yes thanks, I was indeed modifying those files to add the masks.
+> (But I'll probably finish those after having the actual code and doc
+> finished)
+>
+> > I think it worth referencing these and maybe focus this doc more on
+> > internals?
+>
+> Yes, I'll update the doc to reference these.
+> Should I keep the doc with only stuff that isn't/won't be in the
+> manpages or have *some* things duplicated?
+>
 
-Requesting GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE together with
-GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME is rejected with -EINVAL today.
-Accept it and report the HTE timestamp correlated to CLOCK_REALTIME; a
-provider that cannot correlate reports 0.
+You don't need to worry about duplication, only need to consider
+who this doc you are writing is for and then use common sense to know
+if this information is relevant (hint: all possible error codes are not).
 
-Signed-off-by: Eli Gavril <eli.gavril@gmail.com>
----
- .../gpio/gpio-v2-get-line-ioctl.rst           |  3 ++-
- drivers/gpio/gpiolib-cdev.c                   | 21 ++++++++-----------
- include/uapi/linux/gpio.h                     |  4 +++-
- 3 files changed, 14 insertions(+), 14 deletions(-)
+It is NOT for userspace programmers, it is for the kernel and filesystem
+developers. For fs developers wanting to convert an fs and for developers
+wanting to add some new flag/value etc.
 
-diff --git a/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst b/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst
-index 6615d6ced755..b05c5b8f374e 100644
---- a/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst
-+++ b/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst
-@@ -77,7 +77,8 @@ The edge flags, ``GPIO_V2_LINE_FLAG_EDGE_xxx``, require
- and falling edges.  Requesting edge detection from a line that does not support
- it is an error (**ENXIO**).
- 
--Only one event clock flag, ``GPIO_V2_LINE_FLAG_EVENT_CLOCK_xxx``, may be set.
-+Only one event clock flag, ``GPIO_V2_LINE_FLAG_EVENT_CLOCK_xxx``, may be set,
-+except HTE with REALTIME, which gives HTE timestamps in ``CLOCK_REALTIME``.
- If none are set then the event clock defaults to ``CLOCK_MONOTONIC``.
- The ``GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE`` flag requires supporting hardware
- and a kernel with ``CONFIG_HTE`` set.  Requesting HTE from a device that
-diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
-index ceecce572a52..efec7fdb20ab 100644
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -567,11 +567,11 @@ static void linereq_put_event(struct linereq *lr,
- 
- static u64 line_event_timestamp(struct line *line)
- {
--	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &line->desc->flags))
--		return ktime_get_real_ns();
--	else if (IS_ENABLED(CONFIG_HTE) &&
--		 test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &line->desc->flags))
-+	if (IS_ENABLED(CONFIG_HTE) &&
-+	    test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &line->desc->flags))
- 		return line->timestamp_ns;
-+	else if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &line->desc->flags))
-+		return ktime_get_real_ns();
- 
- 	return ktime_get_ns();
- }
-@@ -680,7 +680,10 @@ static enum hte_return process_hw_ts(struct hte_ts_data *ts, void *p)
- 		return HTE_CB_HANDLED;
- 
- 	line = p;
--	line->timestamp_ns = ts->tsc;
-+	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &line->desc->flags))
-+		line->timestamp_ns = ts->realtime_ns;
-+	else
-+		line->timestamp_ns = ts->tsc;
- 	line->raw_level = ts->raw_level;
- 	lr = line->req;
- 
-@@ -1176,12 +1179,6 @@ static int gpio_v2_line_flags_validate(u64 flags)
- 	    (flags & GPIO_V2_LINE_FLAG_OUTPUT))
- 		return -EINVAL;
- 
--	/* Only allow one event clock source */
--	if (IS_ENABLED(CONFIG_HTE) &&
--	    (flags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME) &&
--	    (flags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE))
--		return -EINVAL;
--
- 	/* Edge detection requires explicit input. */
- 	if ((flags & GPIO_V2_LINE_EDGE_FLAGS) &&
- 	    !(flags & GPIO_V2_LINE_FLAG_INPUT))
-@@ -2319,7 +2316,7 @@ static int gpio_desc_to_lineinfo(struct gpio_desc *desc,
- 
- 	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &dflags))
- 		info->flags |= GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME;
--	else if (test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &dflags))
-+	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &dflags))
- 		info->flags |= GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE;
- 
- 	debounce_period_us = READ_ONCE(desc->debounce_period_us);
-diff --git a/include/uapi/linux/gpio.h b/include/uapi/linux/gpio.h
-index 5515b718886e..eef4e388b2ea 100644
---- a/include/uapi/linux/gpio.h
-+++ b/include/uapi/linux/gpio.h
-@@ -67,7 +67,9 @@ struct gpiochip_info {
-  * @GPIO_V2_LINE_FLAG_BIAS_DISABLED: line has bias disabled
-  * @GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME: line events contain REALTIME timestamps
-  * @GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE: line events contain timestamps from
-- * the hardware timestamping engine (HTE) subsystem
-+ * the hardware timestamping engine (HTE) subsystem. If combined with
-+ * GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME, the HTE timestamp is correlated
-+ * to CLOCK_REALTIME when the provider supports it.
-  */
- enum gpio_v2_line_flag {
- 	GPIO_V2_LINE_FLAG_USED			= _BITULL(0),
--- 
-2.43.0
-
+Thanks,
+Amir.
