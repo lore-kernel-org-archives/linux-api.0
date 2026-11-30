@@ -1,100 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017802;
-	b=HM26J1oqp453ik4buUhOOTNdJNTJeHLMtkLFN9a0TvjjHw4AaIKaGtLJGIczbf1zdbnV
-	 Hw8uXHOtRfpopz8f/UpoQYN5S6+pDnSfas9tBWtf7mXZFghh3Um4gMAm7K52ZOn/NaOMt
-	 4Eaq75Zjz7iXQGiw5XIxFDx3DA6Y4nIqn7jpCwzu6mKpDAKSCwd18CH3C5ItCD0YMqgYp
-	 OrvWqK+GOvDRVvHtkpQcPq8o13l7dYyDLIHSyiNAwI5Ve0AqmcVK4Uvjsd7P7f3PvbWeZ
-	 RQNxWXwjYVvF9MiQbYpet7iXfyWgo09eCuq8ONwhFGTtgXKoeS3T97aTwnyurtZ1z/g==
+	t=1796021383;
+	b=4i2MHfxxLnoYB3nhMc8Wkf2jXmZSgaa0HUsrSxiD0hbtY9ocLyBq9ZEgq/8YzlVpzyBY
+	 xYi/8+D6Af7tEy0sF/LNXo4kGvBDYSEsWpZ2MWMgaR24dqmhtFhfdTLPMnXIv4a2+t+F5
+	 BP46YbiV/CAI6pNOgB1BbtVAhVSS6cCC2saceeMaroAMAcVKkIgneGJ20EVwpN9hjOXqP
+	 Nv3TNfOAYkHRzgUqYqvR6IB2xosEDnP/stgpQInClD9hRjCBzLyM2wUKuhqR5ceFShFry
+	 My9MafaGMSmjjKKUjq6SXwlqawAlYjLNTNDlWYDjPZAcNKp8si9w3/LX9tF4wN9nkYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017802;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Received:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
-	b=lQp6UQydqfF1PgBhSoAwNTHkcNQWR6ajPbTQvrnCcsVBw0id46Hnwx6VCCvgv+Q9jP8e
-	 346yDB4y323ml6X8L1QujsEpAulG9bpSI1nCbxVhQykNkZ8ksOmIDoooL4Wd+e88/u4FA
-	 SHmJoG2KCty/bAX8hiUVjVdhhfT2B8lEKFcozH8x/aQLyJT+0biEZediXBda18ZI9Vfnv
-	 8obvn+Wq57ALP/+/8et4y/BKrrxr3rGeTty0VVGOyJsH409fI13PfJlv6+seAaQ3TkxNr
-	 c8rsmc47P/dmZYJCfZmxKjPPEG/KV+YHUW4OqXFHETzLNi/X8cdAopPvKN3l47KW7Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
+	b=epLRIHxfb16tvvcfipPvQjBH2D/2ZgnYsz7AKg0hnGHAwx9QnHaX3YJ6+aJ1F9lDrHm8
+	 HFYQcNoCWzfRvL486PRe88jLDdQ+A1XXo7UN+APvGcDVrbMyRh4kaKsXSshbcAQbNzE5T
+	 g7YN/k5nVthI2h35rvOO0OopXQVSPOOpwqtrUYiZ4dOC/f3piyeVw1zfbH3XaZ8A21GiL
+	 N/RSE9iPlxmbMPoHhST96s2fRrGV8ZXUoVs4kT+lCNWjCxTOl+Akx6+UZWf9mi6ouxFBU
+	 mlu/WgYjzmgEpC38Bae09P3lpOgj8RMs0uMi6dSqlnb2tLVZ8vxjUrwQDs2MCsbzPZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLOlwQeK;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8QbQvXg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C443606A332
-	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 05:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C443606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BB1CD606A31C;
+	Mon, 30 Nov 2026 06:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLOlwQeK
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso3721040a12.1
-        for <linux-api@vger.kernel.org>; Sun, 29 Nov 2026 21:50:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017801; x=1796622601; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
-        b=nLOlwQeKajsqGYr756Ljo4aEjDB/4iOMSSAtMLqPO4alF9woMOPCuznB9J8tvdVU7O
-         rLocub4Jpqmt0rBiuK8EQu8wtUiVO7WglNRZ7y2lOC0+IMRS5zCbbw9m9QM4kv8ZYt1X
-         Yj0mv8wq1YD0SKJ6/F14me+0ZOoWA772e/RmJtFWabdx03U/xpiHZX1j77C2AnC4tR6T
-         eJ/ZM+PooejmWhNgo+Vs9k664+9EKGxA3qllK+M3j8vlFlTr0FPnOQwUUWeqJk7QW1cY
-         Eqpe3VA/yRc+CwB4wTjEAnZ5Oxg4LEvw78+nXjdUAw/fmGxrw1Ueno/MUvOKPQWe561K
-         BS1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017801; x=1796622601;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8/WBeqX0avR8X9kMZRUaCRw5JtfFz3+4QpBuTsfxBUE=;
-        b=yGvMspqF9fQ80Y6R6MA+KryWnhP1vLz5zShN29372xL/89Q8ud9EhMNNp9F/GOvrrd
-         rr686xrcMNfvpPvNXpI4DwEVYmaxLrAkm8t+7z0iDk3qVFFl14BHsEpBpDI1uXgcBvgB
-         AOTaGLP723k18p1kVTryPqjMsO8m0RoyG4uDQO3fCZG9BDPHg/aVoKoGfnTRRKIBRieA
-         tAMs2SGTzXsmhUyIOPUvH9mfqJGsGeg0xwRmKf4vCWgZeKZSzPlmczHwAumcrGMmvecV
-         ENwZQ8HfM/rHcyvZFg7BjCdVg/HgSwQDKOBgrieFQLqgiuhqXZBzMRKYylGvDLPd2Tab
-         4tIw==
-X-Forwarded-Encrypted: i=1; AL+hErFgp9594cbPCLmZULxfVU3YskgBCoCGlSn3CdaQ7f83HyO0vppj/7iOiwJC+oIjtJl5dsx2a7sKCF0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+IMUGHUXh+RPvzlcjixuBz7GjztgDqtfzMWs+mYo3JSJp4fcgB
-	pjqzQOEw7Sdtv5boZtbMH0lldygTJW06zYlm2z6ItIqmli7DMhg5Dk0HiQNIJQ==
-X-Gm-Gg: AZFdTZdECGSvz54O2eQVf57BTNDHWjEQmQjUVuJsTKg8whLtAPLcjKH220CLLbI2DoE
-	wZgXnDvybxaGk9ZDomSzFMM5Vzw5i5/oposyoeIBa8QaI9hZSAVJ86NC891EI+5/WXREu7QdWED
-	yspA0aGWqICAV/0PQWOhkhoyRI5dJ/bV1wGMpMAV2Xts8CtaqZGJAsDDtSHsaG81m+M1ISIrKDQ
-	h5/T2cQAnSPW9SXUOqXBKs2cewbH0GcAGwdXnlJx3YOlW35JVj0zMliLb7xkCwNNQcsFk927SGJ
-	NGdERTS2dCyQzVF46a5XKvOcG3NdW3heWwSB81QkIWLF8rkVlXa/yZXWfDc0DNqSRieMGcL1xdy
-	JUx7emPdWBL9PlZE1Askum0v6dNeeNPRa3/ypnUttP62mhJGcIiaZPlkWbLoev7u7r0Ut5VEBoi
-	e+F7XhbIvc2+XR7ETo+JQjeEjLERyIjJ0Yc6v2cszBAI9Wmx3efHZiFZ+tNjpaIfPptDp5B7gJL
-	0XjXtuPOA8yHn4ZCNLHJwACqMkFHGFuJvLyrQEIRbyVLuvsgpoOXes3QEZ78th8Im6RlCN78Uj6
-	SB4B5lkK0fBMKculK0hWj8C4tWQtfh6c3fDJCwQHCe1BC56wCw==
-X-Received: by 2002:a17:90b:4ac5:b0:3ab:c80:936f with SMTP id 98e67ed59e1d1-3b41c8e16e3mr26868521a91.16.1796017801357;
-        Sun, 29 Nov 2026 21:50:01 -0800 (PST)
-Received: from twhmp6px (mxsmtp211.mxic.com.tw. [211.75.127.162])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7185261a91.14.2026.11.29.21.50.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:50:01 -0800 (PST)
-From: Cheng Ming Lin <linchengming884@gmail.com>
-X-Google-Original-From: Cheng Ming Lin <chengminglin@mxic.com.tw>
-Received: from hqs-appsw-a2o.mp600.macronix.com (unknown [172.17.236.67])
-	by twhmp6px (Postfix) with ESMTPS id 61CB24168D41;
-	Mon, 30 Nov 2026 13:49:58 +0800 (CST)
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	alvinzhou@mxic.com.tw
-Subject: [PATCH 2/2] spi: spidev_test: Add an option to request DTR transfers
-Date: Mon, 30 Nov 2026 13:49:31 +0800
-Message-Id: <20261130054931.2441438-3-chengminglin@mxic.com.tw>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
-References: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8QbQvXg
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2F53B1F00897;
+	Mon, 30 Nov 2026 06:49:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796021381;
+	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=C8QbQvXggG+3nAhSgt9Bx3SGoY9HbAbrccaURiZ3zj6rrLUUhBl7T4X7z7/sjgnpq
+	 Ql6u7F7To46IH3U7rsyC9jH2cLFcoVvbMSnEnYdoKj1x3fXaPIpGSMxQR9RcF3G3Om
+	 ruyw3bjo6ZReA/h1pKFdUW7lfaPkBp28oQorEsp8rnV2TFGwEZmf2NKnVkl2r2yhIC
+	 k8Ttf3hmaXm1YCs5u/jYFA3Pg32bJuZUEwigowP4Z+0Vesz0oLW1f5JZRTyoaWXXHD
+	 15YLig/yCPTzIs0rIwEXWrN/k/4fITQUnVAgPmYEIOhsLp9NhimFx8y9Fe/bHwuBm2
+	 3Sm9qkGVi18qw==
+Date: Mon, 30 Nov 2026 08:49:38 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw0cgk4LT71qxZj1@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -104,92 +88,109 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awzh6QL5y30wmTHr@kernel.org>
 
-Add a -x/--dtr option setting SPI_IOC_XFER_DTR on every transfer of the
-message, so that Double Transfer Rate transfers can be exercised with
-spidev_test. Like the bus width options, it applies to all the
-transfers. Report it along with the other device settings.
+On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > Verify the userland_open() control object, namespace sharing,
+> > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > 
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > 
+> > 
+> > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > 
+> > 	$ make
+> > 	  make help                 Show this help
+> > 	  make list                 List available defconfigs
+> > 	  make download             Prime the download cache
+> > 	  make sdk                  Build and cache SDK toolchains
+> > 	  make configure            Force <BOARD> configuration
+> > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > 	  make ssh                  Open an SSH session to <BOARD>
+> > 	  make burn                 Write existing image to DEVICE (does not build)
+> > 	  make clean                Remove build artifacts
+> > 	  make clean-sdk            Remove cached SDK toolchains
+> > 	  make lint                 Run linters
+> > 
+> > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > environment because I needed something like that for testing lockdown
+> > hibernate patches.
+> > 
+> > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > BOARD=tpmdd_amd64" running the kselftest:
+> > 
+> > 	TAP version 13
+> > 	1..1
+> > 	kselftest: Running tests in userland
+> > 	# timeout set to 45
+> > 	# selftests: userland: test_smoke.sh
+> > 	# TAP version 13
+> > 	# 1..17
+> > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > 	# ok 5 UserlandUapiTest.test_create_flags
+> > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > 	ok 1 selftests: userland: test_smoke.sh
+> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > 
+> > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > 
+> > Generally I plan to make it model based stochastic test with seed
+> > printed at start so that failures can be replayed.
+> > 
+> > I've used model based testing lately very successfully in my Landstrip
+> > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > format): https://github.com/landstrip/landstrip
+> > 
+> > It feels like right way to go so that the syscall interface can be
+> > actually stressed.
+> 
+> It's also "crypto-ready" architecture. I.e. given that entities are
+> inspired by confidential computing workloads, there's a clean staging
+> phase, and that provides integration points for having cryptograhic
+> measurement, if that is ever wanted. Obviously, that would be still
+> non-trivial problem but architecture is doing best effort on helping
+> to resolve it.
 
-Controllers without DTR support reject such transfers, in which case
-spidev_test reports that the message could not be sent.
+This could be useful actually in lockdown-hibernate. It could have
+more zeroing host OS state mode as long as boostrap can decrypt
+the container after powering up back from S4.
 
-Signed-off-by: Cheng Ming Lin <chengminglin@mxic.com.tw>
----
- tools/spi/spidev_test.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Unconsidered idea, and partly off-topic but had to write this down
+as lockdown-hibernate is active review process.
 
-diff --git a/tools/spi/spidev_test.c b/tools/spi/spidev_test.c
-index 5bd3159f6..dd429a94c 100644
---- a/tools/spi/spidev_test.c
-+++ b/tools/spi/spidev_test.c
-@@ -41,6 +41,7 @@ static char *output_file;
- static uint32_t speed = 500000;
- static uint16_t delay;
- static uint16_t word_delay;
-+static int dtr;
- static int verbose;
- static int transfer_size = -1;
- static int transfers = 1;
-@@ -169,6 +170,7 @@ static void transfer(int fd, uint8_t const * const tx, uint8_t const * const rx,
- 			.word_delay_usecs = word_delay,
- 			.speed_hz = speed,
- 			.bits_per_word = bits,
-+			.flags = dtr ? SPI_IOC_XFER_DTR : 0,
- 		};
- 
- 		if (tx_buf)
-@@ -244,7 +246,7 @@ static void transfer(int fd, uint8_t const * const tx, uint8_t const * const rx,
- 
- static void print_usage(const char *prog)
- {
--	printf("Usage: %s [-2348CDFHILMNOPRSTZbcdiloprstvwz]\n", prog);
-+	printf("Usage: %s [-2348CDFHILMNOPRSTZbcdiloprstvwxz]\n", prog);
- 	puts("general device settings:\n"
- 		 "  -D --device         device to use (default /dev/spidev1.1)\n"
- 		 "  -s --speed          max speed (Hz)\n"
-@@ -262,6 +264,7 @@ static void print_usage(const char *prog)
- 		 "  -2 --dual           dual transfer\n"
- 		 "  -4 --quad           quad transfer\n"
- 		 "  -8 --octal          octal transfer\n"
-+		 "  -x --dtr            double transfer rate\n"
- 		 "  -3 --3wire          SI/SO signals shared\n"
- 		 "  -Z --3wire-hiz      high impedance turnaround\n"
- 		 "data:\n"
-@@ -318,12 +321,13 @@ static void parse_opts(int argc, char *argv[])
- 			{ "mosi-idle-low", 0, 0, 'M' },
- 			{ "predictable",   1, 0, 'P' },
- 			{ "transfers",     1, 0, 'T' },
-+			{ "dtr",           0, 0, 'x' },
- 			{ "verbose",       0, 0, 'v' },
- 			{ NULL, 0, 0, 0 },
- 		};
- 		int c;
- 
--		c = getopt_long(argc, argv, "D:s:d:w:b:i:o:lctrHOLC3ZFMNR248p:P:T:vS:zI:",
-+		c = getopt_long(argc, argv, "D:s:d:w:b:i:o:lctrHOLC3ZFMNR248p:P:T:vS:zI:x",
- 				lopts, NULL);
- 
- 		if (c == -1)
-@@ -429,6 +433,9 @@ static void parse_opts(int argc, char *argv[])
- 		case 'I':
- 			iterations = atoi(optarg);
- 			break;
-+		case 'x':
-+			dtr = 1;
-+			break;
- 		default:
- 			print_usage(argv[0]);
- 		}
-@@ -648,6 +655,8 @@ int main(int argc, char *argv[])
- 	printf("spi mode: 0x%x\n", mode);
- 	printf("bits per word: %u\n", bits);
- 	printf("max speed: %u Hz (%u kHz)\n", speed, speed/1000);
-+	if (dtr)
-+		printf("dtr: on\n");
- 
- 	if (input_tx)
- 		transfer_escaped_string(fd, input_tx);
--- 
-2.25.1
+I.e., possibly in addition to PCR 5 trampoline, it should have
+"container mode".
 
+Br, Jarkko
