@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796027700;
-	b=pD2FRaJGa6zKSEPM6aJ0fwjSNzBN/nHH5lTbc7uVNJwiKGDdhXf3tYhAOLiZS1LDtd/G
-	 fqT8Iq7UpbqKYjwKiMUgEDcGJGFDKu5d7bPVk1Dbgg0sa2D8VuaBTL5QdSplVWKazMuGc
-	 fIpfHxQYzRCE80W3K8xek/d6DgzyQpjW4Fjk+qaBLDb8nC1FkcAcMtmfVuYNeZb66M6jX
-	 oU59YEWptay69WswkhXbH5zOp0lYy8LGRTTvy8sCMDng+xE93ihi/+nRCRmrnSsXt4FUH
-	 KeliPTUsy7DpZWAK2nK857ODWD5qODhjgCb67c22U3EnMYGumKnpy8Q2nzOQIVYQxYg==
+	b=os87jkKhKbj72WyhWe5PrjS90QImRakIrErzHs3OBveswI7rEXQnL/RmG01uehcyLbNE
+	 LwlLVHyVZg5nu6yTqAOgQ6smFEtDWFOdILYgdkiMhaV1FB024j7bdZqJLsLUElRr69Jea
+	 MYuw3nfmvNQkwsyaHXRUSI//3FUma4PFdviwLD//9UJEulshIg1chZxOVaui7ny+FwAiY
+	 Yi+r/M5+NfHBUNWCv0oRu6GeoVXobtkCsjmiKJ25HxCzMzBOgdxpZ18yJ120Lm12AqTDa
+	 M/Uy+3FBz8QNcSdqozvlmGbMZsS+d8hC3yiVNu87QiHrpg9UTElL+A6vgFZkPoZ/wIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796027700;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
-	bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
-	b=h27C9A8Q/R/ez/agUve+o6DJqOfhHWe0wk0lL6CC6VFeIfH0saf8bNbIoUaY9uIOAc+Z
-	 U1Om0M/21lZ71r9pz9ZNK3iwYCYw+9i+D/7OEnugsdL45CmMp1yfRfejacfZsMQh8m0qC
-	 OSBP9QoAd7Gd8rckgH5Z5hrmRWJoE4/jUDEGsgz8UqSkiSqK6Wk6okN6ypeNhZMizIVDX
-	 HqTsrDhar+qEepjUgaswaM7OfaozsQmUoWkdKTnuxxcVErd8y3kJERSLTDAYm2XOznlYX
-	 zEu4UHvdf7S7lYigy9fSGoNeC+ox5kKTvpDKRevXI8lHb1XW+oBAmHMx9bfc1UMunWQ==
+	bh=90u9fVyxdH6EsN+Jhgib+0CM36rvdsrUEhbDyX/08Qk=;
+	b=5NkRYNZE1s1xGHKYgzSpoa6tr3JlqS5BHZr013Io4D221GAEP5yEwjxuov0TMjVvgkxE
+	 G3fKyWP5Dj5KKwCbLeEyafYhQk2F6OA+9JQqIC1cMLBocMu5FB9xUPfGFKojtdxXVtYff
+	 xRydtXziXciMBkrEesCTNktu8Gqavi4l1+eR8CbKuo+Ge7FRJlQNPJXgQp3+pZ9ebfeHD
+	 MPW4RBZJJm3Aduo/dTuNvbk7mbLrfXPfZGg0Xicn7G9dWQBLcaH/cq+XjDDQfZ+E6Drnn
+	 QyuxbIAzUW3C2o54fOGIFXf/y+VK009InGqLFFHzv3Eg8Keg8sNuPIx/gqtWkcp4LCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pisnp.net;
 	spf=pass smtp.mailfrom=pisnp.net;
-	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=iF+0w0TU;
+	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=SxvIK6gK;
 	arc=none smtp.remote-ip=49.212.243.145
 Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1151D606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11539606A320
 	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 08:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1151D606A31C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11539606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=iF+0w0TU
+	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=SxvIK6gK
 Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8Yqbc026366;
-	Mon, 30 Nov 2026 17:34:52 +0900 (JST)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YrdB026379;
+	Mon, 30 Nov 2026 17:34:53 +0900 (JST)
 	(envelope-from hiro@pisnp.net)
 Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
 	(authenticated bits=0)
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfP026202
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfQ026202
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Mon, 30 Nov 2026 17:34:51 +0900 (JST)
+	Mon, 30 Nov 2026 17:34:52 +0900 (JST)
 	(envelope-from hiro@pisnp.net)
-DKIM-Signature: a=rsa-sha256; bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
+DKIM-Signature: a=rsa-sha256; bh=90u9fVyxdH6EsN+Jhgib+0CM36rvdsrUEhbDyX/08Qk=;
         c=relaxed/relaxed; d=pisnp.net;
         h=From:Message-ID:To:Subject:Date;
-        s=rs20260908; t=1796027692; v=1;
-        b=iF+0w0TUsnMFiUy3GEtNDrXTaRiVG4m6/wD+bFDDmOBT19aLq7a8G0aEoYP8d19A
-         wW8bdlaCQ2hTqoPee5HwtIUvqnpNBAs3FzELb+vfyb/kdvBY1aVem3SQCAtpI+m5
-         OEsLTAv8TJYNwU0leWwd/JHAoP3MQNLSnbSxzo/YxwX/SCQllAHSXXpxYtCjXK//
-         ExXZURDIV5E8jUQg514jn45j5DK1DbxeAexbVU1YJw9AFMtdFhgNmA8tv330Py1y
-         Jo2f/VoYAMNgPAtSbaBouYv7SDXuMLYw7u0aaV/i6JBkw640Pc33ia7Vol9busNv
-         DTdbrZdsOqfpRMKcOzmrVQ==
+        s=rs20260908; t=1796027693; v=1;
+        b=SxvIK6gKRttQDiUS0Fe2S/EXM3xbF3YzV2f5sq5DKkSFBupW1WwLoR++BQQ+Rt8D
+         oA46jBOjjBTJiqhRfNBadik+rAxBkunSrkFEMRTHGXl/uqXCfA/C7piDj5NXm/hv
+         JkwfAp48TWG8kTva5BA+OQCnMQTb4ryJ/MEy7iLJgkjJPFzlJvZ+elV4NoE6KveA
+         v8ybI2O8IlMcxalnCtsJzsyn+IpvMoRSNTEpmAdwfmCyrJoEt4PtXat3y5qswUzN
+         gEqN+kM3/4KyOphlgkvzBqUkXqCI3RFxHyRQWc//U5LyrktIULwsEsYiyDzDnqb2
+         ufziOf4n7pBb0uEvkOzeow==
 From: Hirotaka Yamagata <hiro@pisnp.net>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
@@ -68,9 +68,9 @@ Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
         Minchan Kim <minchan@kernel.org>,
         Alexandre Marciano Gimenez <raging@google.com>,
         Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: [RFC PATCH v1 2/4] mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
-Date: Mon, 30 Nov 2026 17:34:05 +0900
-Message-ID: <20261130083407.2669584-3-hiro@pisnp.net>
+Subject: [RFC PATCH v1 3/4] mm/volatile: purge volatile anonymous folios during reclaim
+Date: Mon, 30 Nov 2026 17:34:06 +0900
+Message-ID: <20261130083407.2669584-4-hiro@pisnp.net>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
 References: <20261130083407.2669584-1-hiro@pisnp.net>
@@ -84,29 +84,54 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Anti-Virus-Server: fsav114.rs.sakura.ne.jp
+X-Anti-Virus-Server: fsav115.rs.sakura.ne.jp
 X-Virus-Status: clean
 
-When a volatile anonymous page is discarded under memory pressure, the
-page table must record that the page was purged so that:
-1. Accessing the purged address while still volatile raises SIGBUS.
-2. A subsequent MADV_NONVOLATILE call can detect that data in the range
-   was discarded, clear the marker, and notify userspace.
+Connect the VM_VOLATILE VMA state and PTE_MARKER_PURGED entries to page
+reclaim and MADV_NONVOLATILE:
 
-Introduce PTE_MARKER_PURGED (BIT(3)) using the PTE marker infrastructure
-and wire up its lifecycle across core mm paths:
-- Deliver VM_FAULT_SIGBUS in handle_pte_marker() when faulting on a
-  PTE_MARKER_PURGED entry.
-- Preserve PTE_MARKER_PURGED across fork() in copy_pte_marker() and
-  ignore it during mprotect() in change_softleaf_pte().
-- Drop PTE_MARKER_PURGED unconditionally in zap_nonpresent_ptes() on
-  munmap() or MADV_DONTNEED.
-- Add TTU_PURGE to enum ttu_flags so try_to_unmap_one() installs a
-  PTE_MARKER_PURGED entry when unmapping a purged volatile page; like
-  swap-out, it backs off when an anon-exclusive page may be pinned.
-- Make khugepaged and MADV_COLLAPSE skip PTE markers (other than
-  uffd-wp) at scan time, so that collapse does not try to swap in purged
-  markers.
+1. In shrink_folio_list(), once a folio has been selected for reclaim by
+   normal LRU/MGLRU aging, call purge_volatile_folio() before allocating
+   swap space. It returns PURGE_DONE (free the folio), PURGE_RETRY (keep
+   it for a later attempt) or PURGE_NONE (reclaim it normally).
+2. In __purge_volatile_folio(), skip non-anonymous and KSM folios. For a
+   mapped folio, walk its anon_vma rmap under the anon_vma read lock and
+   check that every VMA mapping it has VM_VOLATILE set; if one does not
+   (e.g. after fork()), reclaim the folio normally. Otherwise unmap an
+   order-0 folio with TTU_PURGE to install PTE_MARKER_PURGED entries,
+   free its swap cache entry and freeze its refcount so that
+   shrink_folio_list() frees it.
+
+   folio_ref_freeze() can fail on a reference taken without pinning
+   (speculative or FOLL_GET references, PFN walkers); such a holder
+   keeps the old contents, as after MADV_DONTNEED. The markers are in
+   place by then, so return PURGE_RETRY and let shrink_folio_list() keep
+   the folio, as it does when __remove_mapping() cannot freeze the
+   refcount, rather than swap it out. On the next attempt the folio is
+   unmapped and out of the swap cache, so the rmap walk is skipped and
+   only the freeze is retried. This also frees any other unmapped,
+   swap-backed anonymous folio outside the swap cache that reclaim meets
+   once volatile ranges are in use; no PTE or swap entry refers to such
+   a folio, so nothing is lost.
+
+   A folio that may be DMA-pinned is not purged: __purge_volatile_folio()
+   returns PURGE_NONE for it, so the regular pin handling keeps or
+   activates it, and it is not reported by the mm_purge_volatile_folio
+   tracepoint. try_to_unmap(TTU_PURGE) also backs off on a racing GUP
+   pin, and the folio is kept for a later pass. Mlocked mappings are
+   respected: try_to_unmap() keeps a folio mapped by a VM_LOCKED VMA and
+   moves it to the unevictable LRU.
+3. In madvise_volatile() for MADV_NONVOLATILE, walk the range with
+   walk_page_range() to find and clear PTE_MARKER_PURGED entries, and
+   return 1 if any page in the range was purged. If the call fails after
+   changing part of the range, it returns the error and leaves the
+   markers in place, so a retry reports them.
+
+Guard purge_volatile_folio() with a static branch (volatile_ranges_key)
+so that systems not using volatile ranges do not pay for it in the
+reclaim path. The first MADV_VOLATILE that passes validation enables it
+after dropping mmap_lock. The mvolatile.h declarations depend on
+CONFIG_64BIT && CONFIG_MMU, matching mm/Makefile.
 
 Cc: John Stultz <jstultz@google.com>
 Cc: Minchan Kim <minchan@kernel.org>
@@ -114,207 +139,291 @@ Cc: Alexandre Marciano Gimenez <raging@google.com>
 Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
 Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
 ---
- include/linux/leafops.h   | 14 ++++++++++++++
- include/linux/mm_inline.h |  5 +++--
- include/linux/rmap.h      |  1 +
- include/linux/swapops.h   | 18 +++++++++++++++++-
- mm/khugepaged.c           | 17 +++++++++++++++++
- mm/memory.c               |  5 +++++
- mm/mprotect.c             |  6 ++++--
- mm/rmap.c                 | 14 ++++++++++++++
- 8 files changed, 75 insertions(+), 5 deletions(-)
+ include/linux/mvolatile.h |  32 +++++++-
+ mm/mvolatile.c            | 156 +++++++++++++++++++++++++++++++++++++-
+ mm/vmscan.c               |  14 ++++
+ 3 files changed, 199 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/leafops.h b/include/linux/leafops.h
-index 4c1476ae3234..1408c1086c71 100644
---- a/include/linux/leafops.h
-+++ b/include/linux/leafops.h
-@@ -464,6 +464,20 @@ static inline bool softleaf_is_guard_marker(softleaf_t entry)
- 	return softleaf_to_marker(entry) & PTE_MARKER_GUARD;
- }
+diff --git a/include/linux/mvolatile.h b/include/linux/mvolatile.h
+index bc8828c8e6c4..bf2625aad07b 100644
+--- a/include/linux/mvolatile.h
++++ b/include/linux/mvolatile.h
+@@ -2,17 +2,47 @@
+ #ifndef _LINUX_MVOLATILE_H
+ #define _LINUX_MVOLATILE_H
  
++#include <linux/jump_label.h>
+ #include <linux/mm_types.h>
+ 
+-#ifdef CONFIG_64BIT
 +/**
-+ * softleaf_is_purged_marker() - Is this leaf entry a purged marker?
-+ * @entry: Leaf entry.
-+ *
-+ * Returns: true if the leaf entry is a purged marker, otherwise false.
++ * enum purge_result - outcome of purge_volatile_folio()
++ * @PURGE_NONE: not purgeable, reclaim the folio normally (still locked).
++ * @PURGE_RETRY: purgeable, but a transient reference prevented the purge;
++ *	keep the folio for a later attempt (still locked).
++ * @PURGE_DONE: purged; the folio is unlocked, out of the swap cache and its
++ *	refcount is frozen to zero.
 + */
-+static inline bool softleaf_is_purged_marker(softleaf_t entry)
++enum purge_result {
++	PURGE_NONE,
++	PURGE_RETRY,
++	PURGE_DONE,
++};
++
++/* mm/mvolatile.o is built only for 64BIT && MMU, see mm/Makefile. */
++#if defined(CONFIG_64BIT) && defined(CONFIG_MMU)
++DECLARE_STATIC_KEY_FALSE(volatile_ranges_key);
++
+ int madvise_volatile(struct mm_struct *mm, unsigned long start,
+ 		     unsigned long end, int behavior);
++enum purge_result __purge_volatile_folio(struct folio *folio);
++
++static inline enum purge_result purge_volatile_folio(struct folio *folio)
 +{
-+	if (!softleaf_is_marker(entry))
-+		return false;
-+
-+	return softleaf_to_marker(entry) & PTE_MARKER_PURGED;
++	if (!static_branch_unlikely(&volatile_ranges_key))
++		return PURGE_NONE;
++	return __purge_volatile_folio(folio);
 +}
-+
- /**
-  * softleaf_is_uffd_wp_marker() - Is this leaf entry a userfautlfd write protect
-  * marker?
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 621c8653d8f7..f9ec2defc7b2 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -556,8 +556,9 @@ static inline pte_marker copy_pte_marker(
- 		softleaf_t entry, struct vm_area_struct *dst_vma)
+ #else
+ static inline int madvise_volatile(struct mm_struct *mm, unsigned long start,
+ 				   unsigned long end, int behavior)
  {
- 	const pte_marker srcm = softleaf_to_marker(entry);
--	/* Always copy error entries. */
--	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD);
-+	/* Always copy error and purged entries. */
-+	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD |
-+				  PTE_MARKER_PURGED);
- 
- 	/* Only copy PTE markers if UFFD register matches. */
- 	if ((srcm & PTE_MARKER_UFFD_WP) && userfaultfd_wp(dst_vma))
-diff --git a/include/linux/rmap.h b/include/linux/rmap.h
-index 0b332770abee..88b69a2dce96 100644
---- a/include/linux/rmap.h
-+++ b/include/linux/rmap.h
-@@ -102,6 +102,7 @@ enum ttu_flags {
- 					 * do a final flush if necessary */
- 	TTU_RMAP_LOCKED		= 0x80,	/* do not grab rmap lock:
- 					 * caller holds it */
-+	TTU_PURGE		= 0x100, /* convert pte to purged marker entry */
- };
- 
- #ifdef CONFIG_MMU
-diff --git a/include/linux/swapops.h b/include/linux/swapops.h
-index e7d0d529f3e0..1aa2baaed49e 100644
---- a/include/linux/swapops.h
-+++ b/include/linux/swapops.h
-@@ -298,7 +298,13 @@ typedef unsigned long pte_marker;
-  * PROT_NONE, rather than if they were a memory hole or equivalent.
-  */
- #define  PTE_MARKER_GUARD			BIT(2)
--#define  PTE_MARKER_MASK			(BIT(3) - 1)
-+/*
-+ * Indicates that a volatile anonymous page mapped by this PTE was purged
-+ * under memory pressure. MADV_NONVOLATILE clears it and reports the purge;
-+ * see handle_pte_marker() for faults before MADV_NONVOLATILE.
-+ */
-+#define  PTE_MARKER_PURGED			BIT(3)
-+#define  PTE_MARKER_MASK			(BIT(4) - 1)
- 
- static inline swp_entry_t make_pte_marker_entry(pte_marker marker)
- {
-@@ -320,6 +326,16 @@ static inline swp_entry_t make_guard_swp_entry(void)
- 	return make_pte_marker_entry(PTE_MARKER_GUARD);
+ 	return -EINVAL;
  }
- 
-+static inline swp_entry_t make_purged_swp_entry(void)
++static inline enum purge_result purge_volatile_folio(struct folio *folio)
 +{
-+	return make_pte_marker_entry(PTE_MARKER_PURGED);
++	return PURGE_NONE;
++}
+ #endif
+ 
+ #endif /* _LINUX_MVOLATILE_H */
+diff --git a/mm/mvolatile.c b/mm/mvolatile.c
+index fbe1028aaf5c..c111bc4f111d 100644
+--- a/mm/mvolatile.c
++++ b/mm/mvolatile.c
+@@ -18,6 +18,46 @@
+ #include "internal.h"
+ #include "vma.h"
+ 
++/* Enabled by the first MADV_VOLATILE, never disabled. */
++DEFINE_STATIC_KEY_FALSE(volatile_ranges_key);
++
++struct mvolatile_walker {
++	int page_was_purged;
++};
++
++static int mvolatile_check_purged_pte(pte_t *ptep, unsigned long addr,
++				     unsigned long next, struct mm_walk *walk)
++{
++	struct mvolatile_walker *vw = walk->private;
++	pte_t pte = ptep_get(ptep);
++
++	if (!pte_present(pte)) {
++		softleaf_t entry = softleaf_from_pte(pte);
++
++		if (softleaf_is_purged_marker(entry)) {
++			vw->page_was_purged = 1;
++
++			/* Clear the marker, the next access maps a zero page. */
++			pte_clear(walk->mm, addr, ptep);
++		}
++	}
++	return 0;
 +}
 +
-+static inline pte_t make_purged_entry(void)
++static const struct mm_walk_ops mvolatile_walk_ops = {
++	.pte_entry = mvolatile_check_purged_pte,
++	.walk_lock = PGWALK_RDLOCK,
++};
++
++static int mvolatile_check_purged(struct mm_struct *mm, unsigned long start,
++				 unsigned long end)
 +{
-+	return make_pte_marker(PTE_MARKER_PURGED);
++	struct mvolatile_walker vw = { .page_was_purged = 0 };
++
++	walk_page_range(mm, start, end, &mvolatile_walk_ops, &vw);
++	return vw.page_was_purged;
 +}
 +
- struct page_vma_mapped_walk;
+ static int check_volatile_range(struct mm_struct *mm, unsigned long start,
+ 				unsigned long end, int behavior)
+ {
+@@ -79,14 +119,17 @@ static int check_volatile_range(struct mm_struct *mm, unsigned long start,
+  * The whole range is checked before any VMA is changed, so unmapped holes,
+  * unsupported VMAs and VMA splits beyond max_map_count fail with nothing
+  * changed. Only an allocation failure while splitting or merging a VMA can
+- * leave a prefix of the range changed.
++ * leave a prefix of the range changed; %MADV_NONVOLATILE then returns the
++ * error without consuming purged pages, so that a retry reports them.
+  *
+- * Return: 0 on success or a negative errno.
++ * Return: 0 on success, 1 if %MADV_NONVOLATILE found purged pages in the
++ * range, or a negative errno.
+  */
+ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long end, int behavior)
+ {
+ 	VMA_ITERATOR(vmi, mm, start);
+ 	struct vm_area_struct *vma, *prev;
++	bool validated = false;
+ 	int ret = 0;
  
- #ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 11ff98d55c76..24cb60230746 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1200,6 +1200,14 @@ static enum scan_result __collapse_huge_page_swapin(struct mm_struct *mm,
- 		    pte_present(vmf.orig_pte))
+ 	if (start >= TASK_SIZE || end > TASK_SIZE)
+@@ -98,6 +141,7 @@ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long en
+ 	ret = check_volatile_range(mm, start, end, behavior);
+ 	if (ret)
+ 		goto out;
++	validated = true;
+ 
+ 	vma = vma_iter_load(&vmi);
+ 	prev = vma_prev(&vmi);
+@@ -137,7 +181,115 @@ int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long en
+ 		prev = vma;
+ 	}
+ 
++	if (behavior == MADV_NONVOLATILE)
++		ret = mvolatile_check_purged(mm, start, end);
++
+ out:
+ 	mmap_write_unlock(mm);
++	/* Outside mmap_lock: static_branch_enable() takes cpus_read_lock(). */
++	if (validated && behavior == MADV_VOLATILE &&
++	    !static_key_enabled(&volatile_ranges_key))
++		static_branch_enable(&volatile_ranges_key);
+ 	return ret;
+ }
++
++/**
++ * __purge_volatile_folio() - Discard a folio only mapped by volatile VMAs
++ * @folio: locked folio isolated for reclaim
++ *
++ * If every VMA mapping the order-0 anonymous @folio is volatile, replace its
++ * PTEs with PTE_MARKER_PURGED markers, drop its swap cache and freeze its
++ * refcount.
++ *
++ * Context: Caller holds the folio lock; @folio is not on the LRU.
++ * Return: see &enum purge_result.
++ */
++enum purge_result __purge_volatile_folio(struct folio *folio)
++{
++	struct anon_vma *anon_vma;
++	struct anon_vma_chain *avc;
++	pgoff_t pgoff_start, pgoff_end;
++	bool mapped = false;
++
++	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
++	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(folio), folio);
++
++	if (!folio_test_anon(folio) || folio_test_ksm(folio))
++		return PURGE_NONE;
++
++	/* Like swap-out, keep a folio the pin holder may still be using. */
++	if (folio_maybe_dma_pinned(folio))
++		return PURGE_NONE;
++
++	/*
++	 * An earlier attempt may have installed the markers and dropped the
++	 * swap cache, and then failed to freeze the refcount. The folio can no
++	 * longer be found through its anon_vma, but no PTE or swap entry refers
++	 * to it either, so just retry the freeze. Lazyfree folios take their
++	 * own path in shrink_folio_list().
++	 */
++	if (!folio_mapped(folio)) {
++		if (!folio_test_swapbacked(folio) || folio_test_swapcache(folio) ||
++		    folio_test_large(folio))
++			return PURGE_NONE;
++		goto freeze;
++	}
++
++	anon_vma = folio_lock_anon_vma_read(folio, NULL);
++	if (!anon_vma)
++		return PURGE_NONE;
++
++	pgoff_start = folio_pgoff(folio);
++	pgoff_end = pgoff_start + folio_nr_pages(folio) - 1;
++
++	/*
++	 * Keep the contents if any VMA mapping the folio, e.g. in a child
++	 * after fork(), is not volatile.
++	 */
++	anon_rmap_tree_foreach(avc, anon_vma, pgoff_start, pgoff_end) {
++		struct vm_area_struct *vma = avc->vma;
++
++		if (!vma_is_volatile(vma)) {
++			anon_vma_unlock_read(anon_vma);
++			return PURGE_NONE;
++		}
++		mapped = true;
++	}
++	anon_vma_unlock_read(anon_vma);
++
++	/* Not expected for a mapped folio, but never purge without a VMA. */
++	if (!mapped)
++		return PURGE_NONE;
++
++	/* Only order-0 folios are supported for now. */
++	if (folio_test_large(folio))
++		return PURGE_NONE;
++
++	try_to_unmap(folio, TTU_PURGE | TTU_SYNC);
++
++	/*
++	 * try_to_unmap_one() backs off if the folio got pinned meanwhile or is
++	 * mapped by a VM_LOCKED VMA; in the latter case it restores the mlock,
++	 * so the folio goes to the unevictable LRU. Some mappings may already
++	 * hold markers, so retry rather than swap the folio out.
++	 */
++	if (folio_mapped(folio))
++		return PURGE_RETRY;
++
++	/* Other PTEs still refer to the swap entry, the data must stay. */
++	if (folio_test_swapcache(folio) && !folio_free_swap(folio))
++		return PURGE_NONE;
++
++freeze:
++	/*
++	 * Like __remove_mapping(), back off on a transient reference. No new
++	 * pin can be taken from here on; the holder of a reference taken
++	 * without pinning (speculative or FOLL_GET) keeps the old contents,
++	 * as after MADV_DONTNEED.
++	 */
++	if (!folio_ref_freeze(folio, 1))
++		return PURGE_RETRY;
++
++	folio_unlock(folio);
++	return PURGE_DONE;
++}
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index f11491ee9ed5..b72078a37930 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -59,6 +59,7 @@
+ #include <linux/mmu_notifier.h>
+ #include <linux/parser.h>
+ #include <linux/swap_ops.h>
++#include <linux/mvolatile.h>
+ 
+ #include <asm/tlbflush.h>
+ #include <asm/div64.h>
+@@ -1252,6 +1253,19 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
  			continue;
+ 		}
  
-+		/* Installed since the scan, see collapse_scan_pmd(). */
-+		if (pte_is_marker(vmf.orig_pte)) {
-+			pte_unmap(pte);
-+			mmap_read_unlock(mm);
-+			result = SCAN_PTE_NON_PRESENT;
-+			goto out;
++		/*
++		 * Discard folios only mapped by volatile VMAs instead of
++		 * allocating swap for them.
++		 */
++		switch (purge_volatile_folio(folio)) {
++		case PURGE_DONE:
++			goto free_it;
++		case PURGE_RETRY:
++			goto keep_locked;
++		case PURGE_NONE:
++			break;
 +		}
 +
  		/*
- 		 * TODO: Support swapin without leading to further mTHP
- 		 * collapses. Currently bringing in new pages via swapin may
-@@ -1667,6 +1675,15 @@ static enum scan_result collapse_scan_pmd(struct mm_struct *mm,
- 			continue;
- 		}
- 		if (!pte_present(pteval)) {
-+			/*
-+			 * Markers such as purged or guard markers do not map a
-+			 * page that could be swapped in; faulting on them only
-+			 * raises a signal. uffd-wp markers are handled below.
-+			 */
-+			if (pte_is_marker(pteval) && !pte_is_uffd_wp_marker(pteval)) {
-+				result = SCAN_PTE_NON_PRESENT;
-+				goto out_unmap;
-+			}
- 			if (++unmapped > max_ptes_swap) {
- 				result = SCAN_EXCEED_SWAP_PTE;
- 				count_collapse_event(HPAGE_PMD_ORDER, THP_SCAN_EXCEED_SWAP_PTE,
-diff --git a/mm/memory.c b/mm/memory.c
-index 8b0c2c735d3d..eecb84bf76a6 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1919,6 +1919,8 @@ static inline int zap_nonpresent_ptes(struct mmu_gather *tlb,
- 		 */
- 		if (!zap_drop_markers(details))
- 			return 1;
-+	} else if (softleaf_is_purged_marker(entry)) {
-+		/* Unlike guard markers, purged markers are always dropped. */
- 	} else if (softleaf_is_hwpoison(entry) ||
- 		   softleaf_is_poison_marker(entry)) {
- 		if (!should_zap_cows(details))
-@@ -4736,6 +4738,9 @@ static vm_fault_t handle_pte_marker(struct vm_fault *vmf)
- 	if (marker & PTE_MARKER_GUARD)
- 		return VM_FAULT_SIGSEGV;
- 
-+	if (marker & PTE_MARKER_PURGED)
-+		return VM_FAULT_SIGBUS;
-+
- 	if (softleaf_is_uffd_wp_marker(entry))
- 		return pte_marker_handle_uffd_wp(vmf);
- 
-diff --git a/mm/mprotect.c b/mm/mprotect.c
-index 2888ee638d87..7e725c9ce215 100644
---- a/mm/mprotect.c
-+++ b/mm/mprotect.c
-@@ -247,10 +247,12 @@ static long change_softleaf_pte(struct vm_area_struct *vma,
- 		/*
- 		 * Ignore error swap entries unconditionally,
- 		 * because any access should sigbus/sigsegv
--		 * anyway.
-+		 * anyway.  Purged markers carry no protection
-+		 * information.
- 		 */
- 		if (softleaf_is_poison_marker(entry) ||
--		    softleaf_is_guard_marker(entry))
-+		    softleaf_is_guard_marker(entry) ||
-+		    softleaf_is_purged_marker(entry))
- 			return 0;
- 		/*
- 		 * If this is uffd-wp pte marker and we'd like
-diff --git a/mm/rmap.c b/mm/rmap.c
-index d1819fd69938..a3273a9a7d22 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -2359,6 +2359,20 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
- 			pteval = swp_entry_to_pte(make_hwpoison_entry(page));
- 			dec_mm_counter(mm, mm_counter(folio));
- 			set_pte_at(mm, address, pvmw.pte, pteval);
-+		} else if (flags & TTU_PURGE) {
-+			/*
-+			 * Like swap-out, back off if the page may be pinned.
-+			 * See folio_try_share_anon_rmap(): clear PTE first.
-+			 */
-+			if (PageAnonExclusive(page) &&
-+			    folio_try_share_anon_rmap_pte(folio, page)) {
-+				set_ptes(mm, address, pvmw.pte, pteval, nr_pages);
-+				goto walk_abort;
-+			}
-+			pteval = make_purged_entry();
-+			dec_mm_counter(mm, mm_counter(folio));
-+			set_pte_at(mm, address, pvmw.pte, pteval);
-+
- 		} else if (likely(pte_present(pteval)) && pte_unused(pteval) &&
- 			   !userfaultfd_armed(vma)) {
- 			/*
+ 		 * Anonymous process memory has backing store?
+ 		 * Try to allocate it some swap space here.
 -- 
 2.56.1.839.g22a8290db9-goog
 
