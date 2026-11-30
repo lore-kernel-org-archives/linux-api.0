@@ -1,86 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033468;
-	b=TmWMQVilpGV9jdh6cVcPUuBM0Df+sz8A2qndWk0l1Ot8QQ3JuuLZjPR42bOsw8toZuon
-	 0Q8dyIBceSrM5jbRqaWsFMRYoRjxDw7dJC1PXpOsHZNSrZhYgcNYKqLkuJf+gazTJPp95
-	 0Fgi0qJgtZDYq405RCLPh45aYrRnT4M5wcX30r2WwAjGQqm4Mp4kp79il3C5GaxJAEGpG
-	 e5b/zDLgYBSwywqU27OtV6+1BH9K9vWREvEM78ItVesCtuHvwzu2XNpDN/lsciHG+rVor
-	 ZUhQGie+TGSYqlSimBaDkK7YNMVzvE8h6aOjNUu81RJpmQR7PeaqVnfVDE3L7pa5QHw==
+	t=1796035196;
+	b=bqOmmXu/cMT3cEiHMHZR2snYEzvvoFDO86CZf+WXyL+zhhQ0zLS3IchLtX6acZ5rInBk
+	 dQpPHBQPuHW2kaeoIZWuacgwOaGMrqZpglkThEatE+2rEImEQd9QMo4XNuQF1kvtVDi1S
+	 3nXqhoqXhoCaHZgoKKJLfQln9mTMK8zpvJh9YxDQYfqg+XkTt+JM2XWmZmJ/PH5HQsv6S
+	 hLy7GqEouBpNnpnkDPKzLr+2hMaawBi9CuOIYBoatC+F7Dxc7yxW7jRBVa/ljqqocAZiA
+	 TalUz2Hce41dHWWOPPoHO6VVlJO81K28ABSX/KytzuJzXHJPaHUQoO8pgUXHfEwpPzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033468;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
-	b=ebYDr8M0kIBNCpeOXMOZ9idLmFbPq+bJzLGodMTx3g9rmefrdG7iJo1XaXM9uGQNRemV
-	 QvMJZzmA68gK3qtuN5scu7LfG/pp0MqekfFW+ICJufrwgmLmMEmxk1hBBLjrKSt7yFFYD
-	 xTYhm3y15oYbdR2WyPTffVA3tFGIukDQy6cCYqiSthkAxbXIUK0BwJbHiZgkFbZaVlLkX
-	 v+z/3NG3VXIAr9a93HH0ceDb98IPuNShEKwmyv6SMHuVzB9M3FixoTArS1qFXo9pyVPlx
-	 g8N/c+H9PGl+pRRjTDQ+Dw+K9EKv05U4D8lOvTOmnfYe2aILV1TTOSNNEIiB9w7G1Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035196;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
+	b=yWa01Q2gIWpiETT2+gLgyllFB6W3O6ToqWVS2881YgqhhcKlF5YtVXWQTwTR1ymzGGOY
+	 T5wIhgxtZ9eiDWWX+Ab73xUY7NVhS7ZyZ8cN0u+SI9Gu1cXERbwEOp+FJdHSUG+09olam
+	 HGxhR0AdWb927qmVjr3gqAqkO5Nh+TK/odvDolSqtYEkbE+p+mBWueTbOIWGi94XHkHbg
+	 Q75fe8QP8G3Rgt4ziHltTKpKtOgEVcpOeorNkJraE8EC+Qieta9Cv6frAZFAsFJYxU1QD
+	 nazqph/T6PxCn5QTv4q6vR+xxqtJHFY4O0U43UU6Q9yXOgZrbZ6yTEAbIFQGFjv+5PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YzQyjGV/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C739C606A320;
-	Mon, 30 Nov 2026 10:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0018C606A31C;
+	Mon, 30 Nov 2026 10:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzQyjGV/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 69FEB1F00934;
-	Mon, 30 Nov 2026 10:11:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A792B1F00897;
+	Mon, 30 Nov 2026 10:39:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796033467;
-	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YzQyjGV/d94RasbwJKgzxbULUjRFtkiFzfnjfA/6AhU9674Q0yv6Riqy/WsKzomR+
-	 L9tmzXwJtZQ8HzQd1oEsXE/UgrkWzFogqkheUQo7sXdI+wLF/BzrlakaXJUcrCBDO2
-	 KXvnac24OyXJh5z8T5KQ9FrUlN1WUY1DeRjAk4NZnVEeirh0W9iJLA87nxGz91EB5c
-	 hXNvE3aTm+t2QqUWcAF3DzOPqjo+O/lL3Fzc2rhWzWGl3zgtBqSNNdo04Ri9oSdcYi
-	 Kzy086/CmfrwygTjvE9uIx16GTyDLjzL3EdLLcvhv/z8d5Bge4udaeyg5cM3JJU1vX
-	 gJYK3nFNEHTGQ==
-Date: Mon, 30 Nov 2026 12:11:03 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw1Ltw6fvcuDX2sq@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
- <aw0fSTHHo9vMYyEH@kernel.org>
+	s=k20260515; t=1796035195;
+	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ejwfhOxd7AXFOOLaAYS/VTLGvCId1rWx1rZKl7eRO+wbS2U9CUfQ+R5JG+TnZClo8
+	 s1cZhwWqST5wXYjBAoYqRJ5zPTjWEtIsv1JonLZSX/8fZXDoU8k1svEQhv5x0b3smo
+	 yI9GUsAEJecXQZR7YU6lbKUNL8PZQqlzK6eznwA1D6WjSBH+U/L2cOYO9UsWTwmtxi
+	 +inZgAsRr461skY7ZQNEMs0rXI/XAUuWEYTrabO1EVf66ywZvlkhxxLW+BCFBRKlSf
+	 8vqhj7d5oYm7IhjI9UFUcSRknLwf4UAmCfxa5b/1sb/oejzTNeWvTuaBmhb+HhlQUD
+	 XACNrA4FsTs3Q==
+Message-ID: <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+Date: Mon, 30 Nov 2026 11:39:45 +0100
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -90,158 +51,105 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw0fSTHHo9vMYyEH@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to
+ v7.3-rc1
+To: Hirotaka Yamagata <hiro@pisnp.net>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Chris Li <chrisl@kernel.org>,
+ Kairui Song <kasong@tencent.com>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+ Minchan Kim <minchan@kernel.org>,
+ Alexandre Marciano Gimenez <raging@google.com>,
+ Tatsuyuki Ishi <ishitatsuyuki@google.com>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > > Verify the userland_open() control object, namespace sharing,
-> > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > > 
-> > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > 
-> > > > 
-> > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > > 
-> > > > 	$ make
-> > > > 	  make help                 Show this help
-> > > > 	  make list                 List available defconfigs
-> > > > 	  make download             Prime the download cache
-> > > > 	  make sdk                  Build and cache SDK toolchains
-> > > > 	  make configure            Force <BOARD> configuration
-> > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > > 	  make clean                Remove build artifacts
-> > > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > > 	  make lint                 Run linters
-> > > > 
-> > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > > environment because I needed something like that for testing lockdown
-> > > > hibernate patches.
-> > > > 
-> > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > > BOARD=tpmdd_amd64" running the kselftest:
-> > > > 
-> > > > 	TAP version 13
-> > > > 	1..1
-> > > > 	kselftest: Running tests in userland
-> > > > 	# timeout set to 45
-> > > > 	# selftests: userland: test_smoke.sh
-> > > > 	# TAP version 13
-> > > > 	# 1..17
-> > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > > 	ok 1 selftests: userland: test_smoke.sh
-> > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > > 
-> > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > > 
-> > > > Generally I plan to make it model based stochastic test with seed
-> > > > printed at start so that failures can be replayed.
-> > > > 
-> > > > I've used model based testing lately very successfully in my Landstrip
-> > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > > format): https://github.com/landstrip/landstrip
-> > > > 
-> > > > It feels like right way to go so that the syscall interface can be
-> > > > actually stressed.
-> > > 
-> > > It's also "crypto-ready" architecture. I.e. given that entities are
-> > > inspired by confidential computing workloads, there's a clean staging
-> > > phase, and that provides integration points for having cryptograhic
-> > > measurement, if that is ever wanted. Obviously, that would be still
-> > > non-trivial problem but architecture is doing best effort on helping
-> > > to resolve it.
-> > 
-> > This could be useful actually in lockdown-hibernate. It could have
-> > more zeroing host OS state mode as long as boostrap can decrypt
-> > the container after powering up back from S4.
-> > 
-> > Unconsidered idea, and partly off-topic but had to write this down
-> > as lockdown-hibernate is active review process.
-> > 
-> > I.e., possibly in addition to PCR 5 trampoline, it should have
-> > "container mode".
+On 11/30/26 09:34, Hirotaka Yamagata wrote:
+
+Hi,
+
+> This RFC series revives and modernizes the volatile ranges patchset
+> originally proposed by John Stultz and Minchan Kim [1].
 > 
-> In container-S4-wakeup the same trampoline would be used but I'm
-> thinking could you only sign a critical portion of the RAM and
-> forget rest and wake up rest of the state from a container.
+> Volatile ranges allow userspace caches holding regenerable data (such as
+> decoded image bitmaps or other private caches) to mark private anonymous
+> memory as safe for the kernel to discard under memory pressure,
+> bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+> Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+> which unmarks the range and returns 1 if any pages in the range were
+> purged while volatile (or 0 if all pages remained intact).
+
+We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+
 > 
-> Might be a bad idea but highlights how important it would be for a
-> container abstraction to be relatively opaque object so that other
-> things like authentication and power management have also room for
-> consideration.
-> 
-> I think where the design is going wrong all the time is to consider this
-> as Linux namespaces feature while container is actually more like "soft
-> arch" and the feature that I've been doing can be imagined as "soft
-> kexec".
+> Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+> calling MADV_NONVOLATILE before reuse gives userspace deterministic
+> notification of whether cached data was lost without having to touch
+> every page.
 
-I have now rudimentary model-based test. Initially it just generates a
-test case per category but before I push this I'll make it generate a
-bunch of test cases per category; each randomized per run.
+We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
+build something based on that instead?
 
-I also pixel-perfected Cells-emulator quite a lot and it is much more
-comparable than the one in this patch set. These obviously exercise
-also kselftest/cells/userland stack. The test is now in fact in good
-shape enough that it would be easy to to make it even cross patch
-set compatible.
+We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
+case for it. Of course, you can also build it based on MADV_FREE instead.
 
-Example output:
+-- 
+Cheers,
 
-	TAP version 13
-	1..1
-	# timeout set to 120
-	# selftests: userland: test_smoke.sh
-	# TAP version 13
-	# 1..6
-	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
-	# ok 1 reproduce 
-	# ok 2 lifecycle 
-	# ok 3 idmap 
-	# ok 4 mounts 
-	# ok 5 cells 
-	# # landlock: Landlock not enabled
-	# ok 6 landlock # SKIP
-	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
-	ok 1 selftests: userland: test_smoke.sh
-	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-
-Yep, it's again landlock ;-)
-
-Br, Jarkko
+David
