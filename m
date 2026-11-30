@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796054034;
-	b=DshoXJwCVqtJ7nTterHUATHiXmKcPuvHjJEFt/HyJmyUtM6L9c4L/1AJ8+ajfbTezsH7
-	 6SsJIZ37fwpVrva2SIhmUsfNT/hMYXlVZecTiEXKS75HFvjz8H+yQatGvx3xnNEbUaYUV
-	 hMFnr+9W2Y0Aqh/klc9dkpovw0Uo9IuMod8IOZ8lL9lSbneTrHpk1DydF5VbLi3BjKRd/
-	 NLgJVInEL9FPORkAIk/3Ja5G4ES59+ItjbsL9GjH0u1pAqifo3tHo4R/yXtuI8pylFMBS
-	 wjtRMybjIiR58bAhERC6201MdC19L5h4xMpr2FKn2dLSmvyiwcink8I9mdFBLUUcA9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054034;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-	b=aS85PHP8FU3mpIB3N60Uhm8Xswx3lLgPg0f8I30yEzj7hyvS4Q0QwDEaHo5SKrYgZAty
-	 by2pDh6kinvvNqKoyU/pI95sXVeofWK0W5jJ9QzvtAAaFTHr/pjY1C7Om5PmkBbXqD5A8
-	 54B2J6098og+Umo/KAWzv0GfE8WgWHnMjf2zNVtQkHmBxG2jitMnXcNpKVo+QtymcuUjY
-	 wPUpqrVrutwsCbQyHLB9e8T4W/uuL96m1aFHnyeMEnSJ9jPdHxwUz5PlVaq3GPvtDvLty
-	 p49g3tdkKvbquqOpeYBuFoy32MvGMbLTptRsRzww8ao1jhWuLj4WW+z0ZVab/5IexXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIDQFfvR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796055857;
+	b=fBcPneOKIG1Ob3Wj3bXKXkX1ovvheTZdlfcbf7EO6umAiogEp2dOjyJJva60dobkA6db
+	 CePyISAhTQRjle2awjYgv6r0WfL2kYuxva2NpuMPtChnc4ru7uKl0RwBfyZjcP6KLVs4A
+	 d3o0/k/fT5PWNTInEROOIs2TBZXpy1nH0i1HfDZb5J+Kg3trMByNyunhkwNnm6crSTlz6
+	 8pelQDdlz2tVg3diO3X3cpb7qKZB3pqifl52E48cJHMV+8mMj7qarU9Ilk8q/Jgc5Ee4Z
+	 FVxb8syCxGyMy3VnwlKbX/ytx12E9wCKXXNfuzgHZ1nzB2nQCp1wnnTU9216QyoH1eg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055857;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1XpKqV67+Yai5X7qk63tM5Y9zvqzqfvfCb7flRCP7jQ=;
+	b=CwKKgz31Ka9KyHlcAIZJ+8PAr0vQZ3PNDLIvDVo+iK2Z1P+FORLzjYTPuvubl0rozHLH
+	 jV+ZDxBujhuHvKCiX01W2AHTQoTpt5EUnSV0cdL61I618oGV3PZgkA1FWD3gUPXiWnsZ0
+	 SZxWkRBGp2aHeLVSkg9csMTegtrnFr6FzEaxA6ONq+AhI+vwiNvNWCc60mDeao4EfsjHv
+	 srXJAJ6dMWwlrmuYdWW6zNCKJG2kwJBa07qfg6u4dtn+n1jLF9eV83mFcbYftmQU51AYO
+	 kQrV53tMIIrcVoa5q5uMMZiGs0cBMe13/QCI90tueccoNXTpljPckdkPSfnPLAZHlXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X76Uo0A3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7D3606A32D
-	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 15:53:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7D3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6683606A327;
+	Mon, 30 Nov 2026 16:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIDQFfvR
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so16717958a12.1
-        for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 07:53:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796054032; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gDODBxZIahKfQ0UhNyyeU0n+Q6DhcMOoMlzPQQ0XAgmhcieOp93oxE7974e5gRG5Kt
-         K7dIvtcLwSnHoEtC9ZjxCGDr9NPUZvSVUABCtPGX8MRk9n/euFPqlYCHIA/eTktkDxS2
-         trMwM269jei6eYOQvOVLHuf5nb1+qoa0UMYMbpUo6WfUevmo047kTHRWdltr7pxcV9xB
-         CUsF6tRDoi040f0k0QKHR99qxCkBWNk+Hlm954JYYcqfmt+sWIea4Gbh0Wy1+PekI2zA
-         lKyONVxokNzGb12sAdpNg2uqPtnEvzFF3LyZHXk7jZ+r9C6qbZDqDx3s4HSn28G/qIcp
-         8RsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-        fh=YSvG08asH/N6bjI9fPQkhxqKejHgZX/Bfwmt5cPd8+s=;
-        b=l2ruNViC8+3y21bLwrxifTGbiua5q1dH+lbY0yT41ebiu6afFkG5tOArueEH+vkmqe
-         L937P3QKgUyp9cJoXcTazA+jKaQqoBlI64EBqbGW0MFx0R4QYVzN4T+Ktv/vv4/XS6Ir
-         05ksfhhxi7D91yc6//I8TCWpq/Qx4AWtvC+9luLWcwKs3H/FIb4SjgYdj9V4suWTG7pO
-         gGhD2FwPYv3bzPRC3AlN7lRB+4v5XithS1NPy3na03kK8FddOj9rZdU5z5EIO2nYita7
-         iC+NeWf+7HHQ+jkDhefqkvWUObYA7zBCwp/lpJV505AI6sY26hmJo2Jh/jdcChjRfaz+
-         vFJQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796054032; x=1796658832; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-        b=zIDQFfvRh/0b71CLfZ5Ocsll2OKXTRl+F4p9kveBpQITRRnablNcGuQt3qNiZorozo
-         EhM5uiFtvYQT5PhVkDqlc3ZqjOdaA9dY72XDDxBF3OwVS6OahtLXoWECW7BZp6oq39bq
-         8S64QOq97G5hCjn6UT2CWF4zseR7coroEVvgefD4bq+3MZK5HUKq1zYXtB1Zi3ypGlol
-         1xQqon9APloQKa3MsdJC7ooLGbpaQWs0JmGFOQGxwSKS15+1InTlRx+XR7aw7aogkNqn
-         A2knGDtc4t3S/KQ+hebcZJZioatGLzuNTjif1GoUipuJlROGMSG/SYflWHjWXL25sw90
-         kfPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054032; x=1796658832;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-        b=rsaqNw+stXkFsiyh85d5wDA8aoENc3h07+atVOJx7jbiqTY/Hl1FTiysmfRP+rqeux
-         yt0eiw78KVBL05ohshGlNk0XLsVkeorfh4bDFXcXo220Sq8PI5gNESsGDpoN37MK4HsS
-         a3qIzqHFGXDhrpRCLvmtHG9k6nnsZR/d8SMnwtdZwpwEN0cZNb9LNiP3YcYeBUe/Hwmb
-         Z//4bTXfy1VtoRUyhBAALv3PNitRzYq1kfydWBCi7pRrsLGA7/FB/JdBpGlS+u/k52I9
-         wJKXp2/0G+f8bfOJrj1lR02ySf2XK5sPkvCe9D2FI9R6tK6UIP91VBoYbJdP4tdYdKXK
-         knkQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMTzSl+0Sg1+CZ7yxbeTi74LsNEHJEkaVYk9mRabBIvwceV6kzJejzlVvORBtZUUyqfv0X+pN3LRA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yp/15fC6m40A3aI4T4KlEmwMWWO8x2An9KNJzTVZvizugzI9l
-	ssUyILuPXWWgRPVJJzREL1lCeKij4r5Nb9zz+Kv24WKCRapluM6PAbv+fxWUDivv6n2C9ZkFe4j
-	9gxN5LqKKZrzMx+yMEFZSC23yrpN64VY=
-X-Gm-Gg: AZFdTZcvQkQxFDFb4rDAJEbxBjOAQo6aEAy/1KSfIwaumxSOLQMWMDicIUQiaWfEmHM
-	kHELHxUTenSPDfyCCi7CD9FPjFyyOXoEfmXkHLRzPkfmg4129tFPc3v8EEjD9jmSw123wVnddXa
-	sSiuFfcydWEim8atm6lA0JIoRnPnR4myammYMTMSuar9X71SCvAGJC/F57J710/fH0RaNZ1AyJx
-	d+RrRgaA9oU11SJ+NoqQWwYUUVF9XYxJJSTZrOPo4kyiGgR//XMdsLBBXGDDSr14RZHJhkfHCI/
-	n8nU62WMetjjpupDCW0oSxp/NQPLUoyc4fT91C/Y+IF/iaiDiiPrLHRdurlPSrT+OeK35JCWpCW
-	OIrtDPVlKxEbOC3S0y/ag8lQ79nUDH+wKR6D2KJbKsfzgayOgvetAN4r3xTlwhRfTsdgltw==
-X-Received: by 2002:a05:6402:5d96:b0:6b7:8ace:4be0 with SMTP id
- 4fb4d7f45d1cf-6ba37d1839emr16781739a12.15.1796054031740; Mon, 30 Nov 2026
- 07:53:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X76Uo0A3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 54EC01F0089A;
+	Mon, 30 Nov 2026 16:24:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796055856;
+	bh=1XpKqV67+Yai5X7qk63tM5Y9zvqzqfvfCb7flRCP7jQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X76Uo0A3XD/Vs1U8x1+ppTyj87ggB6x9c2U12ueTpmmLMIggB/DP35BztL3YjNyET
+	 Rm4auE9jw6tvR1MCE9PVRaPrr24DxwASryDqX9j31qxG76f/UnHKvzBe+y/TphHMRy
+	 DRwX5W0TCzpnuH5ykHweQD5DFPpIGgOTjaVYPVLeU4Rs/z80RNWY3Hha22AeUmT8hB
+	 Y3vInQSEcnEqa8cF9dcNlprJRw2xBnXCXGQ+Qrfo2alzGE0uSz2ph3au7e9YkDpkIF
+	 mGJsekazvBAKoebcmC6FF2Q3xf1fxrzXcCKOEgsNG249o9cuAJocI3W7RyO3Jko9h+
+	 HEnb4OsJCYI4g==
+Date: Mon, 30 Nov 2026 18:24:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw2jLM2pRHCP3q8D@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
+ <aw0cgk4LT71qxZj1@kernel.org>
+ <aw0fSTHHo9vMYyEH@kernel.org>
+ <aw1Ltw6fvcuDX2sq@kernel.org>
+ <aw1omhddq3c-_gtM@kernel.org>
+ <aw2E2au2CkEBb3HY@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -104,360 +93,425 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-3-koray.fra@gmail.com>
- <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
- <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com> <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
- <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com> <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
-In-Reply-To: <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Mon, 30 Nov 2026 16:53:39 +0100
-X-Gm-Features: Aa3M54rS4dwQyuMK2_zGmINahDrH_9YdmbACJxlFshig9z_SRPMuOSXLI6jz84I
-Message-ID: <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw2E2au2CkEBb3HY@kernel.org>
 
-On Mon, Nov 30, 2026 at 12:28=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->
-> On Mon Nov 30, 2026 at 12:23 PM CET, koraynilay wrote:
-> > On Mon Nov 30, 2026 at 1:00 AM CET, Amir Goldstein wrote:
-> >> On Sun, Nov 29, 2026 at 10:44=E2=80=AFPM koraynilay <koray.fra@gmail.c=
-om> wrote:
-> >>>
-> >>> On Sun Nov 29, 2026 at 3:23 PM CET, Amir Goldstein wrote:
-> >>> > On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail=
-.com> wrote:
-> >>> >>
-> >>> >> Add read-write and read-only masks to the fileattr API to let
-> >>> >> filesystems advertise their support for specific xflags, like
-> >>> >> statx.stx_attributes_mask, and to let userspace specify only which
-> >>> >> xflags it wants to change without needing a RMW cycle.
-> >>> >>
-> >>> >> The masks have the following semantics:
-> >>> >> - read-write mask:
-> >>> >>   * for filesystems: advertise which xflags they support changing
-> >>> >>   * for userspace:   specify which xflags it wants to modify
-> >>> >> - read-only mask:
-> >>> >>   * for filesystems: advertise which xflags they support only read=
-ing
-> >>> >>   * for userspace:   ignored
-> >>> >>
-> >>> >> And they should be filled according to the following:
-> >>> >> - GET:
-> >>> >>   each filesystem that wants to implement this new API fills the m=
-asks
-> >>> >>   according to its supported read-write and read-only xflags,
-> >>> >>   then:
-> >>> >>   * for boolean xflags: it fills fsx_xflags with the current on-di=
-sk value;
-> >>> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and=
- the
-> >>> >>     xflag value in the struct field;
-> >>> >> - SET:
-> >>> >>   userspace fills the rw_mask with the bits of the xflags it wants=
- to
-> >>> >>   change, then:
-> >>> >>   * for boolean xflags: it provides the xflag value as a bit in fa=
-_xflags;
-> >>> >>   * for value xflags: it sets the xflag bit to 1 in fa_xflags and =
-then
-> >>> >>     provides the value in the struct field; if the xflag bit is se=
-t to 0
-> >>> >>     instead, this informs the kernel to unset/clear that value.
-> >>> >>
-> >>> >> To achieve this, add fa_xflags_rw_mask and fa_xflags_ro_mask to st=
-ruct
-> >>> >> file_attr, both __u64 to match fa_xflags' size, and bump
-> >>> >> FILE_ATTR_SIZE_LATEST to FILE_ATTR_SIZE_VER1.
-> >>> >>
-> >>> >> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
-> >>> >> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use m=
-asks,
-> >>> >> otherwise normal RMW semantics are used.
-> >>> >>
-> >>> >> Add equivalent masks and a has_masks selector to struct file_kattr=
-, set
-> >>> >> according to AT_FILEATTR_MASKS, so we can know when a user of this=
- API
-> >>> >> (userspace or filesystem) supports them.
-> >>> >>
-> >>> >> If AT_FILEATTR_MASKS is not specified:
-> >>> >> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and str=
-ip new
-> >>> >>   xflags added in or after VER1, so older programs doing RMW don't=
- pass
-> >>> >>   them back on SET;
-> >>> >> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask o=
-r
-> >>> >>   fa_xflags_ro_mask is non-zero; if they're zero, convert the inpu=
-t as
-> >>> >>   necessary for masks filesystem or do normal RMW for non-masks
-> >>> >>   filesystems.
-> >>> >>
-> >>> >> If AT_FILEATTR_MASKS is specified:
-> >>> >> - on GET: if the filesystem supports masks, they will be filled,
-> >>> >>   otherwise they will be zero, either way return the full struct;
-> >>> >> - on SET: with fa_xflags_rw_mask =3D 0, return early as a no-op af=
-ter
-> >>> >>   permission and support checks; if it's non-zero, convert the inp=
-ut as
-> >>> >>   necessary for non-masks filesystems or pass the input directly t=
-o the
-> >>> >>   filesystem if it supports masks.
-> >>> >>
-> >>> >> To make both non-masks and masks programs interact correctly with =
-both
-> >>> >> non-masks and masks filesystems, add:
-> >>> >> - xflags_to_flags() / flags_to_xflags(): use fileattr_fill_*() to
-> >>> >>   convert FS_XFLAG_* xflags to their FS_*_FL flag counterpart and
-> >>> >>   vice-versa, returning only the converted bitmask;
-> >>> >> - fileattr_set_mask_to_rmw() / fileattr_set_rmw_to_mask(): convert
-> >>> >>   between non-masks read-modify-write API and masks API.
-> >>> >>
-> >>> >> Furthermore, add the missing FS_XFLAG_PROJID xflag, to allow users=
-pace
-> >>> >> to set the Project ID using file_[gs]etattr() by leveraging the ne=
-w
-> >>> >> masks. In order to prevent FS_IOC_FSSETXATTR from accepting
-> >>> >> FS_XFLAG_PROJID, add FS_FILE_ATTR_XFLAGS_MASK (superset of
-> >>> >> FS_XFLAGS_MASK) to support new xflags and use it to validate/clamp=
- both
-> >>> >> the {fa,fsx}_xflags fields and the masks.
-> >>> >>
-> >>> >> Finally, move FILE_ATTR_SIZE_* constants from the user-facing
-> >>> >> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
-> >>> >>
-> >>> >> Assisted-by: Gemini:3.8-flash Gemini:4-hydrogen antigravity-cli-1.=
-5
-> >>> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> >>> >> ---
-> >> ...
-> >>> >> +/*
-> >>> >> + * Convert RMW input format without masks, coming from userspace,=
- to input
-> >>> >> + * format with masks, for filesystems that already support masks.
-> >>> >> + */
-> >>> >
-> >>> > Sorry I am not fond of this terminology as well
-> >>> > It's not like the new API cannot be used RMW style.
-> >>> > I suggest to stick with plain boring converter names like
-> >>> > fileattr_set_v0_to_v1() similar to FS_XFLAGS_VER[01]_MASK
-> >>> > comment below.
-> >>>
-> >>> I really don't like v0_to_v1 or similar, because it's not informative=
- on
-> >>> what it's doing IMO.
-> >>>
-> >>
-> >> Fair enough.
-> >>
-> >>> > It's not like the new API cannot be used RMW style.
-> >>>
-> >>> If the new API is used RMW style, it will still have masks tho, so if
-> >>> userspace does a read-modify-write cycle using masks, the semantics o=
-f
-> >>> the action would change from "I read the old file, I'll change only w=
-hat
-> >>> I want, then I'll persist the changes" to "I read the old file; now I
-> >>> want to write all the flags and each needs to have this value".
-> >>>
-> >>> In my mind at least.
-> >>>
-> >>
-> >> I could not understand why _set_rmw_to_mask() is a good
-> >> representation of what it is doing.
-> >>
-> >> Please see this code for example and say if it reads better:
-> >>
-> >>         if (fa->use_masks && !old_ma->accepts_masks)
-> >>                 return fileattr_set_apply_masks(fa, old_ma);
-> >>
-> >>         if (!fa->use_masks && old_ma->accepts_masks)
-> >>                 return fileattr_set_derive_masks(fa, old_ma);
-> >>
-> >
-> > You mean mask_to_rmw =3D apply_masks and rmw_to_mask =3D derive_masks r=
-ight?
+On Mon, Nov 30, 2026 at 04:14:54PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 02:14:23PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
+> > > On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
+> > > > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
+> > > > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> > > > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > > > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > > > > > > Verify the userland_open() control object, namespace sharing,
+> > > > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > > > > > > 
+> > > > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > > > > > > 
+> > > > > > > 
+> > > > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > > > > > > 
+> > > > > > > 	$ make
+> > > > > > > 	  make help                 Show this help
+> > > > > > > 	  make list                 List available defconfigs
+> > > > > > > 	  make download             Prime the download cache
+> > > > > > > 	  make sdk                  Build and cache SDK toolchains
+> > > > > > > 	  make configure            Force <BOARD> configuration
+> > > > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > > > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > > > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > > > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > > > > > > 	  make ssh                  Open an SSH session to <BOARD>
+> > > > > > > 	  make burn                 Write existing image to DEVICE (does not build)
+> > > > > > > 	  make clean                Remove build artifacts
+> > > > > > > 	  make clean-sdk            Remove cached SDK toolchains
+> > > > > > > 	  make lint                 Run linters
+> > > > > > > 
+> > > > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > > > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > > > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > > > > > > environment because I needed something like that for testing lockdown
+> > > > > > > hibernate patches.
+> > > > > > > 
+> > > > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > > > > > > BOARD=tpmdd_amd64" running the kselftest:
+> > > > > > > 
+> > > > > > > 	TAP version 13
+> > > > > > > 	1..1
+> > > > > > > 	kselftest: Running tests in userland
+> > > > > > > 	# timeout set to 45
+> > > > > > > 	# selftests: userland: test_smoke.sh
+> > > > > > > 	# TAP version 13
+> > > > > > > 	# 1..17
+> > > > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > > > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > > > > > > 	# ok 5 UserlandUapiTest.test_create_flags
+> > > > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > > > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > > > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > > > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > > > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > > > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > > > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > > > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > > > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > > > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > > > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > > > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > > > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > > > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > > > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > > > > > > 	ok 1 selftests: userland: test_smoke.sh
+> > > > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > > > > > > 
+> > > > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > > > > > > 
+> > > > > > > Generally I plan to make it model based stochastic test with seed
+> > > > > > > printed at start so that failures can be replayed.
+> > > > > > > 
+> > > > > > > I've used model based testing lately very successfully in my Landstrip
+> > > > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > > > > > > format): https://github.com/landstrip/landstrip
+> > > > > > > 
+> > > > > > > It feels like right way to go so that the syscall interface can be
+> > > > > > > actually stressed.
+> > > > > > 
+> > > > > > It's also "crypto-ready" architecture. I.e. given that entities are
+> > > > > > inspired by confidential computing workloads, there's a clean staging
+> > > > > > phase, and that provides integration points for having cryptograhic
+> > > > > > measurement, if that is ever wanted. Obviously, that would be still
+> > > > > > non-trivial problem but architecture is doing best effort on helping
+> > > > > > to resolve it.
+> > > > > 
+> > > > > This could be useful actually in lockdown-hibernate. It could have
+> > > > > more zeroing host OS state mode as long as boostrap can decrypt
+> > > > > the container after powering up back from S4.
+> > > > > 
+> > > > > Unconsidered idea, and partly off-topic but had to write this down
+> > > > > as lockdown-hibernate is active review process.
+> > > > > 
+> > > > > I.e., possibly in addition to PCR 5 trampoline, it should have
+> > > > > "container mode".
+> > > > 
+> > > > In container-S4-wakeup the same trampoline would be used but I'm
+> > > > thinking could you only sign a critical portion of the RAM and
+> > > > forget rest and wake up rest of the state from a container.
+> > > > 
+> > > > Might be a bad idea but highlights how important it would be for a
+> > > > container abstraction to be relatively opaque object so that other
+> > > > things like authentication and power management have also room for
+> > > > consideration.
+> > > > 
+> > > > I think where the design is going wrong all the time is to consider this
+> > > > as Linux namespaces feature while container is actually more like "soft
+> > > > arch" and the feature that I've been doing can be imagined as "soft
+> > > > kexec".
+> > > 
+> > > I have now rudimentary model-based test. Initially it just generates a
+> > > test case per category but before I push this I'll make it generate a
+> > > bunch of test cases per category; each randomized per run.
+> > > 
+> > > I also pixel-perfected Cells-emulator quite a lot and it is much more
+> > > comparable than the one in this patch set. These obviously exercise
+> > > also kselftest/cells/userland stack. The test is now in fact in good
+> > > shape enough that it would be easy to to make it even cross patch
+> > > set compatible.
+> > > 
+> > > Example output:
+> > > 
+> > > 	TAP version 13
+> > > 	1..1
+> > > 	# timeout set to 120
+> > > 	# selftests: userland: test_smoke.sh
+> > > 	# TAP version 13
+> > > 	# 1..6
+> > > 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
+> > > 	# ok 1 reproduce 
+> > > 	# ok 2 lifecycle 
+> > > 	# ok 3 idmap 
+> > > 	# ok 4 mounts 
+> > > 	# ok 5 cells 
+> > > 	# # landlock: Landlock not enabled
+> > > 	# ok 6 landlock # SKIP
+> > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > > 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > > 	ok 1 selftests: userland: test_smoke.sh
+> > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > 
+> > Perhaps this should be named as userns_* something i.e. from
+> > userland_open to userns_something() (userns_container()?). It's userns
+> > subsystem "enough" feature so that I don't think it really even needs a
+> > subsystem. Subsystem partitioning has not been considered much yet.
+> > 
+> > I just had a well-though solution for the long-running problem,
+> > and wanted to address that. MAINTAINERS exists in the patch set
+> > only because the current partitioning enforces to do so.
+> > 
+> > I wanted to address that because I'm not seeking for "influential power"
+> > willingly or eagerly.
+> > 
+> > I look at different things in Linux, and namespaces is more alien world
+> > to me. Sometimes it helps to look at alien topics because it enforced me
+> > to play flipper with the sequencing to see what happens, what works and
+> > what does not.
+> > 
+> > Informal reasoning is a great thing, isn't it? :-)
+> > 
+> > And I absolutely had to do all the wiring and Python-Cells because it
+> > would be ultimately stupid (or trolling) to put out something like this
+> > if you are not bullet proof on what you're saying about your work. Or
+> > alternatively, be wrong but from honest grounds.
+> > 
+> > I extended tests to 16 per category (and will enable landlock):
+> > 
+> > 	TAP version 13
+> > 	1..1
+> > 	# timeout set to 120
+> > 	# selftests: userland: test_smoke.sh
+> > 	# TAP version 13
+> > 	# 1..192
+> > 	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
+> > 	# ok 1 reproduce.00 
+> > 	# ok 2 reproduce.01 
+> > 	# ok 3 reproduce.02 
+> > 	# ok 4 reproduce.03 
+> > 	# ok 5 reproduce.04 
+> > 	# ok 6 reproduce.05 
+> > 	# ok 7 reproduce.06 
+> > 	# ok 8 reproduce.07 
+> > 	# ok 9 reproduce.08 
+> > 	# ok 10 reproduce.09 
+> > 	# ok 11 reproduce.10 
+> > 	# ok 12 reproduce.11 
+> > 	# ok 13 reproduce.12 
+> > 	# ok 14 reproduce.13 
+> > 	# ok 15 reproduce.14 
+> > 	# ok 16 reproduce.15 
+> > 	# ok 17 reproduce.16 
+> > 	# ok 18 reproduce.17 
+> > 	# ok 19 reproduce.18 
+> > 	# ok 20 reproduce.19 
+> > 	# ok 21 reproduce.20 
+> > 	# ok 22 reproduce.21 
+> > 	# ok 23 reproduce.22 
+> > 	# ok 24 reproduce.23 
+> > 	# ok 25 reproduce.24 
+> > 	# ok 26 reproduce.25 
+> > 	# ok 27 reproduce.26 
+> > 	# ok 28 reproduce.27 
+> > 	# ok 29 reproduce.28 
+> > 	# ok 30 reproduce.29 
+> > 	# ok 31 reproduce.30 
+> > 	# ok 32 reproduce.31 
+> > 	# ok 33 lifecycle.00 
+> > 	# ok 34 lifecycle.01 
+> > 	# ok 35 lifecycle.02 
+> > 	# ok 36 lifecycle.03 
+> > 	# ok 37 lifecycle.04 
+> > 	# ok 38 lifecycle.05 
+> > 	# ok 39 lifecycle.06 
+> > 	# ok 40 lifecycle.07 
+> > 	# ok 41 lifecycle.08 
+> > 	# ok 42 lifecycle.09 
+> > 	# ok 43 lifecycle.10 
+> > 	# ok 44 lifecycle.11 
+> > 	# ok 45 lifecycle.12 
+> > 	# ok 46 lifecycle.13 
+> > 	# ok 47 lifecycle.14 
+> > 	# ok 48 lifecycle.15 
+> > 	# ok 49 lifecycle.16 
+> > 	# ok 50 lifecycle.17 
+> > 	# ok 51 lifecycle.18 
+> > 	# ok 52 lifecycle.19 
+> > 	# ok 53 lifecycle.20 
+> > 	# ok 54 lifecycle.21 
+> > 	# ok 55 lifecycle.22 
+> > 	# ok 56 lifecycle.23 
+> > 	# ok 57 lifecycle.24 
+> > 	# ok 58 lifecycle.25 
+> > 	# ok 59 lifecycle.26 
+> > 	# ok 60 lifecycle.27 
+> > 	# ok 61 lifecycle.28 
+> > 	# ok 62 lifecycle.29 
+> > 	# ok 63 lifecycle.30 
+> > 	# ok 64 lifecycle.31 
+> > 	# ok 65 idmap.00 
+> > 	# ok 66 idmap.01 
+> > 	# ok 67 idmap.02 
+> > 	# ok 68 idmap.03 
+> > 	# ok 69 idmap.04 
+> > 	# ok 70 idmap.05 
+> > 	# ok 71 idmap.06 
+> > 	# ok 72 idmap.07 
+> > 	# ok 73 idmap.08 
+> > 	# ok 74 idmap.09 
+> > 	# ok 75 idmap.10 
+> > 	# ok 76 idmap.11 
+> > 	# ok 77 idmap.12 
+> > 	# ok 78 idmap.13 
+> > 	# ok 79 idmap.14 
+> > 	# ok 80 idmap.15 
+> > 	# ok 81 idmap.16 
+> > 	# ok 82 idmap.17 
+> > 	# ok 83 idmap.18 
+> > 	# ok 84 idmap.19 
+> > 	# ok 85 idmap.20 
+> > 	# ok 86 idmap.21 
+> > 	# ok 87 idmap.22 
+> > 	# ok 88 idmap.23 
+> > 	# ok 89 idmap.24 
+> > 	# ok 90 idmap.25 
+> > 	# ok 91 idmap.26 
+> > 	# ok 92 idmap.27 
+> > 	# ok 93 idmap.28 
+> > 	# ok 94 idmap.29 
+> > 	# ok 95 idmap.30 
+> > 	# ok 96 idmap.31 
+> > 	# ok 97 mounts.00 
+> > 	# ok 98 mounts.01 
+> > 	# ok 99 mounts.02 
+> > 	# ok 100 mounts.03 
+> > 	# ok 101 mounts.04 
+> > 	# ok 102 mounts.05 
+> > 	# ok 103 mounts.06 
+> > 	# ok 104 mounts.07 
+> > 	# ok 105 mounts.08 
+> > 	# ok 106 mounts.09 
+> > 	# ok 107 mounts.10 
+> > 	# ok 108 mounts.11 
+> > 	# ok 109 mounts.12 
+> > 	# ok 110 mounts.13 
+> > 	# ok 111 mounts.14 
+> > 	# ok 112 mounts.15 
+> > 	# ok 113 mounts.16 
+> > 	# ok 114 mounts.17 
+> > 	# ok 115 mounts.18 
+> > 	# ok 116 mounts.19 
+> > 	# ok 117 mounts.20 
+> > 	# ok 118 mounts.21 
+> > 	# ok 119 mounts.22 
+> > 	# ok 120 mounts.23 
+> > 	# ok 121 mounts.24 
+> > 	# ok 122 mounts.25 
+> > 	# ok 123 mounts.26 
+> > 	# ok 124 mounts.27 
+> > 	# ok 125 mounts.28 
+> > 	# ok 126 mounts.29 
+> > 	# ok 127 mounts.30 
+> > 	# ok 128 mounts.31 
+> > 	# ok 129 cells.00 
+> > 	# ok 130 cells.01 
+> > 	# ok 131 cells.02 
+> > 	# ok 132 cells.03 
+> > 	# ok 133 cells.04 
+> > 	# ok 134 cells.05 
+> > 	# ok 135 cells.06 
+> > 	# ok 136 cells.07 
+> > 	# ok 137 cells.08 
+> > 	# ok 138 cells.09 
+> > 	# ok 139 cells.10 
+> > 	# ok 140 cells.11 
+> > 	# ok 141 cells.12 
+> > 	# ok 142 cells.13 
+> > 	# ok 143 cells.14 
+> > 	# ok 144 cells.15 
+> > 	# ok 145 cells.16 
+> > 	# ok 146 cells.17 
+> > 	# ok 147 cells.18 
+> > 	# ok 148 cells.19 
+> > 	# ok 149 cells.20 
+> > 	# ok 150 cells.21 
+> > 	# ok 151 cells.22 
+> > 	# ok 152 cells.23 
+> > 	# ok 153 cells.24 
+> > 	# ok 154 cells.25 
+> > 	# ok 155 cells.26 
+> > 	# ok 156 cells.27 
+> > 	# ok 157 cells.28 
+> > 	# ok 158 cells.29 
+> > 	# ok 159 cells.30 
+> > 	# ok 160 cells.31 
+> > 	# # landlock: Landlock not enabled
+> > 	# ok 161 landlock.00 # SKIP
+> > 	# ok 162 landlock.01 # SKIP
+> > 	# ok 163 landlock.02 # SKIP
+> > 	# ok 164 landlock.03 # SKIP
+> > 	# ok 165 landlock.04 # SKIP
+> > 	# ok 166 landlock.05 # SKIP
+> > 	# ok 167 landlock.06 # SKIP
+> > 	# ok 168 landlock.07 # SKIP
+> > 	# ok 169 landlock.08 # SKIP
+> > 	# ok 170 landlock.09 # SKIP
+> > 	# ok 171 landlock.10 # SKIP
+> > 	# ok 172 landlock.11 # SKIP
+> > 	# ok 173 landlock.12 # SKIP
+> > 	# ok 174 landlock.13 # SKIP
+> > 	# ok 175 landlock.14 # SKIP
+> > 	# ok 176 landlock.15 # SKIP
+> > 	# ok 177 landlock.16 # SKIP
+> > 	# ok 178 landlock.17 # SKIP
+> > 	# ok 179 landlock.18 # SKIP
+> > 	# ok 180 landlock.19 # SKIP
+> > 	# ok 181 landlock.20 # SKIP
+> > 	# ok 182 landlock.21 # SKIP
+> > 	# ok 183 landlock.22 # SKIP
+> > 	# ok 184 landlock.23 # SKIP
+> > 	# ok 185 landlock.24 # SKIP
+> > 	# ok 186 landlock.25 # SKIP
+> > 	# ok 187 landlock.26 # SKIP
+> > 	# ok 188 landlock.27 # SKIP
+> > 	# ok 189 landlock.28 # SKIP
+> > 	# ok 190 landlock.29 # SKIP
+> > 	# ok 191 landlock.30 # SKIP
+> > 	# ok 192 landlock.31 # SKIP
+> > 	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > 	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
+> > 	ok 1 selftests: userland: test_smoke.sh
+> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > 
+> > Not yet pushed. I think it could generate a test name just for the
+> > output based on the sequence.
+> > 
+> > Just wanted to address maintainer part. Nope. Not that interested.
+> 
+> Now kselftest run also generates also names of the tests on fly and
+> output is more useful.
+> 
+> This also led into finding a whole shebang of bugs that I'm fixing ATM.
+> MDT fuzzing seems to be a winner for this type of feature. And since the
+> runs are shuffled, they can from time to time squeeze out a bug or two.
+> 
+> There's USERLAND_SEED for replay.
+> 
+> This is still local (I'll address the bugs before pushing).
+> 
+> For what it is worth, I would think that userns is the most logical
+> location for this, as it is the frame structure.
+> 
+> For example, userns_set_idmap() and userns_container() would sound like
+> common sense names, and does not prevent naming the constants with just
+> "CONTAINER"-prefix. I.e., then "CLONE_INTO_USERLAND" would be
+> substituted with "CLONE_INTO_CONTAINER".
+> 
+> Not clever but naming gets the message delivered (what it is).
 
-Right. you can only apply masks if you have them
-but you can derive the masks from other bits if you don't.
+I'll start to call these as nsgroups and rename syscall as nsgroup().
 
-> >
-> > Considering it wasn't as immediate to me which corresponded to which,
-> > I'm not sure ahah.
-> > Once I understood which is which though (since the ifs are also inverte=
-d
-> > I think) I can see why you thought of apply (derive is more explicit).
->
-> And I forgot to give another possible example:
->
-> fileattr_set_to_masks();
-> fileattr_set_from_masks();
->
-> which is not the best but it's clear enough I think.
+This makes the API more ergonomic, and NSGroup is a lot more descriptive
+name than userland, which means not much anything.
 
-Fine by me. _masks was always the clear part.
-It's the _rmw part that I had a problem with.
-Let's see:
+Running the kselftest a few rounds helped to refurbish the code by a
+factor at least, and the new model-based kselftest and Cells shim give a
+much demonstration how this all works.
 
-     if (!fs_has_masks)
-                return fileattr_set_from_masks(fa, old_ma);
-
-     if (fs_has_masks)
-               return fileattr_set_to_masks(fa, old_ma);
-
-Right? not the best, but fine by me.
-
->
-> > btw my current code uses get_only_mask, so it's more explicit that
-> > filesystem that fully switch to masks keep that as false:
-> >
-> > @@ -389,15 +391,17 @@ static int fileattr_set_mask_to_rmw(struct file_k=
-attr *fa,
-> >  static int fileattr_set_convert(struct file_kattr *fa,
-> >                               const struct file_kattr *old_ma)
-> >  {
-> > +     bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_mask=
-s;
-> > +
-> >       if (fa->has_masks) {
-> > -             if (!old_ma->has_masks)
-> > +             if (!fs_has_masks)
-> >                       return fileattr_set_mask_to_rmw(fa, old_ma);
-> >
-> >               /* Both have masks, pass the request through. */
-> >               return 0;
-> >       }
-> >
-> > -     if (old_ma->has_masks)
-> > +     if (fs_has_masks)
-> >               return fileattr_set_rmw_to_mask(fa, old_ma);
-> >
-> >       fa->fsx_xflags_rw_mask =3D 0;
-> > diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> > index 9a8de4190133..1c24de0ded1c 100644
-> > --- a/include/linux/fileattr.h
-> > +++ b/include/linux/fileattr.h
-> > @@ -64,7 +64,13 @@ struct file_kattr {
-> >       /* selectors: */
-> >       bool    flags_valid:1;
-> >       bool    fsx_valid:1;
-> > -     bool    has_masks:1;
-> > +     bool    has_masks:1;    /* struct has valid masks */
-> > +     bool    use_masks:1;    /* equivalent to AT_FILEATTR_MASKS but fo=
-r
-> > +                                in-kernel calls (set, only in) */
-> > +     bool    get_only_masks:1;/* Temporary. Filesystem doesn't actuall=
-y
-
-If we want to be more honest I would say Transitional: ...
-
-> > +                                 support masks yet, but wants to suppo=
-rt
-> > +                                 read-only / get-only xflags like
-> > +                                 MAYSHAREEXTENT or BTIME */
-
-First of all, documenting future flags here is a bit questionable
-but I think you can skip the example.
-
-Also, it is not really about read-only xflags, those exist already
-it's about the xflags_ro_mask, so maybe
-"Transitional: filesystem doesn't support xflags_rw_mask for set
-but does support xflags_ro_mask for get"?
-
-
-> >>> >> +/* Flags only for fa_ fields */
-> >>> >> +#define FS_FILE_ATTR_XFLAGS_MASK \
-> >>> >> +       (FS_XFLAGS_MASK | FS_XFLAG_PROJID)
-> >>> >
-> >>> > I think these two similarly named constants will be confusing
-> >>> > for coders and reviewers and the special-casing of PROJID is
-> >>> > a pain for documentation.
-> >>> >
-> >>> > How about FS_XFLAGS_VER[01]_MASK?
-> >>> > Do not define FS_XFLAGS_MASK so each macro
-> >>> > user will need to be converted to use the correct macro.
-> >>> >
-> >>> > Using alias FS_XFLAGS_LATEST_MASK could read nicely
-> >>> > in some common helpers, e.g.:
-> >>> >
-> >>> >         fa->fsx_xflags &=3D FS_XFLAGS_LATEST_MASK;
-> >>> >         return 0;
-> >>> >
-> >>> > explicit VER1 could read nicer in other helpers, e.g.
-> >>> >
-> >>> >         u64 mask =3D fa->has_masks ? FS_XFLAGS_VER1_MASK : FS_XFLAG=
-S_VER0_MASK;
-> >>>
-> >>> Hmm, I don't think I like this approach too much, since right now my
-> >>> thinking for FS_XFLAGS_MASK is
-> >>>
-> >>> "mask of only the already existing xflags + any xflag being added fro=
-m
-> >>> the FS_*_FL counterpart"
-> >>>
-> >>> while FS_FILE_ATTR_XFLAGS_MASK is
-> >>>
-> >>> "FS_XFLAGS_MASK + all the future xflags that will be added (like
-> >>> MAYSHARE and BTIME)"
-> >>
-> >> Ok, but "only the already existing xflags" is a cyclic definition
-> >> or it depends on a specific point in time or uapi version/flavor.
-> >> How can this documentation avoid from going stale?
-> >> I am open to seeing what you come up with.
-> >
-> > Oh that is just my interpretation, with "currently" I meant right now,
-> > november 2026, not also in the future.
-> >
-> >>
-> >> I suggest FS_XFLAGS_FSXATTR_MASK for the flags supported via the
-> >> old ioctl api and v0 and FS_XFLAGS_FILE_ATTR_MASK for the flags suppor=
-ted
-> >> (now and future) via the latest syscall api.
-> >
-> > Oh yes that's a good idea, tho it would also need to be documented that
-> > it can be expanded with FS_*_FL counterparts.
-> >
-
-Sure. If we manage to document the macros in a clear manner
-then all is good.
-
-> >>>
-> >>> For PROJID, personally it could also just be put in FS_XFLAGS_MASK, m=
-y
-> >>> concern is that it may break programs, even tho fsx_xflags is already
-> >>> expected to grow (as per your 276e136bff7e ("fs: prepare for extendin=
-g
-> >>> file_get/setattr()")).
-> >>>
-> >>
-> >> I am too concerned that this would break programs.
-> >
-> > Hmm, I'll ask the robot a bit about solutions to this, but...
-> > what about adding an exception for PROJID that it must never be set in
-> > fsx_xflags and only used in rw_mask (so for chattr -p)?
-> >
-
-I don't think this is the answer. Let's see what the bot has to offer.
-
-Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
-FS_XFLAGS_FSXATTR_MASK?
-Is there more to it than that?
-
-Thanks,
-Amir.
+Br, Jarkko
