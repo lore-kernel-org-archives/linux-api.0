@@ -1,63 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062707;
-	b=OaBCwDzwL6VLxl2P40ki2e8ShdnSe8ciaIbb6A9WgAlwbPgOE6V6gFLJuVCNf8VU5tbz
-	 IPEuyHcW8m0yM19UKLpuoLMUB3zfJAMl5YwUyr3fzxFAHkdr0kse81zePv9R9quWvKFr5
-	 5ZQPwiJJh74Q7ynUo3ex5C2mq2XZ8JRL2bfL4Z5Z9DaVxB7caxwech4rM9DPjLiwj0FC9
-	 N9MSR4KfGnIcALKiWwZwqYwAh2RbUFDAGdjQ4izauRSpVwtwDi/Ae494Z06hNW1emgpb6
-	 pAodM9TTLJRzOtz2+m2VgiVGEb4URsiaDOyTHXck456XdWj8/vxyRE5mHkFFpuaT3GA==
+	t=1796064242;
+	b=4jZJ9jcnJownuIdeg6YRpkEpMnBiZBs1L1XxV1HXgKhTWZq4K2nlZfm9HIbzdiO3GNwD
+	 JM8FBTnVlo0G34jzRmcuArCKBKu9ByOOpirxCJ7XfDYYkFPXFqUOzSYRqEEZpuIJqfbvG
+	 wjtDNrFrCC7Fh5wuU4j5cmSPTmvRHwfsnQNq45Ap3McwcTRJB3JnbWqBOAfKeVUtjqpAD
+	 uh5z7ysW76++h99l9pNzXcp+MOPR+f6UJoXpATvYe1qqB6KC9l9zRuQ3jQclk70kO099H
+	 mkhDsPbUO2YDBFa1Bi+UUEkl5lnSHMws/JyqtDd8ExFvS+fTvIw7EWAP8LT0uQVlx9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062707;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=llQ1sd654RRQfImaiGrcCtwSdBoJdJfoFSrPyR4wYo8=;
-	b=MWg7UlyVA0xS2d2HuiMFoNjguoJVIxFbxBRsTuIFuOc2yuK5zSA3zmycdF0hMd0930n9
-	 mxLDw9Ofcsor4I8ggtxKPOh7h40iOjo62zQbaOE36fteJ/3NnOIFbnoL7QikzujR5QsJQ
-	 vVSRWqAobRJ2Ny4EnoMrLiDR+ksGdkzJj5oDmAJtRCDbxpDCNm3HnfLZpk5ErqFGHvm2/
-	 sYL0h45b7I9t63aG+J4ypjKfAumi64nF3UyNhDBawsAFo1+GYr30NfuRBbj6wUlVyzoT5
-	 89jDs8V4hvhydS33UJqsxBbogKK/KgWKIYHlIUY0TMQPztpPE2kkSE3yConMHgItiYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=qvbtBV35HWQm2hd7I01hwbUdUMt81RNttscVV6vzlL4=;
+	b=dBiYKbyrpAngDKc/OZ/pYdiQklLb6sGGr6qz2PI8EscpfDXwNngQIteoGk4xJXH71O2h
+	 3gq1/5s8qJbzZynm8tbdIefnhTupPLvd6nSk+Dszgr5oV1hdaC18jyvGl1wNW2EQ3GndG
+	 ZmLMq2k3u8WHgqztmgXsT8VNxOpCP1CzxAFLuCjIhAAw59WTktpTnju/VMucEoy3zTnFV
+	 3GvdLoT7U+OUno2nmgMp4k/Ey/Yo7+I48bDNB7FLB57/KjCGrrO5t7uiY4Q4xG8QSDc4K
+	 IObVLRT7s3ibG8kPEn9X4hY78REquOXr5E9SbHvQA0G4k4HjwpTGmnWDkYD/HCL6xUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DAxv/KRe";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mV343aQj;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F09606A31C;
-	Mon, 30 Nov 2026 18:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E7B606A320
+	for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 18:44:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E7B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAxv/KRe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E0851F000C1;
-	Mon, 30 Nov 2026 18:18:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796062707;
-	bh=llQ1sd654RRQfImaiGrcCtwSdBoJdJfoFSrPyR4wYo8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DAxv/KReleaSC5KKgTdNIujRevYsumcCuC87Bme56Z4EEInoCn8goP2ZEy4gWh7JJ
-	 M8CuBcjK9LU8COvyshPnxhsbydNOHAryaDiQKYd6ymlbMxHgQEkxsKbFj+Bff9ZotT
-	 gTirvJqQVsTUpSKRWeslWr/GFxFTBCfivGEG+ohNBFtR81gpuArIja8ZbADxRY2AVA
-	 fjAwkmjEE+nlmItnZdXEDTyXb+edOXBxw/a/lC07XsWeY9VMTHThWLQITXFHWpVH39
-	 lX02zshpjtMQSmu5jzcQ9kg9KTAhlqLjuhuGmZkGXf7yg5axwucknV2vtkTx3jW8YS
-	 oW12zxmT3uolw==
-Date: Mon, 30 Nov 2026 18:18:18 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-api@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, John Stultz <jstultz@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Alexandre Marciano Gimenez <raging@google.com>, 
-	Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE
- to v7.3-rc1
-Message-ID: <aw2h55kj_h0uC7UA@gremlin>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
- <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mV343aQj
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-49d05d51553so75043455e9.2
+        for <linux-api@vger.kernel.org>; Mon, 30 Nov 2026 10:44:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796064239; x=1796669039; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qvbtBV35HWQm2hd7I01hwbUdUMt81RNttscVV6vzlL4=;
+        b=mV343aQjFUX+OKuwVe1M8M0OORDNyzyEIWm9P8HYFdIMvmAhCJi6VPmFbcmBFbKrPk
+         4v0Thwm8iESyJ+LmxLtoPpgzdpf3BFZFyycnYKdkbFZ0DFLs6GaaLBwVZ43/4izi4/pw
+         5VBljsERlddAL+N0ZbhWIKRfNr0dGkZ7SNgnqWdxO+kh7X2jTuyYEwTisEZhZSiVM/gQ
+         KuFrCsRxfY2j1D3T9MeH9q3J8fxcnFZs8MJsEgbWD+x+jeXwMmWP3J+GPoHY1gqyf1Tz
+         JJt+csY+qbQ6ofS6TTak/TUFB7CjPzrIgbF+in/qF/Clp0pc2mvrOUFjdsIWvypDi4rW
+         DUXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064239; x=1796669039;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qvbtBV35HWQm2hd7I01hwbUdUMt81RNttscVV6vzlL4=;
+        b=1N4ZJFYkADxqiojTwLPJ9+nFYfar/UocbV7Fj3/XEslz5PgEjLjWIEfiwMF8Cf8rUF
+         D4rFKrOPQ98mFzdt7zI619/KiLrL2NpXQQM5h7ntSO9ni4aeGHkoAzDZ80ockfhXHAQj
+         LMLbXqq4vIRNvXJYGA/f68G/cHTRWfs0lSKUUvAXCujhUdNxjnchH1eBarUOVUuVqaC+
+         Sl33k0MOWbt959/d4qET+pVcHJpt/Avfw1nNJ2n891ZR/obfGxRnD1CVP1HYn0bLWxoW
+         AIB4C76g5tmxW/PF7F/63Bmc9cKM9QkjfmUINlJlZkWTVt571XYp013lRNpoJzJeFtns
+         q4pA==
+X-Forwarded-Encrypted: i=1; AL+hErFPHRXhGJG4/DgXyo9WF05B1AAUpUTCgdUm/UhKaCSgREklYm380/UWtdZOQQoqMlz7JSzRlWu3I64=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Uz+RIh+H+M7zenS2mZNjAMbUPRzoI7hqAvSnPd8/z9RoWRYJc
+	sRx8L80BSAbAfDV1WZ3VOKER7WEttuSK07IZuJLSaPSKAFKGDJBq6Kp9
+X-Gm-Gg: AZFdTZc8JpnfwsCvb9Acb3vN8xo+hbjHvVFxznnHPbrAKU5B98dyhkxG5W4Om9d0osa
+	DsOIxgP7tKuIedlh4OTsdUzH4+HplzKsaCSg/9PDicXb72DeY6btE/sDWtxxo5KAWsU5USnQNkE
+	OBGLGbyacoJ2+9pkRE5VEYWJbkG0FhJtdEkXL6xUAxUe1pXXK2wOlFZeO/fKT5ASyzMkn+0Fp3U
+	H8JVD1Fo9R7wjt13YOSsVx6CAZ7328Sop7Q9xaid0a10QfRHzkzR7+/bKKLXFgewzxwjFL86x2U
+	I08oZD77+/1jf8G/aqAOY44tZube2uaqnlgAhFQ+ney2UWzYK6XL0P1m9s4eX4GDKWsIrZnGGwt
+	BidkjnKJH8V7X8y7InUGYjeJt2wpV6F9LlIhq3kS7aE+dQitKn8eqdR9b743ChgaFnbXYzgcOPw
+	0757Vk5QeqmB6Q9SsWsSVSpjATWkRkbidMN+gLX7F3A4SGJtvBLObGXRRWOL2ohffiO5ihqorlL
+	Mym9iC8uvEiZgEYolyVQqDShWJJknulAVSiPPaGSM4TEMJclOs0s+Pmjm9TN837g+dIpyGUBmQv
+	AsI61kERuSfH3/OH+VBOf2/HdA==
+X-Received: by 2002:a05:600c:4514:b0:4bb:6823:3d3c with SMTP id 5b1f17b1804b1-4bb888169d0mr749210255e9.20.1796064239290;
+        Mon, 30 Nov 2026 10:43:59 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm942731355e9.10.2026.11.30.10.43.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 10:43:58 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -66,55 +86,250 @@ List-Subscribe: <mailto:linux-api+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 19:43:54 +0100
+Message-Id: <DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
+ <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+ "Christoph Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Lauri Gates" <lauri.gates@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-3-koray.fra@gmail.com>
+ <20261129131024.92875-1-lauri.gates@gmail.com>
+In-Reply-To: <20261129131024.92875-1-lauri.gates@gmail.com>
 
-On Mon, Nov 30, 2026 at 11:39:45AM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 09:34, Hirotaka Yamagata wrote:
+--a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+On Sun Nov 29, 2026 at 2:10 PM CET, Lauri Gates wrote:
+> On Sun, Nov 29, 2026 at 03:42:30AM +0100, koraynilay wrote:
+>> +	if (fa->flags_valid) {
+>> +		/*
+>> +		 * Assume that if the filesystem supports masks it supports its
+>> +		 * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_rw_mask.
+>> +		 */
+>> +		changed =3D fa->flags ^ old_ma->flags;
+>> +		if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mask))
+>> +			return -EOPNOTSUPP;
 >
-> Hi,
+> I would like to ask for a change here before v4: let FS_IOC_SETFLAGS
+> keep working for flags that the rw mask cannot express, instead of
+> failing with EOPNOTSUPP. A sketch and the reason follow; would you take
+> something like it?
 >
-> > This RFC series revives and modernizes the volatile ranges patchset
-> > originally proposed by John Stultz and Minchan Kim [1].
-> >
-> > Volatile ranges allow userspace caches holding regenerable data (such as
-> > decoded image bitmaps or other private caches) to mark private anonymous
-> > memory as safe for the kernel to discard under memory pressure,
-> > bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
-> > Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
-> > which unmarks the range and returns 1 if any pages in the range were
-> > purged while volatile (or 0 if all pages remained intact).
+> I ran into this assumption while putting the may-share flag from the
+> FIEMAP thread [1] on top of v3, in a series I have not posted yet. The
+> flag is read-only, so it is reported through fa_xflags_ro_mask, which
+> the VFS fills only when the filesystem sets has_masks. My series
+> therefore sets has_masks for ocfs2 as well as xfs. On ocfs2 that broke
+> FS_IOC_SETFLAGS for six flags it accepts today. Five have no FS_XFLAG_*
+> counterpart: SECRM, UNRM and NOTAIL on files, DIRSYNC and TOPDIR on
+> directories. The sixth is COMPR, whose xflag from 3/5 is read-only, so
+> it can never be in fsx_xflags_rw_mask. Each set failed with EOPNOTSUPP
+> (QEMU, v7.4-rc1 plus v3 1-3 and my series); without my series all six
+> work.
 >
-> We have MAP_DROPPABLE nowadays, I don't think we want more of that.
-
-Yes exactly.
-
-And also absolutely no to this pattern of:
-
-1. Create an unnecessary new file for something
-2. Redirect an MADV_xxx to that file, maybe some hooks
-3. ???
-4. the control of what the MADV_xxx does sits outside of madvise now.
-
+> ocfs2 is only the first case. Of the filesystems in v3 only ntfs sets
+> has_masks, but ext4 (DIRSYNC, TOPDIR, JOURNAL_DATA, EXTENTS) and btrfs
+> (DIRSYNC, NOCOW) have the same kind of flags, so neither could set it
+> without losing chattr for them. COMPR on btrfs is the case Amir asked to
+> footnote in 5/5 as "RW only via SETFLAGS": with masks, chattr +c would
+> fail the same way, and the footnote would no longer be true. With the
+> fallback below it stays true. FS_IOC_FSSETXATTR is not affected, since
+> it has never been able to set these flags.
 >
-> >
-> > Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
-> > calling MADV_NONVOLATILE before reuse gives userspace deterministic
-> > notification of whether cached data was lost without having to touch
-> > every page.
+> The sketch, against v3 2/5: when an FS_IOC_SETFLAGS call changes a flag
+> that the rw mask cannot express, give the filesystem the full
+> read-modify-write request it got before masks. The check quoted above
+> can then never fire, so the sketch removes it:
 >
-> We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
-> build something based on that instead?
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ static int fileattr_set_rmw_to_mask(struct file_kattr *fa,
+>  	if (fa->flags_valid) {
+> -		/*
+> -		 * Assume that if the filesystem supports masks it supports its
+> -		 * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_rw_mask.
+> -		 */
+> -		changed =3D fa->flags ^ old_ma->flags;
+> -		if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mask))
+> -			return -EOPNOTSUPP;
+> -
+> -		changed =3D flags_to_xflags(changed);
+> +		changed =3D flags_to_xflags(fa->flags ^ old_ma->flags);
+>  	} else { /* if (fa->fsx_valid) */
+> @@ static int fileattr_set_convert(struct file_kattr *fa,
+> -	if (old_ma->has_masks)
+> +	/*
+> +	 * A masked request names only flags with an FS_XFLAG_* counterpart.
+> +	 * FS_IOC_SETFLAGS changing any other flag (e.g. FS_DIRSYNC_FL) gets
+> +	 * the full request below, which the filesystem handled before masks.
+> +	 */
+> +	if (old_ma->has_masks &&
+> +	    !(fa->flags_valid && ((fa->flags ^ old_ma->flags) &
+> +				  ~xflags_to_flags(old_ma->fsx_xflags_rw_mask))))
+>  		return fileattr_set_rmw_to_mask(fa, old_ma);
 >
-> We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
-> case for it. Of course, you can also build it based on MADV_FREE instead.
+> With it, all six ocfs2 flags set and clear again, and nothing else in my
+> xfs, ocfs2 and overlayfs checks changes. The cost is in the contract: a
+> filesystem that sets has_masks must still accept a full, unmasked
+> request from FS_IOC_SETFLAGS. Every ->fileattr_set() does today, because
+> has_masks on set is new in this series, but the documentation in 5/5
+> would need to say so. The other way I can see is to keep the masked
+> request and pass the unmapped FS_*_FL changes beside it, which needs a
+> second mask. That seems like more API than the case needs, so I would go
+> with the fallback.
 
-Well we'd need to have a compelling reason to combine the two I think :P
+Hi, can you try with this diff and setting both get_only_masks and
+has_masks to true in ocfs2's code?
 
-But in general agree with - check to see what tooling there is already before
-making a big, invasive change to mm.
+(to set only get_only_masks and leave has_masks as false, we'd need to
+also add || fa->get_only_masks in the clamping of vfs_fileattr_get and
+mask population in fileattr_to_file_attr, which I think wouldn't be as
+clean)
 
---
-Cheers, Lorenzo
+Thanks,
+koraynilay
+
+(WIP, it will be cleaned up for v4)
+
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 2b3fe36bbab9..a6f6d59eb649 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -185,7 +185,7 @@ static int file_attr_to_fileattr(const struct file_attr=
+ *fattr,
+ 	if (fattr->fa_xflags & ~mask)
+ 		return -EINVAL;
+=20
+-	if (fa->has_masks) {
++	if (fa->use_masks && fa->has_masks) {
+ 		u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
+=20
+ 		if (rw_user_mask & ~FS_FILE_ATTR_XFLAGS_MASK)
+@@ -301,6 +301,7 @@ static int fileattr_set_rmw_to_mask(struct file_kattr *=
+fa,
+ 	fa->fsx_xflags =3D new_xflags;
+ 	fa->fsx_xflags_rw_mask =3D new_rw_mask;
+ 	fa->has_masks =3D true;
++	fa->use_masks =3D true;
+=20
+ 	fa->fsx_valid =3D true;
+ 	fa->flags_valid =3D false;
+@@ -374,6 +375,7 @@ static int fileattr_set_mask_to_rmw(struct file_kattr *=
+fa,
+ 	fa->fsx_xflags =3D new_xflags;
+ 	fa->fsx_xflags_rw_mask =3D 0;
+ 	fa->has_masks =3D false;
++	fa->use_masks =3D false;
+=20
+ 	fa->fsx_valid =3D true;
+ 	fa->flags_valid =3D false;
+@@ -389,15 +391,17 @@ static int fileattr_set_mask_to_rmw(struct file_kattr=
+ *fa,
+ static int fileattr_set_convert(struct file_kattr *fa,
+ 				const struct file_kattr *old_ma)
+ {
++	bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_masks;
++
+ 	if (fa->has_masks) {
+-		if (!old_ma->has_masks)
++		if (!fs_has_masks)
+ 			return fileattr_set_mask_to_rmw(fa, old_ma);
+=20
+ 		/* Both have masks, pass the request through. */
+ 		return 0;
+ 	}
+=20
+-	if (old_ma->has_masks)
++	if (fs_has_masks)
+ 		return fileattr_set_rmw_to_mask(fa, old_ma);
+=20
+ 	fa->fsx_xflags_rw_mask =3D 0;
+@@ -543,6 +547,16 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, st=
+ruct dentry *dentry,
+ 	if (!inode_owner_or_capable(idmap, inode))
+ 		return -EPERM;
+=20
++	if (fa->use_masks && !fa->has_masks)
++		return -EINVAL;
++
++	/* This comes from an older call or caller wanted VER0 RMW semantics */
++	if (!fa->use_masks)
++		fa->has_masks =3D false;
++
++	// also try this, it should be the same as above but less readable
++	//fa->has_masks =3D fa->use_masks;
++
+ 	if (fa->has_masks && !fa->fsx_xflags_rw_mask)
+ 		return -EINVAL;
+=20
+@@ -754,8 +768,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __u=
+ser *, filename,
+ 			return error;
+ 	}
+=20
+-	if (at_flags & AT_FILEATTR_MASKS)
++	if (at_flags & AT_FILEATTR_MASKS) {
+ 		fa.has_masks =3D true;
++		fa.use_masks =3D true;
++	}
+=20
+ 	error =3D file_attr_to_fileattr(&fattr, &fa);
+ 	if (error)
+diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+index ad77febe8c76..59353a5240f6 100644
+--- a/include/linux/fileattr.h
++++ b/include/linux/fileattr.h
+@@ -64,7 +64,15 @@ struct file_kattr {
+ 	/* selectors: */
+ 	bool	flags_valid:1;
+ 	bool	fsx_valid:1;
+-	bool	has_masks:1;
++	bool	has_masks:1;	/* struct has valid masks */
++	bool	use_masks:1;	/* equivalent to AT_FILEATTR_MASKS but for
++				   in-kernel calls (set, only in) */
++	bool	get_only_masks:1;/* Transitional. Filesystem doesn't actually
++				    support masks yet, but wants to support
++				    read-only / get-only xflags like
++				    MAYSHAREEXTENT or BTIME */
++				/* Transitional: filesystem doesn't support rw_mask for set,
++				   but supports ro_mask on get */
+ };
+=20
+ int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __use=
+r *ufa);
+
+--a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw3D6gAKCRDmj22qf5IG
+XFcCAP9tNj/OAlzvR7+E7QrqwEB45c1yJshEBDCPXlVa1iXwJQEAhl6Iv+OSiR/I
+T2IKz79rU+jp9fG3+TtIIcl1bd799wQ=
+=tVsP
+-----END PGP SIGNATURE-----
+
+--a9523d465d7ea64351e8a32f07497c28f3038ae69c08a6b11f05ac1ff95d--
