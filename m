@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056746;
-	b=PZaYVyZoB14vkt0VpxDLDWfDXyzXxoqCF5TXv0tV9flbf9pXMhs+pJ2auiA29IPAU159
-	 /H2A5DO6rTY4cTx5uTioJSgpbwOs88+32rnTDvZv8eQWHnSr6qFmoYuZHGEGLRCapuh5j
-	 hHJPvJI2H2Z+bldXJsKPQ6C7y5T/hU2HVr98lTOH6MeakkLqOxjuXJax3ug9m+7tVMAmR
-	 DW2wSx1ul0oUCEgSPofodAkR9OHszwmFYemqkWI/PeD3/nKpjKsMxOKsMWfHracfWkhOm
-	 CzXISTDE093FjZrXaiC9xgcgG2EUhSrsgMxZovgUBS6RfpOzDQbfrznE3tO1ziawTCg==
+	t=1796056748;
+	b=BjFjDPyavRuIVULS4k3qD+SBa4le/C/2dzJ8kVHxk3YmX7ck57LhdL/EU1polGy/gIyv
+	 eCTiAAeJsF2KBGKOS1uhdEiEDfJWa75FkDoc1G+gddoOrRsLaiwia81OlmLSQLkYlQFDD
+	 MWvM81Z+OeoISiLcvpdKAcGof/ksnAiwyTSzqu/VmRx7W3OfGC5IZ823gB3OrlMzIRXmH
+	 EHaNAxjAk3JUo74BYuDUQqihPv64yO/Dfc+9Ood4oMzNjLjRUwiqACjXCb9tfVRQxHlVI
+	 Bcy3VrvOSIThDLhVupniA1tQ/Zlpbmnp9L/HnYf5PGfyonDbKxal2LbGOY/HG3Sj4tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056748;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=i2Fas3ezTqqe/fiwv8PA6ymbQkHakZEGN1ZeEK8ud+s=;
-	b=obTAw8o3EzVvPdt953Y6O14JeZyjLSQJNRhtuk1wrWz8DrtUjyV6n1p+W1BMB9fsUoaE
-	 qHr2QPsSp6PLeybDD5YzlGOYGzW+fjVfemSwwG5q6MoXSxkIRa9w5CGa67iyXRvWdaFry
-	 mb8VkBIG6d7VS2Ys2AQF192Jr0k1bBJi3zpJ1Ps5Js1NTB69Qp6JFG9HcQIVIi3vCb8cb
-	 k0OVetLrfqdIV3kpJu8QSHvXbDI21RsHq0ULm1Jf8v3jkZKtwDDHvhgbNwDB5OJK7Z2P1
-	 c5APp1qJUXJMNh0pe5F+Dx8x4jl+O3VStRdYCZQtIkZx6eflLLm8fCR/CVF/2N+BFSA==
+	bh=jChbQpxs2pbjSy3D4Mtq+o32SqnMAaASF5jHfAaoO0E=;
+	b=JpZnKRzcvNafpDHQ3V0KEmQHaIRwjLixHOAJPPIPXbpl5zAcQBAaN05EuBf9GfVVK85G
+	 cZJWtwlCESa7I27h2nnvA/mB7yfD/QlwCc3z4rJfSsY4PHCQHioopL7LSHmBZzgGcBl5r
+	 yh6gTwU2wpQTG+7ffvMvekqS1u3yNSiauCs/tHyj8yqSPEJhTHyxYWn9pJp/7lVzJKEKm
+	 Nomc0OKS1fgZfDzsTU1tobjG/OOyAHzj5smGHgeM/hPW17yhL94D9XXzwTGnSHNqmZJUJ
+	 rbyDM/dQyu78Gm8hDr4hcrKJ2eOJdRTmiZTzJiBQ7dZStYMVrJ0Xdk+cePXC8aZNMcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3mHT2xx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPZs2oPo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47A606A31C;
-	Mon, 30 Nov 2026 16:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7670F606A325;
+	Mon, 30 Nov 2026 16:39:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3mHT2xx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E7B1F00923;
-	Mon, 30 Nov 2026 16:39:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPZs2oPo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2CB1F00932;
+	Mon, 30 Nov 2026 16:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056746;
-	bh=i2Fas3ezTqqe/fiwv8PA6ymbQkHakZEGN1ZeEK8ud+s=;
+	s=k20260515; t=1796056748;
+	bh=jChbQpxs2pbjSy3D4Mtq+o32SqnMAaASF5jHfAaoO0E=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=R3mHT2xxp6FT++NUryF5o88eMePY358dLNyGfWxltUMEp8JD6VkFJ9kZM47b+7DXK
-	 Qkhu9gcjwHKpxwDkyuhESOK0ntbRrnTRHh0BYvH3Y9wFDJWLv1pmZXnNJqByqgQMFP
-	 d024AawxWFv7M3ryL15coydTOpuOuZRj/NwPzKb7uOCsfvTQaJT4afA5XLJmbTcEVQ
-	 FIx9lgk32OXoWmvXuu8TqRhcWPN3N4wk8U5rvsmC7IhZFZLRbJciHl+8MswlNxwYbG
-	 S47g/dmk2iO2ZmtDGc306xpZQvKuZt1yUgygYWBXUfwDII8qa1zUPb30pqk8wXykHf
-	 SkgmqCvo7D7XQ==
+	b=RPZs2oPoNod9apmhYil3IRnnspSqQres2s4C7J+cP9MsNCZAo0hszj5W6Uw0+iY5u
+	 mbx/iG3oVHckhefRe9qbjCavZ7wQBeHf1RhCvD9PdpdItxT+wKVmTNTYZMSvRfX2u2
+	 KGjkIptpjMQyeiucLh540cNu0nkgxqRuGUvduG1bJsPn+Qbww64QAxvqn8MGWIwYmK
+	 RM3g+NeVS2TptLKNGMFp/AZKXcAH1gs7NblV/UxP4b33cAU4GiOqnZ+RJ6vOrHN9RR
+	 VKPGwAiMrDYkQLbxQ9DMDxDAaMtCJ2z1DTY8vENHbVIHTNz9KTAP6ji8foCYYffuIG
+	 edlL5kW//Llxw==
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -51,45 +51,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] spi: spidev: Allow userspace to request DTR
+Subject: Re: [PATCH 2/2] spi: spidev_test: Add an option to request DTR
  transfers
 From: Mark Brown <broonie@kernel.org>
 To: Cheng Ming Lin <linchengming884@gmail.com>
 Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org, 
  linux-api@vger.kernel.org, Miquel Raynal <miquel.raynal@bootlin.com>, 
  alvinzhou@mxic.com.tw
-In-Reply-To: <20261130054931.2441438-2-chengminglin@mxic.com.tw>
+In-Reply-To: <20261130054931.2441438-3-chengminglin@mxic.com.tw>
 References: <20261130054931.2441438-1-chengminglin@mxic.com.tw>
- <20261130054931.2441438-2-chengminglin@mxic.com.tw>
+ <20261130054931.2441438-3-chengminglin@mxic.com.tw>
 Date: Mon, 30 Nov 2026 16:39:02 +0000
-Message-Id: <179605674208.253439.2718923999424060425.b4-review@b4>
+Message-Id: <179605674208.253439.15004520517575916319.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=754; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Q8O+vFZpZaoVcW7xYZzSI7KFeE053jJsNr88GwBdoo0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5ly3LqVM5rBL52myCnYZg0faHj+dILCmcfO11gW3Cp
- SzdppagjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyk6xcjw0Np7odS+y6oT/mt
- el5hv+FvFs7bu21tA97Ns7I26X3aKcLIMPMv228jkz0CzjWHrjkvCdNqnRswVSfPwlFjcWZPvk0
- uFwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=704; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=xZRuNbt+SWXi27XcfKVJq2Bkcfnw5q/b3zYv0ZHtDNU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5ly3TW7bEIPWYm2ZY03bHJZ7BpqltU6ImdaQWcCmw2
+ qfohid0lLIwiHExyIopssRlcb+sL3m9hu/gwjaYOaxMIEMYuDgFYCKu1YwMhyNuP9965kvSusBK
+ PkaHh/u4fZ3Db5wvm6A4c365z2O9NIbfLP/M/8gbfDhj9b54Obtxl+zESZfzIz69tGeZMqnwVrw
+ gGwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> The SPI core supports Double Transfer Rate transfers through
-> spi_transfer.dtr_mode, which __spi_validate() checks against
-> spi_controller.dtr_caps, and the spi-mem fallback to the regular SPI
-> API already makes use of it. However, there is no way for userspace to
-> request such a transfer through spidev: struct spi_ioc_transfer only
-> carries the bus width in tx_nbits and rx_nbits.
+> Add a -x/--dtr option setting SPI_IOC_XFER_DTR on every transfer of the
+> message, so that Double Transfer Rate transfers can be exercised with
+> spidev_test. Like the bus width options, it applies to all the
+> transfers. Report it along with the other device settings.
 
-> @@ -80,7 +84,7 @@ struct spi_ioc_transfer {
->  	__u8		tx_nbits;
->  	__u8		rx_nbits;
->  	__u8		word_delay_usecs;
-> -	__u8		pad;
-> +	__u8		flags;
+> Controllers without DTR support reject such transfers, in which case
+> spidev_test reports that the message could not be sent.
 
-To avoid build breaks for something that initialises pad explicitly
-rather than memset()ing the struct this probably ought to be an
-anonymous union with pad.
+But old kernels that do not understand flags will silently ignore the
+flag...  I'm not sure there's a good fix for this other than a new
+ioctl() number, what we should have done is explicitly check that the
+pad bytes are 0 but that ship has sailed.
 
 -- 
 Mark Brown <broonie@kernel.org>
