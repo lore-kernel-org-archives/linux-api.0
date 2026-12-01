@@ -1,61 +1,126 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088448;
-	b=2Lr8TSyuKB40kU2Aa7RIkDfMxvNWIZewM4eyTO6tpqvUgsX4S7shWPrWOW8Kgye+29r3
-	 ySn9hmPVR9HRBV8wzFlfhOYIeqVNpij6aEKxdVaUn868LgZkFivup09PP0mr9TBSUueBP
-	 04SYNv/o3WdkT04QkV6U+FV7GAsF7mStrARpOnQ8tO+msHc77Znm1IhRK4iYXlyhM2oF1
-	 fIFMrZo6ySnizpIn1lKHopMvzFYgJcGZBfuDsIrfYybrl35+tCzRUtXWVZJnzBswkDmZb
-	 oDAopAE+pTmUXvm4JTDZSksKRGDLJ0lXW9EvUn4cudzUkkFtmBLFIY/7Hgsd/C9mRiw==
+	t=1796094623;
+	b=qiqSfhIkAvtuVT7nPBvtPRkGs0CueW/NRhZIn5yCS3fLg94v3lcmcblnluKppQRNjB8B
+	 3iTMLysThPM+rzEgcA0QadtRvX5GdoG9qaUbrdT5JO3nSDheyTDEV0XuXgLuyZv4JlrZr
+	 eX/TEXy4El8d7NonbfD2gxEez15q29NrTtA38WUHaRTS3K2hbyCKqVSg3fC4cAMqUhdn3
+	 pGTqbq+mzAQaUSg4UhFF7ppWMLArKcCPwRQ/1V5gKCG1r1NRpYJOXH2S+/ea5i1OicelB
+	 /fIMqmYYIel5qoL1Lr8W6hf3einRYR7PTn7nId5iOWgOnImHTyyLkBGbte4sWPpxBCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088448;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=91EgVBaYD/1dF95/nBm5EDW1Z3T2ZoIB0QyWMTEQw/g=;
-	b=ERC18mTAndyems6oNUJgp8Pm5+9NHPKFqxtWpjZ70YtnEE3wCrytIyZG0xXRnUjKm18D
-	 H/TLPsQ8i0+FfKLpByH+pEXLxoAutaCxvwJrtJbYVxpeyvQsRHuz7nd0ObWQQF8YJxwVb
-	 Ooyfi1aJlkdpwk4Vq/b11FKRfwmF2FxXUqiW9z98NGJbxp3RQNBmi6klGRy29T5BsMVj0
-	 zcEp/gtG+fO3q1jxSS9gzPUtg8k9oWfQCZhnc968qlZGmM7hxI5CadNmxal3XlLhEuXHI
-	 3LHW7D2GSIQ4wlyjXEOY+04U+XpxEDb//Lu/iTQ7Q6Sg6vbiyHqcwMGMnOcINAXCF+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094623;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	b=ue4y9QbE3B8objNdF52Rjmw1VzXg3m+J5813j0iApH4ES2Il1lNve5S4RnWTKrUin56u
+	 meu6+aYa6FRQIpfDhaguc2a+SB/lXub2ZoNJ4+1e5kNmUmd1wkd+DpUzWLpqGDnpIlroJ
+	 4b9nxX5pnWWUqOhgUuem2OWDDxLlhDbFEPbL1n3RI4x86pOa4ZCikR+mlrbG4zv8Senws
+	 oGwp+0RIR65y3lnYjT3ENZ7LHapeCoqRI7ncbQugE1Rwn7seotCunAHO4II4uNKyF+9u0
+	 nyvKkMPzd8BFvrFGVvdZeHdsb3SObUnRA4/Du61dIL82axtLZiZDxLVHfMXg6gC8y9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gja0Hq7v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565C6606A320;
-	Tue,  1 Dec 2026 01:27:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C146606A320;
+	Tue,  1 Dec 2026 03:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gja0Hq7v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C61E1F000C1;
-	Tue,  1 Dec 2026 01:27:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 647801F00893;
+	Tue,  1 Dec 2026 03:10:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796088447;
-	bh=91EgVBaYD/1dF95/nBm5EDW1Z3T2ZoIB0QyWMTEQw/g=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Gja0Hq7vVhxf0khZTjTVjxjsFpqyV6Bg7PnPRZyzikbqqkGO1h3YHpaVaTjZcUWts
-	 h2AXNX/r0YWJDruFO/4Sq8h7c0FmB86E7UJ90Pi9S7dLjbuabk2Fv1RASGmDe7BKBQ
-	 +mpFnDhZPGJv6UqiXZ/qOxHq9AOjycxEndQldcCtYVSfVg8Im3gasgcH0rZPUZNf/K
-	 bbMtI64WyTCJsxBkqIEb0KSd1daETsJ3wnzmhiJPL0394IdFbqsSPh2Vc6KtfwX2cn
-	 dtOQEgbiSr+jHMViTf+VNcY3ck0DlqlriSYEHWiuc+vzolno05OMokVfpmMhUVkqai
-	 ukFQBbRzYoRiQ==
-From: Thomas Gleixner <tglx@kernel.org>
-To: =?utf-8?Q?Andr=C3=A9?= Almeida <andrealmeid@igalia.com>, Ingo Molnar
- <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
- Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Waiman Long
- <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-api@vger.kernel.org, kernel-dev@igalia.com, =?utf-8?Q?Andr=C3=A9?=
- Almeida
- <andrealmeid@igalia.com>
-Subject: Re: [PATCH v8 04/10] futex: Create set_robust_list2() syscall
-In-Reply-To: <20261115-tonyk-robust_futex-v8-4-a4fe47333a28@igalia.com>
-References: <20261115-tonyk-robust_futex-v8-0-a4fe47333a28@igalia.com>
- <20261115-tonyk-robust_futex-v8-4-a4fe47333a28@igalia.com>
-Date: Tue, 01 Dec 2026 02:27:24 +0100
-Message-ID: <8733shrds3.ffs@fw13>
+	s=k20260515; t=1796094623;
+	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	h=From:To:Cc:Subject:Date;
+	b=ff1FGyJi/LMUDGURyZwSvJq86WABTYYqr6+IO8d9S9PL/WRuht2FY23hsns4Nptw8
+	 p97hqr4leOAUeVTs8KLyscpAZTWR1jNr47OmP7SbdOrNlVh7HYqTWD1jGiol+QFN03
+	 7okxPxxQqE67lRLBkvxpd4BSwk/FgOnRtPG3sPdqDB07l8SZIA6PtBoyn/HsnTUPIo
+	 ZjC3iGuLCbpGobktI31H55NF99nW9ffMw6UwLLk8opWxSn8+5SbaEvCzVB1rtro/KJ
+	 0vomZdJwvwRn6NKBMFNe/lAzqG+wsDnrrszGhiSTgRiCPxGb3DPeWaSB5Qf+Csj7vd
+	 us7m9iU91UJNg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v9 00/29] nsexec: Staged namespace execution
+Date: Tue,  1 Dec 2026 05:09:32 +0200
+Message-ID: <20261201031002.593830-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -65,468 +130,494 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Nov 15 2026 at 14:31, Andr=C3=A9 Almeida wrote:
-
-> +enum robust_list2_cmd {
-> +	FUTEX_ROBUST_LIST_CMD_CREATE_64,
-> +	FUTEX_ROBUST_LIST_CMD_CREATE_32,
-
-This is a complete misnomer. It does not create a robust list. It
-installs a robust list pointer which is handed in from user space.
-
-> +	FUTEX_ROBUST_LIST_CMD_MODIFY_64,
-> +	FUTEX_ROBUST_LIST_CMD_MODIFY_32,
-> +	FUTEX_ROBUST_LIST_CMD_LIST_LIMIT,
-> +	FUTEX_ROBUST_LIST_CMD_USER_MAX,
-
-
-> +int futex_robust_list_create(uintptr_t head, enum robust_list2_cmd cmd)
-> +{
-> +	uintptr_t *rl =3D current->futex.robust_lists, entry =3D FUTEX_ROBUST_L=
-IST_ENTRY_INUSE;
-> +	unsigned int index;
-> +
-> +	if (!rl) {
-> +		rl =3D kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
-> +		if (!rl)
-> +			return -ENOMEM;
-> +
-> +		scoped_guard(mutex, &current->futex.exit_mutex) {
-> +			/* check if another thread set the list before us */
-
-How so?
-
-task::futex.robust_lists is strictly per thread and there is no way for
-another thread to set it. This whole mutex dance is pointless voodoo
-programming all over the place.
-
-> +			if (current->futex.robust_lists) {
-> +				kfree(rl);
-> +				rl =3D current->futex.robust_lists;
-> +			} else {
-> +				current->futex.robust_lists =3D rl;
-> +			}
-> +		}
-
-> +	}
-> +
-> +	switch (cmd) {
-> +	case FUTEX_ROBUST_LIST_CMD_CREATE_32:
-> +		if (head)
-> +			entry |=3D FUTEX_ROBUST_LIST_ENTRY_32BIT;
-> +		fallthrough;
-> +	case FUTEX_ROBUST_LIST_CMD_CREATE_64:
-> +		/* Search for an empty slot */
-> +		for (index =3D FUTEX_ROBUST_LIST2_IDX;
-> +		     index < FUTEX_ROBUST_LIST2_MAX_IDX; index++) {
-> +			if (rl[index] =3D=3D 0)
-> +				goto exit;
-> +		}
-> +		return -ENOSPC;
-> +	default:
-> +		return -EINVAL;
-
-So if this is invoked with a NULL entry it will happily give out an
-unused index to user space.
-
-As a consequence: If this is a FUTEX_ROBUST_LIST_CMD_CREATE_32 command,
-then it will return a valid index, which means success for user space
-and then a subsequent MODIFY for that index will fail the bitness
-check. That does not make any sense at all.
-
-That aside, this switch case is overengineered and tasteless. There is
-zero reason to hand in @cmd. All what this function needs to know is
-whether this is a 32 bit or a 64bit list pointer.
-
-So you can make this:
-
-int robust_list_install(uintptr_t entry)
-{
-	if (!(entry & FUTEX_ROBUST_LIST_ENTRY_MASK))
-        	return;
-
-	uintptr_t *rl =3D current->futex.robust_lists;
-
-	if (!rl) {
-		rl =3D kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
-		if (!rl)
-                        return -ENOMEM;
-		current->futex.robust_lists =3D rl;
-	}
-
-	/* Search for an empty slot */
-	for (unsigned int idx =3D FUTEX_ROBUST_LIST2_IDX; idx < FUTEX_ROBUST_LIST2=
-_MAX_IDX; idx++) {
-        	if (rl[idx])
-                	continue;
-                rl[idx] =3D head;
-                return idx - FUTEX_ROBUST_LIST2_IDX;
-        }
-        return -ENOSPC;
-}
-
-And let the caller do:
-
-	case FUTEX_ROBUST_LIST_CMD_INSTALL_32:
-               	entry |=3D FUTEX_ROBUST_LIST_ENTRY_32BIT;
-                fallthrough;
-	case FUTEX_ROBUST_LIST_CMD_INSTALL_64:
-        	....
-		ret =3D robust_list_install(entry);
-
-No?
-
-But see below ...
-
-> +int futex_robust_list_modify(uintptr_t head, enum robust_list2_cmd cmd,
-> +			     unsigned int index)
-> +{
-> +	uintptr_t *rl =3D current->futex.robust_lists, entry =3D head;
-> +
-> +	if (index >=3D FUTEX_ROBUST_LIST2_MAX_IDX - FUTEX_ROBUST_LIST2_IDX)
-> +		return -EINVAL;
-> +
-> +	/* See comment about index mapping at sys_set_robust_list2() */
-> +	index +=3D FUTEX_ROBUST_LIST2_IDX;
-> +
-> +	if (!rl || !rl[index])
-> +		return -ENOENT;
-> +
-> +	switch (cmd) {
-> +	case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
-> +		if (rl[index] & FUTEX_ROBUST_LIST_ENTRY_32BIT)
-> +			return -EINVAL;
-> +		if (futex_in_32bit_syscall())
-> +			return -EINVAL;
-
-A 32bit syscall cannot even reach this code ...
-
-> +		break;
-> +	case FUTEX_ROBUST_LIST_CMD_MODIFY_32:
-> +		if (!(rl[index]  & FUTEX_ROBUST_LIST_ENTRY_32BIT))
-> +			return -EINVAL;
-> +		if (entry)
-> +			entry |=3D FUTEX_ROBUST_LIST_ENTRY_32BIT;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	scoped_guard(mutex, &current->futex.exit_mutex)
-> +		rl[index] =3D entry;
-
-Again this whole thing can be simplified.
-
-int futex_robust_list_modify(uintptr_t entry, unsigned int idx)
-{
-	uintptr_t tmp, *rl =3D current->futex.robust_lists;
-
-	if (idx >=3D FUTEX_ROBUST_LIST2_MAX_USER_IDX)
-		return -EINVAL;
-
-	idx +=3D FUTEX_ROBUST_LIST2_IDX;
-
-	if (!rl || !rl[idx])
-		return -ENOENT;
-
-	// Validate that bitness matches
-        if ((rl[idx] ^ entry) & FUTEX_ROBUST_LIST_ENTRY_32BIT)
-        	return -EINVAL;
-
-	rl[idx] =3D entry & FUTEX_ROBUST_LIST_ENTRY_MASK ? : NULL;
-	return 0;
-}
-
-But see below ...
-
-> +static void exit_robust_lists(struct task_struct *tsk)
-
-Unused function
-
-> +{
-> +	uintptr_t *rl =3D tsk->futex.robust_lists;
-
-What guarantees that rl is not NULL?
-
-> +	tsk->futex.robust_lists =3D NULL;
-> +
-> +	for (unsigned int idx =3D 0; idx < FUTEX_ROBUST_LIST2_MAX_IDX; idx++) {
-> +		uintptr_t entry =3D rl[idx];
-> +
-> +		if (!(entry & FUTEX_ROBUST_LIST_ENTRY_MASK))
-> +			continue;
-> +
-> +		/*
-> +		 * If the list type is the same as the kernel bitness, always
-> +		 * calls exit_robust_list(). exit_robust_list32() is only for
-> +		 * 32-bit lists in a 64-bit kernel.
-> +		 */
-
-You really have a tendency to comment the obvious...
-
-> +		if (IS_ENABLED(CONFIG_64BIT) && (entry & FUTEX_ROBUST_LIST_ENTRY_32BIT=
-)) {
-> +			struct robust_list_head32 __user *head;
-> +
-> +			entry &=3D FUTEX_ROBUST_LIST_ENTRY_MASK;
-> +
-> +			head =3D (__force struct robust_list_head32 __user *)entry;
-> +			exit_robust_list32(tsk, head);
-> +		} else {
-> +			struct robust_list_head __user *head;
-> +
-> +			entry &=3D FUTEX_ROBUST_LIST_ENTRY_MASK;
-> +
-> +			head =3D (__force struct robust_list_head __user *)entry;
-> +			exit_robust_list(tsk, head);
-> +		}
-> +	}
-> +
-> +	kfree(rl);
-> +}
-> +
->  static void futex_cleanup(struct task_struct *tsk)
->  {
->  	if (unlikely(tsk->futex.robust_list)) {
-> -		exit_robust_list(tsk);
-> +		exit_robust_list(tsk, tsk->futex.robust_list);
-
-This want's to be a preparatory change and not something in the middle
-of introducing a new syscall...
-
->  		tsk->futex.robust_list =3D NULL;
->  	}
->=20=20
->  #ifdef CONFIG_64BIT
->  	if (unlikely(tsk->futex.robust_list32)) {
-> -		exit_robust_list32(tsk);
-> +		exit_robust_list32(tsk, tsk->futex.robust_list32);
-
-Ditto.
-
->  		tsk->futex.robust_list32 =3D NULL;
->  	}
->  #endif
-
-> +SYSCALL_DEFINE4(set_robust_list2, struct robust_list_head * __user, head=
-, unsigned int,
-> +		cmd, unsigned int, index, unsigned int, flags)
-> +{
-> +	uintptr_t entry =3D (__force uintptr_t)head;
-> +	size_t align =3D sizeof(u32);
-> +	int ret;
-> +
-> +	if (flags)
-> +		return -EINVAL;
-> +
-> +	if (cmd >=3D FUTEX_ROBUST_LIST_CMD_USER_MAX)
-> +		return -EINVAL;
-
-These two checks can be combined in one conditional.
-
-> +	if (cmd =3D=3D FUTEX_ROBUST_LIST_CMD_CREATE_64 ||
-> +	    cmd =3D=3D FUTEX_ROBUST_LIST_CMD_MODIFY_64) {
-
-No line break required.
-
-> +		if (futex_in_32bit_syscall())
-> +			return -EOPNOTSUPP;
-> +		align =3D sizeof(u64);
-> +	}
-> +
-> +	switch (cmd) {
-> +	case FUTEX_ROBUST_LIST_CMD_CREATE_64:
-> +	case FUTEX_ROBUST_LIST_CMD_CREATE_32:
-> +		if (index)
-> +			return -EINVAL;
-
-This check is pretty pointless because 0 is also a valid index, no?
-
-> +		if (entry % align)
-> +			return -EINVAL;
-
-This should also validate that the head pointer is a valid user space
-address. If not, return -EFAULT.
-
-> +		/*
-> +		 * The first two indexes are reserved for the kernel to be used
-> +		 * with the legacy syscall, so we hide them from userspace.
-> +		 *
-> +		 * We map [0, FUTEX_ROBUST_LISTS_PER_USER) to
-> +		 *  [FUTEX_ROBUST_LIST2_IDX, FUTEX_ROBUST_LIST2_MAX_IDX)
-> +		 */
-
-This comment is not really helpful here.
-
-> +		ret =3D futex_robust_list_create(entry, cmd);
-> +
-> +		if (ret >=3D 0)
-> +			ret -=3D FUTEX_ROBUST_LIST2_IDX;
-
-See above.
-
-> +		return ret;
-> +
-> +	case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
-> +	case FUTEX_ROBUST_LIST_CMD_MODIFY_32:
-> +		if (entry % align)
-> +			return -EINVAL;
-
-See above.
-
-> +		return futex_robust_list_modify(entry, cmd, index);
-> +	case FUTEX_ROBUST_LIST_CMD_LIST_LIMIT:
-> +		return FUTEX_ROBUST_LISTS_PER_USER;
-
-This does not make sense at all because that's a compile time constant
-so it should be read from a sysctl and not be multiplexed into this
-syscall just because, no?
-
-> +	}
-> +
-> +	return -EINVAL;
-> +}
-
-This whole thing can be simplified so it becomes comprehensible.
-
-SYSCALL_DEFINE4(set_robust_list2, struct robust_list_head * __user, head, u=
-nsigned int,
-		cmd, unsigned int, index, unsigned int, flags)
-{
-	if (flags || cmd >=3D FUTEX_ROBUST_LIST_CMD_USER_MAX)
-		return -EINVAL;
-
-	size_t align =3D sizeof(u32);
-
-	switch (cmd) {
-        case FUTEX_ROBUST_LIST_CMD_INSTALL_64:
-        case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
-		if (futex_in_32bit_syscall())
-			return -EOPNOTSUPP;
-		align =3D sizeof(u64);
-	}
-
-        if (unlikely(!access_ok(uaddr, align)))
-                return -EFAULT;
-
-	uintptr_t entry =3D (__force uintptr_t)head;
-
-	if (entry % align)
-		return -EINVAL;
-
- 	switch (cmd) {
-	case FUTEX_ROBUST_LIST_CMD_INSTALL_32:
-              	entry |=3D FUTEX_ROBUST_LIST_ENTRY_32BIT;
-                fallthrough;
-	case FUTEX_ROBUST_LIST_CMD_INSTALL_64:
-		return futex_robust_list_create(entry);
-
-	case FUTEX_ROBUST_LIST_CMD_MODIFY_32:
-              	entry |=3D FUTEX_ROBUST_LIST_ENTRY_32BIT;
-                fallthrough;
-	case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
-		return futex_robust_list_modify(entry, index);
-	}
-
-	return -EINVAL;
-}
-
-No?
-
-But I really have to ask how the distinction between INSTALL and MODIFY
-is actually valuable.
-
-This whole thing can be made _ONE_ operation, which removes boatloads of
-pointless code and solves the install NULL and then modify issue I
-pointed out above:
-
-static int __robust_list_install(uintptr_t *rl, , unsigned int idx, uintptr=
-_t entry)
-{
-	rl[idx] =3D entry & FUTEX_ROBUST_LIST_ENTRY_MASK ? : NULL;
-	return idx - FUTEX_ROBUST_LIST2_IDX;
-}
-
-int robust_list_install(uintptr_t entry, unsigned int idx)
-{
-	uintptr_t *rl =3D robust_get_lists();
-
-	if (!rl)
-		return -ENOMEM;
-
-	// Update an distinct entry?
-        if (idx !=3D FUTEX_ROBUST_LIST2_NEW_ENTRY) {
-        	if (idx >=3D FUTEX_ROBUST_LIST2_MAX_USER_IDX)
-	        	return -EINVAL;
-
-                return __robust_list_install(rl, idx, entry);
-	}
-=20=20=20=20=20=20=20=20=09
-	/* Search for an empty slot */
-	for (idx =3D FUTEX_ROBUST_LIST2_IDX; idx < FUTEX_ROBUST_LIST2_MAX_IDX; idx=
-++) {
-        	if (!rl[idx])
-			return __robust_list_install(rl, idx, entry);
-        }
-        return -ENOSPC;
-}
-
-Note that this does not care whether there is a bitness mismatch in case
-of updating a particular index. Why?
-
-   The kernel is not responsible for user space to get its act together
-   and there is zero impact for the kernel if user space screws that up.
-
-No?
-
-That said, the whole ordering approach of this patch set is backwards
-and unreviewable.
-
-What you want to do is:
-
-1) Preperatory patches
-
-   Patch 02/03 plus patches which change the exit_robust_list()
-   signature and add missing sanity checks to the existing syscalls.
-
-2) Introduce robust_get_lists() which either returns the existing
-   robust lists pointer or allocates the robust list array
-
-   uintptr_t *robust_get_lists(void)
-   {
-   	uintptr_t *rl =3D current->futex.robust_lists;
-=20=20=20
-   	if (!rl) {
-   		rl =3D kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
-		current->futex.robust_lists =3D rl;
-   	}
-	return rl;
-   }
-
-3) Provide the exit() walker for this new thing and invoke it which
-   will be a NOOP because the list is empty.
-
-4) Use #2/#3 for the existing syscalls and remove the then unused leftovers
-
-  SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, =
-size_t, len)
-  {
-  	uintptr_t *rl =3D robust_get_lists();
-
-	if (!rl)
-        	return -ENOMEM;
-        rl[FUTEX_ROBUST_LIST_NATIVE_IDX] =3D head;
-        return 0;
-  }
-  ...
-
-5/6) Add the new syscalls
-
-7/8) Wire up the syscalls
-
-Thanks,
-
-        tglx
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+MOTIVATION
+==========
+
+Self-modifying uninitialized state in containers is probably one of the
+biggest security challenges we have at the moment.
+
+The primitives for namespaces, credentials, and mounts were designed to be
+invoked from inside the process being isolated, one step at a time.
+
+Container runtimes and sandboxes (runc, systemd-nspawn, bubblewrap, etc.)
+approach the problem with a chain of short-lived helper processes, which
+are managed by pausing them behind pipes or socket pairs.
+
+While this is happening, the parent process does the whole shebang of
+obscure management tasks:
+
+1. Writes /proc/<pid>/uid_map and /proc/<pid>/gid_map.
+2. Clones the host's entire mount table only to tear it back down with
+   pivot_root() and fork yet again before PID 1 can finally call execve().
+
+   runc has one of the worst-case scenarios in this regard given that the
+   Go runtime is always multi-threaded. This disallows calling
+   unshare(CLONE_NEWUSER | CLONE_NEWNS) or setns(CLONE_NEWUSER) directly
+   from Go. The workaround addressing this is based on a C trampoline.
+
+I.e., packing the cargo happens exactly at the time when the ship is
+lifting the anchor and detaching from the harbor, and with the current
+syscall API there's no common-sense way around this.
+
+For what it is worth, any practical cryptography such as authenticated
+measurement is also not doable, because the primitives can only measure a
+static and immutable target.
+
+OVERVIEW
+========
+
+If the root of the problem is that an isolated process has to assemble its
+own prison from the inside while already running, the natural alternative
+is to invert the sequence: construct the entire execution environment from
+the outside while it is still inert, and only spawn a process once setup
+is complete.
+
+Building on David Howells' earlier work on kernel container objects [1],
+this series introduces nsexec: an anonymous-inode control descriptor that
+splits namespace setup and process execution into distinct build and live
+phases.
+
+Opening an nsexec descriptor allocates a fresh user namespace together
+with a detached set of mount, PID, UTS, IPC, network, cgroup, and time
+namespaces. Crucially, the mount namespace starts completely empty
+(CLONE_EMPTY_MNTNS) rather than cloning the caller's mount table, and no
+task exists inside any of the new namespaces during the build phase
+(NSEXEC_INIT).
+
+Because the caller's own credentials, root directory, and thread group are
+never mutated during construction, even a multi-threaded runtime such as Go
+can drive the entire setup directly over file descriptors without helper
+processes or C trampolines. Rather than introducing a parallel namespace
+API, nsexec plugs into existing descriptor-based syscalls for ID mapping,
+filesystem configuration, mount placement, process creation, waiting, and
+signaling.
+
+[1] https://lwn.net/Articles/780364/
+
+SOLUTION
+========
+
+The standalone primitives at the front of the series (patches 01-09) make
+both user namespaces and mount namespaces configurable via nsfs file
+descriptors without a paused child task, while the remaining patches tie
+them together around the nsexec lifecycle.
+
+1. Allocating namespaces and programming ID maps
+
+A manager begins by calling nsexec_open(), which returns a close-on-exec
+control descriptor in NSEXEC_INIT. While in this build phase, the manager
+can optionally opt individual cgroup, IPC, UTS, network, or time
+namespaces into existing nsfs descriptors via ioctl(NSEXEC_SHARE_NSFD), or
+extract nsfs descriptors for member namespaces via ioctl(NSEXEC_GET_NSFD).
+
+Instead of formatting text into /proc/<pid>/uid_map and gid_map while a
+helper blocks on a pipe, userns_set_idmap() programs UID, GID, and project
+ID extents (along with USERNS_SETGROUPS_ALLOWED) atomically on the user
+namespace descriptor:
+
+    nsexec_fd = nsexec_open(NSEXEC_AUTOKILL);
+    userns_fd = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWUSER);
+    mntns_fd  = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWNS);
+
+    struct userns_idmap_extent ext = {
+            .first = 0,
+            .lower_first = 1000,
+            .count = 1,
+    };
+    struct userns_idmap map = {
+            .nr_uid_extents = 1,
+            .nr_gid_extents = 1,
+            .uid_extents = (__u64)(uintptr_t)&ext,
+            .gid_extents = (__u64)(uintptr_t)&ext,
+    };
+
+    userns_set_idmap(userns_fd, &map, sizeof(map), 0);
+
+Parent ID ranges are authorized against the caller of userns_set_idmap(),
+allowing an unprivileged runtime to pass userns_fd over SCM_RIGHTS to a
+privileged mapping helper without keeping an embryonic child alive.
+
+2. Assembling the mount tree without pivot_root()
+
+With ID mappings in place, superblocks can be instantiated directly inside
+the nsexec's user, network, PID (proc), and IPC (mqueue) namespaces by
+binding a mount-API context via FSCONFIG_SET_NSEXEC. Filesystems opt into
+unprivileged delegation with FS_NSEXEC_MOUNT (tmpfs, ramfs, devpts, proc,
+and mqueue) or FS_USERNS_DELEGATABLE.
+
+To populate the empty mount namespace without entering it, move_mount()
+learns two flags: MOVE_MOUNT_T_MNTNS resolves to_dfd as a mount namespace
+descriptor (attaching "/" onto its nullfs root once, and resolving
+relative paths beneath that root thereafter), and MOVE_MOUNT_CLONE
+recursively bind-clones a source tree without requiring OPEN_TREE_CLONE or
+host CAP_SYS_ADMIN:
+
+    fs_fd = fsopen("tmpfs", FSOPEN_CLOEXEC);
+    fsconfig(fs_fd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd);
+    fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
+    root_fd = fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
+
+    mkdirat(root_fd, "usr", 0755);
+    move_mount(root_fd, "", mntns_fd, "/",
+               MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS);
+    move_mount(AT_FDCWD, "/usr", mntns_fd, "usr",
+               MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE);
+
+Mounts crossing user namespace boundaries are locked with MNT_LOCKED, and
+LSMs mediate MOVE_MOUNT_CLONE as MS_BIND | MS_REC. The same
+MOVE_MOUNT_T_MNTNS path remains available after boot for live mount
+hotplug, which workloads can observe via fanotify(FAN_MNT_ATTACH) and
+statmount().
+
+3. Spawning PID 1 and supervising the lifecycle
+
+Once "/" has been installed, clone3() with CLONE_INTO_NSEXEC spawns the
+first child directly into the configured environment as PID 1,
+transitioning the descriptor from NSEXEC_INIT through NSEXEC_FORKING to
+NSEXEC_RUNNING:
+
+    struct clone_args args = {
+            .flags = CLONE_INTO_NSEXEC,
+            .nsexec = nsexec_fd,
+    };
+
+    pid = clone3(&args, sizeof(args));
+    if (pid == 0)
+            execve("/sbin/init", argv, envp);
+
+    waitid(P_NSEXEC, nsexec_fd, &info, WEXITED);
+
+Subsequent CLONE_INTO_NSEXEC calls join the running PID namespace directly
+for management or diagnostic sessions. To prevent half-transitioned task
+state, CLONE_VM, CLONE_FILES, CLONE_FS, and CLONE_SIGHAND are rejected;
+when the caller originates outside the target user namespace,
+exec_state->user_ns stays anchored in that outer namespace with
+dumpability reset to suid_dumpable until execve(), blocking member tasks
+from tracing the child or reading /proc/<pid>/{exe,mem,fd}.
+
+At runtime, pidfd_send_signal() broadcasts signals across member thread
+groups, poll() reports EPOLLHUP once PID 1 exits and the PID namespace is
+reaped, and waitid(P_NSEXEC) reads init's exit status without consuming
+it. Dedicated LSM hooks (wired into Landlock and BPF LSM) mediate
+allocation, namespace sharing, process entry, and signaling.
+
+Experimental userspace support with runtime fallback on older kernels is
+maintained for systemd [2], bubblewrap [3], and podman [4], integrated end
+to end in linux-tpmdd-test [5].
+
+[2] https://github.com/jarkkojs/systemd/commits/nsexec
+[3] https://github.com/jarkkojs/bubblewrap/commits/nsexec
+[4] https://github.com/jarkkojs/podman/commits/nsexec
+[5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+
+CHANGES
+=======
+
+v9:
+- The main theme is the refactorization of userland_open() into nsexec()
+  and rewriting the cover letter to be focused on execution rather than
+  data structures, as latter should be only consequence of the former.
+- Rewrite the kselftest as a seed-replayable model-based fuzzer.
+- Rename userland to nsexec across syscalls, ioctls, clone3(), waitid(),
+  fsconfig(), LSM hooks, documentation, selftests, and MAINTAINERS.
+- Rename USERLAND_KILL_ON_CLOSE to NSEXEC_AUTOKILL and drop
+  USERLAND_CLOEXEC in favor of unconditional O_CLOEXEC on nsexec_open().
+- Recheck CAP_SYS_ADMIN on fc->user_ns after ->set_nsexec(), gate
+  FSCONFIG_SET_NSEXEC on CONFIG_NSEXEC, preserve proc and mqueue
+  namespaces on FS_CONTEXT_FOR_RECONFIGURE, and validate proc gid= against
+  fc->user_ns via fsparam_gid().
+- NOTE: Despite the patch set size grows, the feature size does not,
+  which is about 2400 lines added and 260 removed. This patch set is
+  dominated by the Python test suite (for a good reason).
+
+v8:
+- Pass MOVE_MOUNT_* flags to security_move_mount(), mediate
+  MOVE_MOUNT_CLONE as MS_BIND | MS_REC in AppArmor, and enforce Landlock
+  namespace restrictions on userland entry and sharing (Sashiko).
+- Move USERLAND_ALL_FLAGS out of uAPI, rename USERLAND_CLOSE_ON_EXEC to
+  USERLAND_CLOEXEC, drop unused userland_copy(), userland_exit(), and
+  fsconfig_set_userland() code, and reset exec_state->dumpable whenever
+  exec_state->user_ns originates outside the target user namespace
+  (Sashiko, Askar Safin).
+- Fix sys_userns_set_idmap() kernel-doc range syntax and document
+  CLONE_INTO_USERLAND pre-execve() ptrace_may_access() isolation
+  (Sashiko, Askar Safin).
+- Route unshare() and setns() via ctypes for Python 3.9 compatibility,
+  isolate /tmp mount propagation when running as root, and derive the
+  E2BIG buffer size from SC_PAGE_SIZE in selftests/userland (Sashiko).
+
+v7:
+- Move userland_copy() outside tasklist_lock, loop in userland_waitid()
+  across bootstrap retries, defer fsmount() may_mount() on
+  userland_bound contexts, and clean up mount/idmap helpers (Sashiko).
+- Move userland.rst prose into modular kernel-doc comments, document
+  ->set_userland() in mount_api.rst, and harden selftests/userland for
+  x32/i386, CONFIG_TIME_NS=n, and SOCK_SEQPACKET fd passing (Sashiko).
+
+v6:
+- Rename rootns to userland, replace ROOTNS_WAIT and ROOTNS_KILL ioctls
+  with waitid(P_USERLAND) and pidfd_send_signal(), and add
+  USERLAND_SHARE_NSFD plus security_userland_share().
+- Gate FSCONFIG_SET_USERLAND on FS_USERLAND_MOUNT, pass
+  USERNS_SETGROUPS_ALLOWED via syscall flags, bound userns_set_idmap()
+  size to PAGE_SIZE, and tighten mount and pidns checks (Sashiko).
+
+v5:
+- Split standalone fd-based user and mount namespace setup ahead of core
+  control object patches, and add userns_set_idmap() (Andy Lutomirski)
+  plus MOVE_MOUNT_CLONE.
+
+v4:
+- Consolidate control syscalls into an anonymous-inode fd, add LSM hooks
+  and bpf_lsm wiring, disallow CLONE_VM, and rewrite kselftests in
+  Python (Sashiko).
+
+v3:
+- Replace MOVE_MOUNT_T_ROOTNS_ROOT with MOVE_MOUNT_T_MNTNS, add
+  GET_NSFD ioctl, and support unprivileged FSCONFIG_SET_ROOTNS mount
+  configuration (Andy Lutomirski, Sashiko).
+
+v2:
+- Rely on user_namespace ownership for setns() isolation and replace
+  rootns_enter() with clone3() entry (Andy Lutomirski).
+
+VERSIONS
+========
+
+v8: https://lore.kernel.org/linux-fsdevel/20261128235808.2369970-1-jarkko@kernel.org/
+v7: https://lore.kernel.org/linux-fsdevel/20261122193539.3334213-1-jarkko@kernel.org/
+v6: https://lore.kernel.org/linux-fsdevel/20261122011809.2667684-1-jarkko@kernel.org/
+v5: https://lore.kernel.org/linux-fsdevel/20261121000844.1863324-1-jarkko@kernel.org/
+v4: https://lore.kernel.org/linux-fsdevel/20261119224312.1037966-1-jarkko@kernel.org/
+v3: https://lore.kernel.org/linux-fsdevel/20261118193539.240065-1-jarkko@kernel.org/
+v2: https://lore.kernel.org/linux-fsdevel/20261117231352.3816603-1-jarkko@kernel.org/
+v1: https://lore.kernel.org/linux-fsdevel/20261117050841.3289652-1-jarkko@kernel.org/
+
+Cc: bpf@vger.kernel.org
+Cc: containers@lists.linux.dev
+Cc: linux-api@vger.kernel.org
+Cc: linux-arch@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Aleksa Sarai <aleksa@amutable.com>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ben Segall <bsegall@google.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Emil Tsalapatis <emil@etsalapatis.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Giuseppe Scrivano <giuseppe@scrivano.org>
+Cc: "Günther Noack" <gnoack@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jeff Layton <jlayton@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Johansen <john.johansen@canonical.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: KP Singh <kpsingh@kernel.org>
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Lennart Poettering <lennart@poettering.net>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>
+Cc: Matt Bobrowski <matt@bobrowski.net>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: "Mickaël Salaün" <mic@digikod.net>
+Cc: Mickaël Salaün <mic@digikod.net>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Neal Gompa <neal@gompa.dev>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Serge Hallyn <sergeh@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Song Liu <song@kernel.org>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yonghong Song <yonghong.song@linux.dev>
+Cc: Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+
+Jarkko Sakkinen (29):
+  userns: Factor out idmap validation and commit helpers
+  userns: Add userns_set_idmap() system call
+  arch: Wire up userns_set_idmap() system call
+  mount: Add mnt_ns_get_root()
+  mount: Enforce mount_too_revealing() for foreign mntns
+  mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+  security: Pass flags to security_move_mount()
+  mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+  apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+  userns: Factor out install_user_ns_cred()
+  nsproxy: Expose create_new_namespaces()
+  nsexec: Add core infrastructure
+  nsexec: Track init lifecycle via copy_process() and pid_namespace
+  nsexec: Add nsexec_open() system call
+  nsexec: Add NSEXEC_GET_NSFD ioctl
+  nsexec: Add NSEXEC_SHARE_NSFD ioctl
+  exit: Support P_NSEXEC in waitid()
+  signal: Support nsexec fds in pidfd_send_signal()
+  fork: Support CLONE_INTO_NSEXEC in clone3()
+  fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
+  proc: Implement ->set_nsexec() fs_context operation
+  ipc/mqueue: Implement ->set_nsexec() fs_context operation
+  security: Add nsexec LSM hooks
+  landlock: Enforce namespace use restrictions on nsexec
+  bpf: Register nsexec LSM hooks
+  arch: Wire up nsexec_open() system call
+  docs: Document nsexec uAPI
+  selftests/nsexec: Add nsexec test suite
+  MAINTAINERS: Add entry for NSEXEC
+
+ Documentation/filesystems/mount_api.rst       |   35 +-
+ Documentation/userspace-api/index.rst         |    1 +
+ .../userspace-api/ioctl/ioctl-number.rst      |    1 +
+ Documentation/userspace-api/nsexec.rst        |   77 +
+ MAINTAINERS                                   |   11 +
+ arch/alpha/kernel/syscalls/syscall.tbl        |    2 +
+ arch/arm/tools/syscall.tbl                    |    2 +
+ arch/arm64/tools/syscall_32.tbl               |    2 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |    2 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |    2 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |    2 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |    2 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |    2 +
+ arch/s390/kernel/syscalls/syscall.tbl         |    2 +
+ arch/sh/kernel/syscalls/syscall.tbl           |    2 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |    2 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |    2 +
+ fs/devpts/inode.c                             |    8 +-
+ fs/filesystems.c                              |   15 +
+ fs/fs_context.c                               |   21 +-
+ fs/fsopen.c                                   |  131 +-
+ fs/internal.h                                 |    7 +-
+ fs/namespace.c                                |  376 ++-
+ fs/pnode.c                                    |    7 +-
+ fs/pnode.h                                    |    3 +-
+ fs/proc/root.c                                |   61 +-
+ fs/ramfs/inode.c                              |    2 +-
+ include/linux/cred.h                          |    4 +-
+ include/linux/fs.h                            |    1 +
+ include/linux/fs_context.h                    |    6 +
+ include/linux/lsm_hook_defs.h                 |   10 +-
+ include/linux/lsm_hooks.h                     |    3 +
+ include/linux/mnt_namespace.h                 |    2 +
+ include/linux/nsexec.h                        |  136 +
+ include/linux/nsfs.h                          |    1 +
+ include/linux/nsproxy.h                       |    8 +-
+ include/linux/pid_namespace.h                 |    4 +
+ include/linux/sched/task.h                    |    6 +
+ include/linux/security.h                      |   43 +-
+ include/linux/syscalls.h                      |    5 +
+ include/linux/user_namespace.h                |    9 +-
+ include/uapi/asm-generic/unistd.h             |   10 +-
+ include/uapi/linux/mount.h                    |    5 +-
+ include/uapi/linux/nsexec.h                   |   55 +
+ include/uapi/linux/nsfs.h                     |   46 +
+ include/uapi/linux/sched.h                    |    5 +
+ include/uapi/linux/wait.h                     |    1 +
+ init/Kconfig                                  |   10 +
+ ipc/mqueue.c                                  |   28 +-
+ kernel/Makefile                               |    2 +
+ kernel/bpf/bpf_lsm.c                          |   11 +
+ kernel/cred.c                                 |   20 +-
+ kernel/exit.c                                 |    4 +
+ kernel/fork.c                                 |   85 +-
+ kernel/nsexec.c                               |  760 +++++
+ kernel/nsproxy.c                              |   15 +-
+ kernel/pid_namespace.c                        |    2 +
+ kernel/signal.c                               |    4 +
+ kernel/sys_ni.c                               |    4 +
+ kernel/user_namespace.c                       |  459 ++-
+ mm/shmem.c                                    |    5 +-
+ scripts/syscall.tbl                           |    2 +
+ security/apparmor/include/mount.h             |    2 +-
+ security/apparmor/include/path.h              |    1 +
+ security/apparmor/lsm.c                       |    4 +-
+ security/apparmor/mount.c                     |   50 +-
+ security/apparmor/path.c                      |    6 +-
+ security/apparmor/policy_unpack.c             |    6 +-
+ security/landlock/fs.c                        |    3 +-
+ security/landlock/ns.c                        |   63 +-
+ security/lsm_init.c                           |    6 +
+ security/security.c                           |   79 +-
+ security/selinux/hooks.c                      |    2 +-
+ tools/include/uapi/asm-generic/unistd.h       |   10 +-
+ .../perf/arch/arm/entry/syscalls/syscall.tbl  |    2 +
+ .../arch/mips/entry/syscalls/syscall_n64.tbl  |    2 +
+ .../arch/powerpc/entry/syscalls/syscall.tbl   |    2 +
+ .../perf/arch/s390/entry/syscalls/syscall.tbl |    2 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl |    2 +
+ .../arch/sparc/entry/syscalls/syscall.tbl     |    2 +
+ .../arch/x86/entry/syscalls/syscall_32.tbl    |    2 +
+ .../arch/x86/entry/syscalls/syscall_64.tbl    |    2 +
+ .../arch/xtensa/entry/syscalls/syscall.tbl    |    2 +
+ tools/scripts/syscall.tbl                     |    2 +
+ tools/testing/selftests/Makefile              |    1 +
+ tools/testing/selftests/nsexec/Makefile       |    7 +
+ tools/testing/selftests/nsexec/cells.py       | 1560 +++++++++
+ tools/testing/selftests/nsexec/config         |   13 +
+ tools/testing/selftests/nsexec/machine.py     |  333 ++
+ tools/testing/selftests/nsexec/oracle.py      |  386 +++
+ tools/testing/selftests/nsexec/selftest.py    | 2887 +++++++++++++++++
+ tools/testing/selftests/nsexec/settings       |    1 +
+ tools/testing/selftests/nsexec/test_smoke.sh  |   11 +
+ 97 files changed, 7745 insertions(+), 265 deletions(-)
+ create mode 100644 Documentation/userspace-api/nsexec.rst
+ create mode 100644 include/linux/nsexec.h
+ create mode 100644 include/uapi/linux/nsexec.h
+ create mode 100644 kernel/nsexec.c
+ create mode 100644 tools/testing/selftests/nsexec/Makefile
+ create mode 100644 tools/testing/selftests/nsexec/cells.py
+ create mode 100644 tools/testing/selftests/nsexec/config
+ create mode 100644 tools/testing/selftests/nsexec/machine.py
+ create mode 100644 tools/testing/selftests/nsexec/oracle.py
+ create mode 100755 tools/testing/selftests/nsexec/selftest.py
+ create mode 100644 tools/testing/selftests/nsexec/settings
+ create mode 100755 tools/testing/selftests/nsexec/test_smoke.sh
+
+
+base-commit: fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a
+--
+2.47.3
+
