@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094732;
-	b=5cCStbyN7FNHgPJLcLli02mfP6mz9b0P+M8HL+e2c6rsQLLdn5jcedN2m2qVeAL6n9AG
-	 aPqJ7rf9xviptXrlJYlsa4hp7Y9niW1PCLJA2Ee2BdX/EFeu+5Xvr6tqTeMB519hrj6eR
-	 7nnJv0D615h9/aDf80z3xhoRNaSzEC1qhrdbg+q9MPzfYutNtsPWzKHKSyIja7INwUCXu
-	 iiHYn29ehj57gy5nlI/P6TFV3dspwZNqnxO3BH69tFew2Y18htRi7il+mMjCqpvaZqItg
-	 gaB/ACyXbHZ1eDYzAZX21mbEE1Mf5HSjAkNjW+byD2b8fKkdX9kY2R72i0+QcUXzJFg==
+	t=1796094746;
+	b=L37H5IO1TS3yz4bkuX4o9ZeEgtkrtPUZ36bYOV693mNDMo/pXB/BSqauADa/EnE3LkMg
+	 IecOmfXWATsfnIIfkYkuto7Q3wq4aAVgqrCxNqWbDNSKguyl75Y4JrpvkGxW6o+XQx74p
+	 c+7JrZbXAPiUQHYd6gWPz7JhfA6GeHYxEmierU4nP7Ny7VVPpIEpyTS4xphqVnzuLG/ZR
+	 CUXFKRnsDOF6bOloYrnyu5DdFUc6mGu9cOAP3wJnYFfBiUA39Da0yZCLazJ9iAm8OJ+19
+	 +vclF3+oXPx6Agn6ooaYOLfojqKisd9p5IKKW2cuFahpRhwCu+cM5zs7G1TFEkuBVqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
-	b=UweGUiW56J5FOvVtXGrPorvHdqYzEvK/fe0soegekSAI/XKbrk/lZ/gVgGknm8JADFm+
-	 2P7vYbeghByGywbYUPl2V2MZF0l/uaUtYnVeLjNhI8+3Dnf8Fn6VP8LawSMkKjRL2HIGE
-	 wXxtOREw2aez8wj+3Subvakh7Jz18Gq/+8tJIsBwUP7Gt06GI2HSEzvld8tnFBbCteM4f
-	 +87LjOgSg9hH+c5Usko+Mz0is3lxLsp5I5Z8j/aipq9OOdKhcZuQPs6CoJAThRS8Ve3LM
-	 8B/ySxtFjx9eDlNs1CYv2FWSq62fAScXVRiW13j9bthW0t8HMebIq+lGkBnZS2dZtXw==
+	bh=JgUKaNEbuGsSKn0PcWO71B7EAgS6UvSNEjDt/aDZxo8=;
+	b=H8yaGubtQ1c7/DOaizMD35WHnwjiCdRwSAf2g8e4q7vf6JyVRya31yK6NLD2ARpfapFH
+	 K6cEFxZe3zRW/ryeWxTjDcpb/+J3ZAEdv1LrXqNAv9eoO6VDud/kLdl6tGZU7YqTw4nsT
+	 ZP91vULt5jU5hJ7yOaAw/g9UPrGnsDttjiYj7nxIv/8QQtJhLNHaxlJqNJRVAiJVPm1ha
+	 4A6IgG8k2Nqb1Uq9ke+Ihl5j6KKBtJH+Bu4V7eZ5x8tYlEI0tSb6HlYnNzDlz/gPUGWpM
+	 kwXAwKCxWvH4UAiiykxYHCyheCdq0Uoh2VcD4nHV1Db70OyVlRW8hthLPH+vP1i1ucQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYtQZ7Hg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRaSFRO9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 09695606A333;
-	Tue,  1 Dec 2026 03:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5E489606A6B2;
+	Tue,  1 Dec 2026 03:12:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYtQZ7Hg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83D101F00A1E;
-	Tue,  1 Dec 2026 03:12:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRaSFRO9
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F0CB81F00A17;
+	Tue,  1 Dec 2026 03:12:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094731;
-	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
+	s=k20260515; t=1796094744;
+	bh=JgUKaNEbuGsSKn0PcWO71B7EAgS6UvSNEjDt/aDZxo8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PYtQZ7Hg2f1yyr+XDKh1/BBk296E9vx6Cmui64zEgBiiPbe25CCvPon984DNyU8us
-	 ur8vfdtbjBmA5+TpRXQUSyx7tlTR1l3YGYG6uWYxjgSs1o/R5ohNSydraeWcsmnHnr
-	 GL3D+rFIdLqP+BSjuiSNbJLJxAAIPralDbVkNBl8UmoOTo2ZFD9zwkPIcT/NST3UH9
-	 BRKSjKVpkscj0yI5W02P2aOi1OvB4blg/ZPe/1kcl5UTgp6efZpCCZuMOr9vF8hNg7
-	 GaLOZHvfLu76lOGCh8pBzJRdeyjR2T4mfgBR2MOOcRnSrcddAiC9WE472iHaRgwQA1
-	 qwn6deq5WhDKQ==
+	b=KRaSFRO9gQBlDn4OeRgd71g1pN6unhSaHH0boi2cWBsN14/dF8GSHTza2JuBNu2I4
+	 LtUTKxsSHQkgWqDpoGioYGzHFkJ2KjlH1Pbo6wNWTfu1uqIqlyetNT5E2/R1DoheXW
+	 L5ELqadaveiSfGo55+uKSlLSDJkgiZafxmjUbVYI1phOIydgysIDSa1lFSXYtZQYWR
+	 uU2byUg/NuPeaB8m86ChBNgv08R0HvHtB3CFWpZKUZK9Q/DS1BXtSpLYmrf37x3Nfd
+	 o9xuodMYIICguUzIW7kkNsX3zMEi3yIr385d9YJt3Q5nXzacKvzA8X4MKqgnJuH/Lx
+	 hEzavjjqKyGJg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 24/29] landlock: Enforce namespace use restrictions on nsexec
-Date: Tue,  1 Dec 2026 05:09:56 +0200
-Message-ID: <20261201031002.593830-25-jarkko@kernel.org>
+Subject: [RFC PATCH v9 27/29] docs: Document nsexec uAPI
+Date: Tue,  1 Dec 2026 05:09:59 +0200
+Message-ID: <20261201031002.593830-28-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,112 +134,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a Landlock-sandboxed task holds a pre-opened nsexec file
-descriptor, sharing namespaces via NSEXEC_SHARE_NSFD or spawning a
-child via clone3(CLONE_INTO_NSEXEC) switches into existing namespaces
-without passing through security_namespace_install().
+Userspace orchestrators need a clear specification of what an nsexec
+is, its build and live state transitions, NSEXEC_GET_NSFD,
+NSEXEC_SHARE_NSFD, waitid(P_NSEXEC), pidfd_send_signal(), mount-tree
+construction, user namespace ID mapping, credential rules, and process
+creation semantics.
 
-Wire nsexec_share and nsexec_clone in Landlock's namespace hooks so
-LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a namespace into a
-nsexec and entering any nsexec namespace that differs from the
-caller's current namespaces.
+Add Documentation/userspace-api/nsexec.rst including the kernel-doc
+sections, type definitions, ioctl descriptions, and system call
+reference from include/linux/nsexec.h, include/uapi/linux/nsexec.h,
+include/uapi/linux/nsfs.h, kernel/nsexec.c, kernel/user_namespace.c,
+fs/fsopen.c, and fs/namespace.c, and register the nsexec ioctl magic
+in ioctl-number.rst.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/landlock/ns.c | 63 +++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 59 insertions(+), 4 deletions(-)
+ Documentation/userspace-api/index.rst         |  1 +
+ .../userspace-api/ioctl/ioctl-number.rst      |  1 +
+ Documentation/userspace-api/nsexec.rst        | 77 +++++++++++++++++++
+ 3 files changed, 79 insertions(+)
+ create mode 100644 Documentation/userspace-api/nsexec.rst
 
-diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-index 3d443599b16f..b5f0aa48a1d0 100644
---- a/security/landlock/ns.c
-+++ b/security/landlock/ns.c
-@@ -13,6 +13,17 @@
- #include <linux/ns_common.h>
- #include <linux/nsproxy.h>
- #include <uapi/linux/landlock.h>
-+#ifdef CONFIG_NSEXEC
-+#include <linux/cgroup_namespace.h>
-+#include <linux/ipc_namespace.h>
-+#include <linux/mnt_namespace.h>
-+#include <linux/nsexec.h>
-+#include <linux/pid_namespace.h>
-+#include <linux/time_namespace.h>
-+#include <linux/user_namespace.h>
-+#include <linux/uts_namespace.h>
-+#include <net/net_namespace.h>
-+#endif
+diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
+index a68b1bea57a8..e48d5081bbc2 100644
+--- a/Documentation/userspace-api/index.rst
++++ b/Documentation/userspace-api/index.rst
+@@ -17,6 +17,7 @@ System calls
+    :maxdepth: 1
  
- #include "cred.h"
- #include "domain.h"
-@@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
-  * @request_type: Namespace operation reported on denial.
-  *
-  * Shared check for namespace_init (creation via clone(2), unshare(2),
-- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-- * when the namespace type is not in the domain's allowed set.  At allocation
-- * time @ns->ns_id is already set even though the namespace is not reachable
-- * from user space yet.
-+ * open_tree(2), fsmount(2), or nsexec_open(2)), namespace_install (use via
-+ * setns(2)), and nsexec_share / nsexec_clone: denies when the namespace
-+ * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
-+ * already set even though the namespace is not reachable from user space yet.
-  *
-  * Return: 0 if allowed, -EPERM if denied.
-  */
-@@ -141,9 +152,53 @@ static int hook_namespace_install(const struct nsset *const nsset,
- 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
- }
- 
-+#ifdef CONFIG_NSEXEC
-+static int check_nsexec_ns(struct ns_common *const ns)
-+{
-+	if (is_current_namespace(ns))
-+		return 0;
-+	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-+}
+    unshare
++   nsexec
+    futex2
+    ebpf/index
+    ioctl/index
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index dbe462040999..441e4925c9ac 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
+ 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+ 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+                                                                        <mailto:linux-hyperv@vger.kernel.org>
++0xB9  00-0F  uapi/linux/nsexec.h                                       nsexec uAPI
+ 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+                                                                        <mailto:pasha.tatashin@soleen.com>
+ 0xC0  00-0F  linux/usb/iowarrior.h
+diff --git a/Documentation/userspace-api/nsexec.rst b/Documentation/userspace-api/nsexec.rst
+new file mode 100644
+index 000000000000..81d4352a01a5
+--- /dev/null
++++ b/Documentation/userspace-api/nsexec.rst
+@@ -0,0 +1,77 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+static int hook_nsexec_share(struct nsexec *const nsexec,
-+			      struct ns_common *const ns)
-+{
-+	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-+}
++===========
++nsexec uAPI
++===========
 +
-+static int hook_nsexec_clone(struct nsexec *const nsexec)
-+{
-+	struct ns_common *const namespaces[] = {
-+		to_ns_common(nsexec->user_ns),
-+		from_mnt_ns(nsexec->ns->mnt_ns),
-+		to_ns_common(nsexec->ns->pid_ns_for_children),
-+		to_ns_common(nsexec->ns->cgroup_ns),
-+		to_ns_common(nsexec->ns->ipc_ns),
-+		to_ns_common(nsexec->ns->uts_ns),
-+		to_ns_common(nsexec->ns->net_ns),
-+#ifdef CONFIG_TIME_NS
-+		to_ns_common(nsexec->ns->time_ns),
-+#endif
-+	};
-+	size_t i;
++Overview
++========
 +
-+	for (i = 0; i < ARRAY_SIZE(namespaces); i++) {
-+		int err = check_nsexec_ns(namespaces[i]);
++.. kernel-doc:: kernel/nsexec.c
++   :doc: Overview
 +
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
-+#endif /* CONFIG_NSEXEC */
++Lifecycle
++=========
 +
- static struct security_hook_list landlock_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
- 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
-+#ifdef CONFIG_NSEXEC
-+	LSM_HOOK_INIT(nsexec_share, hook_nsexec_share),
-+	LSM_HOOK_INIT(nsexec_clone, hook_nsexec_clone),
-+#endif
- };
- 
- __init void landlock_add_ns_hooks(void)
++.. kernel-doc:: include/linux/nsexec.h
++   :identifiers: nsexec_state
++
++Flags
++=====
++
++.. kernel-doc:: include/uapi/linux/nsexec.h
++   :identifiers: nsexec_flags
++
++Ioctls
++======
++
++.. kernel-doc:: include/uapi/linux/nsexec.h
++   :doc: NSEXEC_GET_NSFD
++
++.. kernel-doc:: include/uapi/linux/nsexec.h
++   :doc: NSEXEC_SHARE_NSFD
++
++System calls
++============
++
++.. kernel-doc:: kernel/nsexec.c
++   :identifiers: sys_nsexec_open
++
++Process creation
++================
++
++.. kernel-doc:: kernel/nsexec.c
++   :doc: CLONE_INTO_NSEXEC
++
++Process waiting
++===============
++
++.. kernel-doc:: kernel/nsexec.c
++   :doc: P_NSEXEC
++
++Signal delivery
++===============
++
++.. kernel-doc:: kernel/nsexec.c
++   :doc: pidfd_send_signal
++
++Filesystem configuration
++========================
++
++.. kernel-doc:: fs/fsopen.c
++   :doc: FSCONFIG_SET_NSEXEC
++
++Mount tree installation
++=======================
++
++.. kernel-doc:: fs/namespace.c
++   :doc: MOVE_MOUNT_T_MNTNS
++
++User namespace ID mapping
++=========================
++
++.. kernel-doc:: include/uapi/linux/nsfs.h
++   :identifiers: userns_idmap_extent userns_flags userns_idmap
++
++.. kernel-doc:: kernel/user_namespace.c
++   :identifiers: sys_userns_set_idmap
 -- 
 2.47.3
 
