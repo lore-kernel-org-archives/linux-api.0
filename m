@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094714;
-	b=hxQe3aILHMhgnJTc0HjK11sj7RsRgFQmDRDfHATc5AVnAkJWG7LDsY6153TpDGlXIqTV
-	 frK/78hDifLYMoYyikKCMwNoTPsk3vKBp9JWTOmQK/1Ded8wtxf1ZYA7sXjiMXFWCBKye
-	 nKkHrRSMBd1Gb96g7hoWVwaQt+pnrYRbJWKPA9gb/4k6tkkW4XthatYucvn4ERGRGHVO3
-	 6HJ3Zom7eFnpk1xW0E5iUFzaYZgHe2Ra95aJyQj90rrnl7sDLgQjt/y/9UouO1ueAyaU2
-	 OsjS8l9yaGvaPnfC5l3FKSLom064jHW/OOUd0THmsWkqJYF5i+2Ur139dwg/SUjcYoA==
+	t=1796094727;
+	b=h1aZ9IfyIZqRF/dYMOH8wjeht/cwNAaissjniXRIo1riWefG9SixrqxwgNORrsJBhjq3
+	 KC94ZYUyaCP4MPkvl/BpQDwTjZRmuz0pZn4tavnhCoH+OWqQkYiSbBnlLBMj3KHAmeHWL
+	 mFxC12T8W9Y+80AXFcoarxu/96EMrRmUWDiaYi1/toQcGrdNB/fmHrzlH92V2OIGVib8b
+	 faBOGJtAYvwwt6dz+GfEwiMNzg5lBgWT+2V9bIui9zN9EKkwyd5My4h484LBX1H9HV1ms
+	 yagoNvTNi0R4t64Mg7bpwDgHoV9XCnx4McYVkvQQDO6zG5BN0IXk2shJDwI/hgF89OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094727;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+SnXpGH866sJFYm7uqmfMM95zOSjb0Yp1zcu4P8HHXM=;
-	b=soFppWkT7SjayJHUY7HsbYxuXkqwuYRz6YALfrj5Cwe0Y03IubgwUPsmMXuT96nPkBl5
-	 eU5rgQib+x+JF01DXjZscTDinXeURbzYxcmC2xXOS2HAgyXh2HM7rwG10XhkyekauW+iz
-	 Xv4Swi5V1hzu9LP1m4NJTP65vDHXYc91DJM0iH/ubvf0QecfcTqI8wK84j8gTnTUYjCh6
-	 arAKCJGL8zMKUHY5k+v+p3UFeiZyJTTjk8zwF2nt3FFKk/MUWexBpdkVnH8/oxyzGaMvG
-	 tSapXYdu79laAEJeP1KjSFlY8qPciKdtR3yfzdIpWBbDv627VTZNJEcdRd3PYYKvpDQ==
+	bh=dT2F4h2Aw9AC/6/9g//hpPvOSipXMPMuXeqbLHCi7mk=;
+	b=cb54UFtTRbdXfrNHwwE9m2BL9mqh5aXOFmhwWtpsnOMPKRpMlzRGd5nIPvRq3GMxZhhD
+	 m/dFXIRI3pEQ2OIb8LHMHzhsYJp2k3+Jg1he54a8/DfKBF3MRTi2R18BeQ1MLBDjM6bhr
+	 rCGb623ZF8r3yvLBuwe4MUaOX0PlprHYMRxvO049kNGIxWssshnEoATzTvuOV2TeaYqoI
+	 3cyP0JhSxueRRw8IugpWXs+LASqEhCBKnG43805eZ8rAhUZwx8GU5yqjsk1xrrrm8Xnfq
+	 x+53ElXeKuWw8Oa7nxFQdHTp8GlfD8DLFUCJbbXwdWB3acGJQX0n/moKjLa1H49Ch/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+xb3Jg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4Ur7f5h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 07C0C606A339;
-	Tue,  1 Dec 2026 03:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2F24A606A680;
+	Tue,  1 Dec 2026 03:12:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+xb3Jg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 92CBC1F00925;
-	Tue,  1 Dec 2026 03:11:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4Ur7f5h
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E3831F00898;
+	Tue,  1 Dec 2026 03:12:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094713;
-	bh=+SnXpGH866sJFYm7uqmfMM95zOSjb0Yp1zcu4P8HHXM=;
+	s=k20260515; t=1796094726;
+	bh=dT2F4h2Aw9AC/6/9g//hpPvOSipXMPMuXeqbLHCi7mk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VE+xb3Jg6Ls4XP832bINEFIKr2xod6IVyu1LtdwWbOejtVHa3yIlXqZ20TLB9D++e
-	 Bof4oXkkfqVzdZDdiNbhyZOZTxnKyd1EQy298r199l0X237A/sJwz9h3quLFTMemKm
-	 yms3gJWfdudSMgwRjbEpJhol8ldwc7DU1gRpg90IDs2+9hL51aEEV9bwPtqCwUDssW
-	 oh6LY2Dtf8178XJC1KIqR/ZXoU47KXlCh04LjDi6sLgOeRjg0+6lP6Li6nh+H0GwnG
-	 K0ApB/US7ziG31FdnUPxb7GRJzIHoWUDlq/FQwD8t72hAT8f7kAxM1LhYWs+yYjqFk
-	 3ArxBFl2oYziA==
+	b=c4Ur7f5hClPlmFCtipV+vBrTx87L4nzL2vz68orKgWD8IS/ZLErHFWVnVDv28Z31u
+	 UcJrK2qluadaEFrb+O6lLcYqHsEGEWVskJ7QdxOF19mOXVfGdUXhXcCgaJpJsT4jDd
+	 3/qMsm662n1r14v2kALK4YV7F8hsHnja8NWPFQ73RtWM69GTHTWSqZHv+EMmq+kMHd
+	 Y+h82NSM535tWPE/iLTkh1OP2wma3lxpiIsvoT/Utl7V9ptPxuu+bUxKqLG4LuLHGs
+	 XKnmAz/e2iLwfqmJxuY/cUOLCTkcldNPctV2PldPVVJw8BW4UKKv0Qdll+6doLGVtN
+	 kiuDoIOCG6Tlg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 20/29] fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
-Date: Tue,  1 Dec 2026 05:09:52 +0200
-Message-ID: <20261201031002.593830-21-jarkko@kernel.org>
+Subject: [RFC PATCH v9 23/29] security: Add nsexec LSM hooks
+Date: Tue,  1 Dec 2026 05:09:55 +0200
+Message-ID: <20261201031002.593830-24-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,643 +134,363 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fsopen() and fsmount() gate on CAP_SYS_ADMIN in the caller's current
-mount namespace and initialize filesystem contexts from current's user
-and network namespaces, preventing an unprivileged external manager from
-creating superblocks and detached mounts for an unentered nsexec.
+Security modules need visibility into nsexec creation, teardown,
+namespace sharing, process entry, and nsexec-wide signal delivery so
+policies can attach per-nsexec security state and mediate operations
+on nsexec file descriptors.
 
-Add FSCONFIG_SET_NSEXEC and the ->set_nsexec() fs_context operation
-so callers holding CAP_SYS_ADMIN in the target nsexec's user namespace
-can bind a newly opened fs_context to that nsexec once before offering
-parameters. Gate nsexec context binding on explicit FS_NSEXEC_MOUNT
-opt-in (or FS_USERNS_DELEGATABLE), mark tmpfs, ramfs, and devpts with
-FS_NSEXEC_MOUNT, refresh fc->cred when FSCONFIG_SET_NSEXEC
-authorizes and initializes the context, and keep devpts pty_reserve
-restricted to host mounts.
+Add lbs_nsexec and nsexec->security blob management alongside
+security_nsexec_alloc(), security_nsexec_free(),
+security_nsexec_share(), security_nsexec_clone(), and
+security_nsexec_kill().
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/filesystems/mount_api.rst |  35 ++++++-
- fs/devpts/inode.c                       |   8 +-
- fs/filesystems.c                        |  15 +++
- fs/fs_context.c                         |  21 +++-
- fs/fsopen.c                             | 131 ++++++++++++++++++++++--
- fs/internal.h                           |   6 ++
- fs/namespace.c                          |  18 +++-
- fs/ramfs/inode.c                        |   2 +-
- include/linux/fs.h                      |   1 +
- include/linux/fs_context.h              |   6 ++
- include/uapi/linux/mount.h              |   1 +
- mm/shmem.c                              |   5 +-
- 12 files changed, 230 insertions(+), 19 deletions(-)
+ include/linux/lsm_hook_defs.h |  8 ++++
+ include/linux/lsm_hooks.h     |  3 ++
+ include/linux/nsexec.h        |  3 ++
+ include/linux/security.h      | 37 ++++++++++++++++++
+ kernel/nsexec.c               | 43 ++++++++++++++++-----
+ security/lsm_init.c           |  6 +++
+ security/security.c           | 72 +++++++++++++++++++++++++++++++++++
+ 7 files changed, 163 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/filesystems/mount_api.rst
-index e8b94357b4df..a4e9cfd13955 100644
---- a/Documentation/filesystems/mount_api.rst
-+++ b/Documentation/filesystems/mount_api.rst
-@@ -80,6 +80,7 @@ context.  This is represented by the fs_context structure::
- 		unsigned int		sb_flags_mask;
- 		unsigned int		s_iflags;
- 		enum fs_context_purpose	purpose:8;
-+		bool			nsexec_bound:1;
- 		...
- 	};
- 
-@@ -123,7 +124,8 @@ The fs_context fields are as follows:
-      There are a subset of the namespaces in use by the invoking process.  They
-      retain references on each namespace.  The subscribed namespaces may be
-      replaced by the filesystem to reflect other sources, such as the parent
--     mount superblock on an automount.
-+     mount superblock on an automount, or to the target nsexec's
-+     namespaces when bound via FSCONFIG_SET_NSEXEC.
- 
-    * ::
- 
-@@ -186,6 +188,15 @@ The fs_context fields are as follows:
- 	FS_CONTEXT_FOR_RECONFIGURE	Change an existing mount
- 	==========================	======================================
- 
-+   * ::
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 005a350681c3..de263f05798f 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
+ LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
+ LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
+ 	 enum lsm_integrity_type type, const void *value, size_t size)
 +
-+       bool nsexec_bound:1
-+
-+     Set when the filesystem context has been bound to a target nsexec via
-+     FSCONFIG_SET_NSEXEC.  Filesystems may inspect this flag (for example in
-+     ->init_fs_context() or ->parse_param()) to distinguish nsexec-delegated
-+     mounts from host mounts.
-+
- The mount context is created by calling vfs_new_fs_context() or
- vfs_dup_fs_context() and is destroyed with put_fs_context().  Note that the
- structure is not refcounted.
-@@ -214,6 +225,8 @@ The filesystem context points to a table of operations::
- 		int (*parse_param)(struct fs_context *fc,
- 				   struct fs_parameter *param);
- 		int (*parse_monolithic)(struct fs_context *fc, void *data);
-+		int (*set_nsexec)(struct fs_context *fc,
-+				   struct nsexec *nsexec);
- 		int (*get_tree)(struct fs_context *fc);
- 		int (*reconfigure)(struct fs_context *fc);
- 	};
-@@ -272,6 +285,26 @@ manage the filesystem context.  They are as follows:
-      finds it's the standard key-val list then it may pass it off to
-      generic_parse_monolithic().
- 
-+   * ::
-+
-+	int (*set_nsexec)(struct fs_context *fc,
-+			   struct nsexec *nsexec);
-+
-+     Called by FSCONFIG_SET_NSEXEC after updating fc->user_ns, fc->net_ns,
-+     and fc->cred, setting fc->nsexec_bound, and re-running
-+     ->init_fs_context().  Filesystems opting into FS_NSEXEC_MOUNT (or
-+     FS_USERNS_DELEGATABLE) that capture additional namespaces from current in
-+     ->init_fs_context() (such as PID or IPC namespaces) can implement this
-+     operation to rebind their private context to the target nsexec's
-+     namespaces.  It may update fc->user_ns (for example to a shared
-+     namespace's owning user namespace), in which case the caller must hold
-+     CAP_SYS_ADMIN in fc->user_ns or the bind fails with -EPERM.  When
-+     ->set_nsexec is NULL, fc->user_ns must equal nsexec->user_ns after
-+     ->init_fs_context() or the bind fails with -EOPNOTSUPP.
-+
-+     On success it should return 0.  In the case of an error, it should return
-+     a negative error code and the context transitions to FS_CONTEXT_FAILED.
-+
-    * ::
- 
- 	int (*get_tree)(struct fs_context *fc);
-diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
-index bd1e8eb26edb..aa3c454ee2bf 100644
---- a/fs/devpts/inode.c
-+++ b/fs/devpts/inode.c
-@@ -231,10 +231,14 @@ static int devpts_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 
- 	switch (opt) {
- 	case Opt_uid:
-+		if (!kuid_has_mapping(fc->user_ns, result.uid))
-+			return invalf(fc, "Invalid uid");
- 		opts->uid = result.uid;
- 		opts->setuid = 1;
- 		break;
- 	case Opt_gid:
-+		if (!kgid_has_mapping(fc->user_ns, result.gid))
-+			return invalf(fc, "Invalid gid");
- 		opts->gid = result.gid;
- 		opts->setgid = 1;
- 		break;
-@@ -434,6 +438,8 @@ static int devpts_init_fs_context(struct fs_context *fc)
- 	fsi->mount_opts.max     = NR_UNIX98_PTY_MAX;
- 
- 	if (fc->purpose == FS_CONTEXT_FOR_MOUNT &&
-+	    !fc->nsexec_bound &&
-+	    fc->user_ns == &init_user_ns &&
- 	    current->nsproxy->mnt_ns == init_task.nsproxy->mnt_ns)
- 		fsi->mount_opts.reserve = true;
- 
-@@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
- 	.init_fs_context = devpts_init_fs_context,
- 	.parameters	= devpts_param_specs,
- 	.kill_sb	= devpts_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
++#ifdef CONFIG_NSEXEC
++LSM_HOOK(int, 0, nsexec_alloc, struct nsexec *nsexec, unsigned int flags)
++LSM_HOOK(void, LSM_RET_VOID, nsexec_free, struct nsexec *nsexec)
++LSM_HOOK(int, 0, nsexec_share, struct nsexec *nsexec, struct ns_common *ns)
++LSM_HOOK(int, 0, nsexec_clone, struct nsexec *nsexec)
++LSM_HOOK(int, 0, nsexec_kill, struct nsexec *nsexec, int sig)
++#endif /* CONFIG_NSEXEC */
+diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
+index 13621e9e233e..b32d540504fc 100644
+--- a/include/linux/lsm_hooks.h
++++ b/include/linux/lsm_hooks.h
+@@ -121,6 +121,9 @@ struct lsm_blob_sizes {
+ 	unsigned int lbs_bpf_map;
+ 	unsigned int lbs_bpf_prog;
+ 	unsigned int lbs_bpf_token;
++#ifdef CONFIG_NSEXEC
++	unsigned int lbs_nsexec;
++#endif
  };
  
  /*
-diff --git a/fs/filesystems.c b/fs/filesystems.c
-index 3083d904df9b..9429844bf6bf 100644
---- a/fs/filesystems.c
-+++ b/fs/filesystems.c
-@@ -18,6 +18,7 @@
- #include <linux/uaccess.h>
- #include <linux/fs_parser.h>
- #include <linux/rculist.h>
-+#include "internal.h"
+diff --git a/include/linux/nsexec.h b/include/linux/nsexec.h
+index 5e1d40e51205..750199922a7d 100644
+--- a/include/linux/nsexec.h
++++ b/include/linux/nsexec.h
+@@ -64,6 +64,9 @@ enum nsexec_state {
+ struct nsexec {
+ 	refcount_t		usage;
+ 	int			exit_code;
++#ifdef CONFIG_SECURITY
++	void			*security;
++#endif
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 9c8f8da83251..2c613978e584 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -84,6 +84,7 @@ struct audit_krule;
+ struct ns_common;
+ struct user_namespace;
+ struct timezone;
++struct nsexec;
  
- /*
-  * Read-mostly filesystem drivers list.
-@@ -390,6 +391,20 @@ static struct file_system_type *__get_fs_type(const char *name, int len)
- 	return fs;
+ enum lsm_event {
+ 	LSM_POLICY_CHANGE,
+@@ -2471,4 +2472,40 @@ static inline void security_initramfs_populated(void)
  }
+ #endif /* CONFIG_SECURITY */
  
-+struct file_system_type *get_fs_type_noload(const char *name)
++#ifdef CONFIG_NSEXEC
++#ifdef CONFIG_SECURITY
++int security_nsexec_alloc(struct nsexec *nsexec, unsigned int flags);
++void security_nsexec_free(struct nsexec *nsexec);
++int security_nsexec_share(struct nsexec *nsexec, struct ns_common *ns);
++int security_nsexec_clone(struct nsexec *nsexec);
++int security_nsexec_kill(struct nsexec *nsexec, int sig);
++#else
++static inline int security_nsexec_alloc(struct nsexec *nsexec,
++					 unsigned int flags)
 +{
-+	struct file_system_type *fs;
-+	const char *dot = strchr(name, '.');
-+	int len = dot ? dot - name : strlen(name);
-+
-+	fs = __get_fs_type(name, len);
-+	if (dot && fs && !(fs->fs_flags & FS_HAS_SUBTYPE)) {
-+		put_filesystem(fs);
-+		fs = NULL;
-+	}
-+	return fs;
-+}
-+
- struct file_system_type *get_fs_type(const char *name)
- {
- 	struct file_system_type *fs;
-diff --git a/fs/fs_context.c b/fs/fs_context.c
-index a50584df97be..cd004750b99c 100644
---- a/fs/fs_context.c
-+++ b/fs/fs_context.c
-@@ -249,6 +249,7 @@ EXPORT_SYMBOL(generic_parse_monolithic);
-  * @sb_flags: Filesystem/superblock flags (SB_*)
-  * @sb_flags_mask: Applicable members of @sb_flags
-  * @purpose: The purpose that this configuration shall be used for.
-+ * @init: Whether to initialise the filesystem context immediately.
-  *
-  * Open a filesystem and create a mount context.  The mount context is
-  * initialised with the supplied flags and, if a submount/automount from
-@@ -259,7 +260,8 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 				      struct dentry *reference,
- 				      unsigned int sb_flags,
- 				      unsigned int sb_flags_mask,
--				      enum fs_context_purpose purpose)
-+				      enum fs_context_purpose purpose,
-+				      bool init)
- {
- 	struct fs_context *fc;
- 	int ret = -ENOMEM;
-@@ -292,6 +294,9 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 		break;
- 	}
- 
-+	if (!init)
-+		return fc;
-+
- 	ret = fc->fs_type->init_fs_context(fc);
- 	if (ret < 0)
- 		goto err_fc;
-@@ -307,10 +312,16 @@ struct fs_context *fs_context_for_mount(struct file_system_type *fs_type,
- 					unsigned int sb_flags)
- {
- 	return alloc_fs_context(fs_type, NULL, sb_flags, 0,
--					FS_CONTEXT_FOR_MOUNT);
-+				FS_CONTEXT_FOR_MOUNT, true);
- }
- EXPORT_SYMBOL(fs_context_for_mount);
- 
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type)
-+{
-+	return alloc_fs_context(fs_type, NULL, 0, 0,
-+				FS_CONTEXT_FOR_MOUNT, false);
-+}
-+
- struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 					unsigned int sb_flags,
- 					unsigned int sb_flags_mask)
-@@ -320,7 +331,8 @@ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 		return ERR_PTR(-EINVAL);
- 
- 	return alloc_fs_context(dentry->d_sb->s_type, dentry, sb_flags,
--				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE);
-+				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE,
-+				true);
- }
- 
- /**
-@@ -337,7 +349,8 @@ struct fs_context *fs_context_for_submount(struct file_system_type *type,
- 	struct fs_context *fc;
- 	int ret;
- 
--	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT);
-+	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT,
-+			      true);
- 	if (IS_ERR(fc))
- 		return fc;
- 
-diff --git a/fs/fsopen.c b/fs/fsopen.c
-index 70024870fefa..04c3f16079ae 100644
---- a/fs/fsopen.c
-+++ b/fs/fsopen.c
-@@ -13,9 +13,14 @@
- #include <linux/security.h>
- #include <linux/anon_inodes.h>
- #include <linux/namei.h>
-+#include <linux/capability.h>
-+#include <linux/nsexec.h>
-+#include <linux/nsproxy.h>
-+#include <linux/user_namespace.h>
- #include <linux/file.h>
- #include <uapi/linux/mount.h>
- #include <linux/audit.h>
-+#include <net/net_namespace.h>
- #include "internal.h"
- #include "mount.h"
- 
-@@ -41,6 +46,84 @@ static inline const char *fetch_message_locked(struct fc_log *log, size_t len,
- 	return p;
- }
- 
-+/**
-+ * DOC: FSCONFIG_SET_NSEXEC
-+ *
-+ * ``fsconfig(fsfd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd)`` binds a newly
-+ * opened ``FS_NSEXEC_MOUNT`` or ``FS_USERNS_DELEGATABLE`` filesystem context
-+ * to ``nsexec_fd`` once before parameters are supplied. Requires
-+ * ``CAP_SYS_ADMIN`` in the nsexec's user namespace and binds the context to the
-+ * nsexec's user, network, PID (``proc``), and IPC (``mqueue``) namespaces.
-+ */
-+static int fsconfig_set_nsexec(struct fs_context *fc, struct fs_parameter *param)
-+{
-+	struct user_namespace *user_ns;
-+	struct net *net;
-+	struct nsexec *c;
-+	int ret;
-+
-+	if (!nsexec_is_file(param->file))
-+		return -EINVAL;
-+
-+	c = param->file->private_data;
-+	user_ns = c->user_ns;
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+	if (!(fc->fs_type->fs_flags &
-+	      (FS_NSEXEC_MOUNT | FS_USERNS_DELEGATABLE)))
-+		return -EOPNOTSUPP;
-+
-+	if (fc->need_free && fc->ops && fc->ops->free)
-+		fc->ops->free(fc);
-+	fc->need_free = false;
-+	fc->fs_private = NULL;
-+	fc->s_fs_info = NULL;
-+	fc->ops = NULL;
-+	fc->sb_flags = 0;
-+	fc->global = false;
-+	security_free_mnt_opts(&fc->security);
-+
-+	scoped_guard(spinlock, &c->lock)
-+		net = get_net(c->ns->net_ns);
-+	put_cred(fc->cred);
-+	fc->cred = get_current_cred();
-+	put_net(fc->net_ns);
-+	fc->net_ns = net;
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(user_ns);
-+
-+	fc->nsexec_bound = true;
-+	fc->nsexec_mnt_id = c->ns->mnt_ns->ns.ns_id;
-+
-+	ret = fc->fs_type->init_fs_context(fc);
-+	if (ret < 0) {
-+		fc->nsexec_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return ret;
-+	}
-+	fc->need_free = true;
-+
-+	if (fc->ops->set_nsexec) {
-+		ret = fc->ops->set_nsexec(fc, c);
-+		if (ret < 0) {
-+			fc->nsexec_bound = false;
-+			fc->phase = FS_CONTEXT_FAILED;
-+			return ret;
-+		}
-+		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN)) {
-+			fc->nsexec_bound = false;
-+			fc->phase = FS_CONTEXT_FAILED;
-+			return -EPERM;
-+		}
-+	} else if (fc->user_ns != user_ns) {
-+		fc->nsexec_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return -EOPNOTSUPP;
-+	}
-+	fc->phase = FS_CONTEXT_CREATE_PARAMS;
 +	return 0;
 +}
 +
- /*
-  * Allow the user to read back any error, warning or informational messages.
-  * Only one message is returned for each read(2) call.
-@@ -123,9 +206,11 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 	struct file_system_type *fs_type;
- 	struct fs_context *fc;
- 	const char *fs_name;
-+	bool priv;
- 	int ret;
++static inline void security_nsexec_free(struct nsexec *nsexec)
++{
++}
++
++static inline int security_nsexec_share(struct nsexec *nsexec,
++					 struct ns_common *ns)
++{
++	return 0;
++}
++
++static inline int security_nsexec_clone(struct nsexec *nsexec)
++{
++	return 0;
++}
++
++static inline int security_nsexec_kill(struct nsexec *nsexec, int sig)
++{
++	return 0;
++}
++#endif /* CONFIG_SECURITY */
++#endif /* CONFIG_NSEXEC */
++
+ #endif /* ! __LINUX_SECURITY_H */
+diff --git a/kernel/nsexec.c b/kernel/nsexec.c
+index 761f994977c1..4ba295e86ccd 100644
+--- a/kernel/nsexec.c
++++ b/kernel/nsexec.c
+@@ -41,15 +41,13 @@
+ #include <linux/uts_namespace.h>
+ #include <net/net_namespace.h>
+ #include <linux/idr.h>
++#include <linux/security.h>
+ #include <uapi/linux/nsexec.h>
  
--	if (!may_mount())
-+	priv = may_mount();
-+	if (!priv && !IS_ENABLED(CONFIG_NSEXEC))
+ #include "exit.h"
+ 
+-void nsexec_put(struct nsexec *c)
++static void nsexec_free(struct nsexec *c)
+ {
+-	if (!c || !refcount_dec_and_test(&c->usage))
+-		return;
+-
+ 	if (c->ns)
+ 		put_nsproxy(c->ns);
+ 	if (c->init_pid)
+@@ -61,6 +59,15 @@ void nsexec_put(struct nsexec *c)
+ 	kfree(c);
+ }
+ 
++void nsexec_put(struct nsexec *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	security_nsexec_free(c);
++	nsexec_free(c);
++}
++
+ static __poll_t nsexec_poll(struct file *file, poll_table *wait)
+ {
+ 	struct nsexec *nsexec = file->private_data;
+@@ -143,6 +150,7 @@ static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
+ 	struct ns_common *old_time_children = NULL;
+ 	struct ns_common *old_ns = NULL;
+ 	struct ns_common *ns;
++	int ret;
+ 
+ 	if (arg > INT_MAX)
+ 		return -EBADF;
+@@ -173,6 +181,10 @@ static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
+ 	if (!nsexec_may_use_ns(ns))
  		return -EPERM;
  
- 	if (flags & ~FSOPEN_CLOEXEC)
-@@ -137,17 +222,23 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 
- 	audit_log_fsopen(fs_name);
- 
--	fs_type = get_fs_type(fs_name);
-+	fs_type = priv ? get_fs_type(fs_name) : get_fs_type_noload(fs_name);
- 	kfree(fs_name);
- 	if (!fs_type)
--		return -ENODEV;
-+		return priv ? -ENODEV : -EPERM;
- 
--	fc = fs_context_for_mount(fs_type, 0);
-+	if (!priv && !(fs_type->fs_flags & FS_NSEXEC_MOUNT)) {
-+		put_filesystem(fs_type);
-+		return -EPERM;
-+	}
++	ret = security_nsexec_share(c, ns);
++	if (ret)
++		return ret;
 +
-+	fc = priv ? fs_context_for_mount(fs_type, 0) :
-+		    fs_context_for_unpriv_mount(fs_type);
- 	put_filesystem(fs_type);
- 	if (IS_ERR(fc))
- 		return PTR_ERR(fc);
- 
--	fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+	fc->phase = priv ? FS_CONTEXT_CREATE_NS : FS_CONTEXT_AWAITING_NS;
- 
- 	ret = fscontext_alloc_log(fc);
- 	if (ret < 0)
-@@ -222,7 +313,8 @@ static int vfs_cmd_create(struct fs_context *fc, bool exclusive)
- 	struct super_block *sb;
- 	int ret;
- 
--	if (fc->phase != FS_CONTEXT_CREATE_PARAMS)
-+	if (fc->phase != FS_CONTEXT_CREATE_NS &&
-+	    fc->phase != FS_CONTEXT_CREATE_PARAMS)
- 		return -EBUSY;
- 
- 	if (!mount_capable(fc))
-@@ -291,6 +383,8 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 	ret = finish_clean_context(fc);
- 	if (ret)
- 		return ret;
-+	if (fc->phase == FS_CONTEXT_AWAITING_NS && cmd != FSCONFIG_SET_NSEXEC)
-+		return -EPERM;
- 	switch (cmd) {
- 	case FSCONFIG_CMD_CREATE:
- 		return vfs_cmd_create(fc, false);
-@@ -298,9 +392,17 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 		return vfs_cmd_create(fc, true);
- 	case FSCONFIG_CMD_RECONFIGURE:
- 		return vfs_cmd_reconfigure(fc);
-+	case FSCONFIG_SET_NSEXEC:
-+		if (fc->phase != FS_CONTEXT_AWAITING_NS &&
-+		    fc->phase != FS_CONTEXT_CREATE_NS)
-+			return -EBUSY;
-+		return fsconfig_set_nsexec(fc, param);
-+
- 	default:
--		if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
--		    fc->phase != FS_CONTEXT_RECONF_PARAMS)
-+		if (fc->phase == FS_CONTEXT_CREATE_NS)
-+			fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+		else if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
-+			 fc->phase != FS_CONTEXT_RECONF_PARAMS)
+ 	scoped_guard(spinlock, &c->lock) {
+ 		if (c->state != NSEXEC_INIT)
  			return -EBUSY;
+@@ -321,6 +333,7 @@ int nsexec_send_signal(struct file *file, int sig,
+ 	bool any_perm = false;
+ 	int other_err = 0;
+ 	struct pid *pid;
++	int ret;
+ 	int nr;
  
- 		return vfs_parse_fs_param(fc, param);
-@@ -390,6 +492,12 @@ SYSCALL_DEFINE5(fsconfig,
- 		if (!_key || _value || aux < 0)
- 			return -EINVAL;
- 		break;
-+	case FSCONFIG_SET_NSEXEC:
-+		if (!IS_ENABLED(CONFIG_NSEXEC))
-+			return -EOPNOTSUPP;
-+		if (_key || _value || aux < 0)
-+			return -EINVAL;
-+		break;
- 	case FSCONFIG_CMD_CREATE:
- 	case FSCONFIG_CMD_CREATE_EXCL:
- 	case FSCONFIG_CMD_RECONFIGURE:
-@@ -457,6 +565,12 @@ SYSCALL_DEFINE5(fsconfig,
- 			goto out_key;
- 		param.dirfd = aux;
- 		break;
-+	case FSCONFIG_SET_NSEXEC:
-+		ret = -EBADF;
-+		param.file = fget(aux);
-+		if (!param.file)
-+			goto out_key;
-+		break;
- 	default:
- 		break;
+ 	if (info || flags || sig < 0 || !valid_signal(sig))
+@@ -330,6 +343,10 @@ int nsexec_send_signal(struct file *file, int sig,
+ 	if (READ_ONCE(nsexec->state) != NSEXEC_RUNNING)
+ 		return -ESRCH;
+ 
++	ret = security_nsexec_kill(nsexec, sig);
++	if (ret)
++		return ret;
++
+ 	scoped_guard(rcu) {
+ 		read_lock(&tasklist_lock);
+ 		idr_for_each_entry(&pid_ns->idr, pid, nr) {
+@@ -493,20 +510,20 @@ static struct nsexec *nsexec_create(unsigned int flags)
+ 	user_ns = nsexec_create_user_ns();
+ 	if (IS_ERR(user_ns)) {
+ 		ret = PTR_ERR(user_ns);
+-		goto err_put;
++		goto err_free;
  	}
-@@ -482,6 +596,7 @@ SYSCALL_DEFINE5(fsconfig,
- 			putname(param.name);
- 		break;
- 	case FSCONFIG_SET_FD:
-+	case FSCONFIG_SET_NSEXEC:
- 		if (param.file)
- 			fput(param.file);
- 		break;
-diff --git a/fs/internal.h b/fs/internal.h
-index ee3f796241ac..c7b57263ac83 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -40,12 +40,18 @@ int __block_write_begin_int(struct folio *folio, loff_t pos, unsigned len,
-  */
- extern void __init chrdev_init(void);
+ 	c->user_ns = user_ns;
+ 	ns_ref_active_get(user_ns);
  
-+/*
-+ * filesystems.c
-+ */
-+struct file_system_type *get_fs_type_noload(const char *name);
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
+ 	if (IS_ERR(ns)) {
+ 		ret = PTR_ERR(ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	if (ns->time_ns != ns->time_ns_for_children) {
+@@ -517,10 +534,14 @@ static struct nsexec *nsexec_create(unsigned int flags)
+ 	c->ns = ns;
+ 	nsproxy_ns_active_get(ns);
+ 
++	ret = security_nsexec_alloc(c, flags);
++	if (ret < 0)
++		goto err_free;
 +
- /*
-  * fs_context.c
-  */
- extern int parse_monolithic_mount_data(struct fs_context *, void *);
- extern void vfs_clean_context(struct fs_context *fc);
- extern int finish_clean_context(struct fs_context *fc);
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type);
+ 	return c;
  
- /*
-  * namei.c
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 535a22f59e73..020585171e41 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4723,7 +4723,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
- 		return -EPERM;
+-err_put:
+-	nsexec_put(c);
++err_free:
++	nsexec_free(c);
+ 	return ERR_PTR(ret);
+ }
  
--	if (!(flags & FSMOUNT_NAMESPACE) && !may_mount())
-+	if (!(flags & FSMOUNT_NAMESPACE) && !IS_ENABLED(CONFIG_NSEXEC) &&
-+	    !may_mount())
- 		return -EPERM;
- 
- 	if (attr_flags & ~FSMOUNT_VALID_FLAGS)
-@@ -4758,6 +4759,16 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+@@ -681,6 +702,10 @@ int nsexec_prepare_fork(struct kernel_clone_args *args)
  	if (ret)
- 		return ret;
+ 		goto err_forking;
  
-+	if (fc->nsexec_bound) {
-+		if (flags & FSMOUNT_NAMESPACE)
-+			return -EINVAL;
-+		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN))
-+			return -EPERM;
-+	} else if (!(flags & FSMOUNT_NAMESPACE) &&
-+		   IS_ENABLED(CONFIG_NSEXEC) && !may_mount()) {
-+		return -EPERM;
-+	}
++	ret = security_nsexec_clone(nsexec);
++	if (ret)
++		goto err_forking;
 +
- 	/* There must be a valid superblock or we can't mount it */
- 	ret = -EINVAL;
- 	if (!fc->root)
-@@ -4799,9 +4810,12 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 		return FD_ADD((flags & FSMOUNT_CLOEXEC) ? O_CLOEXEC : 0,
- 			      open_new_namespace(&new_path, MOUNT_COPY_NEW));
+ 	args->nsexec_file = no_free_ptr(file);
+ 	args->nsexec = nsexec;
+ 	args->nsexec_bootstrapping = bootstrapping;
+diff --git a/security/lsm_init.c b/security/lsm_init.c
+index 8d5ecea99c46..374a09c124a7 100644
+--- a/security/lsm_init.c
++++ b/security/lsm_init.c
+@@ -316,6 +316,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
+ 	lsm_blob_size_update(&blobs->lbs_bpf_map, &blob_sizes.lbs_bpf_map);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_prog, &blob_sizes.lbs_bpf_prog);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_token, &blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_NSEXEC
++	lsm_blob_size_update(&blobs->lbs_nsexec, &blob_sizes.lbs_nsexec);
++#endif
+ }
  
--	ns = alloc_mnt_ns(current->nsproxy->mnt_ns->user_ns, true);
-+	ns = alloc_mnt_ns(fc->nsexec_bound ? fc->user_ns :
-+			  current->nsproxy->mnt_ns->user_ns, true);
- 	if (IS_ERR(ns))
- 		return PTR_ERR(ns);
-+	if (fc->nsexec_bound)
-+		ns->seq_origin = fc->nsexec_mnt_id;
- 	mnt = real_mount(new_path.mnt);
- 	ns->root = mnt;
- 	ns->nr_mounts = 1;
-diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
-index ef91b933d4e6..f46df1d5b852 100644
---- a/fs/ramfs/inode.c
-+++ b/fs/ramfs/inode.c
-@@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
- };
+ /**
+@@ -460,6 +463,9 @@ int __init security_init(void)
+ 		lsm_pr("blob(bpf_map) size %d\n", blob_sizes.lbs_bpf_map);
+ 		lsm_pr("blob(bpf_prog) size %d\n", blob_sizes.lbs_bpf_prog);
+ 		lsm_pr("blob(bpf_token) size %d\n", blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_NSEXEC
++		lsm_pr("blob(nsexec) size %d\n", blob_sizes.lbs_nsexec);
++#endif
+ 	}
  
- static int __init init_ramfs_fs(void)
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100aba77..7069cc13a848 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2306,6 +2306,7 @@ struct file_system_type {
- #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
- #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
- #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
-+#define FS_NSEXEC_MOUNT	4096	/* Supports FSCONFIG_SET_NSEXEC */
- #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
- 	int (*init_fs_context)(struct fs_context *);
- 	const struct fs_parameter_spec *parameters;
-diff --git a/include/linux/fs_context.h b/include/linux/fs_context.h
-index d1727dffecc5..69be2527da41 100644
---- a/include/linux/fs_context.h
-+++ b/include/linux/fs_context.h
-@@ -23,6 +23,7 @@ struct net;
- struct pid_namespace;
- struct super_block;
- struct user_namespace;
-+struct nsexec;
- struct vfsmount;
- struct path;
+ 	if (blob_sizes.lbs_file)
+diff --git a/security/security.c b/security/security.c
+index b4d60dcf4880..5d16e248ce37 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/perf_event.h>
+ #include <linux/fs.h>
++#include <linux/nsexec.h>
+ #include <net/flow.h>
+ #include <net/sock.h>
  
-@@ -36,6 +37,8 @@ enum fs_context_purpose {
-  * Userspace usage phase for fsopen/fspick.
-  */
- enum fs_context_phase {
-+	FS_CONTEXT_AWAITING_NS,		/* Unprivileged context awaiting target ns */
-+	FS_CONTEXT_CREATE_NS,		/* Set namespaces for sb creation */
- 	FS_CONTEXT_CREATE_PARAMS,	/* Loading params for sb creation */
- 	FS_CONTEXT_CREATING,		/* A superblock is being created */
- 	FS_CONTEXT_AWAITING_MOUNT,	/* Superblock created, awaiting fsmount() */
-@@ -101,6 +104,7 @@ struct fs_context {
- 	const char		*source;	/* The source name (eg. dev path) */
- 	void			*security;	/* LSM options */
- 	void			*s_fs_info;	/* Proposed s_fs_info */
-+	u64			nsexec_mnt_id;	/* Target nsexec mnt_ns ID */
- 	unsigned int		sb_flags;	/* Proposed superblock flags (SB_*) */
- 	unsigned int		sb_flags_mask;	/* Superblock flags that were changed */
- 	unsigned int		s_iflags;	/* OR'd with sb->s_iflags */
-@@ -110,6 +114,7 @@ struct fs_context {
- 	bool			global:1;	/* Goes into &init_user_ns */
- 	bool			oldapi:1;	/* Coming from mount(2) */
- 	bool			exclusive:1;    /* create new superblock, reject existing one */
-+	bool			nsexec_bound:1;	/* Bound via FSCONFIG_SET_NSEXEC */
- };
- 
- struct fs_context_operations {
-@@ -117,6 +122,7 @@ struct fs_context_operations {
- 	int (*dup)(struct fs_context *fc, struct fs_context *src_fc);
- 	int (*parse_param)(struct fs_context *fc, struct fs_parameter *param);
- 	int (*parse_monolithic)(struct fs_context *fc, void *data);
-+	int (*set_nsexec)(struct fs_context *fc, struct nsexec *nsexec);
- 	int (*get_tree)(struct fs_context *fc);
- 	int (*reconfigure)(struct fs_context *fc);
- };
-diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-index cb4f7175db02..9308b382477b 100644
---- a/include/uapi/linux/mount.h
-+++ b/include/uapi/linux/mount.h
-@@ -107,6 +107,7 @@ enum fsconfig_command {
- 	FSCONFIG_CMD_CREATE	= 6,	/* Create new or reuse existing superblock */
- 	FSCONFIG_CMD_RECONFIGURE = 7,	/* Invoke superblock reconfiguration */
- 	FSCONFIG_CMD_CREATE_EXCL = 8,	/* Create new superblock, fail if reusing existing superblock */
-+	FSCONFIG_SET_NSEXEC	= 9,	/* Set target nsexec, supplied by fd */
- };
- 
- /*
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843..06ac4434a8d8 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -5632,7 +5632,8 @@ static struct file_system_type shmem_fs_type = {
- 	.parameters	= shmem_fs_parameters,
- #endif
- 	.kill_sb	= kill_anon_super,
--	.fs_flags	= FS_USERNS_MOUNT | FS_ALLOW_IDMAP | FS_MGTIME,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT |
-+			  FS_ALLOW_IDMAP | FS_MGTIME,
- };
- 
- #if defined(CONFIG_SYSFS) && defined(CONFIG_TMPFS)
-@@ -6061,7 +6062,7 @@ static struct file_system_type shmem_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
- };
- 
- void __init shmem_init(void)
+@@ -5796,3 +5797,74 @@ void security_initramfs_populated(void)
+ {
+ 	call_void_hook(initramfs_populated);
+ }
++
++#ifdef CONFIG_NSEXEC
++/**
++ * security_nsexec_alloc() - Allocate LSM blob and check nsexec creation
++ * @nsexec: the new nsexec
++ * @flags: creation flags passed to nsexec_open()
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int security_nsexec_alloc(struct nsexec *nsexec, unsigned int flags)
++{
++	int rc;
++
++	rc = lsm_blob_alloc(&nsexec->security, blob_sizes.lbs_nsexec,
++			    GFP_KERNEL);
++	if (unlikely(rc))
++		return rc;
++
++	rc = call_int_hook(nsexec_alloc, nsexec, flags);
++	if (unlikely(rc))
++		security_nsexec_free(nsexec);
++
++	return rc;
++}
++
++/**
++ * security_nsexec_free() - Release LSM blob from @nsexec
++ * @nsexec: the nsexec being freed
++ */
++void security_nsexec_free(struct nsexec *nsexec)
++{
++	call_void_hook(nsexec_free, nsexec);
++	kfree(nsexec->security);
++	nsexec->security = NULL;
++}
++
++/**
++ * security_nsexec_share() - Check permission to share @ns into @nsexec
++ * @nsexec: the target nsexec
++ * @ns: the namespace being shared
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_nsexec_share(struct nsexec *nsexec, struct ns_common *ns)
++{
++	return call_int_hook(nsexec_share, nsexec, ns);
++}
++
++/**
++ * security_nsexec_clone() - Check permission to spawn into @nsexec
++ * @nsexec: the target nsexec
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_nsexec_clone(struct nsexec *nsexec)
++{
++	return call_int_hook(nsexec_clone, nsexec);
++}
++
++/**
++ * security_nsexec_kill() - Check permission to signal @nsexec
++ * @nsexec: the target nsexec
++ * @sig: signal number (or 0 for permission probe)
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_nsexec_kill(struct nsexec *nsexec, int sig)
++{
++	return call_int_hook(nsexec_kill, nsexec, sig);
++}
++#endif /* CONFIG_NSEXEC */
 -- 
 2.47.3
 
