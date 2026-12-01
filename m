@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094723;
-	b=aDoJrZBvsceL8Ts52nywIeWCqtafjE7wIDkRRFofUaCwPyne9iUaiXA7SvB6XV/GFLrh
-	 MIs/1IHgGwpnjNehRQJySdxIfapk+xreXvi1o2aPsAZIzCnMJBlvTM5RkXquGo8iQ2opT
-	 Q35bm4aD+QNthMlePgoaSVAT5V2kee5drV8kQhHONSbiC4B32BeD4bpGVMEcx5jS3aqR7
-	 WyrzE7VkCxyBfMA83QUtCcTymryxJ6vJ2fVpQErgq1EMd+rjVX7JjUCtXTC9GrzxGq+J/
-	 6WE9RQMKYRjaDSXjpBF4QiHpbr6lEmCWpG+bT1qChW8DEBoeI9+WGAjrCl2e0tXe1MQ==
+	t=1796094732;
+	b=5cCStbyN7FNHgPJLcLli02mfP6mz9b0P+M8HL+e2c6rsQLLdn5jcedN2m2qVeAL6n9AG
+	 aPqJ7rf9xviptXrlJYlsa4hp7Y9niW1PCLJA2Ee2BdX/EFeu+5Xvr6tqTeMB519hrj6eR
+	 7nnJv0D615h9/aDf80z3xhoRNaSzEC1qhrdbg+q9MPzfYutNtsPWzKHKSyIja7INwUCXu
+	 iiHYn29ehj57gy5nlI/P6TFV3dspwZNqnxO3BH69tFew2Y18htRi7il+mMjCqpvaZqItg
+	 gaB/ACyXbHZ1eDYzAZX21mbEE1Mf5HSjAkNjW+byD2b8fKkdX9kY2R72i0+QcUXzJFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094732;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6XRJ1vugxTogoOCEaPxpMco0K73jF/RSrYIybxZ4700=;
-	b=pIC9QlYLNALo7B70sRJExhwC1We1lTqQIO6SWuafBzZgYl21vM75Qi3bz6Cf/SLtWJGY
-	 hpX7JKNQo+9/UayUkse6qwL0tivMJjtN7ev4TqW33McQusH9XjPFcLAR63riGnsC2kBLk
-	 ghzeyS6yNPeAOeEYLFrSutWg4dhHletrROE/FDVosr21KI49/Z6r+aGRWIIb8tnwFHzf7
-	 0Pq8VloUEnm4S0VR5/qSj5FsWr/gvp26reipd4w4pSu3cYVi6goRF6iAGpDAnQp6zEoj+
-	 P5Mk6naixsPFuYTbT7AC0b2XnOJRMcEBTjLc5Su7jU2Snu7DNw4tp/+BCf/7qzHT7Qw==
+	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
+	b=UweGUiW56J5FOvVtXGrPorvHdqYzEvK/fe0soegekSAI/XKbrk/lZ/gVgGknm8JADFm+
+	 2P7vYbeghByGywbYUPl2V2MZF0l/uaUtYnVeLjNhI8+3Dnf8Fn6VP8LawSMkKjRL2HIGE
+	 wXxtOREw2aez8wj+3Subvakh7Jz18Gq/+8tJIsBwUP7Gt06GI2HSEzvld8tnFBbCteM4f
+	 +87LjOgSg9hH+c5Usko+Mz0is3lxLsp5I5Z8j/aipq9OOdKhcZuQPs6CoJAThRS8Ve3LM
+	 8B/ySxtFjx9eDlNs1CYv2FWSq62fAScXVRiW13j9bthW0t8HMebIq+lGkBnZS2dZtXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNB6h9a5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYtQZ7Hg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6886E606A333;
-	Tue,  1 Dec 2026 03:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 09695606A333;
+	Tue,  1 Dec 2026 03:12:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNB6h9a5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6F58C1F00899;
-	Tue,  1 Dec 2026 03:12:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYtQZ7Hg
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83D101F00A1E;
+	Tue,  1 Dec 2026 03:12:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094722;
-	bh=6XRJ1vugxTogoOCEaPxpMco0K73jF/RSrYIybxZ4700=;
+	s=k20260515; t=1796094731;
+	bh=7nuyiRFOSJE+MQavj0aymw72fW3qFHCBabIlY8TkG8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cNB6h9a5c8Ehym7XOts5cXYJXR6C3KR0AgS1bBt6sMcLV1E1Z5oypKJDNO0apIOM5
-	 pvBVmWHwOEb1DuhKQtjTpL+kbWksYxW3wSbyVtfUClPXZn18xE2RVsubHAxiF2dr+7
-	 3HSGGepjU0tSwtUAD3wi4dGpLp4Ckz6vmSCJvqfKgm5gxn3WcXEkJHQ8PO68/UFsBJ
-	 19lsMe9ggvvvwvtdbLlZ6cbbw0LNaElI2m1MPwI5MqrjcZ6fLYgn0TK2S6OSqkZVNY
-	 9FM8vbCz/3s/LrI42TKgI0I6ZlNfrj41q7T+3sCK181FzSqejlSjtotrqLgFGVfxbj
-	 eklUzpEoc5yZg==
+	b=PYtQZ7Hg2f1yyr+XDKh1/BBk296E9vx6Cmui64zEgBiiPbe25CCvPon984DNyU8us
+	 ur8vfdtbjBmA5+TpRXQUSyx7tlTR1l3YGYG6uWYxjgSs1o/R5ohNSydraeWcsmnHnr
+	 GL3D+rFIdLqP+BSjuiSNbJLJxAAIPralDbVkNBl8UmoOTo2ZFD9zwkPIcT/NST3UH9
+	 BRKSjKVpkscj0yI5W02P2aOi1OvB4blg/ZPe/1kcl5UTgp6efZpCCZuMOr9vF8hNg7
+	 GaLOZHvfLu76lOGCh8pBzJRdeyjR2T4mfgBR2MOOcRnSrcddAiC9WE472iHaRgwQA1
+	 qwn6deq5WhDKQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 22/29] ipc/mqueue: Implement ->set_nsexec() fs_context operation
-Date: Tue,  1 Dec 2026 05:09:54 +0200
-Message-ID: <20261201031002.593830-23-jarkko@kernel.org>
+Subject: [RFC PATCH v9 24/29] landlock: Enforce namespace use restrictions on nsexec
+Date: Tue,  1 Dec 2026 05:09:56 +0200
+Message-ID: <20261201031002.593830-25-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,89 +134,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
-fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
-delegated by FSCONFIG_SET_NSEXEC and leaving the context bound to the
-caller's IPC namespace.
+When a Landlock-sandboxed task holds a pre-opened nsexec file
+descriptor, sharing namespaces via NSEXEC_SHARE_NSFD or spawning a
+child via clone3(CLONE_INTO_NSEXEC) switches into existing namespaces
+without passing through security_namespace_install().
 
-Wire up mqueue_set_nsexec() to switch ctx->ipc_ns to the target
-nsexec's IPC namespace, update fc->user_ns to match, and mark mqueue
-with FS_NSEXEC_MOUNT.
+Wire nsexec_share and nsexec_clone in Landlock's namespace hooks so
+LANDLOCK_PERMISSION_NAMESPACE_USE mediates sharing a namespace into a
+nsexec and entering any nsexec namespace that differs from the
+caller's current namespaces.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- ipc/mqueue.c | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ security/landlock/ns.c | 63 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 59 insertions(+), 4 deletions(-)
 
-diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-index 322c3dd98c44..026462d9b40f 100644
---- a/ipc/mqueue.c
-+++ b/ipc/mqueue.c
-@@ -30,6 +30,7 @@
- #include <linux/audit.h>
- #include <linux/signal.h>
- #include <linux/mutex.h>
-+#include <linux/nsexec.h>
+diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+index 3d443599b16f..b5f0aa48a1d0 100644
+--- a/security/landlock/ns.c
++++ b/security/landlock/ns.c
+@@ -13,6 +13,17 @@
+ #include <linux/ns_common.h>
  #include <linux/nsproxy.h>
- #include <linux/pid.h>
- #include <linux/ipc_namespace.h>
-@@ -400,6 +401,20 @@ static struct inode *mqueue_get_inode(struct super_block *sb,
- 	return ERR_PTR(ret);
+ #include <uapi/linux/landlock.h>
++#ifdef CONFIG_NSEXEC
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
++#include <linux/mnt_namespace.h>
++#include <linux/nsexec.h>
++#include <linux/pid_namespace.h>
++#include <linux/time_namespace.h>
++#include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
++#endif
+ 
+ #include "cred.h"
+ #include "domain.h"
+@@ -93,10 +104,10 @@ static const struct access_masks ns_permission = {
+  * @request_type: Namespace operation reported on denial.
+  *
+  * Shared check for namespace_init (creation via clone(2), unshare(2),
+- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+- * when the namespace type is not in the domain's allowed set.  At allocation
+- * time @ns->ns_id is already set even though the namespace is not reachable
+- * from user space yet.
++ * open_tree(2), fsmount(2), or nsexec_open(2)), namespace_install (use via
++ * setns(2)), and nsexec_share / nsexec_clone: denies when the namespace
++ * type is not in the domain's allowed set.  At allocation time @ns->ns_id is
++ * already set even though the namespace is not reachable from user space yet.
+  *
+  * Return: 0 if allowed, -EPERM if denied.
+  */
+@@ -141,9 +152,53 @@ static int hook_namespace_install(const struct nsset *const nsset,
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
  }
  
-+static int mqueue_set_nsexec(struct fs_context *fc, struct nsexec *nsexec)
++#ifdef CONFIG_NSEXEC
++static int check_nsexec_ns(struct ns_common *const ns)
 +{
-+	struct mqueue_fs_context *ctx = fc->fs_private;
-+	struct ipc_namespace *ipc_ns;
-+
-+	scoped_guard(spinlock, &nsexec->lock)
-+		ipc_ns = get_ipc_ns(nsexec->ns->ipc_ns);
-+	put_ipc_ns(ctx->ipc_ns);
-+	ctx->ipc_ns = ipc_ns;
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ipc_ns->user_ns);
-+	return 0;
++	if (is_current_namespace(ns))
++		return 0;
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
 +}
 +
- static int mqueue_fill_super(struct super_block *sb, struct fs_context *fc)
- {
- 	struct inode *inode;
-@@ -453,9 +468,13 @@ static int mqueue_init_fs_context(struct fs_context *fc)
- 	if (!ctx)
- 		return -ENOMEM;
- 
--	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
--	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->ipc_ns = get_ipc_ns(fc->root->d_sb->s_fs_info);
-+	} else {
-+		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
-+		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
++static int hook_nsexec_share(struct nsexec *const nsexec,
++			      struct ns_common *const ns)
++{
++	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
++}
++
++static int hook_nsexec_clone(struct nsexec *const nsexec)
++{
++	struct ns_common *const namespaces[] = {
++		to_ns_common(nsexec->user_ns),
++		from_mnt_ns(nsexec->ns->mnt_ns),
++		to_ns_common(nsexec->ns->pid_ns_for_children),
++		to_ns_common(nsexec->ns->cgroup_ns),
++		to_ns_common(nsexec->ns->ipc_ns),
++		to_ns_common(nsexec->ns->uts_ns),
++		to_ns_common(nsexec->ns->net_ns),
++#ifdef CONFIG_TIME_NS
++		to_ns_common(nsexec->ns->time_ns),
++#endif
++	};
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(namespaces); i++) {
++		int err = check_nsexec_ns(namespaces[i]);
++
++		if (err)
++			return err;
 +	}
- 	fc->fs_private = ctx;
- 	fc->ops = &mqueue_fs_context_ops;
- 	return 0;
-@@ -1613,6 +1632,7 @@ static const struct super_operations mqueue_super_ops = {
- 
- static const struct fs_context_operations mqueue_fs_context_ops = {
- 	.free		= mqueue_fs_context_free,
-+	.set_nsexec	= mqueue_set_nsexec,
- 	.get_tree	= mqueue_get_tree,
++	return 0;
++}
++#endif /* CONFIG_NSEXEC */
++
+ static struct security_hook_list landlock_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+ 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
++#ifdef CONFIG_NSEXEC
++	LSM_HOOK_INIT(nsexec_share, hook_nsexec_share),
++	LSM_HOOK_INIT(nsexec_clone, hook_nsexec_clone),
++#endif
  };
  
-@@ -1620,7 +1640,7 @@ static struct file_system_type mqueue_fs_type = {
- 	.name			= "mqueue",
- 	.init_fs_context	= mqueue_init_fs_context,
- 	.kill_sb		= kill_anon_super,
--	.fs_flags		= FS_USERNS_MOUNT,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
- };
- 
- int mq_init_ns(struct ipc_namespace *ns)
+ __init void landlock_add_ns_hooks(void)
 -- 
 2.47.3
 
