@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796181553;
-	b=TFmCn3fNXJpxKRwiQHhOMZJwGYVZjqXJQlsAPe5weRu28sFLJK6NfrbW5c4DBfmN2089
-	 L+ds4mgu6NC41i/tyNm33fScYAbU6tjGatq0kvgnPP/YBw8JHTeeEC2rNTaC2fJysfxqW
-	 aYryB1VgyIx9q/8ahgpEsRExtk9WfSrdyWrFXR+EkEn9YKi67/rpX9tXsXMcPWSL44OIg
-	 PuEnv2+0ptRpOEeGciHMAr/bV5oijFSucSWfmVf9YPrQV+9wpOxtvfRoE4A9Ys4I71T9W
-	 8BwdiBuFF8a0fP/A4BnHG865LYms9cQh2SNOsf0C0gLJyUS3E7E1aAbNQ0O2Txk5uQQ==
+	t=1796181549;
+	b=f80dJn4OvGosXic2tLYbPACRZjPLt6JChTjQ2y85CoOrpxdD5Q7LVLiZm6nFkNUTClkM
+	 lHpEGQjtYHK19BQP/r9J1riEcm0CXw4buBHXzHDXJYpNhTAzLAssaQxF7/mpYgihaXZEi
+	 utrrCVzNY6csr3ilGtkQhYteiqJsFrM74LWpy4f5sOGsHJyS3oIKVFCbCeV8h45ZJTu/2
+	 8XVTgxgoYe18YjQeXGWpNJ69jlubLHtRai1vrEM0p9jo+eRamfmqkAEG4hZQB4I2Dd81S
+	 y36tpw70SXx/PLHZ6DmcMf0LdJT9aAh8TZGIAvtOja4xC+hCssu9jp0HhB81yypPn8A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181549;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ajDXKGyChgANCRo8m4vG1LVZh8SS843LmTlk9MM5dY=;
-	b=XUzbnOhZ5K25ikg/fGWuSNKF4Mt1bDXKaCQlwTEbyqhyQ8x5Q7Cg5WHBplmrJ0KDnmOr
-	 Q7+jF3WUS1qNfAWGW3OwLkhHMKBfdH0ZxvHSOx2wyIOjhcX/FIBOKKff0iEkQjSRK7WwN
-	 RWYDEHnHgoI0ZOTjnU41gFX0mJVz24q85JZWdvhqPLjWb0ad+qW5mBEKay2QzMs9QqPrY
-	 GBLNfqwwB60iCOFbeBfRU52YuvwlrX/p09HTbmn/EjwagzpUuv3tIhOIee/2DI9ib1WWf
-	 iDnjkRkYlz5o6v+8xdBgfw8FzHCReqSlyrF08env6a9LfpLLpnkrcdjES21dvlzQM1Q==
+	bh=7Y0b+EXqWgsC/2mTNzo3FSSaaPYeFJP1R3fny40byqw=;
+	b=CoX+ozacwMw+IPGVwiuZxa4YTzkyK2wrCXrJ6pBC0xP6NA48I6B5S2xCqjLxshYrGiKR
+	 By/QrGDbU1VFXqk8U1swAJYQcfxWIUhkWMGtqH1DsUZZvr1P1eofCV6Umbx9T8K4jqLCr
+	 9HX2w7+Bo3vWJAOyLyPV2uKCjNxBZfIEo2iT2A0syjUifrz35YqkJdyf9YpLa4sxEQOes
+	 bqRHG9nZVF2b/weQ+2IhxqGs87PxlIzb99Dmzaz1sD5BzSfry+YR6Jp3CW9g2QGGKnGm+
+	 OpsPkYYlKvnsPEzLOgqNfPwEnmC2/7Poc9nu8nGUTek3n7JQZ/X8xhG8oq5cQl8AUYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPW2tPLt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kz5pFhE9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F52606A6B6;
-	Wed,  2 Dec 2026 03:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7704B606A338;
+	Wed,  2 Dec 2026 03:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPW2tPLt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kz5pFhE9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796181552;
-	b=LUYoP832v4cXqggWN0VNvpLHWzcAH4N4Nb2EA+tRwXTAtswqbkBDsr5D5PgT2b1xmJ2b
-	 ptEdlAgUEcFmtY0M/B0NcgWumm9n3m05NtaizN+btZlM/6gjKEt+9pJsSpvNNu5tT8usN
-	 iZ9a8I7PYXfpLKAcfWbG8fk5f4v3EbUDo8CeBdvMvVZyzkYg5g9/eIur+7DpkaC79tDgG
-	 272QbnYUjuXGLFWx07txn48qKV7UUKDWUmzVJoBmB/5fEIsaHnS6xz2z1PiMXh7nAa4zL
-	 feqIEk+lhnBm3kzr3FMJjYUL7SwQTFxj9kH0WYPv505uoWHmRdGgcjhSOa379wOk/oQ==
+	t=1796181548;
+	b=BCHTybEWD60Vx8kyW0pVuUZlUUWTXTSZGbBJ/Q5FDJbspAEQrS5fZQNIALT8J65BBI+K
+	 Bkzewam1mi2RYkh8BmEvhl1IK+9l/18B4S0rOI1HO4HIk70AZBQcwXn8u4vL30XYm0pM2
+	 uaA5D0fzktlkcWPrKk25cnBBNXOkWUW6znxftCgzU9auWbzyaKeowFFGLaiDQ25ZOfUeR
+	 PQQxHNEMKhTLKknxKddVjZWAc9EHMc789taIeJvy4Ud1r1GlQsl9bLhs1LsqSXvIkcVWS
+	 CCGL3SOdDbf/9hIjTqx1DRngK5J/okvdnIquPSxBVoaKupEFzqpRwAZP6MRebhoRTig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796181552;
+	c=relaxed/relaxed; t=1796181548;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ajDXKGyChgANCRo8m4vG1LVZh8SS843LmTlk9MM5dY=;
-	b=Clh7I6XWJTC9IItBoRMtqsrSvnYJcfqzEIO0ySw+eJSkw3aV02B5koLtSFglpfvm7VuS
-	 G5fMBiLgNVYZ/NV/chUvZ5JTBW5M36CT6sZHFb6w56ya284DRZyuhOocAMa3sTlGGHVeB
-	 qCE8EdhY2m9eavbcH+rGPaQDl8JNeiMvZfvkw6haauLBQVFAvPTD8otaj7wut2/ewxyZR
-	 B45TxQ4DNHOC79geWN2a2ZuWQe3dYoJ6dFY6Z2QJboHq6ScWYy519XxDP7ECVc+6NH57N
-	 87RmoP7QUmOOo4NkhOLinkaJlK3TaceUzJWeamJyBdSD6F3N3fzGvrJYyW/D8iB8H0w==
+	bh=7Y0b+EXqWgsC/2mTNzo3FSSaaPYeFJP1R3fny40byqw=;
+	b=JlYHTAsyz04VGi9trGANNh5+SjFt3SoGFMY4cok1v2YP1WaIqwXq3/W12s0pPOBWKyip
+	 jGZ8M84qkHLOadKNhx0wVlkTy1E7yri3gytTX5QivRRq6kL92hWlZnVfTPgWRPmwc6+4p
+	 HkF+5cdSiXmDdVsrFscHItH/kRSoEsADGy6b4Vv88IMQYMHjfpcKAGf+ZKSiUdU10oTaq
+	 YiqYl+s6avR7VcNfGtzBiyZFlkHwcMuTOiQgMxj+0u55sYS8idX2RlGQqGQnleJVf/W/E
+	 BNng423i8Zxd+g1/3mH4vN04C38pDTWEJ4NlV7cNxuaIALV43kk+mZ0iTb8j3Vkloww==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF2431F00936;
-	Wed,  2 Dec 2026 03:19:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9F5981F0089A;
+	Wed,  2 Dec 2026 03:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181552;
-	bh=1ajDXKGyChgANCRo8m4vG1LVZh8SS843LmTlk9MM5dY=;
+	s=k20260515; t=1796181548;
+	bh=7Y0b+EXqWgsC/2mTNzo3FSSaaPYeFJP1R3fny40byqw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FPW2tPLtpQSOK/ubNiAZpTeqYiwDWLH3284LHB0CrN3YYBdDJclz+yyTq+Ttj0Uco
-	 pOz1uNGr8QFuVR3E/B7f6oH56Gjm+H3+0f6aC6vW3i0w3eGYhDO48guSMWZUj0z2pe
-	 yFXsCjiXJTCxiOflBRvPJcUXO+vqor7pQqlOlOz7K7f4FskJiJQztclMvOF2IDQZml
-	 79FVamxLlb8F0nByX5EwxCIXaSgr5D+nWQ/CSG+l3Ov2somA6uw2h/6XwmKW1+aSqp
-	 wehobrSN+7HIY+aa7jxgvBthMUPZWUJ4Us9gHnOEfn8j7tyxWQFKF0sO2804P5lQp5
-	 obvA77f5hCprA==
+	b=Kz5pFhE9w5VOtrQ82jcrlGHJAxQXTT+5GsopTH0gXiTYb+HQhylr23KdbnC8o6DId
+	 Wk081zbhGxiGh3kxti1rZT8ThudFwExLzb842pzsgDlN+GrUJ8icsWps/5PmIpgHQx
+	 zNScXGoNtl5jBiCmc1BcNhiydoW7zKWSLyEGbEmRb8onaTVYVH8xZl/ab6Z7tdkHWp
+	 2b0VhiQbEvf3psdvogzVKD5yKmEPqa+17ha2CMYi4es152KcM/iJyJtL3BlxyC8XId
+	 V3n9sthgXTDHaH2WRtWFK08H+as56n3uARMwNnAsrJvrt5P8Jk9zXZ4qxRko9+XAQF
+	 fri4ED3436IJA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA9504F223;
+	by lkml.kernel.org (Postfix) with ESMTP id 28D7F4F213;
 	Wed,  2 Dec 2026 03:18:58 +0000 (UTC)
 From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
-Date: Wed, 02 Dec 2026 11:19:02 +0800
-Subject: [PATCH v3 8/9] media: i2c: it6625: use the standard audio rate and
- present controls
+Date: Wed, 02 Dec 2026 11:18:58 +0800
+Subject: [PATCH v3 4/9] dt-bindings: media: ite,it6625: add audio DAI
+ properties
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-8-4747dd34b30c@ite.com.tw>
+Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-4-4747dd34b30c@ite.com.tw>
 References: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
 In-Reply-To: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
 To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
@@ -96,13 +96,14 @@ To: Hermes Wu <Hermes.Wu@ite.com.tw>,
 Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
  Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
- linux-api@vger.kernel.org, Hermes Wu <Hermes.wu@ite.com.tw>
+ linux-api@vger.kernel.org, Hermes Wu <Hermes.wu@ite.com.tw>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=2309;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=2454;
  i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
- bh=Zb0g7OgEcborbaVA118wYETqHs33yycZRRmg9y+vWqg=;
- b=3dM5Qfy97QWsuTBxSXejizLLCVkYmZtPaIi004DMNIExQzllOvBzcSFTlF5RKglzExtXTtcPA
- O/cUbaZc369A4iWaWUJ9n/nraWxWNHCxnVqfIpd1YFCNTzMRR4glLOB
+ bh=N60t6qifQy8+4kcZ9BAZBOwk+hdXLMCBdE9iiMQSH94=;
+ b=AsVYeIJsOvyUSwRXIOWkmgYqIa3NHmdsYPU4ptz4bMB2uoszMcODUeU0he5I4vyuEqpJO6Pf8
+ DtkhH7rqO8CCS+Qd41uuVc5quVSjEe62fdt1cNWHLBIs78abJHZke1a
 X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
  pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
 X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
@@ -113,69 +114,76 @@ Content-Transfer-Encoding: 7bit
 
 From: Hermes Wu <Hermes.wu@ite.com.tw>
 
-The driver reports the HDMI audio sampling rate and whether audio is
-present through the driver-specific controls
-V4L2_CID_IT6625_AUDIO_SAMPLING_RATE and V4L2_CID_IT6625_AUDIO_PRESENT.
-There are now standard controls for both.
+IT6625 and IT6626 decode the HDMI audio stream and output it on an I2S
+interface, driving the bit and frame clocks themselves. The bridge has up
+to eight I2S data pins.
 
-Report V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE and
-V4L2_CID_DV_RX_AUDIO_PRESENT instead, with the same range and the same
-values. The driver-specific control IDs are no longer used.
+Add '#sound-dai-cells' so the bridge can be referenced as an audio codec
+DAI, and 'ite,i2s-data-lanes' to describe which data pins are connected
+to the audio receiver, in HDMI channel-pair order. Without the property
+only SD0 is connected.
 
 Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- drivers/media/i2c/it6625.c | 30 ++++--------------------------
- 1 file changed, 4 insertions(+), 26 deletions(-)
+ .../devicetree/bindings/media/i2c/ite,it6625.yaml  | 23 +++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/i2c/it6625.c b/drivers/media/i2c/it6625.c
-index 0b8fff8fd993b2090e97390e090043d4af32561c..3e63eb2054c5f6c5f133a4656acf3481390c03d1 100644
---- a/drivers/media/i2c/it6625.c
-+++ b/drivers/media/i2c/it6625.c
-@@ -2139,28 +2139,6 @@ static const struct v4l2_subdev_internal_ops it6625_internal_ops = {
- 	.init_state = it6625_init_state,
- };
+diff --git a/Documentation/devicetree/bindings/media/i2c/ite,it6625.yaml b/Documentation/devicetree/bindings/media/i2c/ite,it6625.yaml
+index b766f075dedd4668446856aceb854b24726a1266..d00a3d607e8a7893118bd25fa93136656b31703e 100644
+--- a/Documentation/devicetree/bindings/media/i2c/ite,it6625.yaml
++++ b/Documentation/devicetree/bindings/media/i2c/ite,it6625.yaml
+@@ -43,6 +43,23 @@ properties:
+   ovdd-supply:
+     description: I/O supply voltage
  
--static const struct v4l2_ctrl_config it6625_ctrl_audio_sampling_rate = {
--	.id = V4L2_CID_IT6625_AUDIO_SAMPLING_RATE,
--	.name = "Audio Sampling Rate",
--	.type = V4L2_CTRL_TYPE_INTEGER,
--	.min = 0,
--	.max = 1536000,
--	.step = 1,
--	.def = 0,
--	.flags = V4L2_CTRL_FLAG_READ_ONLY,
--};
--
--static const struct v4l2_ctrl_config it6625_ctrl_audio_present = {
--	.id = V4L2_CID_IT6625_AUDIO_PRESENT,
--	.name = "Audio Present",
--	.type = V4L2_CTRL_TYPE_BOOLEAN,
--	.min = 0,
--	.max = 1,
--	.step = 1,
--	.def = 0,
--	.flags = V4L2_CTRL_FLAG_READ_ONLY,
--};
--
- static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- {
- 	struct it6625 *it6625 = sd_to_6625(sd);
-@@ -2175,11 +2153,11 @@ static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- 				  0, 1, 0, 0);
++  '#sound-dai-cells':
++    const: 0
++
++  ite,i2s-data-lanes:
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 1
++    maxItems: 8
++    uniqueItems: true
++    items:
++      enum: [ 0, 1, 2, 3, 4, 5, 6, 7 ]
++    description:
++      I2S audio data pins (SD0 - SD7) that are connected to the audio
++      receiver, in HDMI channel-pair order. The first entry is the pin
++      carrying HDMI channels 1 and 2, the second the pin carrying channels 3
++      and 4, and so on. The bridge drives the I2S bit and frame clocks. If
++      the property is absent, only SD0 is connected.
++
+   ports:
+     $ref: /schemas/graph.yaml#/properties/ports
+     properties:
+@@ -111,6 +128,7 @@ required:
+   - ovdd-supply
  
- 	it6625->ctrl_audio_sampling_rate =
--		v4l2_ctrl_new_custom(hdl,
--				     &it6625_ctrl_audio_sampling_rate,
--				     NULL);
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE,
-+				  0, 1536000, 1, 0);
- 	it6625->ctrl_audio_present =
--		v4l2_ctrl_new_custom(hdl, &it6625_ctrl_audio_present, NULL);
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_DV_RX_AUDIO_PRESENT,
-+				  0, 1, 1, 0);
- 	it6625->ctrl_audio_type =
- 		v4l2_ctrl_new_std_menu(hdl, NULL, V4L2_CID_DV_RX_AUDIO_TYPE,
- 				       V4L2_DV_RX_AUDIO_TYPE_ONE_BIT, 0,
+ allOf:
++  - $ref: /schemas/sound/dai-common.yaml#
+   - if:
+       properties:
+         compatible:
+@@ -131,7 +149,7 @@ allOf:
+                   required:
+                     - bus-type
+ 
+-additionalProperties: false
++unevaluatedProperties: false
+ 
+ examples:
+   - |
+@@ -153,6 +171,9 @@ examples:
+         vdd33-supply = <&vdd33_reg>;
+         ovdd-supply = <&ovdd_reg>;
+ 
++        #sound-dai-cells = <0>;
++        ite,i2s-data-lanes = <0 1 2 3>;
++
+         ports {
+           #address-cells = <1>;
+           #size-cells = <0>;
 
 -- 
 2.34.1
