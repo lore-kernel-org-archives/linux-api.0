@@ -1,57 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201788;
-	b=aJT0Jb5hq64YvjNhNso555gjyjKKcmZNhLgxV0xetESkmV2ivu9Z0cE8g+rxIDAZNo2h
-	 3R2JMCG1FTVBpr57J5LWIczOlyfyC65WaypykRhOAo7E/PlTOTfmTXURwu9qw2levDfdn
-	 48KDVfpBgyR5ztw4cahRdqXbLnyQFDKqsMch8x7nzKpfPbJreLIr8eGXPF4oE0BXrjPa3
-	 l2U7zcxvxmZ/YbEmuQKxwofaCarmXNhU1U8xtcEnsk5FNDRSNRY15UZ6UpdxCJqlEWf8K
-	 fwTektgJVLcGKvra3YAplqMbZ9xOC8XCbtJ5hUZZHU4n9AitANU0gcp00o4rtWooXsQ==
+	t=1796206125;
+	b=U1RV8k6S4MNfVTddvetpgwTPis5GRr6lh8i0rTSTigEP7cT7877tKbnr/t0F7GFAe5q6
+	 1jQZgoT8yQLe/DIqMgzcpij/ROyAAsYcpWl2kH16xSiIPLZ30dehvd/NJh8iE4muV35oR
+	 xiqmnPoONHrbXhYW+mtIVxQ0mxOhQK9ZMzb7Qw6Pnlx2RBWqs1q0tTDzFqwWPjaEQUsFy
+	 MCF8MnKw/b8jmxKTJ68JkHzGnkdPBmCaKLEoP0UFzGQEBkI6TPRW5r0uMR4I1BWcdZnoH
+	 k22qS65cATjV2WLOpXT9/F9svthwFC38ZwOsuhcrhBLvWCHK6XwyZmPnB0cnZ+xil3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201788;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=9IhtKu5icQWWNzf5cabh55dG3Pfap2StMXq/JXRcXEg=;
-	b=tA/POXdtUQS8IjGpZAm5XQatdCarTCQqW+lNE1LevUTa/yK7GHQXha8Pq1m4tM2VOwPN
-	 ZvVhUYcxEioPjJe0Xf888FvoYcGvdt6dclFP2ctnjgJipGpiG92owAe60386qP/vp/t5w
-	 k5Y4lBbFFeXfgTOvyYVYp53kJL9SP8P6nzNPxOioQlWcMxzn848WS+N6Y2KVOkc4a0tG2
-	 g0Y6DfqLM5R7tdldlwIwftYvdANsDyAgxB9mwwCDsWzAlLjY1FMP/aBQO1KhZ+ccsEHSO
-	 XshxfLxUctIjbWFOjdthWYct/C/2jEg3pA75YeOQN4LBtK3L4K2K/suE2w1jEK0FRtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206125;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
+	b=whcs3oPs6TDNX3lXQ/z4yKdouDHNWMxh4LRGqSN8Ehwm5pLOAaTYCCgMT/grwa2Zcqds
+	 /fxbEaYqDtgn1C5UXjX6SOqdKOzr9Vknjdu7OqkocQGklQFQ+e+NZmjFW4HXfC4IIZDF2
+	 8FOUMKUs0t72Im8d/bZGnk5q9lJuGmM0rRsUm9tcdTQqSG+89t49Ocy7ID1DswOVZrV1C
+	 HAxabGcu3IMmK0GWV3GwTRX8vgeYN5j4afek9Wr3L0Wdl4bCuZKl7xXQeokzkJ7PuMW4s
+	 b3Fa+jIzHlwzWCA3fRNPyXwvw67TBtsgCbBYXV6PO/tbX0BvdpglY1zwIl9WLe5KVCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dejReVIH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21624606A31A;
-	Wed,  2 Dec 2026 08:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 90706606A329;
+	Wed,  2 Dec 2026 10:08:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dejReVIH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500151F000C1;
-	Wed,  2 Dec 2026 08:56:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94DB61F00927;
+	Wed,  2 Dec 2026 10:08:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201787;
-	bh=9IhtKu5icQWWNzf5cabh55dG3Pfap2StMXq/JXRcXEg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dejReVIHVtYWLo4hEnwwppY2iqivZlscufsJ3AlLnkdvea+9S/EtVPUX5HU1GTO/0
-	 CbcAxE2hXm8gHZkIO+vI3fwHjS5yqhjfx3z6nEtO1ez6I0vkS6mBFajccvBfx6AFbt
-	 PNgABj1V2KPGpZ9dts6Nj+gf/WBoN7hsxy6cB1JFZIpKyGWeWYvlPoJqFYCcudsNfz
-	 csfQrLoBQNEvZ+Onw8W2AM5xfU4bLEyZOVZl/dZnLVjZLgsEUU+kItu830bO7IcwkO
-	 hPO5dNgDrjhudAdLfYABCjxhR1tDHMI3Zzh5f1mipDY7feNIUBYJslKiMBonlSeV32
-	 L630NMTMitYRw==
-From: Christian Brauner <brauner@kernel.org>
-To: Kees Cook <kees@kernel.org>, Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
- Alexander Aring <alex.aring@gmail.com>, linux-api@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261129014101.57272-1-ndokutovich@gmail.com>
-References: <20261129014101.57272-1-ndokutovich@gmail.com>
-Subject: Re: [PATCH] uapi/fcntl: fix the syscall name in the
- AT_EXECVE_CHECK comment
-Message-Id: <20261202-dates-pirat-erfuhren-71600de6b929@brauner>
-Date: Wed, 02 Dec 2026 09:56:22 +0100
+	s=k20260515; t=1796206123;
+	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m6e1WYA+nnCmAsBsTH2haRhLOVbzxu1YlvQw/o9RK+5QXtvYknkCqtNPo9Y8sQd67
+	 AihOIZyd9qgPucsVftgtmBVXiiAODlhXHOktOzuaaYdGOqbeupIYd5Qhhhx72JNkQi
+	 8582Mb6AI8q6b3O3Wc1qhSAU8AE3jGsZ2er/xsRQ6u0tcefK4QjvpuN9oORwAQuFqS
+	 8EAh2CWS7cFtY4Pe5mNm1dMVA5jvV2GIlNRfLIg9Lr7VKqGOkmaxN7l/KekE+huLT+
+	 X4CIl6Fv5fyO7JCMJR9YlI+3qPibQM/cs1/LgNtbIm9AUA22H3SGPepyCSS/qbkMIv
+	 ewfHq05BbbulA==
+Date: Wed, 2 Dec 2026 12:08:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Message-ID: <aw_uHbrZwtRzu1s5@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-30-jarkko@kernel.org>
+ <aw86AMDZZdPft3m3@kernel.org>
+ <aw89-6Z7cNQXs_zr@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -61,37 +119,47 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw89-6Z7cNQXs_zr@kernel.org>
 
-On Sun, 29 Nov 2026 04:41:01 +0300, Nikolai Dokutovich wrote:
-> The comment calls AT_EXECVE_CHECK a flag for execveat2(2), but no
-> execveat2(2) system call exists.  The flag belongs to execveat(2): the
-> commit that added it is titled "exec: Add a new AT_EXECVE_CHECK flag to
-> execveat(2)" (a5874fde3c08), and fs/exec.c, security/ and samples/ all
-> name execveat(2).
+On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
+> And if the patch set won't fly, I'll discard it without second thought.
 > 
-> The header is installed for userspace, so a wrong name sends readers
-> looking for a system call that is not there.
+> I can measure this and if the quantitative facts fight against what I've
+> been doing, then I can at least fail with a peaceful mind :-) I also
+> proactively want to prove myself wrong, and there are odds that of that
+> being a legit outcome. That'd be totally fine by me.
 > 
-> [...]
+> The topic is complex enough that I rather trust in measurement than
+> arguments (including my own ones).
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+I ended up doing a trivial and non-portable wrapper called nsexec-cells,
+and instead of deleting kselftest, I ported it to use Cells uAPI via
+in-kernel syscalls. The commit was renamed as
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+	"selftests/cells: Add Cells test suite"
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+The code for kselftest shrunk to about quarter of its old size.
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+I can run it either with Cells-enabled kernel or, with nsexec-enabled
+kernel by issuing:
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
+	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
 
-[1/1] uapi/fcntl: fix the syscall name in the AT_EXECVE_CHECK comment
-      https://git.kernel.org/vfs/vfs/c/0609172e7839
+nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
+executes syscalls I introduced and pre-existing syscalls, such as BPF
+LSM shenanigans, which is a sweet spot complement to what I've created.
 
+I've now peaked the source code of Cells a bit but it is not comparable
+to my code.
+
+My code is not specially awesome kernel code but I mean... Cells is just
+across the board quite bad stuff. There's no other way to put it.
+
+It's now so that I finished the job; and Mythos finished the slop.
+
+So we'll wait for it so that we can let it win this artificially mounted
+context :-) Love this reality.
+
+Br, Jarkko
