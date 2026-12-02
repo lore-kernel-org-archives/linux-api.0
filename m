@@ -1,60 +1,118 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208342;
-	b=QVb+/2gdr3g9M+2zXEiu/1SAIvoOcAAio/0xIOjQSNUF23TV+gYZSrop0k/yPXpXacAc
-	 4hbcQ9Buc+f6SRU8omWvFBDotVxlFWwZWd1hQZg2w8cmOEjeehlF3yQOOzapxFRoXqir4
-	 u43JNXAQDcFALP5sj7bzklMBf/PKR4v7KWPbhdjJVtFlrRxS8j5gjoyeRp9JMA7EkntK/
-	 y2hQVq+T/OMB36vI19w50TUUdvWTqb3cWHFsO0IkfY5MEuC69iW3PmSWxGSFWUP1YF6iH
-	 JgxfWzTlMWXfHAURB93ubPA0dIK+8G1nDY1egy1twd4tbI3oRtQ9XTI+J4e8qlTgJXA==
+	t=1796211101;
+	b=Yd2Fa82O+hXGjaeeQdy1YCm4snXwOKbkR6XTXnZln5jsrta8CRoAGm2SOYAtcg5KUV/e
+	 TBzIgR/QXsiKQsam8zyk/NR1VCEnv3UNwHQhb63zD+LwFAKkkQBZCAfuLvzXBIu2BTWzo
+	 d30zkh4y4jbqQPWDEadqXP3H2EAjq7KWpS7yYfoCnH/8oWk15ok3uayXyR/v6DxytC67n
+	 7yQjC7q4JrL7AiGaqrmSe4hPAge87r5wSFhY9NTXzBF1Wbh/bPb1M/PRQST8j6Z6CoqZf
+	 Z8uT+csigGAKxDEbtcwUtt9q7Oe8WxImxKCFJsI0HwTCtA7IX2kEvSUbMagvMseqzJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208342;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=PAIup+rBV+79NrBsoQrtrAUxhHcJJPlCVIjFyWfOKjc=;
-	b=CwhZQN6skUF9ihr5YeIbDBgbJYPXy9HBymCsWw0NmWdbjqV5Dup/ByZbvDg/zwYOsewj
-	 lXOgQXiqdZnDT/tlVRAE7BVRzkkb4htVm6ld9WsmzicBjlGLt7a1OSy+Jv6AMLE8VeYWJ
-	 pzLu0gPNHj7bK2lb3FcY2z1QJ2XhDixfdO+aJ/UsACdaRJrtjKtmTECOmpKb+TX1z/4IF
-	 L7Xg6rhazTVoy/tmZbWpeYmPbLwjPE9H1OODoCXzDteOOPZdjw6SOTtPAxRSymThjT14m
-	 /RubsiK99xs9E2VuMIBXIjf4nJxfK4/qU43R4a/pK3WAYgkg99mcWkYU7MKBNy5pCyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211101;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
+	b=cT4U93JWOvV+/7/iazofCXftEABRNHSUTlvWf/v4eXiNEPc4VkzLf3n0FSNK6smmD4Me
+	 lRShJm1ggqufEa8lf3H1SqU/eUvv7SVZJxUL99bSA92ovbvUokJmfCeQwcNUN1mYoAwrT
+	 1a3flWKLZ0+Pxf6R99QCPV2eB31LhrVevDR79iIjr9THb2qQLbnah3NUZSkqEtxQZqXuW
+	 P3mQwTU00WGc3kQJrS86yPiDRWQjtHzoz2DhkE0Tj6UM12N8LK4OYju3XvT4noQi35xju
+	 egyWpzgDZOeOx++B9orNCw62oHMh99apDJjgKDcsqJ4voLJWkI8u+GetFFZIQttWggQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdIWFTbP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9AB606A330;
-	Wed,  2 Dec 2026 10:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 44ABE606A325;
+	Wed,  2 Dec 2026 11:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdIWFTbP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650A21F00923;
-	Wed,  2 Dec 2026 10:45:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 50D911F000C1;
+	Wed,  2 Dec 2026 11:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208342;
-	bh=PAIup+rBV+79NrBsoQrtrAUxhHcJJPlCVIjFyWfOKjc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=bdIWFTbPMfTfy04vzXFN/O7ARqjzdc7NRhd88dShWJeFKbal7xodcbVAVqkFdL/Wx
-	 5vDAKTKFtCZs7QAMoH2U+1M7YxGctD/TNW6QemYpl2rUpHjwKVbL8bKclMqF7tsFLD
-	 86GQxq2EsrS5TXiLS6eVmGhhZ8o9WKvs8FmuZ8Inq8zZn1IvEKFtjlUll1RNnU885B
-	 jLy/t98sfgb+oACxoSMmU9l0ocziIHpgEpWCzb28+7ZqOG3eLhWM3PVqKIQ1F6GYFe
-	 iiOpjFZYStvEKU54IuCZAqdFi3R0/r8SfwApr5gF0u5PhcYAfT6plUb3Pr3bptBe/A
-	 yQHAbM8r4AeQA==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,  Mike Rapoport
- <rppt@kernel.org>,  Pratyush Yadav <pratyush@kernel.org>,  Shuah Khan
- <shuah@kernel.org>,  Shuah Khan <skhan@linuxfoundation.org>,
-  linux-kselftest@vger.kernel.org,  kexec@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  linux-api@vger.kernel.org
-Subject: Re: [PATCH 2/2] selftests/liveupdate: Test ENOTTY for unknown ioctl
- numbers
-In-Reply-To: <77e3a5054b47829fd1ad103cef19fb57d93fd570.1796194107.git.chris@chrisdown.name>
-	(Chris Down's message of "Tue, 01 Dec 2026 22:53:46 -0800")
-References: <cover.1796194107.git.chris@chrisdown.name>
-	<77e3a5054b47829fd1ad103cef19fb57d93fd570.1796194107.git.chris@chrisdown.name>
-Date: Wed, 02 Dec 2026 10:45:38 +0000
-Message-ID: <2vxzqzg0ufjh.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1796211101;
+	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n6bCNQ0Clkh7M3LLXH6Gm8A2XGXrdYTxya7s+7xXTsO7P//Bt68J0rM08u8ecOVpL
+	 skkXNyXVZmiD5G9/J/O9iPDyaF782DthN9oA1KB15wIzLn3NifgAldyQ7y5VtVvM3z
+	 qbNSdKfMjxk55awz4IV0A+YP4y1gT7tBDaYf0NCGfiJB7WNTL3qNmPOC0NtyELPTdf
+	 qMFJAs82CAY6HY8FE2glK1+bfdXhBUnojEOVt/AGk9QhKQ2DC1IsSY2+grqcMRresd
+	 eRROuQ+0H69CV5KOAs8lwWIAZ957P8jOPLADVVt6KiC0GMalT7gT8wCY/0X/ehRGko
+	 k3bo9gwV4Bsrw==
+Date: Wed, 2 Dec 2026 13:31:36 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Message-ID: <axABmMUfM7FNPbUY@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-30-jarkko@kernel.org>
+ <aw86AMDZZdPft3m3@kernel.org>
+ <aw89-6Z7cNQXs_zr@kernel.org>
+ <aw_uHbrZwtRzu1s5@kernel.org>
+ <aw_vr8pSdPtBupK9@kernel.org>
+ <aw_1N_zn85YSjjRK@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -64,73 +122,77 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw_1N_zn85YSjjRK@kernel.org>
 
-On Tue, Dec 01 2026, Chris Down wrote:
+On Wed, Dec 02, 2026 at 12:38:52PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 02, 2026 at 12:15:16PM +0200, Jarkko Sakkinen wrote:
+> > On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
+> > > On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
+> > > > And if the patch set won't fly, I'll discard it without second thought.
+> > > > 
+> > > > I can measure this and if the quantitative facts fight against what I've
+> > > > been doing, then I can at least fail with a peaceful mind :-) I also
+> > > > proactively want to prove myself wrong, and there are odds that of that
+> > > > being a legit outcome. That'd be totally fine by me.
+> > > > 
+> > > > The topic is complex enough that I rather trust in measurement than
+> > > > arguments (including my own ones).
+> > > 
+> > > I ended up doing a trivial and non-portable wrapper called nsexec-cells,
+> > > and instead of deleting kselftest, I ported it to use Cells uAPI via
+> > > in-kernel syscalls. The commit was renamed as
+> > > 
+> > > 	"selftests/cells: Add Cells test suite"
+> > > 
+> > > The code for kselftest shrunk to about quarter of its old size.
+> > > 
+> > > I can run it either with Cells-enabled kernel or, with nsexec-enabled
+> > > kernel by issuing:
+> > > 
+> > > 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
+> > > 
+> > > nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
+> > > executes syscalls I introduced and pre-existing syscalls, such as BPF
+> > > LSM shenanigans, which is a sweet spot complement to what I've created.
+> > > 
+> > > I've now peaked the source code of Cells a bit but it is not comparable
+> > > to my code.
+> > > 
+> > > My code is not specially awesome kernel code but I mean... Cells is just
+> > > across the board quite bad stuff. There's no other way to put it.
+> > > 
+> > > It's now so that I finished the job; and Mythos finished the slop.
+> > > 
+> > > So we'll wait for it so that we can let it win this artificially mounted
+> > > context :-) Love this reality.
+> >   ~~~~~~~
+> >   contest
+> > 
+> > Freudian slip ;-)
+> 
+> If someone claims that it was done with tears and sweat, it is fine by
+> me, and I believe that.
+> 
+> If someone claims that the quality is actually great and it all makes
+> sense, I'd think again about tokenmaxxing, start going to gym and do
+> something to recover the cognitive abilities on top of that :-)
+> 
+> I'm also poet of Claude alike Haikus, so let's put the previous
+> paragraph into nutshell:
+> 
+> 	AI is like a car; but for brains.
 
-> Check that command numbers outside the ioctl tables of /dev/liveupdate
-> and of a session fd fail with ENOTTY, not EINVAL.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  .../testing/selftests/liveupdate/liveupdate.c | 35 +++++++++++++++++++
->  1 file changed, 35 insertions(+)
->
-> diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
-> index 2dedd5fc2534..8df62fda4710 100644
-> --- a/tools/testing/selftests/liveupdate/liveupdate.c
-> +++ b/tools/testing/selftests/liveupdate/liveupdate.c
-> @@ -530,4 +530,39 @@ TEST_F(liveupdate_device, preserve_many_files)
->  	ASSERT_EQ(close(session_fd), 0);
->  }
->  
-> +/*
-> + * Test Case: Unknown IOCTL Numbers
-> + *
-> + * Verifies that command numbers outside the ioctl tables of /dev/liveupdate
-> + * and of a session fd fail with ENOTTY, not EINVAL, which is reserved for a
-> + * known command with a bad argument.
-> + */
-> +TEST_F(liveupdate_device, unknown_ioctl_number)
-> +{
-> +	char buf[64] = {};
-> +	int session_fd;
-> +
-> +	self->fd1 = open(LIVEUPDATE_DEV, O_RDWR);
-> +	if (self->fd1 < 0 && errno == ENOENT)
-> +		SKIP(return, "%s does not exist", LIVEUPDATE_DEV);
-> +	ASSERT_GE(self->fd1, 0);
-> +
-> +	session_fd = luo_create_session(self->fd1, "unknown-ioctl-test");
-> +	ASSERT_GE(session_fd, 0);
-> +
-> +	EXPECT_LT(ioctl(self->fd1, _IO(LIVEUPDATE_IOCTL_TYPE, 0x3f), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +	EXPECT_LT(ioctl(self->fd1, _IO(LIVEUPDATE_IOCTL_TYPE, 0xff), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
+My hyperfocus disorder, which makes me "overclock" from time to time, is
+something that I retain normally under control but this really just put
+me into alert mode i.e., I felt that I need to fix this situation before
+anything actually bad happens. Mind the spam but I fixed the thing and
+told my non-political engineering opinion about the topic.
 
-Why 0x3f and 0xff? I assume you use this because
-LIVEUPDATE_CMD_SESSION_BASE is 0x40, so you want to test for a command
-before and after the base. This makes sense for a session FD, but for
-/dev/liveupdate, LIVEUPDATE_CMD_BASE is 0x00, so both 0x3f and 0xff
-would test for the same condition, right?
+I don't feel anything if my patches radiate because of this; as I still
+executed the job properly. And I stop my gym break exactly now so that I
+can stand better code like this (i.e. taking responsibility of my
+hyperfocus disorder, and addressing the issue).
 
-Also, please give these numbers a name. Otherwise we will forget why
-these were used in the first place.
-
-> +
-> +	EXPECT_LT(ioctl(session_fd, TCGETS, buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +	EXPECT_LT(ioctl(session_fd, _IO(LIVEUPDATE_IOCTL_TYPE, 0x3f), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +	EXPECT_LT(ioctl(session_fd, _IO(LIVEUPDATE_IOCTL_TYPE, 0xff), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +
-> +	ASSERT_EQ(close(session_fd), 0);
-> +}
-> +
->  TEST_HARNESS_MAIN
-
--- 
-Regards,
-Pratyush Yadav
+Br, Jarkko
