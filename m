@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164727;
-	b=o3JVuuYRwv4z8qMbklwKE+CoEQf5R2020MZdZBI8zw3xFkccKeJwO/rdiul5b4hrRrvD
-	 r7t3H3HPjcxIK2Ce3psF/5+phfHfrK/fwsI1koh8zqg+ecbfwtRDXu5PDBiOm1rWmx/YL
-	 TXg/q1rc/f+3mauuSjB8FoTukSQ4eHYjokzWBxamO26OOC+8C1+xcO/PdSg4dFZugsCC+
-	 IePIEP+OxRP3Q74LKSiUbbxsGrXlguyPxgGuqnzo6WiOTlQUxmp9iuNmsA4v3p8O18OlE
-	 GYu1uwvqVsL4ERbbP/bIq9OzmKrlCPT8XOGhvlEQSGRloBQR5XTNNJCS57E3BgPPJxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164727;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XmvmCn29jZ6ZlufnTzFCjEK0kWph4oINBxdLdl0eijs=;
-	b=0U0BgLTvjcnhJS6rVIVsUWclmzVz/MrnrvBsv67y4+viNKEo5fsd4L7byGkUez8YzO0Z
-	 e9ybB3e0ZsCaGhfFkAtO0GJgXAFWK3npyYlKnKMIy9wj6sd+Tws9UsDngLy4BJrgyFdyT
-	 okd0xkHhjfKEtDVRQZZ3BAfvnO8hTM9aTt5YKpW+qcAKoPRzQKjpBvNudgzwT+sJ8QUJp
-	 SQiVcbsQyMX49h4en1TpiRJiqiLx+wYk28rd3W69mJdE8WCnqPKuw0WT2z1QULDHXUyVw
-	 497v+OukOKbKTLFy0rHZhC5hOHDBX1yRLyIJVGDYLVV1IQOMsc2zkZ2RmcjqUxFWJbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYgv6crv;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796181541;
+	b=CUC86a6TsxWqSDOK2KY3+NIeU2lT5iWF8JZGRaLz0VzeADMjsUV3+mRozlG8rbTX8omG
+	 h6tLdMKN5fWy9vmOj9dEjmN+PzdTlfZ1/A0Ghjc3mZ4fYjaGYw67VkAHEtkjcDF6KXGiP
+	 qlNWI3zzJa4m2a3U+tjnDN+U+xWmmC4ulvAUiTY4uY0dTAGW7wdv9DIN5vtAaZtgB0QhE
+	 iGTwRnaMljukYDOwfEfsLu/syawah0zewCNAqZBfEcvs18IBuUmjCwIsvw3JGNb7AHSlf
+	 rzbR24nFTDgOyBCPlt4AZ2H/eKs4cSfdgVugDLpT8zTYklNHJKhaLfnTlUrRV/lTnaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181541;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=KHuq6plD3bl8XiXDPRdgbUJrsq3ExaRvQzyxY0ZfADw=;
+	b=sA92yStnM23HO11BF6IgraWvIKWL9z+6UvJQNceTMVnF6dKAhdNjAfuEHAdEEVw29YOk
+	 rLhc0iYDR98LX4vXKZqOpX+1DvzuSzqI1vRcfbwRnq7ms74WypP3TW+ru1sloIgzaYsjh
+	 LhBFxPJrpOkpAvsR1jkkSEyAmyICS2IiVtbsl99gGo7nKEYcR1KtAxE+1jESpkpU2/8CR
+	 JLqhbEjCjFoq+ktUsyWB4vkNQ7ci9ZbV82hjFkPe3BC+iCnSpZPUdwoz0OiHVraZu9Hgd
+	 lv8Bm2fPhrbqDNKqUKaEzi7A0/FmN8MjqQRxd5eyOZL9LPUWsoO/+SOUc1LS+okIfXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boq7Feo1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5676B606A31A
-	for <linux-api@vger.kernel.org>; Tue,  1 Dec 2026 22:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF866606A331;
+	Wed,  2 Dec 2026 03:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYgv6crv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183A01F0089A
-	for <linux-api@vger.kernel.org>; Tue,  1 Dec 2026 22:38:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boq7Feo1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796181541;
+	b=KAikcDPFO+FrsVUBMdey77hxEosimcs9WHyt1+mTq9S1Upgb6PqC3QsfoQ4sTakibUaL
+	 T5igWoTkWxgCw8o84/W5niqy5Fow/2Sn7Ej2kGKWy9uUfQcR81DRpeySpPU5IrdjFexcd
+	 insjIJRtVA/e5qylWeuQ3KeWsaJaMsNm2PMZJeW8baWn6awUnaVMNVuHdE5ocQhfhabwF
+	 zvLa047eyiwj0KjIv6EkrYoFWYkINZLYtnDb5suGIOCdNVW4hgXW/Tw/S1MxvtPf3lSiJ
+	 rjAwpsPoKjQfSHDzQZ2+3p/lqBMTlSZXoaqSP4SRaoIJMWZmwLMgVxBYQrPkcwUh2BQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796181541;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KHuq6plD3bl8XiXDPRdgbUJrsq3ExaRvQzyxY0ZfADw=;
+	b=INnf7WFFjK9jf3vECSemUzVSU0y8EtIN0NlRizdY+lwt7+IceenJ4Opv18nygfx7u2/h
+	 qfIx3zTe8j1eNLHXWCENPlCHSnPMkPp+aeK5wfC7uY8XmYz6k64nQnM9faOUduNz0LKCH
+	 5yuDnvKkHav1+mXDltwomjpCCOUK/0GdiEZbeW4F6LWTQWMYQZHkGy6A2c/sloWO8KF0h
+	 ZT4LPi7oVG0ID08NQqyqRAv5QW15l9mmY6yUMhR79OSx3WlgI8lMMo/rvVDnsid7zPacn
+	 GEVPuSsnIgL2e6x7PZBqLDNnUAHf4h7rQ9iKbF9NyQDkpyyZeTyvbzwT1TbYI0FD6qw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1D09E1F00897;
+	Wed,  2 Dec 2026 03:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796164727;
-	bh=XmvmCn29jZ6ZlufnTzFCjEK0kWph4oINBxdLdl0eijs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gYgv6crvY8K2zNzbnRk6e9g11Bk45vdRG0Q5UtvVfe9XO8PCpIAR+GdGytRwc/k7a
-	 BpeFnZYa7Cn1MZVuQ5UO9T93nW7EcOPiDG7k9FQnwCN1KD+tmZb/Uz/ljwFmcHluq5
-	 SFDAL6ABR7Q91MuLbm/gyodWfKRJj6px4dMPSdyrJpRC7MkfW3snY/yOomW1m+85Sl
-	 XGPSjeJ8B7ULatltypff9ky3zUDgb8bOs4rdKBNCUNlO81X7zik7FrtSwcxIKAh1cI
-	 2e095vbUFKBvQJbnV0p99RS0O0qhpaQF3E+Y/G5c8zVbm3IlcgjB0qgITqz6Rj4xZb
-	 5P+a6K3UxFNHA==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso10114879e87.3
-        for <linux-api@vger.kernel.org>; Tue, 01 Dec 2026 14:38:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF1vuH/GHdjM2vLFJS+o3JdgevRKkjcppbCUqWPwYuyz/nCHPNYdAHRxrnRWQ9LljN6iCzI5zVeM6Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/XVUAFq+V8aUoj4cfyFmsWbSrYVhgRpVpmPTb+vqJkV4UeIUon
-	OzI1QaN1zCNLzwAm0108x8LCIj6NXp7HX11ytpc+Ko1PvPsf58U+TaNyFncPryo1CFFmXiAvBQV
-	HjUz+75F+jwXdftXAtMbxClg+iqrU42vFYC2TA/cH
-X-Received: by 2002:a05:6512:1382:b0:5c3:2517:e864 with SMTP id
- 2adb3069b0e04-5c32517e8acmr6861984e87.53.1796164725412; Tue, 01 Dec 2026
- 14:38:45 -0800 (PST)
+	s=k20260515; t=1796181541;
+	bh=KHuq6plD3bl8XiXDPRdgbUJrsq3ExaRvQzyxY0ZfADw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Boq7Feo1wluCfRsPO85mHNBTaN2Q73mZANoZssyxURAPZSA0572LW7xvhHsf5VU5j
+	 gtiK8VwSCvIRVTc8r1QtdW+UHzyxhbCOB6ITQhZLqGvotmuhVi7jAhFKwmNctUjk34
+	 hcXVzQRPa2sPUnyzsiFDpq4sCloxCIbwYL+pROyUtqQbwQB8fio7KeCbdMzgb4DmyT
+	 c8k5mp/3oVbmKYqWSo1q5xK/XKWVXyhItWFxbj+cEBH+5CQtuiowoR8M3jF0xlX318
+	 rANnJvI8wd5WT0Wp+j5tQ2/IGy2cu2TcctBT3NBc1jisx2lYbswNxrJ1coKEJSgzEZ
+	 tjYsl1L+B8AFA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7C6D14F207;
+	Wed,  2 Dec 2026 03:18:57 +0000 (UTC)
+From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
+Subject: [PATCH v3 0/9] media: i2c: it6625: add HDMI audio capture over I2S
+Date: Wed, 02 Dec 2026 11:18:54 +0800
+Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -59,103 +83,148 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
- <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner> <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
-In-Reply-To: <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 1 Dec 2026 14:38:33 -0800
-X-Gmail-Original-Message-ID: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
-X-Gm-Features: Aa3M54rh0EyDI5rRcLo3Do1DkoveEXMNPnvQK9Tvg03bT0M2-IkVqmUpjvfHD9w
-Message-ID: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Christian Brauner <brauner@kernel.org>
-Cc: selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAB+OD2sC/33NTQ7CIBCG4asY1tIAbSm48h7GBbRTO4n9CSBqm
+ t5dWje60OX7JfPMTDw4BE8Ou5k4iOhxHFLk+x2pOzNcgGKTmggmJGdc09vkgwPTUwxSipKaqzc
+ UhafaKMgLVanG1iSdTw5afGz06Zy6Qx9G99w+Rb6ub5Sz/DcaOWXUWs1BqEpbxo8YIKvHPgt3s
+ qpRfEii+COJJBleFlKVrdRKf0nLsrwAaF0dHwsBAAA=
+X-Change-ID: 20261019-upstream-it6625-alsa-i2s-9a8e34878dbc
+To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
+ linux-api@vger.kernel.org, Hermes Wu <Hermes.wu@ite.com.tw>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=6016;
+ i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
+ bh=CkOhw7R2g+HuOVh+9XUW2bJaTbn61Jaq/niG/2OYg7U=;
+ b=Zj0tDYjIfHeNWbYbZPEMILI3EkKcPEk5wiJh4Atg+1r/sk5HaUHouz4mp9Z+d6wiAEEpRiHXf
+ RSW5pxZISceDQ/+Jv/04+qL+/V3alxz/TTYyl7IQ3qihNmD8VoxMHy2
+X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
+ pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
+X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
+ auth_id=310
+X-Original-From: Hermes Wu <Hermes.wu@ite.com.tw>
+Reply-To: Hermes.wu@ite.com.tw
 
-On Tue, Dec 1, 2026 at 2:17=E2=80=AFPM Andy Lutomirski <luto@amacapital.net=
-> wrote:
->
-> On Tue, Dec 1, 2026 at 3:52=E2=80=AFAM Christian Brauner <brauner@kernel.=
-org> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
-> > > We add a new LSM hook clear_nnp.  The logic that one may only use it
-> > > when unsharing userns goes outside LSM (because there is nothing in
-> > > the hook that indicates that userns is being unshared, so it can't go
-> > > in commoncap).  Apparmor implements it by only allowing unconfined
-> > > tasks to do it (and apparmor devs are welcome to change this policy i=
-f
-> > > it becomes useful).  selinux adds an actual new policy
-> > > PROCESS2__CLEAR_NNP.
-> >
-> > Sounds decent. It's fine to add the hooks later.
-> > Send that soon if you can. That doesn't need to hold up the other stuff=
-.
->
-> It's sitting here, with apparmor and selinux hooks and a test case
-> (AI-written) that passes:
->
-> https://github.com/amluto/linux/tree/clone_nnp
->
-> (The code is drafted partially by AI and substantially cleaned up by me.)
->
-> I'll send it out later today or tomorrow, but you're welcome to
-> comment even before I manage to send it.
+IT6625 and IT6626 decode the audio of their HDMI input and output it on
+an I2S interface, driving the bit and frame clocks themselves. The audio
+format is not configurable by the host; the bridge reports the stream it
+passes through in read-only status registers.
 
-Reviewing my own code, there's an interesting interaction with
-autokill and pidns killing.
+This series adds an ASoC capture DAI to the IT6625 V4L2 driver, so that
+this audio can be recorded through a SoC I2S controller, for example
+with simple-audio-card. It also adds standard V4L2 controls for the
+audio state of an HDMI receiver, and uses them in tc358743 and IT6625.
 
-Today, a non-nnp task can create a userns and pidns, then execute a
-setuid program inside them (as pid !=3D 1), then kill pid1, thus
-SIGKILLing the setuid problem.
+Patches 1 and 2 add read-only DV RX controls for the audio sampling
+rate, audio presence and audio type to the V4L2 core.
+Patch 3 makes tc358743 report the standard rate and presence controls
+next to its custom ones.
+Patch 4 adds the '#sound-dai-cells' and 'ite,i2s-data-lanes' properties
+to the IT6625 binding.
+Patch 5 decodes the IT6625 audio status registers with FIELD_GET() and
+reads them in one place.
+Patch 6 adds the I2S capture DAI for LPCM.
+Patch 7 extends the DAI to compressed (IEC 61937) and HBR streams, and
+reports the stream type through the standard audio type control.
+Patch 8 switches IT6625 from its driver-specific audio rate and presence
+controls to the standard ones.
+Patch 9 removes the IT6625 driver-specific audio controls from the uAPI.
+They came with the driver in v7.4; removing them breaks the uAPI, with
+an expected impact that is very small.
 
-And we have this:
+The series is based on media next.
 
-        if (clone_flags & CLONE_PIDFD_AUTOKILL) {
-                if (!(clone_flags & CLONE_PIDFD))
-                        return ERR_PTR(-EINVAL);
-                if (!(clone_flags & CLONE_AUTOREAP))
-                        return ERR_PTR(-EINVAL);
-                if (clone_flags & CLONE_THREAD)
-                        return ERR_PTR(-EINVAL);
-                /*
-                 * Without CLONE_NNP the child could escalate privileges
-                 * after being spawned, so require CAP_SYS_ADMIN.
-                 * With CLONE_NNP the child can't gain new privileges,
-                 * so allow unprivileged usage.
-                 */
-                if (!(clone_flags & CLONE_NNP) &&
-                    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
-                        return ERR_PTR(-EPERM);
-        }
+Tested by capturing HDMI audio from a signal generator, a PC and a
+second HDMI output looped back to the bridge, through an SoC I2S
+controller with simple-audio-card:
+- LPCM at 32 kHz to 192 kHz with 2 channels on one data line and 8
+  channels on four data lines, from 16-bit and 24-bit sources. 128 kHz
+  was not captured, as the I2S controller used does not support it.
+- AC-3, DTS-HD and TrueHD bitstreams, captured bit-exact, including
+  high bit rate streams on four data lines.
+- Rate, channel and coding changes, unplug, AV mute and pause/resume
+  while capturing, and the audio controls with no capture open.
+One-bit, multi-stream and 3D audio could not be tested; the driver
+rejects them.
 
-My patch allows CLONE_CLEAR_NNP in both clone3 and unshare, which
-means it allows the check at the end to be bypassed: one can
-clone3(..., CLONE_NNP | CLONE_PIDFD_AUTOKILL) and then
-unshare(CLONE_NEWUSER | CLONE_CLEAR_NNP).  And then one can (in the
-new namespace) elevate privileges and send SIGKILL the elevated task.
+Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
+---
+Changes in v3:
+- Patches 1, 2, 3, 8 and 9: add the missing Signed-off-by.
+- Patch 1: V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE is only meaningful while
+  audio is present; 0 now only means that the rate can't be determined.
+- Patch 6: queue the xrun work with schedule_work() instead of the
+  deprecated system_wq. The probe error path is unchanged: it cancels
+  polling_work and hpd_delayed_work after freeing the CEC adapter and the
+  controls, but neither work can use them there. The IRQ and the poll
+  timer that queue polling_work are enabled only after the audio DAI is
+  registered, and the delayed HPD work only accesses registers.
+- Patch 7: report the audio type by rate, as HDMI carries audio above
+  192 kHz only in high bit rate packets: a compressed stream is HBR above
+  192 kHz and IEC 61937 otherwise. Remove the comment saying that the
+  firmware reports HBR for 48 kHz DTS.
+- Patch 9: the commit message states that the removed controls are in
+  v7.4 and that removing them breaks the uAPI.
+- Link to v2: https://lore.kernel.org/r/20261124-upstream-it6625-alsa-i2s-v2-0-a154685f6989@ite.com.tw
 
-I'm thinking that this isn't a problem (except with LSMs, and I have
-that covered).  So I actually suggest relaxing the rule so that
-CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
-allowed, mostly for consistency.  (I'm less comfortable with it
-without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
-least the way I've structured it.)
+Changes in v2:
+- New patches 1 and 2: standard read-only DV RX controls
+  V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE, V4L2_CID_DV_RX_AUDIO_PRESENT and
+  V4L2_CID_DV_RX_AUDIO_TYPE, documented in ext-ctrls-dv.rst.
+- New patch 3: tc358743 also reports the standard rate and presence
+  controls.
+- Drop the patch documenting the driver-specific IT6625 controls
+  (it6625.rst); the standard controls are documented in the core.
+- Patch 6 (I2S capture DAI): .shutdown re-arms the rate settle polling
+  when a rate is still settling, and .startup, .hw_params and .prepare
+  also update the V4L2 audio controls when they refresh the status.
+- Patch 7: report the audio type through V4L2_CID_DV_RX_AUDIO_TYPE
+  instead of a driver-specific control.
+- New patch 8: IT6625 uses the standard rate and presence controls.
+- New patch 9: remove the IT6625 driver-specific audio controls and the
+  V4L2_CID_USER_IT6625_BASE reservation.
+- Patch 4 (binding): add the Reviewed-by tag; no change.
+- Rebase on the current media next, which now contains the IT6625 reset
+  timing and DV timings fixes.
+- Link to v1: https://lore.kernel.org/r/20261103-upstream-it6625-alsa-i2s-v1-0-bb91e2879b01@ite.com.tw
 
-What do you think?
+---
+Hermes Wu (9):
+      media: v4l2-ctrls: add DV RX audio sampling rate and present controls
+      media: v4l2-ctrls: add the DV RX audio type control
+      media: i2c: tc358743: also report the standard audio controls
+      dt-bindings: media: ite,it6625: add audio DAI properties
+      media: i2c: it6625: decode audio status fields with FIELD_GET()
+      media: i2c: it6625: add I2S audio capture DAI
+      media: i2c: it6625: capture compressed and HBR audio, not just LPCM
+      media: i2c: it6625: use the standard audio rate and present controls
+      media: uapi: it6625: remove the driver-specific audio controls
+
+ .../devicetree/bindings/media/i2c/ite,it6625.yaml  |  23 +-
+ .../userspace-api/media/v4l/ext-ctrls-dv.rst       |  36 +
+ MAINTAINERS                                        |   1 -
+ drivers/media/i2c/Kconfig                          |   1 +
+ drivers/media/i2c/it6625.c                         | 916 ++++++++++++++++++---
+ drivers/media/i2c/tc358743.c                       |  31 +-
+ drivers/media/v4l2-core/v4l2-ctrls-defs.c          |  17 +
+ include/uapi/linux/it6625.h                        |  25 -
+ include/uapi/linux/v4l2-controls.h                 |  15 +-
+ 9 files changed, 922 insertions(+), 143 deletions(-)
+---
+base-commit: 0b19af378cd5004bdf6bfaf7b3809fbbb0711a9b
+change-id: 20261019-upstream-it6625-alsa-i2s-9a8e34878dbc
+
+Best regards,
+-- 
+Hermes Wu <Hermes.wu@ite.com.tw>
+
+
