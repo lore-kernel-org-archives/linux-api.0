@@ -1,61 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296500;
-	b=ctnGD30wD73XCF0JQTAJ45lZCrNou/s7VwuuL8YXxcs1VFSAsElgPc3YUCs15bZxQfid
-	 zyNMQRh7fj3K5Nly8ST7t1X24eXMMNBELMh4dguckl69iizUbDKPUq1OmtSKk2TSNYy7J
-	 0D5ua0p2RJj1MiIkl2YKruYs6we7hSdgJQTs6YZz2PSrnpCINIhWjVG+pzZthaEKbxf0o
-	 jEa7N/wK3GWsTD13k7RqlrQ/2RTRVB1ULvQHkbAdN4QfX4QBZagAwikzxEuJ3jT50vbAd
-	 B1MwKEPbS67J6So7KwT4LWNhJIF/J+vCqMVU0TAAtJ7t7qnpbUzRW+5JdcenFLfzhig==
+	t=1796297415;
+	b=ffbPfkwZ3MyIX50QVqA7lh+QeBHAz6chkwonfFce8XsJJPUed+wo7FdWgKepm4atO7IA
+	 ADOf0ES4f/cxwVfREroOrT/xcoSC2qItiJpklWP90hSoNhaSMevKmYvtfoenYfD2N2fcx
+	 L6Ihg6eT6G1D+LwlPf68+UhK+Y6+UBjwONrQKdgu4qpDngiK93db9ym1xpZKSmxihcooQ
+	 uEFyGDv1PVSs/G8MkoNYRAR32kgc3tNt5UYE2MWMlOIMHpxVrbs22+VVynlQFwKTfp5ZR
+	 on+F0llzUztwr11v+QOpOamMoDFESBPYdYEY5/dtRwo90K/BVo4ANs2MrZYbd3qa1Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296500;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=P5p8TWlOx2pRRDZxitUKkfML4JTRj3JllQFnMG4X2qk=;
-	b=kFrMrcR80r2GjBHUwY/cF5DlRSPDQi7sK07DSPZd2CXjfJcvJVgvVwLoA1kEF46gQ0u5
-	 5s5ntRr8k0kxq9jpw6fNRyXOEhXkEH590sDvqj7xI1gNhzcuQFJc/aYAlOX9y2gjtcBb7
-	 WYBRFkpR2TyclVEHzV/iNOO3lR6k+HBt8vtQXeVk1T4CQQLLDbAqQWGHs7YFvJUlI0+x9
-	 qAaVCrKlGfycDTKdBwsE/aoN5GF2DfrAHFGsm55mQayFjEgOHAh7ZWeWVdCES4YxUqS5n
-	 eaeB1rJhQaosWSrrPDOeHNZtiXy5MVJ/iRM6SxDj1fdnEsGKhe3RL0sBIgIO0bAZGDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297415;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lZ8T93Km16MjqDxvRaIhUWi9VJVHPppYL5og8pRTmSc=;
+	b=OebieoV/BgiFdoipnfPkVVqKmyJLDq+aecByCVI0Tl81coc6qxFM6pPyyIt59dAFrIuV
+	 aDF9jvQ5At9tkk2NMD0xUh2J2vlZtj8fFiCpcisfrZG3SobcmMdJzxC+F9SCsKfTvkBxE
+	 JCJmrJKDtuxNf/QihmxpIiX1td2fzA/As3Biy+Md2yP4lCmXneeV/0o0VASVocYbFz0ZX
+	 jh4yLbwGYAC+VX4dGXQ52R01K8iMfpYnA0oGD0e8W19KcPWHhJCGeuFDEH1Mt778tD1Aq
+	 63ugUQNomAWvBO8VExnjVJAtJQT8MpCSm9Chr6Fh3aFqiZY+FlLnVVQqrAKMchLXOwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLyTU5Eo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iM2WRfWG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCAC606A32F;
-	Thu,  3 Dec 2026 11:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 00470606A33D;
+	Thu,  3 Dec 2026 11:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLyTU5Eo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72C421F00893;
-	Thu,  3 Dec 2026 11:14:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iM2WRfWG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E84781F00893;
+	Thu,  3 Dec 2026 11:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296500;
-	bh=P5p8TWlOx2pRRDZxitUKkfML4JTRj3JllQFnMG4X2qk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=oLyTU5Eo7tgUjc2FuAAoae6KfD/aKk29YlxMZctqOAlA6Kp1Bv7dHN7aIsHX83GZS
-	 0G/SxxaCk/WwOW1IsTF6j5V0vAhC5l4mb3ZYbEyx/TWGL7lLfu3n2uU0Qnt0YyjbaL
-	 UmSxrM7uVQ6ynIhHFsasX3m6l9lcMOKcy739NZ3Tht6tyHT8tHosMfGh4bs4z37L6Z
-	 iWex6MPIyIOvrDrM7fnRKRFEU1XFz6A/dGZllPV6bCL0Be/AXBla4TO5WnATEdaulg
-	 76Ysmi3zn6e0icXa8ZwdD32yC9nOXfi+lcxNgcPzJtMDpJ4Y+LO51EMkgpLeHzc967
-	 yJp8K7UPBWJdg==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,  Mike Rapoport
- <rppt@kernel.org>,  Pratyush Yadav <pratyush@kernel.org>,  Shuah Khan
- <shuah@kernel.org>,  Shuah Khan <skhan@linuxfoundation.org>,
-  linux-kselftest@vger.kernel.org,  kexec@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  linux-api@vger.kernel.org,
-  sashiko-bot@kernel.org,  kernel-team@meta.com
-Subject: Re: [PATCH v2 2/2] selftests/liveupdate: Test ENOTTY for unknown
- ioctl numbers
-In-Reply-To: <af0418a555337f9f016f8bf5d4853ad2e132396e.1796251200.git.chris@chrisdown.name>
-	(Chris Down's message of "Wed, 02 Dec 2026 14:44:42 -0800")
-References: <cover.1796251200.git.chris@chrisdown.name>
-	<af0418a555337f9f016f8bf5d4853ad2e132396e.1796251200.git.chris@chrisdown.name>
-Date: Thu, 03 Dec 2026 11:14:55 +0000
-Message-ID: <2vxzv75aty34.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1796297414;
+	bh=lZ8T93Km16MjqDxvRaIhUWi9VJVHPppYL5og8pRTmSc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iM2WRfWGY8XkS8yfsWTV6xYjrqmP324MKpoVayT+V5Eo0BrYGpb0ROl1Au/jFXufR
+	 Vw4cfO0Dfd9fZO3Lpjkp53rm97AGCiqOssNUaG63u7Sr0YG4eLSUUdtuHuPM+DEuoS
+	 G+/8Jvm+FO76pe8QsC0ffExJ0yAFwjG3DIgW/lrf/tKR6qnbqwRI+UlJx2sioY3r8H
+	 E8zwki634Yq0VkyKV69Pi4w0fIlchVy19q5U51Un4nA+5VcXfoVF8kqlH8nBqxtS+w
+	 a8rpJebj/H7fsRSxRspIOm5zUp2loLhDTpBXix5qpAFTcPxL5uBR4lKLC1CfAlIAWs
+	 5mtzZNkXLdL6w==
+Date: Thu, 3 Dec 2026 13:30:10 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axFSwiE70X55otiL@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261202201130.GA1083313@nvidia.com>
+ <axCOTHnGiBPYWppc@kernel.org>
+ <axE7wbSd4S7dVTV2@FV6GYCPJ69>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -65,19 +74,27 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axE7wbSd4S7dVTV2@FV6GYCPJ69>
 
-On Wed, Dec 02 2026, Chris Down wrote:
+On Thu, Dec 03, 2026 at 10:53:26AM +0100, Jiri Pirko wrote:
+> Wed, Dec 02, 2026 at 10:31:56PM +0100, jarkko@kernel.org wrote:
+> 
+> [..]
+> 
+> >
+> >One more why that came to mind from this: why yaml? Not for or against;
+> >I just have not found out so far where the roots are for that pick.
+> 
+> The spec is input to a generator: the uAPI header, the kernel's
+> schema tables, the user library, ctlvctl's tables and the ABI check
+> all come out of it. So it has to be something a tool reads and a
+> reviewer can still read in a patch, with comments. The kernel
+> already writes its netlink specs and DT bindings in YAML, and the
+> tools to check a file against a schema exist. Nothing deeper than
+> that. Looks like the best fit for the job.
 
-> Check that command numbers outside the ioctl tables of /dev/liveupdate
-> and of a session fd fail with ENOTTY, not EINVAL.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+Fine by me, thanks for sharing.
 
-Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
-
-[...]
-
--- 
-Regards,
-Pratyush Yadav
+Br, Jarkko
