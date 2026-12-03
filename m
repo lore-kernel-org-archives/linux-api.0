@@ -1,106 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293011;
-	b=qvFGfILZgjP14RhbsunOA47nIlnAaxdVkaX2aV8kzCBLDIPVt6+z1hdry/kPqWTmZI1D
-	 rqcG17mGF9TV5/EcmiKXLsvjRmonaR4vcuyqxnfS29nVd/HDl9UKCZ95JXrwgKLU4VzGN
-	 zjrDlQtlZpv39BShDX2YpxSWxdIQ3QeMBLv71p7HAxOkEFfakF74Mi9saQ19qhOf+/R5/
-	 o+cUbtL/R2MlXjWxfqKJdJnh8MeUUFT3rKpzQnjzGbjyCtc/o8bE8YLZcYxZRjS//Drq2
-	 pOD8nPgL4oeOGR7a1Zyl6BzMTmmhJcL4gNVGTfC+2Zm7OAJNhxZ+IueCQwnlLoPD9qg==
+	t=1796296500;
+	b=ctnGD30wD73XCF0JQTAJ45lZCrNou/s7VwuuL8YXxcs1VFSAsElgPc3YUCs15bZxQfid
+	 zyNMQRh7fj3K5Nly8ST7t1X24eXMMNBELMh4dguckl69iizUbDKPUq1OmtSKk2TSNYy7J
+	 0D5ua0p2RJj1MiIkl2YKruYs6we7hSdgJQTs6YZz2PSrnpCINIhWjVG+pzZthaEKbxf0o
+	 jEa7N/wK3GWsTD13k7RqlrQ/2RTRVB1ULvQHkbAdN4QfX4QBZagAwikzxEuJ3jT50vbAd
+	 B1MwKEPbS67J6So7KwT4LWNhJIF/J+vCqMVU0TAAtJ7t7qnpbUzRW+5JdcenFLfzhig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293011;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=8HlKEd8UezWrLzc2Sk73uiuOIPvLocHOQarr9+PQKeg=;
-	b=LnD9+HVKE9DKYH00yWD1tx8vqPtlJde1hci0HwhEfyq8nqrfonBkIwn2Y5XhVTqZ4ppL
-	 BtlllrMEKpOn8B7DDSCjLCnx2WW6p8ZS3v4WKL8YkMFhkVj1tTUutKnvCHgeaL6q6cHyI
-	 /NNBnh5RZokPZ5+cZpG+FV2lhupg0CWyQGu2Q4d/vs3g3wOO7jMxCVripAAiVCmyLbw2s
-	 9Mn3cLh5mQMsKiiG1QJdtWbPsXVkbtzyRkTZulHe4d3v72VG8FYvS9NAxLzSu4jvUM4zs
-	 XKEf+LHjCdUY7tFp3Gden3aFW8QJSAM0sDPWr1jt1sPcwa+PERtBQeBWje+/dpksw1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296500;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=P5p8TWlOx2pRRDZxitUKkfML4JTRj3JllQFnMG4X2qk=;
+	b=kFrMrcR80r2GjBHUwY/cF5DlRSPDQi7sK07DSPZd2CXjfJcvJVgvVwLoA1kEF46gQ0u5
+	 5s5ntRr8k0kxq9jpw6fNRyXOEhXkEH590sDvqj7xI1gNhzcuQFJc/aYAlOX9y2gjtcBb7
+	 WYBRFkpR2TyclVEHzV/iNOO3lR6k+HBt8vtQXeVk1T4CQQLLDbAqQWGHs7YFvJUlI0+x9
+	 qAaVCrKlGfycDTKdBwsE/aoN5GF2DfrAHFGsm55mQayFjEgOHAh7ZWeWVdCES4YxUqS5n
+	 eaeB1rJhQaosWSrrPDOeHNZtiXy5MVJ/iRM6SxDj1fdnEsGKhe3RL0sBIgIO0bAZGDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kdznI+mZ;
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLyTU5Eo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CB6606A32D
-	for <linux-api@vger.kernel.org>; Thu,  3 Dec 2026 10:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CB6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCAC606A32F;
+	Thu,  3 Dec 2026 11:15:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kdznI+mZ
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ad5529ae64so113954001fa.2
-        for <linux-api@vger.kernel.org>; Thu, 03 Dec 2026 02:16:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796293009; x=1796897809; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8HlKEd8UezWrLzc2Sk73uiuOIPvLocHOQarr9+PQKeg=;
-        b=kdznI+mZQgUUsHMykx43ioJjMZQl3a8gBv930WyLX3EGO7GWP04Iwa/WUKRbbg1Rfy
-         0eZTj5SrXnmq8BPC0Xz4uYxyLTLskzA8EpEhytIsvS0xNg5845qmRC7NKq6GQ3WCZKGz
-         4jHC1TuXqFn3WeF6UI8u2Fjr9eAXS6lpWXPnibJ18RjSvqeAEvTdUG7rQ4rWl+EXdR6o
-         eIae1mC6x1jpA7ZaB+HvV2GGTOCq2+aN8HitaVqFKrCvtpffZJHj1C9LbYyHNUiYuCMo
-         +QQmzSQmGRQIEWR3Ed8K0r7apapzLiPZMC1KXmYRAO0jczZDb6adn8CpCk2UIwDi7RUL
-         J88Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293009; x=1796897809;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8HlKEd8UezWrLzc2Sk73uiuOIPvLocHOQarr9+PQKeg=;
-        b=ZVXTzGeyBvU17r4yXN/OvaFgNR515dkDiwsGnIPrLGOMJ0yEVzW7TbTaNGZ289e99m
-         eAZUFOcJ2QebQ+wOtZTtEpV1pnK2Blw0FeyzMfrCTx5nue4axnc6/2B7r3Dk6iff5XVh
-         uQeg3YG9nOzVTEubfrPBewfXMFmYZcPxL8NyGBJ3IbEQH+iU2t3ihDI77IX0NSylW2JH
-         vp7EH75UwrsNfneqv7yLdoR7jjdJCyKHbhwutG7AXMHbe7aeuXXg78THjcasHxea9CM1
-         N/pMfOH23i8f3+0EwZWtl/URYxb7PElaI0q9PVHH+GdkFbVCH9F0rSn2DzSWukeQJFA5
-         RDvA==
-X-Forwarded-Encrypted: i=1; AL+hErFfcRjPCk1TYhEi8Tm+BcuOzsTetXnCOKGrqZyTlpnBU0FrfjijfDu+gdCuwfezn3pNwh09ffWMpsI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+tzQ3yaXY2saLLVMh9D4lY7Haus1iDVaByO328Irl5qgo8s3x
-	JSSvfn3PGxjbmhjwE4lQfkVI9S6v+yZO+jeC5h3NpDMM6HaQZZpYZoPYjtgSe05tX7U=
-X-Gm-Gg: AZFdTZffmc4Q/VPmVZ8O7l8/z/itAvfPHeI2CCuAmUCj9mP1KXRksDpx1gLASPYuFH9
-	GvqI68m1BFJXMnO1lOkZCygE5GCgpNsY37/8SeTADWT4bYZVHIv/Ay/KHIEdhrezcXUaGUF9Py9
-	tGyK8kA7qMomwTDr1g+i1nVEWOysgRnBj8w46IVjj7oP0T3zPrhJq9SHthvyouZgszEUh8QCVD2
-	13A9wG+HDCbuamZ4J5GlLu0H1eVjl6vd43cQeSmyoHMpr2pCdyK73ioMifjuE8u3H5KTi7Rea71
-	iy3KKnvmaO068djFb8e2aq2aAVtp3o2pkZnBxAqx1T2PoNirzGOp5Vg8R4IT5UnPLS7ye8KZrV9
-	3n2nY4H2PYc+1FqL2KYfOWW5ttmG1iCL+Yzx7U2aWqoPJeeY61vdciy1sM62yWFc9GEvL7YTiW+
-	1RdD1ttqCbg0GqZxH2BJbVECxtNPaQtx6E8F0/CadPqcpUyfMYTbLhhDhdUtE7AY1PrWoi3ibBg
-	grLjZDe5eGdt1kinG2L9L/0/eGeRF5Fc0XV/al1F9lbmiCx2JCoi8giSudEW9kY3RcnpNaCgLDU
-	71qGp5r+uHDJ1rx33tRJrVONk0d01+F5zGmaUC/2RG+U0e9LD+NmRDSDJsc7
-X-Received: by 2002:a05:6512:401b:b0:5c3:384d:e2c4 with SMTP id 2adb3069b0e04-5c3384de3cfmr7489346e87.61.1796293008530;
-        Thu, 03 Dec 2026 02:16:48 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0176fcsm10252573e87.34.2026.12.03.02.16.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:16:48 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:16:43 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <axE8zBsGqfXQjBtA@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <179573913907.519186.16798649738277789303.b4-review@b4>
- <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
- <20261130203738.GC114472@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLyTU5Eo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72C421F00893;
+	Thu,  3 Dec 2026 11:14:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296500;
+	bh=P5p8TWlOx2pRRDZxitUKkfML4JTRj3JllQFnMG4X2qk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=oLyTU5Eo7tgUjc2FuAAoae6KfD/aKk29YlxMZctqOAlA6Kp1Bv7dHN7aIsHX83GZS
+	 0G/SxxaCk/WwOW1IsTF6j5V0vAhC5l4mb3ZYbEyx/TWGL7lLfu3n2uU0Qnt0YyjbaL
+	 UmSxrM7uVQ6ynIhHFsasX3m6l9lcMOKcy739NZ3Tht6tyHT8tHosMfGh4bs4z37L6Z
+	 iWex6MPIyIOvrDrM7fnRKRFEU1XFz6A/dGZllPV6bCL0Be/AXBla4TO5WnATEdaulg
+	 76Ysmi3zn6e0icXa8ZwdD32yC9nOXfi+lcxNgcPzJtMDpJ4Y+LO51EMkgpLeHzc967
+	 yJp8K7UPBWJdg==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,  Mike Rapoport
+ <rppt@kernel.org>,  Pratyush Yadav <pratyush@kernel.org>,  Shuah Khan
+ <shuah@kernel.org>,  Shuah Khan <skhan@linuxfoundation.org>,
+  linux-kselftest@vger.kernel.org,  kexec@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  linux-api@vger.kernel.org,
+  sashiko-bot@kernel.org,  kernel-team@meta.com
+Subject: Re: [PATCH v2 2/2] selftests/liveupdate: Test ENOTTY for unknown
+ ioctl numbers
+In-Reply-To: <af0418a555337f9f016f8bf5d4853ad2e132396e.1796251200.git.chris@chrisdown.name>
+	(Chris Down's message of "Wed, 02 Dec 2026 14:44:42 -0800")
+References: <cover.1796251200.git.chris@chrisdown.name>
+	<af0418a555337f9f016f8bf5d4853ad2e132396e.1796251200.git.chris@chrisdown.name>
+Date: Thu, 03 Dec 2026 11:14:55 +0000
+Message-ID: <2vxzv75aty34.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -110,49 +65,19 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130203738.GC114472@nvidia.com>
+Content-Type: text/plain
 
-Mon, Nov 30, 2026 at 09:37:38PM +0100, jgg@nvidia.com wrote:
->On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
+On Wed, Dec 02 2026, Chris Down wrote:
+
+> Check that command numbers outside the ioctl tables of /dev/liveupdate
+> and of a session fd fail with ENOTTY, not EINVAL.
 >
->> After IMA is work will be posted, I'll look at finding the instance
->> through the class device instead, so there is one ID and no limit on the
->> endpoints of a parent.
->
->Yeah that makes more sense and more broadly we should have some string
->based way to identify the ROT for IMA to use, somehow. I don't know
->what that will look like but it can come in a later series.
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-For IMA, I have following identification in mind for now:
+Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
 
-kernel parameter:
+[...]
 
-  ima_attestation=<family>:<mr-name>
-  ima_attestation=<bus>/<dev>:<mr-name>
-
-The device is named either by a family of its chain, or by the bus
-and name of its parent device; the "/" tells the two apart. Exactly one
-device has to match.
-
-<mr-name> is what follows the last ":". It is either the name mr-get
-lists for the MR, or the alias "ima_default", which stands for the
-MR the provider marks as the one for IMA. The MR has to be
-extendable.
-
-Examples for a TDX guest, whose MRs are mrtd and rtmr0 to rtmr3:
-
-  ima_attestation=ctlv-attestation-tdx:rtmr2
-  ima_attestation=ctlv-attestation-tdx:ima_default
-  ima_attestation=misc/tdx_guest:rtmr2
-
-A device whose parent is a PCI function, and any attestation device
-on a machine that has only one:
-
-  ima_attestation=pci/0000:00:01.0:rtmr2
-  ima_attestation=ctlv-attestation:ima_default
-
-MR names are unique on a device, contain no ":", and do not depend
-on the order in which a provider lists its MRs, so rtmr2 is RTMR2 on
-every TDX guest.
+-- 
+Regards,
+Pratyush Yadav
