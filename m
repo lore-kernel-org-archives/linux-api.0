@@ -1,83 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342886;
-	b=h+LNdkPcFPBd8/szC1XaOqr985jIEkqsdMXZDCL164kProjc5OrpLw/yTEnKerRTPBrk
-	 BsYvqw8sb9TBZc8KLO3OuCw8wV6ynIdwmcknDh9cwXVn2XoY+ePuMa/f4IR3t4McEoVYH
-	 YS7bkujusIKlUffEz69DJTgnS/JcuFx8RTEHkAt4MzcfBli7/WycqVYDo1pLkmyYQu+A2
-	 rdBlAbNowB4h4Ty+QQ3u6kCdeq9KFE4hNHLBsIBFyYuffbbo+EilTJ1CxXxJ3sttMGDKL
-	 cGVgLmi2DumgVlFKgPboui18OezmQJ9dFbqsDIb+hVP6pWwcxaZGFm75J2Icc7Z0/lQ==
+	t=1796344387;
+	b=aZEUcBxZ8psQOPIoLRimuZH6Q4zG5BvUWGmixVNUTVCWGwB5F9Xb38cGppoe3DdtFlvZ
+	 x3kdZN/qrSKi8H71wwgWCYa7grzVulZQ57037CrGB3kpYLpJmSliIXyW3r23ExRc6nSaX
+	 IO5TcOkCJqDZce2QK4pmytl3JQ+g7tLPMR42F8PC2JsyJlRf/6FSD5I7O2kQOsV1nfxqq
+	 Ph3wVbvsYK/1Gc9vd1UzbBomqsS1lhdLddDgfygU+DSq0g8SWeer9pkCOg/6Ku3eVnI6a
+	 KpSJZujGJ2t0oOVyvtXjiLYJLxDNtP3eZxQ6AbqVrShES5yVsYRlIH5M/DemkHXXCOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344387;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:
-	 References:In-Reply-To;
-	bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-	b=fDaqP5v4CL9N+B42dcrTQlOctwvTUfFBz3HtTgPXcdiJ+rt30PT290TGAflxetII+gFY
-	 Xz7LBQ44/UCeoCNqvyyngIr3lTKqZVvObvUmzNm2ddpKVWIlXaZPZWqLnPEgwjn8xD8Q5
-	 XS4yu8l0bTkNuZIS42oD/aFXmSczGOIWZeDV7bTh3/rCNJOqURj1SCTx0xuD30+JUz4Vm
-	 k9fwgevE2x5NguV7FAq3E7tujc7H5NApir31F74t6UW6Honq3LiLbYTRBHoEui22/Jn+A
-	 gImy7izwjEQrZ4DHA3jqNRNdKSE81sNUlg2HDTIt+PgMgLfj6zKKPIW1EVYAteVc7Sw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+	b=OICXLbblDXjXxFu/hTHhOSbDrgg5ESHjixNIryRRFQmsYIhQScbjUe1HUQ0hTksV2Fha
+	 BKbnRDleBU1lFRIsg8RHfwkfmEYcK9XdUvPBj67NXUGpk4i4Ab2G82JylKlQSAPMpJRE8
+	 sRblQGLBUe1skAxWg6ZVYOJIrNHL3tBBVwixoQnX6wSpuVEt5yR89LZdQJfl0L8ypVq2v
+	 JuMWhQvQQvXalLMQscTXK5stYdhrAEk0UvPY4+M3ooW1cCpANj1rP+EYqViDM8r8Xwsb3
+	 B9TaKTAAUf1UTr0eR6PbKkIOEh5KW/lZe736kh7Vea9lbn4LioNWMvjxQPjn301tevQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8wBb3Ty;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7AC606A32D
-	for <linux-api@vger.kernel.org>; Fri,  4 Dec 2026 00:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7AC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCED606A32C
+	for <linux-api@vger.kernel.org>; Fri,  4 Dec 2026 00:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DCED606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8wBb3Ty
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so1461695e9.3
-        for <linux-api@vger.kernel.org>; Thu, 03 Dec 2026 16:08:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so2456235ad.0
+        for <linux-api@vger.kernel.org>; Thu, 03 Dec 2026 16:33:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342884; x=1796947684; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-        b=e8wBb3Tym3Y4sbR084I6d+nsxh1HIweWLgG21AJxIpl/s2BjcwvoGFuGMQR9rSXeY3
-         iNJ0d6nuj6aF9vTgxOgm61sVqharg4N/99e4+Reqq4EO8mjhf7Atpbmh0Lkx4YA7yZjH
-         b+tDh8pjrPyq807dizUcUmMIAJKTpSn0ZBcoNtfcFU1oKpsAWrx0NZWwhdk6B0ZYhmEE
-         jJYs7uhOCPnjMSyNIQOKDAH9MA3hAoa7/b8/BKwEKX71wpU+aoAX96yPUa71S7F7Glje
-         VcXH87TwnNeV/zq0ms3yVYn9Ir+H3qtwfjaDQmnlCcsGv7ukdJUxO8xVSTHuA6MIrLVj
-         BOYw==
+        d=google.com; s=20260707; t=1796344385; x=1796949185; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+        b=W9bGbwqnLYYikg1dqZ5rszNDUZzBoZt5QSCs2SXolHEBKLfJoQtUYv4MpREkhytUzB
+         7QfrmxgTmj2ZiCDRp8pkN49OFnKVClP2L8hJb6KnjvQFl1NR28yKjzVHmmiG0dyZ7GCj
+         hVCOZjXBypG18dBhl9gPSNyhhWKJh2VZJAcjg8MTt95YetZULUau1k91YnXUjTqFiSZH
+         QrNr8zrTkDrvM+UzQ4W5McWkBj9AyHjVMagB4jMl9qed6xBwHUlaP1l/loniYjfYktjc
+         670i07fjrb/mawyZsFH7zoLSFrW0a6WzVdcJFSRNlAsmjGqxmWcisc8RVdh8hMFb/uIG
+         h9AA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342884; x=1796947684;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-        b=kjD0AGqsI9jQf3FW9ENwNDgAkMCYRjHy66kXlWw2Ys/SoLjbdh4JOPu+uQjLRhgKi7
-         hg5loHJKBXTwq/+hp4VvWe+t3kwzzN6Xl6VUAytONyTh0lc5ciOZGdrTUMLNjfH+wN5q
-         DAh8TuRFJD2Z4ItrB7eJ5nWoJj/gWB72W0bQAyku6cESbOBDJzY1V788D03uxYQ8C5Lh
-         ejYB12qNWjFt+JF06xh99cSB8KT8mAWrDwE2nvOkIeU/AZRGgRG9229veheTbPdr+1Sy
-         DJQvZsNprB1p9lMzoENYh/rwuWasNhjf7PTE08p+0fgeDvd3sXtLGRDKFaU3KBdAylzE
-         9CyQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOdOwDA5aKU2p0g68kA84mCRpCrQiW57NMudN5TIxER2BddYN70qc5iLFDhfoaQMxonSdXWAupZZY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/kdDuVe4o/AyRdl7kebtn3MbvBk4YblihMebN+ZXhmOAfJMMMt
-	9xLt9DUZjVO4MTfbrPvM824mYH+mHXcmMf6yjYTSs0CCLVNEPczKWQhL
-X-Gm-Gg: AZFdTZdG4E4tMUVAv1Xe4K6miGlTNk31He8oxRvCTbpZxHWAYm5GAJ7BOiMbEmTHD76
-	kZL5VKclhU9jIS7NtOofEeAAd4cZxm/RATWuYnLC4J2nOooUXH+EAMyCXUopviwH/LDvuFDsRPi
-	WVCZXrt/LAYTGNwQLLChqYThWNqvnG9oEmSBdzXYjpfMat6cjiHg7LQ4cniA/Djs/GBjG7WgOqo
-	NUTxzVo4Ut5T8leG1+uR5SniDlzJHzWQ76u5iA91J0ASpN68sIfLF4euPjpBlD5YH8BY/iCDqPj
-	N7mf4o6PClvOOAz6yDQczYN4bX9fjGuXPGaMzxJ8HCSAIVLxKE1pbzC/pUY0xTviytOowhdz/la
-	GlWNdeLoCVzI8k68zQGE8n3QsTQ+c1JQgdmPqpOs1zn7t2cqupv0h54aLNYlWnd7Q9RpV5VINFj
-	SL7TlnF4REB6REZYv3mlJlVx6k+8HFOZY0DSYdKj+EBMvZHuhMLrA4+5AtzHsZOttMdxccxNbxD
-	iyJwEFrrjhpBgjec3JWMwD+DuObWD3NE5YcViaAtPmzDYXnHREaQPgJUhzNQrD85b+eVRpTeX/U
-	dM4jDWS4X37OW1AyUyaPLmgh2A==
-X-Received: by 2002:a05:600c:3547:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bbeb8bbfd7mr4138495e9.20.1796342884228;
-        Thu, 03 Dec 2026 16:08:04 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea0b7f47sm9436845e9.0.2026.12.03.16.08.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 16:08:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796344385; x=1796949185;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+        b=SKVHvmQjBkCYPTNGxAMVirfkxHGl46oYiZlI8qKNadnadxxA7Ikq1B30+NA7kagWdZ
+         +cSBA0V+CvG8mh/XtRcpTts+ZQoVATWGIiMqfRvv31bXVm2rFhWsdlLIXGe+TmuFqnB/
+         crk+0qEWU/eMJupVXSgIPmX4ns4XeenvfZwNuFeObyOXEt3bMdyYLmtRBD/uppx7t1Ac
+         BHWiwi8Cff+FqOvQB+lPABdek44P7PeYMd4Yw9Ch4fyicCBgvmRt168T6pL8nVK6ozO8
+         AAVp4jV6MU8rDZvT2rdgVRG19eZBjuAkCDJwZQurA5pkHr30+/+Jj/M39j0qEQM7T7A5
+         lGAA==
+X-Forwarded-Encrypted: i=1; AL+hErH1rZg8yW0gIUyKLYqKpDy4eKdgug7Ad0NENKSM4uh1Grb08gEbqXMqJiKhJ5KcZMMfXI50YCcFg6g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZTb7dGKXcI3XaOj+bwJoz4FWZRtWrbp5rDuYfH8M83czQKd01
+	D/mRuiQRqNxRpNkxIwcgy4VGCC5iPXKGqJbKZDWJLq3IGnUTijZU6cGK91XNKpKUobM21iT8eS0
+	CI2fVt9GsgQ==
+X-Received: from plbmo16.prod.google.com ([2002:a17:903:a90:b0:2f0:4ed9:64dd])
+ (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ef46:b0:2f0:dbe8:bb7d
+ with SMTP id d9443c01a7336-2f1ba224d08mr2258685ad.53.1796344385116; Thu, 03
+ Dec 2026 16:33:05 -0800 (PST)
+Date: Fri, 04 Dec 2026 00:32:45 +0000
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -87,217 +77,130 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 01:07:58 +0100
-Message-Id: <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-From: "koraynilay" <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
- <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
- <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
- <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
- <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
-In-Reply-To: <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+X-B4-Tracking: v=1; b=H4sIAC0KEmsC/x3MMQ6DMAwAwK8gz7WUBJqm/QpigMaAl4BsaJFQ/
+ k7EeMudoCRMCp/qBKEfKy+pwD4q+M59mgg5FoMzzlvjAsquGw6cIglus1AfUdfC5Z+wsU14PX3 w9dtBGVahkY97b7ucL98ID7dtAAAA
+X-Change-Id: 20261028-rust-binder-thread-spindown-414875686392
+X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=5289;
+ i=grahalt@google.com; s=20261202; h=from:subject:message-id;
+ bh=2ayv7Gwsf+9oK6BwHkB6Y6q28NdQVoteHK5rV0ednCI=; b=sKxbZgaPap8/c+8rjYIiuZPsr54J5OQBmJdiI3OvyQU6aK57us/vkF7Q8pXdyGJuR0tH40QfQ
+ RjXlnObSHjqDYu5f1BtoZDKkof2S5ekwnfkX7kx4rbWThRLqZu5ZneM
+X-Mailer: b4 0.14.3
+Message-ID: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+Subject: [PATCH 0/4] rust_binder: add support for idle thread timeout
+From: Nicholas Giunta <grahalt@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
+	Alice Ryhl <aliceryhl@google.com>, 
+	"=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
+	Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
+Content-Type: text/plain; charset="utf-8"
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+This series adds opt-in per-process idle thread timeout support to the
+Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
+BR_FINISHED return command, along with kselftest coverage in
+binderfs_test.
 
-On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
-> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> On Fri Dec 4, 2026 at 12:29 AM CET, Amir Goldstein wrote:
->> > On Fri, Dec 4, 2026 at 12:07=E2=80=AFAM koraynilay <koray.fra@gmail.co=
-m> wrote:
->> >>
->> >> On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
->> >> > On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
->> >> >> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmai=
-l.com> wrote:
->> >> >>>
->> >> >>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
->> >> >>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@g=
-mail.com> wrote:
->> >> ...
->> >> >>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_PROJID``            |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_HASATTR``           |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >
->> >> >>> > Still very much not happy about this section.
->> >> >>> > How about merging only some of it with with XFLAGS table above
->> >> >>> > For example:
->> >> >>> >
->> >> >>> >> +| Flag Macro                     | Hex Value  | Xflags mode |=
- Flags mode  | Description and Constraints                           |
->> >> >>> > ...
->> >> >>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Ca=
-se-insensitive lookups.                             |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Ca=
-se not preserved in directory lookups.              |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | P=
-roject ID value flag (VER1).                         |
->> >> >>> >> +|                                |            |        | Upda=
-tes require ``init_user_ns``.                     |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Co=
-mpressed file flag.                                 |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Enc=
-rypted file flag (fscrypt). Read-only.             |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>>
->> >> >>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a colum=
-n so we
->> >> >>
->> >> >> Yes.
->> >> >>
->> >> >>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) a=
-nd have
->> >> >>> only 1 table instead of 2?
->> >> >>
->> >> >> One table, yes.
->> >> >> Writing all the flags there like this and their hex values:
->> >> >>
->> >> >> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
->> >> > (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
->> >> >>
->> >> >> I think it's just silly and has no place in this doc.
->> >> >
->> >> > Hmm, can you check how it looks? https://koraynilay.neocities.org/v=
-fs-masks/fileattr
->> >> > (don't mind the unclear writing in the note above it, I haven't rea=
-d it
->> >> > manually yet)
->> >
->> > In my eyes it is ugly, because it looks like a page from a spec, which
->> > is not what
->> > this doc is about, but I can get over it if it means so much to you.
->> >
->> > How exactly is this:
->> >
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->> >  +------------------------+-----+-------+-----------------------------=
---------------------------+
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->> >
->> > Less informative than your expanded form?
->> >
->> > As a design/overview doc, what is missing to you when you read this?
->>
->> A way to see, at a glance, which flags already got converted to xflags
->> and which not.
->> While I like this because it's informative, thinking about it it would
->> be pretty useful for the
->> > Please document the rule that a filesystem should accept masks on set
->> > only after all of its writable FS_*_FL flags have xflag counterparts,
->> > because FS_IOC_SETFLAGS of a flag without an xflag will fail with
->> > EOPNOTSUPP. Until then, use get_only_masks.
->> part from the first email, so developers can see how many of their flags
->> need to be converted and decide if it's worth the effort or not.
->>
->> This way they don't have to grep around and still not be 100% sure (or
->> they just make their LLM generate a table like this).
->>
->> > As a design/overview doc
->> Personally I don't mind if it's in this exact doc or not, but if not,
->> where would we put it?
->>
->> (I am also totally fine with keeping 1 general table like this
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->> >  +------------------------+-----+-------+-----------------------------=
---------------------------+
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->> and have the table with only the conversions by itself (like in this
->> patch).)
->>
->
-> We are talking past each other.
->
-> I didn't mean to remove any INFORMATION that you included in your
-> docs, I just proposed a compact format for the same exact
-> information that was in two bloated tables inside one compat
-> table, so I ask again: what information is missing in the table
-> format that I proposed?
->
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->
-> is a non converted old flag entry
->
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->
-> is a readonly converted flag
->
->> >   | ``BTIME``          | MRW | -  | Birth time.
->
-> a masks only flag
->
-> What information does it not describe that you want another table or more
-> columns to describe?
+Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
+blocked waiting for work indefinitely even after bursts of IPC traffic
+subside, preventing userspace from terminating idle threads and
+reclaiming their resources. With Android's libbinder default of 15 max
+threads, this can leave up to 15 extra threads per process parked in the
+binder driver.
 
-Ah, I'm sorry, yeah I understand now, that makes sense.
-Basically it's "concept" "xflag support" "flag support" and if someone
-wants to see the actual macros they can just grep the concept string and
-find both, right?
+With this series, a process can opt into idle thread spin-down by
+configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
+to disabled, Delta::ZERO). Only registered looper threads spawned via
+BR_SPAWN_LOOPER are eligible to time out; main threads registered with
+BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
+ready thread warm for incoming work, a thread whose timeout expires while
+it is the sole entry in ready_threads defers its timeout until either a
+peer joins ready_threads (waking it via notify_if_deferred_timeout() so
+it exits with BR_FINISHED, unless timeout was disabled at runtime) or
+incoming work arrives (waking it via push_work_inner() to deliver the
+transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
+and Process::remove_thread() decrements started_thread_count on
+BINDER_THREAD_EXIT so threads can be respawned when demand returns.
 
-Thanks,
-koraynilay
+Series overview:
+  1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
+     Adds a freezable interruptible condvar wait with timeout so Rust
+     Binder threads can time out while still allowing process freeze.
+  2. rust_binder: add support for thread timeout
+     Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
+     sole-ready-thread timeout deferral, started_thread_count accounting
+     on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
+     include/uapi/linux/android/binder.h.
+  3. selftests/binderfs: extract shared namespace and mount helpers
+     Factors out duplicated userns, binderfs mount/unmount, and
+     binder-control device allocation helpers across existing tests.
+  4. selftests/binderfs: add idle timeout tests
+     Adds FIXTURE(binderfs_idle) tests covering default-disabled
+     behavior, ioctl validation and runtime reset, spin-down/respawn
+     cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
+     (with automatic SKIP on kernels without idle timeout support).
 
-> Thanks,
-> Amir.
+Base and routing:
+This series is based on char-misc-next, commit 86266f137b5c ("rust_binder:
+fix process leak on proc file creation failure"). Patch 1 touches
+rust/kernel/sync/condvar.rs and Patches 3-4 touch
+tools/testing/selftests/filesystems/binderfs/binderfs_test.c; if
+acceptable to the Rust sync and kselftest maintainers, Acked-by tags
+would allow the full series to go through char-misc-next together.
 
+Testing:
+- scripts/checkpatch.pl --strict (clean except for the expected
+  Assisted-by: tag), make LLVM=1 rustfmtcheck, make LLVM=1 CLIPPY=1,
+  and make LLVM=1 rusttest (6 passed; 0 failed).
+- x86_64 QEMU+KVM with CONFIG_USER_NS=y, lockdep, and KUnit enabled
+  (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_FREEZER=y,
+  CONFIG_KUNIT=y, CONFIG_RUST_KUNIT_TESTS=y):
+  - rust_kernel_time KUnit suite passed (2/2, covering
+    Delta::to_jiffies_timeout()).
+  - Full tools/testing/selftests/filesystems/binderfs/binderfs_test
+    (binderfs_stress, binderfs_test_privileged,
+    binderfs_test_unprivileged, and binderfs_idle.*): 3 consecutive root
+    runs (6/6 passed each) and 2 consecutive non-root runs (5/6 passed +
+    1 expected privileged skip each) with zero lockdep or atomic-sleep
+    warnings.
+- Cuttlefish Android GKI runs and Android binder integration test suites
+  (default-disabled regression coverage).
 
+Tooling disclosure (Documentation/process/generated-content.rst):
+An AI coding assistant (Gemini) was used to help review concurrency edge
+cases (including sole-ready-thread timeout deferral), refactor and write
+the binderfs_test.c selftests, and draft commit messages and this cover
+letter. All code and descriptions were reviewed, built, and verified by
+the submitter.
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c
-Content-Type: application/pgp-signature; name="signature.asc"
+Signed-off-by: Nicholas Giunta <grahalt@google.com>
+---
+Nicholas Giunta (4):
+      rust: sync: condvar: add wait_interruptible_freezable_timeout()
+      rust_binder: add support for thread timeout
+      selftests/binderfs: extract shared namespace and mount helpers
+      selftests/binderfs: add idle timeout tests
 
------BEGIN PGP SIGNATURE-----
+ drivers/android/binder/defs.rs                     |   1 +
+ drivers/android/binder/process.rs                  | 110 ++-
+ drivers/android/binder/thread.rs                   | 117 ++-
+ include/uapi/linux/android/binder.h                |  14 +-
+ rust/kernel/sync/condvar.rs                        |  47 +-
+ .../selftests/filesystems/binderfs/binderfs_test.c | 862 +++++++++++++++------
+ 6 files changed, 881 insertions(+), 270 deletions(-)
+---
+base-commit: 86266f137b5c18d477a2df8168149203852b037d
+change-id: 20261028-rust-binder-thread-spindown-414875686392
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxIEXgAKCRDmj22qf5IG
-XA/CAP9KxHGBWzO8lIEUpj//6Um7zbWyE4lhZycdT8cflK741gEAvN6YA31xmFoB
-MNYI1z2WRnK87DyAv07tS4H84RkxCAY=
-=lSOO
------END PGP SIGNATURE-----
+Best regards,
+-- 
+Nicholas Giunta <grahalt@google.com>
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c--
