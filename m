@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393152;
-	b=ujLEWKp/yrpoyHhMsgpjqideL5+hkJFzZ9pyE8Me2r0OCV+a+nfonIsYT9bK7tNaVE4s
-	 G57S8lp5rwjirixUQhMf+7EtVsdlgRFc43qtj5IDWZaHEOonDA0joXfoH8wXxMm1jl320
-	 7Tq02UalRdHRDxvnPElRRNdj7g6GZikK6TcKWmK5aitx1fRPHs4jkvlmPBzjgB8770OiX
-	 Is/jkX9Pg3a/Yz1bSYs/PWFl3rSCLQCquUMO4U+toPHP0Wa+uHtj8hZArqcuAC99piX8E
-	 lcSjeaMKyfYANUIqktvnLCFKgKJlAVMkEXXDFihjBSyNGI9ZkBYCyk/WSl53sD5MfqQ==
+	t=1796400933;
+	b=0nF9jh7AVIx7FId4g2715n5i11oTubFcUUxVdCWPKzjkzV2f6wG4x6rOZ1j96Wj7Djpl
+	 Gf2l1reP/Nx0ianLC5FNrKc9TvE/Ftc45ZmlYAvd81gmRzVNmVCdJ/5HnlUNLI9k+4zmX
+	 cdCFwmXQxgPTzPeloFmkWzIx4FULt9B4MlUFcZvi24tb/IxIbZEb5wYDt+JkZMqO4yl6t
+	 C3N9mq9WdEptgzFRtM+5monvP5+O+4NUU1Cwzjh4Fgi4XsR6dZdIsILcbDxJbOBPKccer
+	 22ksDRLpa/0gzOsuND5NXlM7vXvsDeErtspDw5cFxuVv7kH4aXUwffLYjYX518+TR3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393152;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
-	b=0sqnaq/Aqilng9eE19Xc0mt5EzeESyufAi1XXJ0k4P1SIlEewY0y+DmbS8TTp0hTL6dY
-	 yrUO4SB/3sTSlkhz+A8XvIeJiZ5YYZ683ahtjLnuIvIl5AQeN9bvofSfYXCUSHnY3trVm
-	 lKWYAXlKdJQ7YyW2/9ZoLMhcJ8Q6zQazU0tyZZb/8LD+aWgVNfpZvtfz5hXoH6TA+pnMk
-	 PgRUQF52rfbs0tBmMd+ghXPmsJxOKDrHlecsHtsq+l5qdBvLR4yTSmlC98eoHcgAICo2t
-	 TWgr9NKKKnTDWK7cOYxxYJvppnSnNrqH9UD9yxAGsqT41CxPPSky0gXF2reZNc7HTQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400933;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=w+r/XphDL3A5QS6hV6nV6pkw89H7aXV3noIKVh0rz5k=;
+	b=qUdRIcfmSRJSBZFpBI1+ihWT2VqfFz8cEgjzjVKr9CzTA4yNhId9d4vHhpEBi3tSjRw/
+	 RRlGLbaKuGheyv5B4nojnYPGni5oaLdfLmiGB1nS3cyJCm3xONe7T7xZwzJ8uUHqO9b2n
+	 9XG39wlfVucUgLGx0OcORdofPsgRWK7isRslhTgu8IoMaHzbyhyFuLp5lCh+Wd9Qwica5
+	 F3IUh58nhhVSC6u+BS3UOmc/bcYnbMfLMGuyAnk/sc4QklD9Zl7Lr/AH1NJp8swjLQMDK
+	 Qeu+aserV1uaCooSbLWtYPU8hFAikFG1hw4pJvitJTKyOOu7GT12Wff79L55IeKsHOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=oeVHqmGG;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917C1606A32D
-	for <linux-api@vger.kernel.org>; Fri,  4 Dec 2026 14:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917C1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE97606A333;
+	Fri,  4 Dec 2026 16:15:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CE97606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491846221ffso852331f8f.3
-        for <linux-api@vger.kernel.org>; Fri, 04 Dec 2026 06:05:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796393151; x=1796997951; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
-        b=LItddZzQZsyAS46C1kpMkpniyHK11lxrVoYe2okhpSTQJFipsJp8Vxp898K6QB9OY8
-         DewQgSp5dYKdPHqLNJooVJSYFbAECR8XzSs3Nc+MW+jRz1eukFa950mYp/x4hEC9nUI+
-         lStXjh70Bry20YRLib7nH1T0iV1b0NrGPRbhvGZppPD/kV6HIa2TWDKvZOqjNZ5R/GGP
-         A0p6Q4udTGnXxAZ319KTMCm2vQE98cWHXIFwOcfLtULjBGIL6md/6XvBmNqXbi/Wg0ok
-         tUdZcViFDlu1Hbrvy3iuNKRVqLyOLRSCbsi4dPK+oBPAlYqfEd8H1HiMdaqoRFWRUpt1
-         sAMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393151; x=1796997951;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
-        b=LEEy6tRZu4yUELuZbgfqEBQy7cMGMBcMVfHFafmDN85ModOf6euQc7kMfixym3amN3
-         MN9TBwxXsqIYf0sPMvuk7ujEJkao8tLBkpWYPy+2vuXETqPtEu5joxqJ6Eyy8B0Pg05k
-         KHU35jP7VFhcguK1JMRbN/j8YS3o2tEwP5+5SpbWAPOkz3S9jCrIeJsr/arvgxp/qiHb
-         s5siuvRZ9WOHO/1RV3okCsgEIEBHJDnda65eMDX/RX0q8UoVNu0rhs4Rx4Bz7Mlj9yEs
-         of1cDitisBeC92G5yxeHgSaEej/oPRj5eorjEtUJy6ASnQoOWVKNOXwsKix2Z5mEMzUp
-         5XQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEzJIhQKXNAvOJEGMwXZd4aMfccGHRCoauhDhgq58LC+R5IJmHnu/eA/dnCI+ivfGepSuyiMQJ5CMc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiVGb3ZCnVNalVvf62i27Qb2q0wCGIV6UGA0+C2EK/yhikBFDV
-	BkpgfSTvW4DC27oVjlojFxrWwUv/NAM6keUmZvNbR2nuGqeH1vj9o2qG
-X-Gm-Gg: AZFdTZfYfZ/c5FkGQymFGCjAHuwYGZ5RonyF2K/u4qIb7OXW+ow+CDuvKqGxgj8Vm+s
-	f7AbpquOlK+fqwEXeFh2Hfv32hVWgPmC2QlLNxiD0LlM+blQL7cuoYJxU2sGIRyiWPb5jnni4t8
-	z2DOLLoKSQTEu65zDjkU0Zyn+O+UM+KSId56k/2oEe31O54yyhv1bhjed7HQIWmXdaqcPcoFEed
-	JUkOUEsczzh6nqb3jKLpTnEqjEqY3uUdGJYd/ATbufRp3x6HoVqreReOn0+7BweHmLg0i8ZzrUN
-	cncILQNTvj9c1hClAMsu04p0kxkLJCdJXwlbd12RuEkarVIXtlMis+UtZZHtpXN5qbHEpoCEBvl
-	W1gmaxjDQIxPyVHVTCLaoAKzo79hdjm++/71DLDySJu8IpWf0OjCvYHxwS9ocoZIabL9B+3WRHY
-	OHj8q6E3eTnUJQ7UCVmAX2+qXxuY5shdfkCgiqF9zP6KQIhm5LXYV8cb09rIyOZBWadjK4klhFk
-	seFeRqqkRjFr68QcJ61lu2zCm3nOjqfUMUTphMYHur4U4F8MCkzlaXlRAHS5MjJGKFUveaEhbKZ
-	JDVcBjAI5ZojttvPdukl209Loef1B3qklwlGj3xeE0n+K45T
-X-Received: by 2002:a05:6000:1a8c:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4d1ea69e301mr4586671f8f.31.1796393150290;
-        Fri, 04 Dec 2026 06:05:50 -0800 (PST)
-Received: from localhost ([130.192.98.149])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm5951124f8f.22.2026.12.04.06.05.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 06:05:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=oeVHqmGG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Subject:Date:From:From:Reply-To;
+	bh=w+r/XphDL3A5QS6hV6nV6pkw89H7aXV3noIKVh0rz5k=; t=1796400932; x=2111760932; 
+	b=oeVHqmGGnnO9lNHsZ8aO77MdyeVa+qXmkK5PxblqaIKh6EdTS/ffqtkslpwl0HGm0JNTyLazXjx
+	EO1+gYkrmIZKnlePJpsuygf3lGPSJI4safJ3OzSzPFE+OqlmchO9PbpuUQVeaFkUkL+Kz2+8m/9El
+	os3lEThIawOMo2FHGWLgkU1zTUbW4CTnHiUa4+5MyEXLdshmt5Fv7s1vUZqNYBubzG9tdqjZaGhmz
+	ZkQ6Mf8CHYrfGN8zjVuX/FC1Q5hIGGO8DbcDz5ERhJwIMFE0SAuKkIOtZ1m3TTE0gPdqo5ukSGuEv
+	ktGfg81bQBX4RcHp77jRUktfvmWb3pPoTAzA==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xZVwZ-000000029WT-0LdL;
+	Fri, 04 Dec 2026 17:15:31 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Date: Fri, 04 Dec 2026 13:15:17 -0300
+Subject: [PATCH v9 01/14] futex: Use explicit sizes for compat_robust_list
+ structs
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -86,160 +60,291 @@ List-Subscribe: <mailto:linux-api+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 15:05:38 +0100
-Message-Id: <DNC07ZA7HW2M.1DBPWZ3RCS4M1@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
- <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
- <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
- <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
- <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
- <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
- <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
- <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
-In-Reply-To: <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-tonyk-robust_futex-v9-1-743d68d488b5@igalia.com>
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+In-Reply-To: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>, 
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-api@vger.kernel.org, kernel-dev@igalia.com, 
+ libc-coord@lists.openwall.com, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
---4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+There are two functions for handling robust lists during a task exit:
+exit_robust_list() and compat_exit_robust_list(). The first one handles
+either 64-bit or 32-bit lists, depending on the kernel bitness.
+compat_exit_robust_list() exists only in 64-bit kernels that supports
+32-bit syscalls entry points (also known as compat entry points).
 
-On Fri Dec 4, 2026 at 10:18 AM CET, Amir Goldstein wrote:
-> On Fri, Dec 4, 2026 at 1:52=E2=80=AFAM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
->> > On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
->> >> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.c=
-om> wrote:
->> ...
->> >>
->> >> We are talking past each other.
->> >>
->> >> I didn't mean to remove any INFORMATION that you included in your
->> >> docs, I just proposed a compact format for the same exact
->> >> information that was in two bloated tables inside one compat
->> >> table, so I ask again: what information is missing in the table
->> >> format that I proposed?
->> >>
->> >>> >  | ``NOCOMP``       |   -   | RW  |  ....
->> >>
->> >> is a non converted old flag entry
->> >>
->> >>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->> >>
->> >> is a readonly converted flag
->> >>
->> >>> >   | ``BTIME``          | MRW | -  | Birth time.
->> >>
->> >> a masks only flag
->> >>
->> >> What information does it not describe that you want another table or =
-more
->> >> columns to describe?
->> >
->> > Ah, I'm sorry, yeah I understand now, that makes sense.
->> > Basically it's "concept" "xflag support" "flag support" and if someone
->> > wants to see the actual macros they can just grep the concept string a=
-nd
->> > find both, right?
->>
->> Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
->>
->> What do you think?
->>
->
-> Awsome!
->
-> Things to improve:
+The new syscall set_robust_list2() needs to handle both 64-bit and
+32-bit robust lists, regardless of compat entry being enabled, so it
+needs to have both functions always available.
 
-Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
->
-> 1. The order (by bit order) makes no sense.
->    I suggest to order similar to your seconds table:
->    Start with BOTH, which are likely the most important,
->    followed by XFLAGS only, followed by FLAGS only.
->    Those are arguably the legacy least important and when
->    a legacy flag is converted to an XFLAGS it goes up the
->    list because it is obviously important.
+In preparation for this, use explicit size for struct members of
+compat_robust_list and compat_robust_list_head. Rename the structs and
+compat_exit_robust_list() to make clear which bitness it handles.
 
-Added the requirement to move the line up in the "Adding new flags"
-section.
+Keep exit_robust_list() as it is: used to handle the native bit size of
+the kernel.
 
-> 2. MRW: Read-write only with masks.
->    I know I suggested the name, but now it looks a bit like RMW...
->    It would read better as RWM (Read-Write only with Masks)
->    and would look better in the legend.
->    I am indecisive about the desired internal order in the table for
->    XFLAGS-only vs. MASKS-only (RWM). With PROJINHERIT
->    being the last in the BOTH group, this order also happens to
->    place PROJID just below PROJINHERIT which is a nice outcome
+Signed-off-by: André Almeida <andrealmeid@igalia.com>
+---
+ include/linux/compat.h      | 13 +++----------
+ include/linux/futex.h       |  4 ++++
+ include/linux/futex_types.h |  5 ++---
+ include/uapi/linux/futex.h  | 10 ++++++++++
+ kernel/futex/core.c         | 33 +++++++++++++++++----------------
+ kernel/futex/syscalls.c     |  9 +++++----
+ 6 files changed, 41 insertions(+), 33 deletions(-)
 
-I used RW/M since IMO RWM reads even more like RMW than MRW.
+diff --git a/include/linux/compat.h b/include/linux/compat.h
+index ad37ca617e65..77bfef1b3bd2 100644
+--- a/include/linux/compat.h
++++ b/include/linux/compat.h
+@@ -390,15 +390,8 @@ struct compat_ifconf {
+ 	compat_caddr_t  ifcbuf;
+ };
+ 
+-struct compat_robust_list {
+-	compat_uptr_t			next;
+-};
+-
+-struct compat_robust_list_head {
+-	struct compat_robust_list	list;
+-	compat_long_t			futex_offset;
+-	compat_uptr_t			list_op_pending;
+-};
++struct robust_list32;
++struct robust_list_head32;
+ 
+ #ifdef CONFIG_COMPAT_OLD_SIGACTION
+ struct compat_old_sigaction {
+@@ -677,7 +670,7 @@ asmlinkage long compat_sys_waitid(int, compat_pid_t,
+ 		struct compat_siginfo __user *, int,
+ 		struct compat_rusage __user *);
+ asmlinkage long
+-compat_sys_set_robust_list(struct compat_robust_list_head __user *head,
++compat_sys_set_robust_list(struct robust_list_head32 __user *head,
+ 			   compat_size_t len);
+ asmlinkage long
+ compat_sys_get_robust_list(int pid, compat_uptr_t __user *head_ptr,
+diff --git a/include/linux/futex.h b/include/linux/futex.h
+index a895d8c69d66..93316876a4ee 100644
+--- a/include/linux/futex.h
++++ b/include/linux/futex.h
+@@ -72,6 +72,10 @@ static inline void futex_init_task(struct task_struct *tsk)
+ 	INIT_LIST_HEAD(&tsk->futex.pi_state_list);
+ 	tsk->futex.state = FUTEX_STATE_OK;
+ 	mutex_init(&tsk->futex.exit_mutex);
++	tsk->futex.robust_list = NULL;
++#ifdef CONFIG_COMPAT
++	tsk->futex.robust_list32 = NULL;
++#endif
+ }
+ 
+ void futex_exit_recursive(struct task_struct *tsk);
+diff --git a/include/linux/futex_types.h b/include/linux/futex_types.h
+index 34b16f2828e7..f58616d7e20b 100644
+--- a/include/linux/futex_types.h
++++ b/include/linux/futex_types.h
+@@ -7,14 +7,13 @@
+ #include <linux/mutex_types.h>
+ #include <linux/types.h>
+ 
+-struct compat_robust_list_head;
+ struct futex_pi_state;
+ struct robust_list_head;
+ 
+ /**
+  * struct futex_sched_data - Futex related per task data
+  * @robust_list:	User space registered robust list pointer
+- * @compat_robust_list:	User space registered robust list pointer for compat tasks
++ * @robust_list32:	User space registered robust list pointer for compat tasks
+  * @pi_state_list:	List head for Priority Inheritance (PI) state management
+  * @pi_state_cache:	Pointer to cache one PI state object per task
+  * @exit_mutex:		Mutex for serializing exit
+@@ -23,7 +22,7 @@ struct robust_list_head;
+ struct futex_sched_data {
+ 	struct robust_list_head __user		*robust_list;
+ #ifdef CONFIG_COMPAT
+-	struct compat_robust_list_head __user	*compat_robust_list;
++	struct robust_list_head32 __user *robust_list32;
+ #endif
+ 	struct list_head			pi_state_list;
+ 	struct futex_pi_state			*pi_state_cache;
+diff --git a/include/uapi/linux/futex.h b/include/uapi/linux/futex.h
+index 10a36c551675..b39f8a23a84b 100644
+--- a/include/uapi/linux/futex.h
++++ b/include/uapi/linux/futex.h
+@@ -179,6 +179,16 @@ struct robust_list_head {
+ 	struct robust_list __user *list_op_pending;
+ };
+ 
++struct robust_list32 {
++	__u32 next;
++};
++
++struct robust_list_head32 {
++	struct robust_list32	list;
++	__s32			futex_offset;
++	__u32			list_op_pending;
++};
++
+ /*
+  * Are there any waiters for this robust futex:
+  */
+diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+index a240638f69e5..28a6ad4a8da4 100644
+--- a/kernel/futex/core.c
++++ b/kernel/futex/core.c
+@@ -1243,9 +1243,10 @@ static void __user *futex_uaddr(struct robust_list __user *entry,
+ /*
+  * Fetch a robust-list pointer. Bit 0 signals PI futexes:
+  */
+-static inline int
+-compat_fetch_robust_entry(compat_uptr_t *uentry, struct robust_list __user **entry,
+-		   compat_uptr_t __user *head, unsigned int *pflags)
++static inline int fetch_robust_entry32(compat_uptr_t *uentry,
++				       struct robust_list __user **entry,
++				       compat_uptr_t __user *head,
++				       unsigned int *pflags)
+ {
+ 	if (get_user(*uentry, head))
+ 		return -EFAULT;
+@@ -1262,9 +1263,9 @@ compat_fetch_robust_entry(compat_uptr_t *uentry, struct robust_list __user **ent
+  *
+  * We silently return on any sign of list-walking problem.
+  */
+-static void compat_exit_robust_list(struct task_struct *curr)
++static void exit_robust_list32(struct task_struct *curr)
+ {
+-	struct compat_robust_list_head __user *head = current->futex.compat_robust_list;
++	struct robust_list_head32 __user *head = curr->futex.robust_list32;
+ 	unsigned int limit = ROBUST_LIST_LIMIT, cur_mod, next_mod, pend_mod;
+ 	struct robust_list __user *entry, *next_entry, *pending;
+ 	compat_uptr_t uentry, next_uentry, upending;
+@@ -1275,7 +1276,7 @@ static void compat_exit_robust_list(struct task_struct *curr)
+ 	 * Fetch the list head (which was registered earlier, via
+ 	 * sys_set_robust_list()):
+ 	 */
+-	if (compat_fetch_robust_entry(&uentry, &entry, &head->list.next, &cur_mod))
++	if (fetch_robust_entry32(&uentry, &entry, &head->list.next, &cur_mod))
+ 		return;
+ 	/*
+ 	 * Fetch the relative futex offset:
+@@ -1286,7 +1287,7 @@ static void compat_exit_robust_list(struct task_struct *curr)
+ 	 * Fetch any possibly pending lock-add first, and handle it
+ 	 * if it exists:
+ 	 */
+-	if (compat_fetch_robust_entry(&upending, &pending, &head->list_op_pending, &pend_mod))
++	if (fetch_robust_entry32(&upending, &pending, &head->list_op_pending, &pend_mod))
+ 		return;
+ 
+ 	next_entry = NULL;	/* avoid warning with gcc */
+@@ -1295,7 +1296,7 @@ static void compat_exit_robust_list(struct task_struct *curr)
+ 		 * Fetch the next entry in the list before calling
+ 		 * handle_futex_death:
+ 		 */
+-		rc = compat_fetch_robust_entry(&next_uentry, &next_entry,
++		rc = fetch_robust_entry32(&next_uentry, &next_entry,
+ 			(compat_uptr_t __user *)&entry->next, &next_mod);
+ 		/*
+ 		 * A pending lock might already be on the list, so
+@@ -1327,20 +1328,20 @@ static void compat_exit_robust_list(struct task_struct *curr)
+ 	}
+ }
+ 
+-static bool compat_robust_list_clear_pending(u32 __user *pop)
++static bool robust_list_clear_pending32(u32 __user *pop)
+ {
+-	struct compat_robust_list_head __user *head = current->futex.compat_robust_list;
++	struct robust_list_head32 __user *head = current->futex.robust_list32;
+ 
+ 	if (!put_user(0U, pop))
+ 		return true;
+ 
+ 	/* See comment in robust_list_clear_pending(). */
+ 	if (pop == &head->list_op_pending)
+-		current->futex.compat_robust_list = NULL;
++		current->futex.robust_list32 = NULL;
+ 	return false;
+ }
+ #else
+-static bool compat_robust_list_clear_pending(u32 __user *pop_addr) { return false; }
++static bool robust_list_clear_pending32(u32 __user *pop_addr) { return false; }
+ #endif
+ 
+ #ifdef CONFIG_FUTEX_PI
+@@ -1443,7 +1444,7 @@ bool futex_robust_list_clear_pending(void __user *pop, unsigned int flags)
+ 		return false;
+ 
+ 	if (IS_ENABLED(CONFIG_64BIT) && size32bit)
+-		return compat_robust_list_clear_pending(pop);
++		return robust_list_clear_pending32(pop);
+ 
+ 	return robust_list_clear_pending(pop);
+ }
+@@ -1472,9 +1473,9 @@ static void futex_cleanup(struct task_struct *tsk)
+ 	}
+ 
+ #ifdef CONFIG_COMPAT
+-	if (unlikely(tsk->futex.compat_robust_list)) {
+-		compat_exit_robust_list(tsk);
+-		tsk->futex.compat_robust_list = NULL;
++	if (unlikely(tsk->futex.robust_list32)) {
++		exit_robust_list32(tsk);
++		tsk->futex.robust_list32 = NULL;
+ 	}
+ #endif
+ 
+diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
+index 2fa19d9d008d..4a45bace75fc 100644
+--- a/kernel/futex/syscalls.c
++++ b/kernel/futex/syscalls.c
+@@ -39,7 +39,7 @@ static inline void __user *futex_task_robust_list(struct task_struct *p, bool co
+ {
+ #ifdef CONFIG_COMPAT
+ 	if (compat)
+-		return p->futex.compat_robust_list;
++		return p->futex.robust_list32;
+ #endif
+ 	return p->futex.robust_list;
+ }
+@@ -478,13 +478,14 @@ SYSCALL_DEFINE4(futex_requeue,
+ }
+ 
+ #ifdef CONFIG_COMPAT
+-COMPAT_SYSCALL_DEFINE2(set_robust_list, struct compat_robust_list_head __user *, head,
++COMPAT_SYSCALL_DEFINE2(set_robust_list, struct robust_list_head32 __user *, head,
+ 		       compat_size_t, len)
+ {
+ 	if (unlikely(len != sizeof(*head)))
+ 		return -EINVAL;
+ 
+-	current->futex.compat_robust_list = head;
++	current->futex.robust_list32 = head;
++
+ 	return 0;
+ }
+ 
+@@ -492,7 +493,7 @@ COMPAT_SYSCALL_DEFINE3(get_robust_list, int, pid,
+ 			compat_uptr_t __user *, head_ptr,
+ 			compat_size_t __user *, len_ptr)
+ {
+-	struct compat_robust_list_head __user *head = futex_get_robust_list_common(pid, true);
++	struct robust_list_head32 __user *head = futex_get_robust_list_common(pid, true);
+ 
+ 	if (IS_ERR(head))
+ 		return PTR_ERR(head);
 
-> 3. Some flags are implemented by a single filesystem, e.g. most of the
->    XFLAGS-only flags are XFS-only and HUGE_FILE/EXTENT/EA_INODE are
->    ext4-only. You already note "(XFS)" for REALTIME and FILESTREAM;
->    please do that consistently for all single-fs flags, so readers know
->    which flags are generic and which are fs-specific.
+-- 
+2.56.1
 
-Added the (filesystem).
-
-> 4. FS_RESERVED_FL is reserved for e2fsprogs, it is not a file
->    attribute and has no place in this table.
->    The "Reserved for ext3/ext4" comments in uapi fs.h are historical
->    bit allocations, not descriptions. INLINE_DATA, HUGE_FILE and
->    JOURNAL_DATA are real attributes, describe what they mean.
->    EOFBLOCKS has no in-tree user, so it can be dropped or marked unused.
-
-Removed these.
-
-Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
-
-
-
---4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRJ2XvJtXGwULYEerQ0bnTtJTDoOAUCaxLIswAKCRA0bnTtJTDo
-OJtRAP9XbZjGAPFn5XGS5wRcIVm1Yl+wSwraGLxoKivpov7IFgD/UxDY/Z95lKUE
-gToRcZylpsCkSPCvrzEHSOD4tSVgBQ0=
-=xF7/
------END PGP SIGNATURE-----
-
---4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c--
