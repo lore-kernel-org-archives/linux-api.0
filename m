@@ -1,72 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402048;
-	b=O5NdDuI9pICcdXYUx9Dv25xI61e58gW14+OYv/egS6+GzOqVofkjM6h1eK7cWJ3GTcZ4
-	 mTMp8jrWfw13m6j5hWJwMa+rDqd5j+52SslwBx2oPB9g78+6Mm6IN55FnI0tclyRhCjeQ
-	 GbUqbJrIYOB9cWK3iF9Q40EfJWYsCoDuUpRoP+VWubLohh67hwWgxORUJ0+bEeQPrtAjE
-	 ibf38kpDZ4KQHV42b2n9gSPSBLe/oZA62VrqiI/Zz3wQ5ttaQRFXnF5qFWR6MRb1FGDBU
-	 htGtndn6Wtnkjy9cS0EjEje69XCUx85pJFc/oirAv1d9o9+w969gC+6cYXj/SaKbElw==
+	t=1796404866;
+	b=baT3Vnmz6t9IVv0DTuIWIyZwWKxNSUr0iY5dn27ND2nI77d9Qpv9wNWtz4XcwnEqT4dR
+	 dX4+0HOev0f4SMuVzs/fepGm3aQVmU4T8DDpTpReY1AqEDCd1hHz2g/IqebnigzhapMzt
+	 HMjg20LGctUxoEmFuxnuCWb2pFpSu7GYyQ73HmoTCT7YhUvR+BjatQ61LCDNE/EdnsTx6
+	 kLd017SclBIsjbiJngQ2uHzoslrpHY6Bim8lA5HIbpCcrXpxQmQt8hksdosWHX0SW033B
+	 Cmo4xm6CAzkAzZOaajbY/ALCMiKpBjWQslFRUlDsYlfqKcbQaaUv4WBsaz/syWHehfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402048;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=;
-	b=hab8C02yG7OdH0B7NZSkWbHwwQNL7VrtoavHXP3c2h+OlFsWywX27uAE+h2u3msqp2Ta
-	 1ox9i+r4Cp4TAnPboLg8Jl7T7nH3XBHs/TZol4LLzukchxZFsZcSIbUeYvFiBFV28+0ZF
-	 zmkZXUhniiUCNggaxFX8wp/ZskZxVBjeis4UA6FBV9n8ZZgPAcDsYm67YgZuSSNdxY69l
-	 bkP9jQyqnD6YN5dSVnNIJWCBFofIQmk/AsnLeFyiP4jsudeftlEWYNTtwGAXF6yu66pj+
-	 D+JiuDr3SJWrfOj/AcrWo8D9jnAAmt7tq61gi6/y9+9xCI+dTCaEgCeFhn+1V2hktWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=SgTdisw4weFFU/SSoSfjlYvmRDI0fwmEGIQGk60hXDA=;
+	b=TJuz3HMdlCZIKcWhjAzOpmZhBA5fTTjlm7LIoK8/UCh7hkDXYrkKHQ3maQx/U9XI2qVd
+	 rtn+0jcNIlSiXQTG8xvNkQD6ya1K1Vdr81C60pjRzRBFC/f8oJZ7dyoqY64NG68cjS/QJ
+	 CRH8UqPDpPHYpcsixBT+9I4RfCcbQHfWWl8IdD1bnf5fog51KyocoQfWYarpv1BVANTST
+	 6Vs1J8qALZvETiFTzRHGRrpGczyrtPCavhBQ4Y6Kspi1ein6syZKinp3Xghl9WbVMJZva
+	 sspoMxtXNn1aeuR0gZEg33drN0+y+1uLzGfh47jQhwWnEnUmk9ktUKvkOGjNgefoG/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=gVMbjoJi;
+	arc=none smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F49606A32D;
-	Fri,  4 Dec 2026 16:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F49606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432C3606A322
+	for <linux-api@vger.kernel.org>; Fri,  4 Dec 2026 17:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432C3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=; b=emOpRYAwM5aVWJakj6gKE+W8XY
-	6yZB9vUHu9cONMp2I5Ppk70MlfJE3w1f1kQpeEkMDa3df/+4D74xB9blrzDggPx5EN5NYeNfMTuDu
-	EpfRoY0wabUaPGdJ7cfredBSIprL/xo3ny+4m7onWIVpz0RiMUAORqkNWw5l0ko2kcAVDWg0xhF1a
-	3MnfLKsw8MdYhheKwrPOWQu94fQdZgxmsq0tJ7xq2GgdKxK1p2tkHm28sM/jgx9b5Ma90HGEn1zyr
-	pOuFMoi+EnE+gRmB2HQWS1ixsI/ViMo9tdxKm6MV1B0nllgXxRphgBGKyH9FFMmYsknv9CqxuPBFN
-	1izGlObA==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWEQ-00000000wbR-0Ohf;
-	Fri, 04 Dec 2026 16:34:03 +0000
-Date: Fri, 4 Dec 2026 11:33:53 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hirotaka Yamagata <hiro@pisnp.net>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-api@vger.kernel.org, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, John Stultz <jstultz@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Alexandre Marciano Gimenez <raging@google.com>, 
-	Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE
- to v7.3-rc1
-Message-ID: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
- <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
- <aw2h55kj_h0uC7UA@gremlin>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=gVMbjoJi
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-57ed36fe5eeso668647b6e.3
+        for <linux-api@vger.kernel.org>; Fri, 04 Dec 2026 09:21:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796404865; x=1797009665; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SgTdisw4weFFU/SSoSfjlYvmRDI0fwmEGIQGk60hXDA=;
+        b=gVMbjoJiaei1pmZEHL9sWTcXCM7wfnTvv1VqqoGecO7yJHYu3K0z2Ubw+sTTUEOjt4
+         rXp9QEaR09zile3HkpUv3mN4K5+o9MRvsuC2qZ24c1VAEU+PojGwaC2mv8ZdFaMhhbBi
+         wf8dMFWSvqPvXqdsxrJJitBB5vHXF2iSDHpfD9SVF3UzoaNujswBYPRHtuAjmiX0sLp4
+         NSywXN9LiMR5h+U9YGZjF18aBgmWB0B/f2zjxSyA12uiu4rbA5swrJwOusYAXNRa2rdI
+         djnU3mdK1N8cMECzb9L6Hfg1Or1lbnAbsoVuzAhBE+aYCe05uo4gZvOSuGrZnbBZY+HE
+         in7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404865; x=1797009665;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SgTdisw4weFFU/SSoSfjlYvmRDI0fwmEGIQGk60hXDA=;
+        b=J3YJlMELIvNFKZZJ6fuQwRkqL5DzaxHNBsOiAmuh9ZGWGX2FP+ldp182fy+E9aBeNT
+         T6pYy6mJeqSCNeI6HpGFozzhS3+h0ZbvFWi3qMFMrDybEkMot5ixE4gvaAvq/Yf2OPNo
+         lSirae/DKvlMQj03DROoESMqXVcfq25lbP70DohILG+K1dMn2y84viWZQMjOMT8wH0v2
+         e/9yrbicP73CPJVa/6b0vGAlU1VYSyNb0Or77O21aAbkGWxnuZMqUeIxsobJjhF8Yv6X
+         RacnNNHwmqNR972J+h0ckiN5jl4kWdJmKwWxuSdvCC+/iJWUsX3sxCcr6XyU+9i4jTcm
+         dPCw==
+X-Forwarded-Encrypted: i=1; AL+hErGuvFWHzomlU27tMqW60yD2ZceCOgBmwhOefEU2T/4rnYNkZ9T9nAtfvNm/z/8PebMwocJ++88J4mE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+M+VrkGy2M4htUCc0PMm0hF90GmzAR02na3D2FFTzQWJadE0bR
+	GOAHl8YCF52YjVYB1terdVrT3NdOTSuw1+w/Y5s2mA3V0aShi52HKnWENuwB02s06Mc=
+X-Gm-Gg: AZFdTZdzv+B0QMNXcPcVHi4s1QXD4LqVz1XD5L8ZnGifkbn4Kq2k+vwewoyZd2EUw1+
+	PUUc0odg1EWKQdS3hbYIxp4LqtUmJgKwyh6lhCutiGhECFcJ+WsTfXcJ8sXzsVuzTqIVoZUQXNV
+	HIwpYBYVZVfq6KJVCLejAihcicrhTfaxQFYxyZj45V/ZHJM98ElCZR+jBFy9iHEGQdQeJZo9CZ6
+	bL3WB1RtwEyczpfaROFhCzSo2tpOedKOLw5zeGJ+UZhJiM7s7AgNnUegfLSL+kkiS+S8B8VyZFf
+	55vfaEW3cAvs4gKQ4XLNYMf/m0wpCStcXineywwHoPoOTZnmhCeCAXVCgfETiwUZ1bbch9OttIz
+	l6ModjtWbClQmht4rYJgB/dKwBYxr46OQvXirGMAxi0CIEx+tIhIsStkmVn7h+zW9lFVBNhvT69
+	zPPJ41pI56W4Qi5YHgQuTxy7rVZMsslOmqkc2r5VzE/CCB1KbVwU9259FIZPZ2YmLyz6w9JcGjN
+	SmJ3ZEdgdYz+N6mv/FYqdguPp9MVi6GTft/wtDmmiYM2sHCstjKs1wDMuFcv653NDv5CJG6aZeg
+	Cw==
+X-Received: by 2002:a05:6808:1a1e:b0:577:2888:47a6 with SMTP id 5614622812f47-57f209213a0mr2240341b6e.66.1796404865168;
+        Fri, 04 Dec 2026 09:21:05 -0800 (PST)
+Received: from ziepe.ca ([130.41.10.206])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a839csm2003312b6e.9.2026.12.04.09.21.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:21:04 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xZWxy-00000009m4R-2C5O;
+	Fri, 04 Dec 2026 13:21:02 -0400
+Date: Fri, 4 Dec 2026 13:21:02 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <20261204172102.GJ1074888@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <yq5awlpp1nre.fsf@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -78,105 +118,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw2h55kj_h0uC7UA@gremlin>
+In-Reply-To: <yq5awlpp1nre.fsf@kernel.org>
 
-On 26/11/30 06:18PM, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Nov 30, 2026 at 11:39:45AM +0100, David Hildenbrand (Arm) wrote:
-> > On 11/30/26 09:34, Hirotaka Yamagata wrote:
-> >
-> > Hi,
-> >
-> > > This RFC series revives and modernizes the volatile ranges patchset
-> > > originally proposed by John Stultz and Minchan Kim [1].
-> > >
-> > > Volatile ranges allow userspace caches holding regenerable data (such as
-> > > decoded image bitmaps or other private caches) to mark private anonymous
-> > > memory as safe for the kernel to discard under memory pressure,
-> > > bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
-> > > Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
-> > > which unmarks the range and returns 1 if any pages in the range were
-> > > purged while volatile (or 0 if all pages remained intact).
-> >
-> > We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
+> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
+> and ctlv_publish()? TSM drivers may call attestation_register() while
+> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
+> taking registration_lock here introduces this dependency:
 > 
-> Yes exactly.
-
-MAP_DROPPABLE is fundamentally different than what they are trying to
-accomplish.  They want to be able to mark something as recoverable from
-the userspaces side of things after the mapping exists.
-
-MAP_DROPPABLE is permanent for the whole vma with no notification to the
-userspace application that it happened, MADV_VOLATILE would be for a
-section at any time.  On reading it sees zeros vs a SIGBUS.
-
+>     pci_tsm_rwsem -> ctlv->registration_lock
 > 
-> And also absolutely no to this pattern of:
+> CTLV operations hold registration_lock while invoking callbacks, and
+> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
+> dependency.
 > 
-> 1. Create an unnecessary new file for something
-> 2. Redirect an MADV_xxx to that file, maybe some hooks
-> 3. ???
-> 4. the control of what the MADV_xxx does sits outside of madvise now.
+> I think we should preserve this lock ordering:
 > 
-
-yes to all of that, plus..
-
-There's a race as noted by the bot.
-
-It holds the anon_vma interval tree lock which would be a problem
-for forked processes (affecting COW users too, I think?)
-
-Checks up front, but not all of them?
-
-> >
-> > >
-> > > Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
-> > > calling MADV_NONVOLATILE before reuse gives userspace deterministic
-> > > notification of whether cached data was lost without having to touch
-> > > every page.
-> >
-> > We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
-> > build something based on that instead?
-> >
-> > We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
-> > case for it. Of course, you can also build it based on MADV_FREE instead.
+>     ctlv->registration_lock -> pci_tsm_rwsem
 > 
-> Well we'd need to have a compelling reason to combine the two I think :P
-> 
-> But in general agree with - check to see what tooling there is already before
-> making a big, invasive change to mm.
+> and avoid taking registration_lock during ctlv_publish() and
+> ctlv_device_add().
 
-This would work, probably.  Since this is the second time this has been
-suggested, it seems like a pattern to spend some time on.
+That doesn't seem like tsm is using its locks right. Lets not create
+another rtnl_lock :\
 
-MADV_FREE will allow you to see either someone trying to write to the
-area or faulting it in, which seems to fit the usecase.  The only
-missing piece is that uffd can notify you that you have lost data that
-you are in the process of using - That data that you just reconstructed?
-We wiped that.
-
-That is, MADV_UNFREE does not exist - You cannot say that you're not
-done with something that you thought you were done with.
-
-You might be able to do it this way:
-register uffd for missing faults
-MADV_FREE
-before use MADV_POPULATE_WRITE (-efault == reconstruct it)
-UFFDIO_COPY and populate.
-
-This does work, but it's not ideal.  Really, I think to use this
-meaningfully how they intend, we need an MADV_UNFREE mirror call.  You
-call MADV_UNFREE to set the mappings as stable, then check your local
-tracking if you have to recover what was wiped.  Local side is kept up
-to date by UFFD.
-
-The dropping will probably happen faster than what they wanted here but
-it's a lot less complex.  I'm not really sure how this would benchmark
-compared to the scheme they're proposing.
-
-If performance is important (when isn't it?), then you may want to
-concentrate you efforts at the code paths of uffd and falling back to
-the mmap read lock vs the per-vma locking.  It has been a while, but not
-long enough, since I ventured into uffd.
-
-Thanks,
-Liam
+Jason
