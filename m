@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400984;
-	b=SQwRYOQ/V4waaVnCSBzDGcQmehSXoxc5CwqVWfizTMPyHGOWOdOORIAOFvv9ud4XX6vW
-	 WfXRH+vsPaZXcjmLJM7ybwDW86QxCQPxKZhqfisud5RDx9Yo5c24xgb7ad3Y4cq11C1bY
-	 dbKdOZ76Uuoe2JpEScC4MIUh1q0H0NqyEB+bP9q24d5PGuu2C2ZppNZxEHKzq+EEl94ge
-	 d0Z9Y7j/bGZwH/841FtNqJbR0mGpfNriLVsn4IUynOZYQBqCnZr7/X3ww2JsTAIcfW1Kw
-	 KIX54DMz1Nnk80a48A9CRHnnxHFWOGwqTHAwMTnqimTs3wERBwAGVfgKb7HHPEz0HhA==
+	t=1796400981;
+	b=1oOO95b8jaj+eR+MjhtyuCYD5ghN9TzPu4r08DbzzNWT0sN2/XGtq+QgbjLfqEkA6D+u
+	 gBaqf9QtsQNXt2tEkoqXVXjFPicaM9wvhbbsbgXZpkTWiWS04gIC7ySy2v3jpXn1iP6Em
+	 rrFuVyuczK0X1QEuIcebAmIUTuCGea9dcyrFtc+YAMo2yM2ffTwoTRyaSHsdKHwkOsxAc
+	 3t7ODPsr4LnhpqN0tJpWcfkhnf3y1SRsfRREXgV+ezjleLGtBKaxpvIQGU6O9mZxZgByz
+	 l/9q1XFKBhuNdVG+gJ8/YPkvz31gJdo1D0X8mssnUV+JFQP+obQRp/EhKtPnZXO9xKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400981;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=2i+sR2S02i3a9W/B8LNqKfWnJao+SMTyZ7YMFVhh444=;
-	b=UrhNJ+O2Xn+1c/sl6mudDi11aSCka/2P+5L2UjATWTl2NQSyHP9q4dV2l95asNLy5pZU
-	 o+CZQvrsg6YwSoVpX4hSLYM9Crijgr9GYMC0tpRC8AIAgyLTZWsHJr57BnYr8mQT/QuZh
-	 td3w2tIQjknGr++B2k64rGwUMyC6Pb95DD1ZD2WZ9OUeDK2HrNq/PtV+nogroJ16oo//j
-	 F9QSwMtn8f5WaeHY/KM5gZpWkdyF44lXTz7N+jgNhNNsyXVDpJORu0OIMGwUdyo+YAAhO
-	 7JMMIe2op0FSzBccyEzL+6v/f6FCD5yETt4xjkeitux2W9U+ULnJfrJgJhP2z4C85PQ==
+	bh=u+4D5+boCF/12eQ93ewwyrbBhshSmoPcpz2a+bvM5Ig=;
+	b=it6QgPXno2/V1Je4vqt/+7Y89FQNarwNUNmT2Okqu1dn9g4dMk4Ua4XJTt3dVqnOZbTP
+	 LeQDcaUYCgZth+7GO4PqcecnoEi0/rw7JH/CuYTy+MyitSdRdBodUarE+sakduAKYRT+r
+	 5PmWuZ9C7+vrJRQ7rmf4uYqVOBpjAfQU+1yLuAbLAln9X0W01pegT7J2REDYhBntNO3tv
+	 EN3mzYedu1IdYncutkjnibWKpYgDely8wYTWn2eN8x9h6tjkxe3OkWZG6kriDDMWbfryL
+	 G1Nwi9DVIk5bfY+P2P8EiznRJM7Ts7+kqfO2pkaPUJsmL8HFD8WISyTfPVfNfqRCG4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=fM0Q3rEl;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RPdAEByI;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60318606A33A;
-	Fri,  4 Dec 2026 16:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60318606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67007606A69D;
+	Fri,  4 Dec 2026 16:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67007606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=fM0Q3rEl
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RPdAEByI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=2i+sR2S02i3a9W/B8LNqKfWnJao+SMTyZ7YMFVhh444=; t=1796400984; x=2111760984; 
-	b=fM0Q3rEl/D8Xqf7EiazmwFmBF8ExNt0UaesZn0407PLLWKWz+VnHKrm6QoJHjVt74wWb7uuc7rf
-	BY3yJ/WIcFWIyCD8eogAhlvmTzIAm4d7P8aFmPLHxmD4wD/WdgbQZAVHVXFOzO8jvT/2ntqUbq4MV
-	0DwLkLtwciXSQcu+WggFRTz93vJYe5BhdawQqIHtfDBJZys+goifWmZ5bWGIsrCloaQCtUxFUj1e2
-	LUe4tlvdTpyVh1y6BI4Pp5MyM6wHvVPUWCLVmWOUOZlofSe7kVK+a8rOhywVQgR/4Ry1XMTsUw9h3
-	RIwOzZ2jTri8hDMLIRVHoFpDLyV+jlst3i4A==;
+	bh=u+4D5+boCF/12eQ93ewwyrbBhshSmoPcpz2a+bvM5Ig=; t=1796400980; x=2111760980; 
+	b=RPdAEByIggWtPllVHlZyxFI832xaAGBMkPvX0TcW6QMglJelCa4FJv8A1BBu3sE8+CAgeNFKw+q
+	599Xiz5SVppjf+uTraHsL2NfGifE0mz74AlShiPNbuMu6erE3SX2ERHGuTb9sMxFjMwgiUfKl2b+d
+	yHBAxgZ9nRIgjLAMc3dCD6iiSL2IJ2WDnF0Ju84H1sCoGYa7uOpIfmNwIYe3b+ZfdwNqM9nevR83x
+	iS1Nk1jAWw8HCCl6k5EvkQ/WUK51dcac9m9Y2qoaYtNuvZt8hXdunRqjmOzFtU/EiCrJjJOKnBwc4
+	bTzkmbnPQBG3w7dJSVkBTjm1Ul1gdhiTQjyA==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xZVxO-000000029WT-1IO4;
-	Fri, 04 Dec 2026 17:16:22 +0100
+	id 1xZVxK-000000029WT-1Xak;
+	Fri, 04 Dec 2026 17:16:18 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Fri, 04 Dec 2026 13:15:30 -0300
-Subject: [PATCH v9 14/14] selftests/futex: Expand for get_robust_list2()
+Date: Fri, 04 Dec 2026 13:15:29 -0300
+Subject: [PATCH v9 13/14] selftests/futex: Expand for set_robust_list2()
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-tonyk-robust_futex-v9-14-743d68d488b5@igalia.com>
+Message-Id: <20261204-tonyk-robust_futex-v9-13-743d68d488b5@igalia.com>
 References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
 In-Reply-To: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
 To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
@@ -79,263 +79,633 @@ X-Mailer: b4 0.15.2
 
 Reuse the same selftest for the original set_robust_list() syscall for
 the new set_robust_list2() syscall. Use kselftest variants feature to
-run the relevant tests for both interfaces. Create a new test case to
-get different lists from the same task.
+run the relevant tests for both interfaces. Create new test cases for
+checking invalid parameters, the ability to correctly set multiple lists
+for the same task, and to use 32-bit lists in a 64-bit task.
 
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- .../selftests/futex/functional/robust_list.c       | 157 ++++++++++++++++++---
- 1 file changed, 136 insertions(+), 21 deletions(-)
+ .../selftests/futex/functional/robust_list.c       | 443 +++++++++++++++++++--
+ 1 file changed, 409 insertions(+), 34 deletions(-)
 
 diff --git a/tools/testing/selftests/futex/functional/robust_list.c b/tools/testing/selftests/futex/functional/robust_list.c
-index 8723f8a3606c..143e36473539 100644
+index 5076a685ba97..8723f8a3606c 100644
 --- a/tools/testing/selftests/futex/functional/robust_list.c
 +++ b/tools/testing/selftests/futex/functional/robust_list.c
-@@ -51,6 +51,7 @@
+@@ -49,6 +49,23 @@
+ # define BUILD_64
+ #endif
  
- #ifndef SYS_set_robust_list2
- # define SYS_set_robust_list2 473
-+# define SYS_get_robust_list2 474
++#ifndef SYS_set_robust_list2
++# define SYS_set_robust_list2 473
++
++#define FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY	0x1
++#define FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY	0x2
++
++struct robust_list32 {
++	uint32_t next;
++};
++
++struct robust_list_head32 {
++	struct robust_list32	list;
++	int32_t			futex_offset;
++	uint32_t		list_op_pending;
++};
++#endif
++
+ static pthread_barrier_t barrier, barrier2;
  
- #define FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY	0x1
- #define FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY	0x2
-@@ -109,6 +110,12 @@ static int robust_list2_get_list_limit(void)
- 	return limit;
+ static int set_robust_list(struct robust_list_head *head, size_t len)
+@@ -67,6 +84,67 @@ static int sys_futex_robust_unlock(_Atomic(uint32_t) *uaddr, unsigned int op, in
+ 	return syscall(SYS_futex, uaddr, op, val, NULL, list_op_pending, val3, 0);
  }
  
-+static int get_robust_list2(int pid, struct robust_list_head **head,
-+			    unsigned int index, unsigned int flags)
++static int set_robust_list2(struct robust_list_head *head, unsigned int index,
++			    unsigned int flags)
 +{
-+	return syscall(SYS_get_robust_list2, pid, head, index, flags);
++	return syscall(SYS_set_robust_list2, head, index, flags, 0, 0);
 +}
 +
- static bool robust_list2_support(void)
- {
- 	if (robust_list2_get_list_limit() == -1)
-@@ -230,6 +237,23 @@ static int modify_list(struct robust_list_head *head, int index)
- 	return set_robust_list2(head, index, 0);
- }
- 
-+static int get_list(pid_t pid, struct robust_list_head **head, bool robust2, int index)
++static int robust_list2_get_list_limit(void)
 +{
-+	int ret;
++	const char *sysctl = "/proc/sys/kernel/futex/robust_list2_list_limit";
++	FILE *f = fopen(sysctl, "r");
++	unsigned int limit;
 +
-+	if (!robust2) {
-+		size_t len_ptr;
++	if (!f)
++		return -1;
 +
-+		ret = get_robust_list(pid, head, &len_ptr);
-+		if (sizeof(**head) != len_ptr)
-+			return -EINVAL;
-+
-+		return ret;
++	if (fscanf(f, "%d", &limit) != 1) {
++		fclose(f);
++		return -1;
 +	}
 +
-+	return get_robust_list2(pid, head, index, 0);
++	fclose(f);
++
++	return limit;
 +}
 +
- /*
-  * A basic (and incomplete) mutex lock function with robustness
-  */
-@@ -431,40 +455,45 @@ TEST(test_set_robust_list2_inval)
- /*
-  * Test get_robust_list with pid = 0, getting the list of the running thread
-  */
--TEST(test_get_robust_list_self)
-+TEST_F(robust_api, test_get_robust_list_self)
- {
- 	struct robust_list_head head, head2, *get_head;
--	size_t head_size = sizeof(head), len_ptr;
--	int ret;
-+	bool robust2 = variant->robust2;
-+	int ret, index = 0;
- 
--	ret = set_robust_list(&head, head_size);
--	ASSERT_EQ(ret, 0);
-+	ret = set_list(&head, robust2, 0);
-+	ASSERT_GE(ret, 0);
- 
--	ret = get_robust_list(0, &get_head, &len_ptr);
-+	ret = get_list(0, &get_head, robust2, 0);
- 	ASSERT_EQ(ret, 0);
- 	ASSERT_EQ(get_head, &head);
--	ASSERT_EQ(head_size, len_ptr);
- 
--	ret = set_robust_list(&head2, head_size);
--	ASSERT_EQ(ret, 0);
-+	ret = set_list(&head2, robust2, &index);
-+	ASSERT_GE(ret, 0);
- 
--	ret = get_robust_list(0, &get_head, &len_ptr);
-+	ret = get_list(0, &get_head, robust2, index);
- 	ASSERT_EQ(ret, 0);
- 	ASSERT_EQ(get_head, &head2);
--	ASSERT_EQ(head_size, len_ptr);
- }
- 
-+struct child_arg_struct {
-+	struct robust_list_head *head;
++static bool robust_list2_support(void)
++{
++	if (robust_list2_get_list_limit() == -1)
++		return false;
++
++	return true;
++}
++
++FIXTURE(robust_api) {};
++
++FIXTURE_VARIANT(robust_api)
++{
 +	bool robust2;
 +};
 +
- static int child_list(void *arg)
++FIXTURE_SETUP(robust_api)
++{
++	if (!variant->robust2)
++		return;
++
++	if (!robust_list2_support())
++		SKIP(return, "robust_list2 not supported");
++}
++
++FIXTURE_TEARDOWN(robust_api) {}
++
++FIXTURE_VARIANT_ADD(robust_api, robust1)
++{
++	.robust2 = false,
++};
++
++FIXTURE_VARIANT_ADD(robust_api, robust2)
++{
++	.robust2 = true,
++};
++
+ /*
+  * Basic lock struct, contains just the futex word and the robust list element
+  * Real implementations have also a *prev to easily walk in the list
+@@ -76,6 +154,12 @@ typedef _Atomic(unsigned int) atomic_futex_t;
+ struct lock_struct {
+ 	atomic_futex_t		futex;
+ 	struct robust_list	list;
++	bool			robust2;
++};
++
++struct lock_struct32 {
++	_Atomic(uint32_t)	futex;
++	struct robust_list32	list;
+ };
+ 
+ struct child_args {
+@@ -118,20 +202,32 @@ static int create_child(struct __test_metadata *_metadata, int (*fn)(void *arg),
+ /*
+  * Helper function to prepare and register a robust list
+  */
+-static int set_list(struct robust_list_head *head)
++static int set_list(struct robust_list_head *head, bool robust2, int *index)
  {
- 	struct child_args *cargs = arg;
- 	struct __test_metadata *_metadata = cargs->_metadata;
--	struct robust_list_head *head = cargs->arg;
-+	struct child_arg_struct *child_arg = (struct child_arg_struct *) cargs->arg;
-+	struct robust_list_head *head = child_arg->head;
-+	bool robust2 = child_arg->robust2;
  	int ret;
+ 
+-	ret = set_robust_list(head, sizeof(*head));
+-	if (ret)
+-		return ret;
+-
+ 	head->futex_offset = (size_t) offsetof(struct lock_struct, futex) -
+ 			     (size_t) offsetof(struct lock_struct, list);
+ 	head->list.next = &head->list;
+ 	head->list_op_pending = NULL;
+ 
+-	return 0;
++	if (!robust2)
++		return set_robust_list(head, sizeof(*head));
++
++	ret = set_robust_list2(head, 0, FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY);
++
++	if (ret >= 0 && index)
++		*index = ret;
++
++	return ret;
++}
++
++/*
++ * Change a given list index to a different head
++ */
++static int modify_list(struct robust_list_head *head, int index)
++{
++	return set_robust_list2(head, index, 0);
+ }
+ 
+ /*
+@@ -203,12 +299,12 @@ static int child_fn_lock(void *arg)
+ 	struct __test_metadata *_metadata = cargs->_metadata;
+ 	struct lock_struct *lock = cargs->arg;
+ 	struct robust_list_head head;
+-	int ret;
++	int ret, index;
  
  	free(cargs);
  
--	ret = set_robust_list(head, sizeof(*head));
+-	ret = set_list(&head);
 -	ASSERT_EQ(ret, 0)
-+	ret = set_list(head, robust2, 0);
-+	ASSERT_GE(ret, 0)
++	ret = set_list(&head, lock->robust2, &index);
++	ASSERT_NE(ret, -1)
  		TH_LOG("set_robust_list error");
  
- 	/*
-@@ -484,23 +513,25 @@ static int child_list(void *arg)
-  * parent
-  *   2) the child thread still alive when we try to get the list from it
+ 	ret = mutex_lock(lock, &head, false);
+@@ -233,15 +329,17 @@ static int child_fn_lock(void *arg)
+  * in the robust list and die. The parent thread will wait on this futex, and
+  * should be waken up when the child exits.
   */
--TEST(test_get_robust_list_child)
-+TEST_F(robust_api, test_get_robust_list_child)
+-TEST(test_robustness)
++TEST_F(robust_api, test_robustness)
  {
- 	struct robust_list_head head, *get_head;
-+	bool robust2 = variant->robust2;
-+	struct child_arg_struct child = {.robust2 = robust2, .head = &head};
- 	int ret, wstatus;
--	size_t len_ptr;
- 	pid_t tid;
+ 	struct lock_struct lock = { .futex = 0 };
+ 	atomic_futex_t *futex = &lock.futex;
+ 	struct robust_list_head head;
+-	int ret, pid, wstatus;
++	int ret, pid, wstatus, index;
  
+-	ret = set_list(&head);
+-	ASSERT_EQ(ret, 0);
++	lock.robust2 = variant->robust2;
 +
- 	ret = pthread_barrier_init(&barrier, NULL, 2);
- 	ret = pthread_barrier_init(&barrier2, NULL, 2);
- 	ASSERT_EQ(ret, 0);
- 
--	tid = create_child(_metadata, &child_list, &head);
-+	tid = create_child(_metadata, &child_list, &child);
- 	ASSERT_NE(tid, -1);
- 
- 	pthread_barrier_wait(&barrier);
- 
--	ret = get_robust_list(tid, &get_head, &len_ptr);
-+	ret = get_list(tid, &get_head, robust2, 0);
- 	ASSERT_EQ(ret, 0);
- 	ASSERT_EQ(&head, get_head);
- 
-@@ -1050,9 +1081,9 @@ static int child_lock_holder32(void *arg)
- 	struct child_args *cargs = arg;
- 	struct lock_struct32 *locks = cargs->arg;
- 	struct __test_metadata *_metadata = cargs->_metadata;
--	struct robust_list_head32 *head;
-+	struct robust_list_head32 *head, *head_ptr;
- 	pid_t tid = gettid();
--	int i, ret;
-+	int i, ret, index;
- 
- 	head = mmap((void *)0x10000, sizeof(*head), PROT_READ | PROT_WRITE,
- 		    MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-@@ -1065,10 +1096,15 @@ static int child_lock_holder32(void *arg)
- 	head->list.next = (uint32_t)(uintptr_t) &head->list;
- 	head->list_op_pending = (uint32_t)(uintptr_t) NULL;
- 
--	ret = set_robust_list2((struct robust_list_head *) head, 0,
-+	index = set_robust_list2((struct robust_list_head *) head, 0,
- 				FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY |
- 				FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY);
-+	ASSERT_GE(index, 0);
-+
-+	/* Test get list */
-+	ret = get_robust_list2(0, (struct robust_list_head **)&head_ptr, index, 0);
- 	ASSERT_GE(ret, 0);
-+	ASSERT_EQ(head, head_ptr);
++	ret = set_list(&head, lock.robust2, &index);
++	ASSERT_NE(ret, -1);
  
  	/*
- 	 * Take all the locks and insert them in the list
-@@ -1181,4 +1217,83 @@ TEST(test_32bit_lists)
- 	munmap(locks, sizeof(*locks) * CHILD_NR);
+ 	 * Lets use a barrier to ensure that the child thread takes the lock
+@@ -281,7 +379,7 @@ TEST(test_set_robust_list_invalid_size)
+ 	int ret;
+ 
+ 	ret = set_robust_list(&head, head_size);
+-	ASSERT_EQ(ret, 0);
++	ASSERT_GE(ret, 0);
+ 
+ 	ret = set_robust_list(&head, head_size * 2);
+ 	ASSERT_EQ(ret, -1);
+@@ -296,6 +394,40 @@ TEST(test_set_robust_list_invalid_size)
+ 	ASSERT_EQ(errno, EINVAL);
  }
  
 +/*
-+ * Test setting and getting multiple head lists
++ * Test invalid parameters
 + */
-+TEST(set_and_get_robust2)
++TEST(test_set_robust_list2_inval)
 +{
-+	struct robust_list_head *head = NULL, *heads;
-+	int list_limit, ret, *index, i, j;
++	struct robust_list_head head;
++	int i, ret, index, list_limit;
 +
-+	if (!robust_list2_support()) {
++	if (!robust_list2_support())
 +		SKIP(return, "robust_list2 not supported\n");
-+		return;
++
++	/* Bad flag */
++	ret = set_robust_list2(&head, 0, 999);
++	ASSERT_EQ(ret, -1);
++	ASSERT_EQ(errno, EINVAL);
++
++	/* List out of range */
++	list_limit = robust_list2_get_list_limit();
++	ASSERT_GT(list_limit, 1);
++
++	for (i = 0; i < list_limit; i++) {
++		ret = set_list(&head, true, &index);
++		ASSERT_EQ(ret, i);
 +	}
++
++	ret = set_list(&head, true, &index);
++	ASSERT_EQ(ret, -1);
++	ASSERT_EQ(errno, ENOSPC);
++
++	/* clear the list */
++	for (i = 0; i < list_limit; i++)
++		modify_list(NULL, i);
++}
++
+ /*
+  * Test get_robust_list with pid = 0, getting the list of the running thread
+  */
+@@ -388,12 +520,12 @@ static int child_fn_lock_with_error(void *arg)
+ 	struct __test_metadata *_metadata = cargs->_metadata;
+ 	struct lock_struct *lock = cargs->arg;
+ 	struct robust_list_head head;
+-	int ret;
++	int ret, index;
+ 
+ 	free(cargs);
+ 
+-	ret = set_list(&head);
+-	ASSERT_EQ(ret, 0)
++	ret = set_list(&head, lock->robust2, &index);
++	ASSERT_NE(ret, -1)
+ 		TH_LOG("set_robust_list error");
+ 
+ 	ret = mutex_lock(lock, &head, true);
+@@ -413,15 +545,17 @@ static int child_fn_lock_with_error(void *arg)
+  * earlier, just after setting list_op_pending and taking the lock, to test the
+  * list_op_pending mechanism
+  */
+-TEST(test_set_list_op_pending)
++TEST_F(robust_api, test_set_list_op_pending)
+ {
+ 	struct lock_struct lock = { .futex = 0 };
+ 	atomic_futex_t *futex = &lock.futex;
+ 	struct robust_list_head head;
+-	int ret, wstatus;
++	int ret, wstatus, index;
+ 
+-	ret = set_list(&head);
+-	ASSERT_EQ(ret, 0);
++	lock.robust2 = variant->robust2;
++
++	ret = set_list(&head, lock.robust2, &index);
++	ASSERT_NE(ret, -1);
+ 
+ 	ret = pthread_barrier_init(&barrier, NULL, 2);
+ 	ASSERT_EQ(ret, 0);
+@@ -450,11 +584,11 @@ static int child_lock_holder(void *arg)
+ 	struct child_args *cargs = arg;
+ 	struct lock_struct *locks = cargs->arg;
+ 	struct robust_list_head head;
+-	int i;
++	int i, index;
+ 
+ 	free(cargs);
+ 
+-	set_list(&head);
++	set_list(&head, locks[0].robust2, &index);
+ 
+ 	for (i = 0; i < CHILD_NR; i++) {
+ 		locks[i].futex = 0;
+@@ -495,17 +629,23 @@ static int child_wait_lock(void *arg)
+  * Test a robust list of more than one element. All the waiters should wake when
+  * the holder dies
+  */
+-TEST(test_robust_list_multiple_elements)
++TEST_F(robust_api, test_robust_list_multiple_elements)
+ {
+ 	struct lock_struct locks[CHILD_NR];
+ 	pid_t pids[CHILD_NR + 1];
+ 	int i, ret, wstatus;
+ 
++	if (variant->robust2 && !robust_list2_support())
++		SKIP(return, "robust_list2 not supported\n");
++
++	locks[0].robust2 = variant->robust2;
++
+ 	ret = pthread_barrier_init(&barrier, NULL, 2);
+ 	ASSERT_EQ(ret, 0);
+ 	ret = pthread_barrier_init(&barrier2, NULL, CHILD_NR + 1);
+ 	ASSERT_EQ(ret, 0);
+ 
++
+ 	pids[0] = create_child(_metadata, &child_lock_holder, &locks);
+ 	ASSERT_NE(pids[0], -1);
+ 
+@@ -532,18 +672,112 @@ TEST(test_robust_list_multiple_elements)
+ 		TH_LOG("One or more children failed");
+ }
+ 
++static int child_lock_holder_multiple_lists(void *arg)
++{
++	struct child_args *cargs = arg;
++	struct __test_metadata *_metadata = cargs->_metadata;
++	struct lock_struct *locks = cargs->arg;
++	struct robust_list_head *heads;
++	int i, list_limit, index, ret;
++
++	free(cargs);
 +
 +	list_limit = robust_list2_get_list_limit();
 +	ASSERT_GT(list_limit, 1);
 +
 +	heads = malloc(list_limit * sizeof(*heads));
-+	ASSERT_NE(heads, NULL);
-+
-+	index = malloc(list_limit * sizeof(*index));
-+	ASSERT_NE(index, NULL);
++	ASSERT_TRUE((uintptr_t) heads);
 +
 +	/*
-+	 * Insert various elements into the lists
++	 * Try to clear any exiting list, ignore errors if they didn't exit
 +	 */
-+	for (i = 0; i < list_limit; i++) {
-+		ret = set_list(&heads[i], true, &index[i]);
-+		ASSERT_GE(ret, 0);
-+		ASSERT_EQ(i, index[i]);
-+	}
-+
-+	for (i = 0; i < list_limit; i++) {
-+		ret = get_list(0, &head, true, index[i]);
-+		ASSERT_EQ(ret, 0);
-+		ASSERT_EQ(head, &heads[i]);
-+	}
++	for (i = 0; i < list_limit; i++)
++		modify_list(NULL, i);
 +
 +	/*
-+	 * Modify the list, adding the elements in the other ordering
++	 * Given that this thread has no robust list attached yet, it should
++	 * get as return all available lists in order [0, list_limit)
 +	 */
-+	for (i = 0, j = list_limit; i < list_limit; i++, j--) {
-+		ret = modify_list(&heads[j], index[i]);
-+		ASSERT_EQ(ret, index[i]);
++	for (i = 0; i < list_limit; i++) {
++		ret = set_list(&heads[i], true, &index);
++		ASSERT_EQ(ret, i);
++		locks[i].futex = 0;
++		mutex_lock(&locks[i], &heads[i], false);
 +	}
 +
-+	for (i = 0, j = list_limit; i < list_limit; i++, j--) {
-+		ret = get_list(0, &head, true, index[i]);
-+		ASSERT_EQ(ret, 0);
-+		ASSERT_EQ(head, &heads[j]);
++	pthread_barrier_wait(&barrier);
++	pthread_barrier_wait(&barrier2);
++
++	/* See comment at child_fn_lock() */
++	usleep(SLEEP_US * 10);
++
++	return 0;
++}
++
++/*
++ * Similar to test_robust_list_multiple_elements, but instead of one list with
++ * several elements, create several lists with one element.
++ */
++TEST(test_robust_list_multiple_lists)
++{
++	int i, ret, wstatus, list_limit;
++	struct lock_struct *locks;
++	pid_t *pids;
++
++	if (!robust_list2_support())
++		SKIP(return, "robust_list2 not supported\n");
++
++	list_limit = robust_list2_get_list_limit();
++	ASSERT_GT(list_limit, 1);
++
++	locks = malloc(list_limit * sizeof(*locks));
++	ASSERT_NE(locks, NULL);
++
++	pids = malloc(list_limit * sizeof(*pids));
++	ASSERT_NE(pids, NULL);
++
++	ret = pthread_barrier_init(&barrier, NULL, 2);
++	ASSERT_EQ(ret, 0);
++	ret = pthread_barrier_init(&barrier2, NULL, list_limit + 1);
++	ASSERT_EQ(ret, 0);
++
++	pids[0] = create_child(_metadata, &child_lock_holder_multiple_lists, locks);
++
++	/* Wait until the locker thread takes the look */
++	pthread_barrier_wait(&barrier);
++
++	for (i = 0; i < list_limit; i++)
++		pids[i+1] = create_child(_metadata, &child_wait_lock, &locks[i]);
++
++	/* Wait for all children to return */
++	ret = 0;
++
++	for (i = 0; i < list_limit; i++) {
++		waitpid(pids[i], &wstatus, 0);
++		if (WEXITSTATUS(wstatus))
++			ret = -1;
 +	}
++
++	pthread_barrier_destroy(&barrier);
++	pthread_barrier_destroy(&barrier2);
++
++	free(locks);
++	free(pids);
++}
++
+ static int child_circular_list(void *arg)
+ {
+ 	struct child_args *cargs = arg;
++	bool robust2 = cargs->arg;
+ 	struct __test_metadata *_metadata = cargs->_metadata;
+ 	static struct lock_struct a, b, c;
+ 	struct robust_list_head head;
+-	int ret;
++	int ret, index;
+ 
+ 	free(cargs);
+ 
+-	ret = set_list(&head);
+-	ASSERT_EQ(ret, 0)
++	ret = set_list(&head, robust2, &index);
++	ASSERT_NE(ret, -1)
+ 		TH_LOG("set_list error");
+ 
+ 	head.list.next = &a.list;
+@@ -563,11 +797,13 @@ static int child_circular_list(void *arg)
+  * while processing it so it won't be trapped in an infinite loop while handling
+  * a process exit
+  */
+-TEST(test_circular_list)
++TEST_F(robust_api, test_circular_list)
+ {
++	bool robust2 = variant->robust2;
+ 	int wstatus;
+ 	pid_t pid;
+ 
++	create_child(_metadata, child_circular_list, (void *) robust2);
+ 	pid = create_child(_metadata, child_circular_list, NULL);
+ 	ASSERT_NE(pid, -1);
+ 
+@@ -660,8 +896,8 @@ TEST_F(vdso_unlock, test_robust_try_unlock_uncontended)
+ 
+ 	*futex = tid;
+ 
+-	ret = set_list(&head);
+-	if (ret)
++	ret = set_list(&head, false, NULL);
++	if (ret == -1)
+ 		ksft_test_result_fail("set_robust_list error\n");
+ 
+ 	head.list_op_pending = &lock.list;
+@@ -700,8 +936,8 @@ TEST_F(vdso_unlock, test_robust_try_unlock_contended)
+ 
+ 	*futex = tid | FUTEX_WAITERS;
+ 
+-	ret = set_list(&head);
+-	if (ret)
++	ret = set_list(&head, false, NULL);
++	if (ret == -1)
+ 		ksft_test_result_fail("set_robust_list error\n");
+ 
+ 	head.list_op_pending = &lock.list;
+@@ -783,8 +1019,8 @@ TEST_F(futex_op, test_futex_robust_unlock)
+ 
+ 	*futex = tid | FUTEX_WAITERS;
+ 
+-	ret = set_list(&head);
+-	if (ret)
++	ret = set_list(&head, false, 0);
++	if (ret == -1)
+ 		ksft_test_result_fail("set_robust_list error\n");
+ 
+ 	head.list_op_pending = &lock.list;
+@@ -806,4 +1042,143 @@ TEST_F(futex_op, test_futex_robust_unlock)
+ 	ASSERT_EQ((uintptr_t)(unsigned long)head.list_op_pending, exp);
+ }
+ 
++/*
++ * 32-bit version of child_lock_holder.
++ */
++static int child_lock_holder32(void *arg)
++{
++	struct child_args *cargs = arg;
++	struct lock_struct32 *locks = cargs->arg;
++	struct __test_metadata *_metadata = cargs->_metadata;
++	struct robust_list_head32 *head;
++	pid_t tid = gettid();
++	int i, ret;
++
++	head = mmap((void *)0x10000, sizeof(*head), PROT_READ | PROT_WRITE,
++		    MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++
++	ASSERT_TRUE((uintptr_t) head);
++	ASSERT_LT(((uint32_t)(uintptr_t) head), 0x7FFFFFFF);
++
++	head->futex_offset = (uint32_t) ((size_t) offsetof(struct lock_struct32, futex) -
++			     (size_t) offsetof(struct lock_struct32, list));
++	head->list.next = (uint32_t)(uintptr_t) &head->list;
++	head->list_op_pending = (uint32_t)(uintptr_t) NULL;
++
++	ret = set_robust_list2((struct robust_list_head *) head, 0,
++				FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY |
++				FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY);
++	ASSERT_GE(ret, 0);
 +
 +	/*
-+	 * Delete all elements
++	 * Take all the locks and insert them in the list
 +	 */
-+	for (i = 0; i < list_limit; i++) {
-+		ret = modify_list(NULL, index[i]);
-+		ASSERT_EQ(ret, index[i]);
++	for (i = 0; i < CHILD_NR; i++) {
++		struct robust_list32 *list = &head->list;
++
++		locks[i].futex = tid;
++
++		while (list->next != (uint32_t)(uintptr_t) &head->list)
++			list = (struct robust_list32 *)(uintptr_t) list->next;
++
++		list->next = (uint32_t)(uintptr_t) &locks[i].list;
++		locks[i].list.next = (uint32_t)(uintptr_t) &head->list;
 +	}
 +
-+	for (i = 0; i < list_limit; i++) {
-+		ret = get_list(0, &head, true, index[i]);
-+		ASSERT_EQ(ret, 0);
-+		ASSERT_EQ(head, NULL);
++	pthread_barrier_wait(&barrier);
++	pthread_barrier_wait(&barrier2);
++
++	/* See comment at child_fn_lock() */
++	usleep(SLEEP_US);
++
++	/* Exit holding all the locks */
++	return 0;
++}
++
++static int child_wait_lock32(void *arg)
++{
++	struct child_args *cargs = arg;
++	struct __test_metadata *_metadata = cargs->_metadata;
++	struct lock_struct32 *lock = cargs->arg;
++	atomic_futex_t *futex;
++	struct timespec to;
++	pid_t tid;
++	int ret;
++
++	futex = &lock->futex;
++
++	pthread_barrier_wait(&barrier2);
++
++	to.tv_sec = FUTEX_TIMEOUT;
++	to.tv_nsec = 0;
++
++	tid = atomic_load(futex);
++
++	/* Kernel ignores futexes without the waiters flag */
++	tid |= FUTEX_WAITERS;
++	atomic_store(futex, tid);
++
++	ret = futex_wait((futex_t *) futex, tid, &to, 0);
++
++	ASSERT_EQ(ret, 0);
++	ASSERT_TRUE(lock->futex & FUTEX_OWNER_DIED);
++
++	return 0;
++}
++
++/*
++ * Test to create a 32-bit robust list in a 64-bit kernel. Replicate
++ * test_robust_list_multiple_elements, but it's simplified: don't do all the
++ * mutex lock dance, just insert futexes in the list and check if the kernel
++ * correctly walks the list and wake the threads
++ */
++TEST(test_32bit_lists)
++{
++	struct lock_struct32 *locks;
++	pid_t pids[CHILD_NR + 1];
++	int i, ret, wstatus;
++
++#ifndef BUILD_64
++	SKIP(return, "Test only for 64-bit\n");
++#endif
++
++	if (!robust_list2_support())
++		SKIP(return, "robust_list2 not supported\n");
++
++	locks = mmap((void *)0x20000, sizeof(*locks) * CHILD_NR,
++		     PROT_READ | PROT_WRITE,
++		     MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS,
++		     -1, 0);
++
++	ASSERT_NE(locks, NULL);
++	ASSERT_LT((uintptr_t) locks, 0x7FFFFFFF);
++
++	ret = pthread_barrier_init(&barrier, NULL, 2);
++	ASSERT_EQ(ret, 0);
++	ret = pthread_barrier_init(&barrier2, NULL, CHILD_NR + 1);
++	ASSERT_EQ(ret, 0);
++
++	pids[0] = create_child(_metadata, &child_lock_holder32, locks);
++
++	/* Wait until the locker thread takes the look */
++	pthread_barrier_wait(&barrier);
++
++	for (i = 0; i < CHILD_NR; i++)
++		pids[i+1] = create_child(_metadata, &child_wait_lock32, &locks[i]);
++
++	/* Wait for all children to return */
++	ret = 0;
++
++	for (i = 0; i < CHILD_NR; i++) {
++		waitpid(pids[i], &wstatus, 0);
++		if (WEXITSTATUS(wstatus))
++			ret = -1;
 +	}
 +
-+	/*
-+	 * Recreate the list. It should support the same number of elements as
-+	 * before, given that we just cleared the list.
-+	 */
-+	for (i = 0; i < list_limit; i++) {
-+		ret = set_list(&heads[i], true, &index[i]);
-+		ASSERT_EQ(ret, index[i]);
-+		ASSERT_EQ(i, index[i]);
-+	}
++	pthread_barrier_destroy(&barrier);
++	pthread_barrier_destroy(&barrier2);
 +
-+	free(heads);
-+	free(index);
++	munmap(locks, sizeof(*locks) * CHILD_NR);
 +}
 +
  TEST_HARNESS_MAIN
