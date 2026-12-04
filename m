@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371076;
-	b=3+8DBCdFuT3Ifz9/gJE1aXRZtAWHkVchBUTra7GSN/Lmvw3HjPu+cpNUb7epQcgDDWUl
-	 B+XlbLJUEQXkBX62W+YYJtBV7/WMmaS6NfRhxUMHsWekWNyHiWhmsU27DSkk6zVA2NYHF
-	 f+zXBgVDId902gBzTDon45U50VlZolqH6prCAJgi7g9JxLVLWoBV5cFDNS9NP9lwZmJq3
-	 PmE7Am6ITZXMy7+LvE5j85vR1zxxepfQh3Ye0T1rU0Oy0a8mszPzQCG1h8tJM31lgfNx3
-	 TjZzx2RxzLvZp2Yz76CoVWDN5YhOudPuol3PanTZCZQbKS71gTVSz5ApPVmSw5t5YqQ==
+	t=1796372647;
+	b=jSGLzg/QQ9sIrjoM/rbHLuVl1vfUv/U6A2zTX5CwIfwFhRgs3ay3HSs56wkZhSnzIidf
+	 euyr6AMsH1jeJouIUtMWwGlBdNCPRdUrkw+AxclL4OpTovBEli5qZ3ZyuNYL23B8kaZke
+	 o67RiXmcPMaEfp0G0gcb2igXZ9NlLtiER7m7Y6jpqmqpEPp+GoUNH9t93y1JF/O4z2mBZ
+	 2h1OO29txFtVgSyA4erVNmIgHs8gtMcCx/TuGcEVM0hxRZvblD94YC333lMD1ynlVM4is
+	 do2M2NbDFUe81oiN92L/2lRGBxAOMrnrqVH8LSL/fArwyMUqt/KOC3+kgo0Dz1C3AFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372647;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=s8AYbUXfY3QPFAkb2qblLzvvmciUchwvJ+sI64nPOBY=;
-	b=Ae1S2GsKm4oXZ2yRmdf2dNUzPBIUUBpRXr/A+YuL2F7Tujiq2mGqi/cWJY+8A6CrWsRZ
-	 Lc7Z7rVtZLhKdLF8pRf81N8ViBP+FGc21E11z1AU52DCoxLujXjhmaMPObX/PakdGC8Dv
-	 3g+mXix73zTQuAt1XWB7t0sAOitvWTsaZnH/MT5MKl/8X1mzgI/4rHOmNwMc0L0Z6+U5x
-	 86kBhVI9WEK31iQ8HdcMqFE/1l2xCsBZUAnNgHSzUp9PizquNMwM9l0bcbH4wjHBl0vSs
-	 IFVFeA/rfa2ujIToqFM6jD6DHMcJpWEq/+hL15B1Gw7iI6lKD4X7Xnb0XQ7DBf6rbUg==
+	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
+	b=3MC7Zp/l644Lqo0J92AWXYuyQdjeZ+68PVBabaFHRd5aRMEoVtIOJQimfAYfY4xg8pSe
+	 /KRyUT8WdysoVuGpZaeWSkhxS2rbaHBK6xR6Mq0/xLpMGFH4FKT2Tzlx5M7j0HGjl+Fep
+	 BKn53gsWruVrbpgLlrZfpFbknd4eE7pN8i7tjwriUxqMLvf8nTpcMD7EWQaocLz92bgbr
+	 bs5B2NWytRR6UoPc1ZL6KrJNG6oqxEiH25nPTBIZO65O3otrBAZazZprQKdcHsKauN/RC
+	 yhfpNbmjGDdeH5Zl4U1vFWtqUJ96vnFaK9Fkjrx5kfQPq6rj/5qMtcrRYVvkbfgAeRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ3MiT+T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8E9606A322;
-	Fri,  4 Dec 2026 07:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F122E606A33F;
+	Fri,  4 Dec 2026 08:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ3MiT+T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259F21F000CE;
-	Fri,  4 Dec 2026 07:57:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F52A1F000C2;
+	Fri,  4 Dec 2026 08:23:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796371076;
-	bh=s8AYbUXfY3QPFAkb2qblLzvvmciUchwvJ+sI64nPOBY=;
+	s=k20260515; t=1796372646;
+	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jQ3MiT+To5BlKEqXJAi5IpcN9WXxC3/bLh6ULQVUh4tzffCpZVxnrSxxiBlO672fM
-	 r2JTRH1n9sTeG9Xg3KQY3ZZESFm0T4meBUzF1gfv0AqTO20kr3sVKPlsjwKlNNazWj
-	 lQ9ph5zXgGUPRDikj0xIOfIhImSl7WRoPMEe21wKkLeKnAYrtbkJsUhmAzJg0vMiHr
-	 HT9c1L2bbUuEbZ5BviUqiYv55DkPpN8Hd+bWtZfFxjJ6zg9zy6jWxmjDVBidlRYAPL
-	 wPPSayENl2tVvWOmuextxFsyMAk3pzwYwqzmJ1RGQt27waqgVLJu2L2xQyGe1WhHYw
-	 V7VfcnhGCcnWg==
+	b=ZzfFZU1q7IgV+ZNGaF4E5SqLgcvKi1LPgcD3+ewZqEju3bk+xqOkrsBCEB4Ba9uY+
+	 GjIA9ZrpWfx8fhBcBCJS/OrD35M7BnyEmFFFIEXmEQo0bqVXdW/DGkTkrKb96Lz2tH
+	 qCvHiMHPp7MpL448nQC2le7bnWCOoVaoc8GYWcS62Zzs/F47N8qWtwueBRIEGo7wjh
+	 811A7P2Wlg12dHn8fC8M7rWKUzRw6cZrLRUJY5cQbTuQUyu5C1CXEFE4RuljA1HcBK
+	 5cVfGu2mbnfp0+NtvrO6ZxRLrRVDVjhWZtb5XNOxUuN1zu2OSg7xiwngqiZhcxCQEd
+	 IrRGe1JcKY0rw==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
@@ -57,12 +57,12 @@ Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
 	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
 	dave.jiang@intel.com, nik.borisov@suse.com,
 	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance core
-In-Reply-To: <20261113160838.2512652-4-jiri@resnulli.us>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
-Date: Fri, 04 Dec 2026 13:27:41 +0530
-Message-ID: <yq5awlpp1nre.fsf@kernel.org>
+Subject: Re: [PATCH RFC v2 15/15] tools/ctlv: Add ctlvctl
+In-Reply-To: <20261113155515.2510194-16-jiri@resnulli.us>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-16-jiri@resnulli.us>
+Date: Fri, 04 Dec 2026 13:53:52 +0530
+Message-ID: <yq5atskt1mjr.fsf@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -78,71 +78,55 @@ Jiri Pirko <jiri@resnulli.us> writes:
 
 > From: Jiri Pirko <jiri@nvidia.com>
 >
-> Add provider validation, instance registration and lifecycle management
-> for the attestation family. Each instance is a device of the attestation
-> class, with a node under /dev/attestation/, and embeds its CTLV
-> instance and node.
->
-> The provider descriptor is one immutable evidence and MR contract; MR
-> state follows in the next patch. The core object can be compile-checked
-> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
+> Add a command-line client that discovers and queries any CTLV device,
+> with optional names from a specification directory.
 >
 
- [ ... 444 lines skipped ... ] 
+ [ ... 182 lines skipped ... ] 
 
-> +/**
-> + * attestation_register - Make an allocated device reachable.
-> + * @att: device from attestation_alloc()
-> + *
-> + * Return: 0, or a negative errno with @att still to be put.
-> + */
-> +int attestation_register(struct attestation_dev *att)
+> +In JSON, a blob is ``{"file": "<path>"}``, passed as ``va`` memory. An input
+> +blob holds the file. An output blob is written to the file whole, so give it
+> +the ``"length"`` the operation writes; without one it starts at a byte and
+> +grows to each ``required-length`` the operation fails with, the operation
+> +being retried. An ``inout`` blob is read from the file and written back.
+> +
+
+ [ ... 1376 lines skipped ... ] 
+
+> +/* The device does not say how much it wrote, so a file gets the whole blob. */
+> +static int blobs_save(const struct blob_files *blobs)
 > +{
-> +	int ret;
+> +	unsigned int i;
 > +
-> +	ret = attestation_registry_insert(att);
-> +	if (ret)
-> +		return ret;
-> +	ctlv_publish(&att->ctlv);
-> +	xa_lock(&attestation_instances);
-> +	__xa_set_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
-> +	xa_unlock(&attestation_instances);
+> +	for (i = 0; i < blobs->count; i++) {
+> +		const struct blob_file *blob = &blobs->files[i];
+> +		FILE *file;
+> +		int ret = 0;
 > +
-> +	ret = ctlv_device_add(&att->node);
-> +	if (ret)
-> +		goto err_withdraw;
-> +	return 0;
-> +
-> +err_withdraw:
-> +	attestation_withdraw(att);
-> +	ctlv_unpublish(&att->ctlv);
-> +	attestation_registry_remove(att);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(attestation_register, "ATTESTATION");
+> +		if (blob->node->blob_direction == CTLV_BLOB_DIRECTION_INPUT)
+> +			continue;
+> +		file = fopen(blob->path, "we");
+> +		if (!file)
+> +			ret = -errno;
+> +		else if (fwrite(blob->data, 1, blob->len, file) != blob->len)
 >
 
-I ran into this while implementing SPDM attestation. We should keep
-ctlv->registered false until all registration steps, including
-ctlv_device_add(), have succeeded. Enabling callbacks should be the
-final step in attestation_register().
+Should we limit this write to the length returned by evidence-get? IIUC,
+blob->len is the output buffer capacity, while evidence-get reports the
+actual evidence length in results.length. That can be smaller than
+blob->len
 
-Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
-and ctlv_publish()? TSM drivers may call attestation_register() while
-holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
-taking registration_lock here introduces this dependency:
-
-    pci_tsm_rwsem -> ctlv->registration_lock
-
-CTLV operations hold registration_lock while invoking callbacks, and
-those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
-dependency.
-
-I think we should preserve this lock ordering:
-
-    ctlv->registration_lock -> pci_tsm_rwsem
-
-and avoid taking registration_lock during ctlv_publish() and
-ctlv_device_add().
+> +			ret = errno ? -errno : -EIO;
+> +		if (file && fclose(file) && !ret)
+> +			ret = errno ? -errno : -EIO;
+> +		if (ret) {
+> +			fprintf(stderr, "%s: %s: %s\n", prog, blob->path,
+> +				strerror(-ret));
+> +			return ret;
+> +		}
+> +	}
+> +	return 0;
+> +}
+> +
 
 -aneesh
