@@ -1,64 +1,126 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796470049;
-	b=lC5/eZWn/wttwO/0zCtm4s1+oLWOncFqNd0lF3zhWVFvU1q1ne6dzCmITfM6xuBD1gk0
-	 Tktpslcsa+gsSoWvrS4A63So7pXTp1jY19qKQ1RHYUoeydSwzBpEv06fyrJa8yQTe5Bpi
-	 l492jjjFil7Riz4zaLepSzvqv5n3oS9/KG1H/0SROr3vTOUiQbqx3PFExiPE0lFaDT8pF
-	 7qVcuyHEQ9WLr1J4XzSRQiJjry4WIub8KcfiRCSPeD6TiaT6tSOmxlNTywAIEC3WdrjoR
-	 Eh8TteZiLt7OFH2oaXhzgVC5vVUSd5XbCBeBOOwhu+0mZi4PpwYsIUSepSk7r+XQvXA==
+	t=1796478473;
+	b=Ymc9fywWcsOhWD0Fivv3o9yb68F4Yk9iE3g3p2ruMYradw7DDBL4JxDrw5y0osEJJ2fk
+	 tpUoB092uIDHqnjIwDRAt2LZVtqunXAMiaRgHk1MEI8H4wQdXKgaqZmXSMFo1qHdRaq2L
+	 JrYZhnWWmrNs32BGsL3tfof7fFLkWsdqV1f6yyrP0NmlOzjzA2oVwqiwsQN7uY1tf6fRV
+	 yNMRsU5sWntxvaxuCyzD4fy9JP4xSlvJ9O+uzEgaScdN29kBaCFbu5EoRczMOa3lrXyVp
+	 GtMZWLPlFin3MN3fwHf0wuh/EuIZhVbuj+RPOinTUZOWwgwLXBx8G9Pn0Jw04eBCQFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796470049;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kS9Xj9H0yi9oGWTb83d/+yoroSkcD2L+iw0eXYmDZNo=;
-	b=xxevoK4qiXYGO0j5GPBwChLULyz8GztxclhlEx6Q/Sg/VMiDM70oH9CSNPrT36YAWFiS
-	 BXeccvmQhLm2OwKSIJ8CT7aEvN/PypVSisVn7Qk5boujM6Zot3vL7JG3Bnu65+wODpb0J
-	 5JIM8tqG5DI0mNcaOoYJ6S6YJ6rEg7TmmNjV4FCdL3euJ/y9uvGdhJktZQDtf9c3E0Hc0
-	 Qsil+4Kp0OgxyAJYlseb7tFndFJNKk56iNCkkwnUWhYKCzHthgavjUZMuAJG9eqUNRZg8
-	 WFXDOx7nYeuQgbDqKBmoSbjuCPtDsUNaAoPyXi4yqtqCf3XEyYv/S/W9DVNCMj1oCBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478473;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	b=y9CazYT3E+apu1dAcongfX0OSnwK4LFaJ081nobu8RIJigL7bp0DqJZ9kNNgsYlcfrVX
+	 noVyp5J1aNyt13jVRWO78crN7ClIYK6GpZlY5cwiP8xi1uEafjl/7PdWiy9fhlQm3JL1K
+	 xbvc+5WtrLUadvK8GBf3gSy+3M4a0Ef+f2w6+2PqvaXDhFUUfUwumbKQ/vkmgLcihFrb5
+	 iv35rzHVrS0gagK95Nn+Zlm2QyjR5Tt75KhA0lRe9Ow2nKp13V9sSuvu6sH+9g+JkyHR9
+	 nYfvZBkeFIF6g3HNO66TVt8cVcVK2WtfjV9eCkM8n4f+OgDesd8h7wVTYkqFeF6my4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4OiYrbu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3hq1Ob2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551D2606A332;
-	Sat,  5 Dec 2026 11:27:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E71E3606A322;
+	Sat,  5 Dec 2026 13:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4OiYrbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029AA1F0092B;
-	Sat,  5 Dec 2026 11:27:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3hq1Ob2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BEA9E1F0092B;
+	Sat,  5 Dec 2026 13:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796470048;
-	bh=kS9Xj9H0yi9oGWTb83d/+yoroSkcD2L+iw0eXYmDZNo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b4OiYrbudFYTt+2SPVebtrVN7HliTO6JoC27EvGGap5CNw3P0Zs+GFXokF52jxuRj
-	 7GFfBmD416JKXYMp/jtgRgXp3XQARU4IdXTCbIN45sTM6begwhX26dhu+8FyyKLRzL
-	 CoOAEEUpwLmZ3V6YnJroTb+Pb/gLDjMwHeNhubcd9E4KpiPDil/MEuucUjdNIQK3qt
-	 hNp+hqrU0iQBdnqujltDOUpYzsCATKwtBcRcL1xZV/31ulrOsI4KneywQ1UCK0qL/u
-	 34Zb3iXVW/I6goPh61FTZMFE38vhQCAJyS2lbEQ1G7eXQwbFEUzgJ5bRB3IhZ8IBec
-	 S5Qi5mroTmMNA==
-Date: Sat, 5 Dec 2026 12:27:21 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kees Cook <kees@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Joey Gouly <joey.gouly@arm.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Florent Revest <revest@chromium.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X
- program under MDWE
-Message-ID: <axPydJlTl_J6f7qS@devuan>
-References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
- <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
+	s=k20260515; t=1796478472;
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X3hq1Ob29GlBFmCq9LKSIgOZhWpLsnvpgJA8IU1nooMe9ml4/C/hXPeLRwokbhy8C
+	 1gtfIGAvothBEFnnKiZYfjKoM3k+tq8e1xdB37U3K7gwRQnZsSRVYWJ+bTjqFNxIph
+	 Q59P7ckHqcwZXODJWGcOxTUnMURMbWbBKSO6LV2AlD1fDnneKklBwurffDqgA94R14
+	 qNpFQT4blBmf9Oed9V7h27Bxoo9MxPp6/IKy1ySsqKqWbJr5+MLH/w7OcjTF7WHtCo
+	 8b2XV6E3YCyCkphXwRTp2EhGy1PFVMJE69ugCT2nb0BBomH4GWXd5Y/nYQQuk4okLq
+	 VrGg7VOHjyQTA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	aleksa@amutable.com,
+	alex@amutable.com,
+	viro@zeniv.linux.org.uk,
+	ast@kernel.org,
+	akpm@linux-foundation.org,
+	andrii@kernel.org,
+	luto@amacapital.net,
+	arnd@arndb.de,
+	baolin.wang@linux.alibaba.com,
+	bsegall@google.com,
+	brauner@kernel.org,
+	daniel@iogearbox.net,
+	david@kernel.org,
+	dhowells@redhat.com,
+	dwmw2@infradead.org,
+	dave@stgolabs.net,
+	dietmar.eggemann@arm.com,
+	eddyz87@gmail.com,
+	emil@etsalapatis.com,
+	ebiggers@kernel.org,
+	georgia.garcia@canonical.com,
+	giuseppe@scrivano.org,
+	gnoack@google.com,
+	hughd@google.com,
+	ihor.solodrai@linux.dev,
+	mingo@redhat.com,
+	jmorris@namei.org,
+	jack@suse.cz,
+	jgg@nvidia.com,
+	jlayton@kernel.org,
+	jolsa@kernel.org,
+	john.johansen@canonical.com,
+	corbet@lwn.net,
+	josef@toxicpanda.com,
+	juri.lelli@redhat.com,
+	kees@kernel.org,
+	kprateek.nayak@amd.com,
+	kpsingh@kernel.org,
+	memxor@gmail.com,
+	lennart@poettering.net,
+	liam@infradead.org,
+	manfred@colorfullife.com,
+	martin.lau@linux.dev,
+	matt@bobrowski.net,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	mic@digikod.net,
+	rppt@kernel.org,
+	neal@gompa.dev,
+	oleg@redhat.com,
+	paul@paul-moore.com,
+	ptikhomirov@virtuozzo.com,
+	peterz@infradead.org,
+	rdunlap@infradead.org,
+	serge@hallyn.com,
+	sergeh@kernel.org,
+	skhan@linuxfoundation.org,
+	song@kernel.org,
+	stephen.smalley.work@gmail.com,
+	rostedt@goodmis.org,
+	vschneid@redhat.com,
+	vincent.guittot@linaro.org,
+	yonghong.song@linux.dev,
+	zygmunt.krynicki@canonical.com
+Subject: Re: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
+Date: Sat,  5 Dec 2026 15:47:43 +0200
+Message-ID: <20261205134743.1870007-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-3-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-3-jarkko@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -68,258 +130,178 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jpuq5u37aeqguatp"
-Content-Disposition: inline
-In-Reply-To: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
-
-
---jpuq5u37aeqguatp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kees Cook <kees@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Joey Gouly <joey.gouly@arm.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Florent Revest <revest@chromium.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] selftests/mm: test exec of a PT_GNU_STACK PF_X
- program under MDWE
-Message-ID: <axPydJlTl_J6f7qS@devuan>
-References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
- <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261205105547.1251214-3-hang.zhengyang1010@gmail.com>
 
-Hi Hang,
-
-> Date: 2026-12-05 10:55:47+0000
-> From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
->
-> Add mdwe_execstack, a helper linked with -z execstack. It exits 1 if
-> its stack is writable and executable, and 0 if not. Add an exec_stack
-> test that runs it in each mdwe variant. Where MDWE is inherited across
-> exec ("enabled" and "inherited"), the stack must not be writable and
-> executable. In the other variants it must be, as the marking asks.
->=20
-> The helper checks that its own PT_GNU_STACK has PF_X, and the test is
-> skipped if not. So a build that loses -z execstack can't pass the test.
->=20
-> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> ---
->  tools/testing/selftests/mm/Makefile         |  3 ++
->  tools/testing/selftests/mm/mdwe_execstack.c | 44 +++++++++++++++++++++
->  tools/testing/selftests/mm/mdwe_test.c      | 43 ++++++++++++++++++++
->  3 files changed, 90 insertions(+)
->  create mode 100644 tools/testing/selftests/mm/mdwe_execstack.c
->=20
-> diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftest=
-s/mm/Makefile
-> index 675ec57d47de..5e0de1666e2f 100644
-> --- a/tools/testing/selftests/mm/Makefile
-> +++ b/tools/testing/selftests/mm/Makefile
-> @@ -98,6 +98,7 @@ TEST_GEN_FILES +=3D split_huge_page_test
->  TEST_GEN_FILES +=3D ksm_tests
->  TEST_GEN_FILES +=3D ksm_functional_tests
->  TEST_GEN_FILES +=3D mdwe_test
-> +TEST_GEN_FILES +=3D mdwe_execstack
->  TEST_GEN_FILES +=3D hugetlb_fault_after_madv
->  TEST_GEN_FILES +=3D hugetlb_madv_vs_map
->  TEST_GEN_FILES +=3D hugetlb_dio
-> @@ -267,6 +268,8 @@ $(OUTPUT)/migration: LDLIBS +=3D -lnuma
-> =20
->  $(OUTPUT)/rmap: LDLIBS +=3D -lnuma
-> =20
-> +$(OUTPUT)/mdwe_execstack: LDFLAGS +=3D -z execstack
-> +
->  local_config.mk local_config.h_gen: check_config.sh
->  	@{ $(patsubst @%,%,$(call msg,CHK,config,$@)) :; } >&2
->  	$(Q)CC=3D"$(CC)" CFLAGS=3D"$(CFLAGS)" ./check_config.sh
-> diff --git a/tools/testing/selftests/mm/mdwe_execstack.c b/tools/testing/=
-selftests/mm/mdwe_execstack.c
-> new file mode 100644
-> index 000000000000..820d8821d650
-> --- /dev/null
-> +++ b/tools/testing/selftests/mm/mdwe_execstack.c
-> @@ -0,0 +1,44 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Helper for mdwe_test, linked with -z execstack so that its PT_GNU_STA=
-CK
-> + * asks for an executable stack. Exits 1 if its stack is writable and
-> + * executable, 0 if not, 2 if it can't tell, and 4 (KSFT_SKIP) if it was=
-n't
-> + * linked with -z execstack after all.
-> + */
-> +#include <link.h>
-> +#include <stdio.h>
-> +#include <string.h>
-> +#include <sys/auxv.h>
-> +
-> +static int asks_for_exec_stack(void)
-> +{
-> +	const ElfW(Phdr) *phdr =3D (const void *)getauxval(AT_PHDR);
-> +	unsigned long i, n =3D getauxval(AT_PHNUM);
-> +
-> +	for (i =3D 0; phdr && i < n; i++)
-> +		if (phdr[i].p_type =3D=3D PT_GNU_STACK)
-> +			return !!(phdr[i].p_flags & PF_X);
-> +	return 0;
-> +}
-> +
-> +int main(void)
-> +{
-> +	char line[256], perms[5];
-> +	FILE *f;
-> +
-> +	if (!asks_for_exec_stack())
-> +		return 4;
-> +	f =3D fopen("/proc/self/maps", "r");
-> +	if (!f)
-> +		return 2;
-> +	while (fgets(line, sizeof(line), f)) {
-
-Lines returned by fgets(3) should almost always be verified.  If you end
-up with a truncated line, you might end up in a weird situation.  This
-should do it:
-
-		if (!strchr(line, '\n'))
-			return 2;
-
-> +		if (!strstr(line, "[stack]"))
-> +			continue;
-> +		fclose(f);
-> +		if (sscanf(line, "%*s %4s", perms) !=3D 1)
-> +			return 2;
-
-sscanf(3) is rather complex, and easy to misuse.  How about using simple
-string functions?:
-
-		const char  *p;
-
-		p =3D strpbrk(line, " \t");
-		if (p =3D=3D NULL)
-			return 2;
-		p +=3D strspn(line, " \t");
-
-This should also result in faster tests, since sscanf(3) is slower than
-<string.h> functions.
-
-> +		return perms[1] =3D=3D 'w' && perms[2] =3D=3D 'x';
-
-And how about this to avoid manual byte operations?:
-
-		return strstr(p, "wx") =3D=3D p+1;
-
-
-Have a lovely day!
-Alex
-
-> +	}
-> +	fclose(f);
-> +	return 2;
-> +}
-> diff --git a/tools/testing/selftests/mm/mdwe_test.c b/tools/testing/selft=
-ests/mm/mdwe_test.c
-> index 647779653da0..3d79d370d702 100644
-> --- a/tools/testing/selftests/mm/mdwe_test.c
-> +++ b/tools/testing/selftests/mm/mdwe_test.c
-> @@ -7,8 +7,10 @@
->  #include <linux/mman.h>
->  #include <linux/prctl.h>
-> =20
-> +#include <limits.h>
->  #include <stdio.h>
->  #include <stdlib.h>
-> +#include <string.h>
->  #include <sys/auxv.h>
->  #include <sys/prctl.h>
->  #include <sys/wait.h>
-> @@ -284,6 +286,47 @@ TEST_F(mdwe, mmap_FIXED)
->  	EXPECT_EQ(p, self->p);
->  }
-> =20
-> +TEST_F(mdwe, exec_stack)
-> +{
-> +	/* Without MDWE after exec, the marking gives a writable executable sta=
-ck */
-> +	int expect_wx =3D !(variant->enabled && variant->inherit);
-> +	char helper[PATH_MAX], *slash;
-> +	ssize_t len;
-> +	pid_t pid;
-> +	int status;
-> +
-> +	len =3D readlink("/proc/self/exe", helper, sizeof(helper) - sizeof("mdw=
-e_execstack"));
-> +	if (len <=3D 0)
-> +		SKIP(return, "can't read /proc/self/exe");
-> +	helper[len] =3D '\0';
-> +	slash =3D strrchr(helper, '/');
-> +	ASSERT_NE(slash, NULL);
-> +	strcpy(slash + 1, "mdwe_execstack");
-> +	if (access(helper, X_OK))
-> +		SKIP(return, "mdwe_execstack not found");
-> +
-> +	pid =3D fork();
-> +	ASSERT_GE(pid, 0);
-> +	if (pid =3D=3D 0) {
-> +		execl(helper, helper, (char *)NULL);
-> +		perror("execl mdwe_execstack");
-> +		_exit(126);
-> +	}
-> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-> +	ASSERT_TRUE(WIFEXITED(status)) {
-> +		TH_LOG("mdwe_execstack killed by signal %d", WTERMSIG(status));
-> +	}
-> +	if (WEXITSTATUS(status) =3D=3D KSFT_SKIP)
-> +		SKIP(return, "mdwe_execstack wasn't linked with -z execstack");
-> +	ASSERT_LT(WEXITSTATUS(status), 2) {
-> +		TH_LOG("mdwe_execstack failed with %d", WEXITSTATUS(status));
-> +	}
-> +	EXPECT_EQ(WEXITSTATUS(status), expect_wx) {
-> +		TH_LOG("the stack is %swritable and executable after exec",
-> +		       WEXITSTATUS(status) ? "" : "not ");
-> +	}
-> +}
-> +
->  TEST_F(mdwe, arm64_BTI)
->  {
->  	int ret;
-> --=20
-> 2.53.0
->=20
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---jpuq5u37aeqguatp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsT9RMACgkQ64mZXMKQ
-wqnbLBAAhv5LDEApWNiU0l2swrr7F/cteU6+MB5SST3OtqzXCX+H1hjH+LYXCPfp
-EiCaqTWyjsIYgAo6nqIPPhgvDBEibvFRg2xTSmObbYf5RSH+LpwtBrETk/c9Woid
-mb7gBseW7yLUKAkI8K6K9Lnj4CElwgsi63BG6S0ZAPZatAJrAzx/XPXTCvjwPtxP
-Jpdp/+sjdq2gFNlwBho65u8hdJeppDmr/87NhrGjrWz+pTuR2c2i8c5cfYvTf77M
-WNMYJ3b7DObHp9pnqldPf0sHo1qKDIAtHDgZjaSZrwrdrtvlGxLswDdPnkg6sFlK
-D9T35R6BpUkS5cVpwgJze3yzQt65pmCm/V+Onamic0vGcbPjoLTJGYaaG1oGF5U8
-0/B3IEnKO7oouYygDK2QV9CHoFeYyVAUrtDz0ZFheDtrFcjDILyZNxw35u3OZrfU
-AMunGCl9S7E9Br2fq/yVYT8tUfU2wUXT7QdegaZi1AKyKOS5qP54cyUn/5mwHEic
-q6RfaHSoJEk2h5LNJneqmiA6OHZWaUMVvCiYERmoTm0t8WVbGdvAull3pOofZw6V
-L+QsxWCXjmwPPqBh6Skyw7fdFIi2K1RaafYUI98uZYc7x0Uouws+USU9jBRLdniN
-PpmW+7M6pMQWex1XNxFPmxx+gLYRp6HCDnCBv5c29vXfAYGHyQk=
-=OyJw
------END PGP SIGNATURE-----
-
---jpuq5u37aeqguatp--
+diff --git a/fs/nsfs.c b/fs/nsfs.c
+index c3c511133d80..f246930c9fa3 100644
+--- a/fs/nsfs.c
++++ b/fs/nsfs.c
+@@ -366,7 +366,7 @@ static long ns_ioctl(struct file *filp, unsigned int io=
+ctl,
+ 		if (ns->ns_type !=3D CLONE_NEWUSER)
+ 			return -EINVAL;
+=20
+-		return userns_set_idmap(filp, to_user_ns(ns),
++		return userns_set_idmap(to_user_ns(ns),
+ 					(const struct userns_idmap __user *)arg,
+ 					_IOC_SIZE(ioctl));
+ 	default:
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 7181c6011b44..079c66cbfa1c 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -35,7 +35,8 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+=20
+-#define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
++#define USERNS_STATE_SETGROUPS_ALLOWED 1UL
++#define USERNS_INIT_FLAGS USERNS_STATE_SETGROUPS_ALLOWED
+=20
+ struct ucounts;
+ struct userns_idmap;
+@@ -207,7 +208,7 @@ extern bool in_userns(const struct user_namespace *ance=
+stor,
+ 		       const struct user_namespace *child);
+ extern bool current_in_userns(const struct user_namespace *target_ns);
+ struct ns_common *ns_get_owner(struct ns_common *ns);
+-long userns_set_idmap(struct file *file, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size);
+=20
+ #if IS_ENABLED(CONFIG_KUNIT)
+@@ -267,8 +268,7 @@ static inline struct ns_common *ns_get_owner(struct ns_=
+common *ns)
+ 	return ERR_PTR(-EPERM);
+ }
+=20
+-static inline long userns_set_idmap(struct file *file,
+-				    struct user_namespace *ns,
++static inline long userns_set_idmap(struct user_namespace *ns,
+ 				    const struct userns_idmap __user *map,
+ 				    size_t size)
+ {
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index 0a6d77b57798..1ab18f621980 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -150,7 +150,7 @@ int create_user_ns(struct cred *new)
+ 	set_userns_rlimit_max(ns, UCOUNT_RLIMIT_MEMLOCK, rlimit(RLIMIT_MEMLOCK));
+ 	ns->ucounts =3D ucounts;
+=20
+-	/* Inherit USERNS_SETGROUPS_ALLOWED from our parent */
++	/* Inherit the setgroups policy from our parent. */
+ 	mutex_lock(&userns_state_mutex);
+ 	ns->flags =3D parent_ns->flags;
+ 	mutex_unlock(&userns_state_mutex);
+@@ -1034,7 +1034,7 @@ static bool unpriv_idmap_permitted(const struct user_=
+namespace *ns,
+ 	if (cap_setid =3D=3D CAP_SETUID)
+ 		return uid_eq(make_kuid(ns->parent, id), cred->euid);
+ 	if (cap_setid =3D=3D CAP_SETGID)
+-		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
++		return !(ns_flags & USERNS_STATE_SETGROUPS_ALLOWED) &&
+ 		       gid_eq(make_kgid(ns->parent, id), cred->egid);
+ 	return false;
+ }
+@@ -1246,27 +1246,24 @@ static int parse_user_idmap_extents(__u64 uptr, __u=
+32 nr_extents,
+=20
+ /**
+  * userns_set_idmap - Handle %NS_SET_IDMAP on a user namespace nsfs file
+- * @filp: ``nsfs`` file referencing @ns
+  * @ns: Target user namespace
+  * @map: User pointer to &struct userns_idmap configuration
+  * @size: Size of @map in bytes, encoded in the ioctl number
+  *
+  * Atomically configure UID, GID, and project ID mappings (and, when
+- * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy)=
+ of
+- * @ns. Requires ``CAP_SYS_ADMIN`` over @ns in the caller's or @filp opene=
+r's
+- * credentials, with parent ID ranges authorized against the caller's
+- * credentials.
++ * @map->nr_gid_extents is non-zero, the setgroups policy) of @ns. The
++ * caller must have ``CAP_SYS_ADMIN`` over @ns; the descriptor does not
++ * confer authority. Parent ID ranges are authorized against the caller.
+  *
+  * Return: 0 on success, negative error code on failure.
+  */
+-long userns_set_idmap(struct file *filp, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size)
+ {
+ 	struct uid_gid_map new_uid =3D {}, new_gid =3D {}, new_projid =3D {};
+ 	struct userns_idmap req =3D {};
+ 	unsigned long new_flags;
+ 	unsigned int flags;
+-	bool file_ok;
+ 	int ret;
+=20
+ 	BUILD_BUG_ON(sizeof(struct userns_idmap) !=3D USERNS_IDMAP_SIZE_VER0);
+@@ -1292,10 +1289,7 @@ long userns_set_idmap(struct file *filp, struct user=
+_namespace *ns,
+ 	if (current_user_ns() !=3D ns && current_user_ns() !=3D ns->parent)
+ 		return -EPERM;
+=20
+-	file_ok =3D (filp->f_cred->user_ns =3D=3D ns ||
+-		   filp->f_cred->user_ns =3D=3D ns->parent) &&
+-		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
+-	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
++	if (!ns_capable(ns, CAP_SYS_ADMIN))
+ 		return -EPERM;
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1331,10 +1325,10 @@ long userns_set_idmap(struct file *filp, struct use=
+r_namespace *ns,
+=20
+ 	if (req.nr_gid_extents) {
+ 		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
+-		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
++		    !(new_flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 		if (!(flags & USERNS_SETGROUPS_ALLOWED))
+-			new_flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++			new_flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1465,7 +1459,7 @@ int proc_setgroups_show(struct seq_file *seq, void *v)
+ 	unsigned long userns_flags =3D READ_ONCE(ns->flags);
+=20
+ 	seq_printf(seq, "%s\n",
+-		   (userns_flags & USERNS_SETGROUPS_ALLOWED) ?
++		   (userns_flags & USERNS_STATE_SETGROUPS_ALLOWED) ?
+ 		   "allow" : "deny");
+ 	return 0;
+ }
+@@ -1515,7 +1509,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		/* Enabling setgroups after setgroups has been disabled
+ 		 * is not allowed.
+ 		 */
+-		if (!(ns->flags & USERNS_SETGROUPS_ALLOWED))
++		if (!(ns->flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 	} else {
+ 		/* Permanently disabling setgroups after setgroups has
+@@ -1523,7 +1517,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		 */
+ 		if (ns->gid_map.nr_extents !=3D 0)
+ 			goto out_unlock;
+-		ns->flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++		ns->flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+ 	mutex_unlock(&userns_state_mutex);
+=20
+@@ -1547,7 +1541,7 @@ bool userns_may_setgroups(const struct user_namespace=
+ *ns)
+ 	 */
+ 	allowed =3D ns->gid_map.nr_extents !=3D 0;
+ 	/* Is setgroups allowed? */
+-	allowed =3D allowed && (ns->flags & USERNS_SETGROUPS_ALLOWED);
++	allowed =3D allowed && (ns->flags & USERNS_STATE_SETGROUPS_ALLOWED);
+ 	mutex_unlock(&userns_state_mutex);
+=20
+ 	return allowed;
