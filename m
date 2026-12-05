@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441253;
-	b=GvBytU3e+r4qpDyNuZIDOaUST/r5FOEjtl+cFtETg52+/gmWps878oGbG1hsgrJ5qxaj
-	 mX4ChHpEOEGXeJQ6VIkpKKReu0jTIz2MT6GMdoshzmHybmEfPWCDUGUubddd5Ai22LFJm
-	 LpbdVGaAbNqcBkPysLf0R3u0gtKM0yFtVOfwNhX7y7AU3ZM63kmSBqhuz51IJbPOMoJ3U
-	 eF4ct9UUubGZwAiquGtCWPa+S5BVjnCRmduo+UGo/UHU363IHv88HtmL3S1TATHmsLX8q
-	 UQc94XkYgBcLLU9Zff3T0nNlZx/rl81hFOvWJ4C8uPoGsx0ndmpjhHte/wC+NHTyapA==
+	t=1796441264;
+	b=Aa08dg36+8DoRRg+aGRW+Tnu/beAQDQO5PfweIbUrWI7SSlsvqRbjuCsDv9GMxSuyE+A
+	 /ilhDpFA16zb2LPXDiH4qVEulL8seHggStXuVU1JJRuPG+2v2OvPM/G+2T5k2ppXBavN5
+	 WHrdc5/ahgh4Y2W8kpSo07bu3Nz6Nz+35CvFqyH4pJVRiEsbeUCWoLWuEoDzVAMECACBT
+	 65M0rwlOelBshoW/A6KGq5qs5O98jiNMeCLKWegq5ZveYRUNEy5cHJ3VPIyElzHYwQoru
+	 ae5QeTBjvP2KvmCbwRkwd2IcdycyNNl05gZ+M3UJ5UzNQ295kPuHXmZ7QuOLvGpDgYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=E1QENmcA9GnJGnsxOUI6hkzBKO4OwRHA0vfyKmuBtnQ=;
-	b=haoMvzJJvrOZLts2gUMJhK3h1Rjz3fld3GGESTdVwQ48A9D6bmahGZHyE5MVOUnXxlMW
-	 C3PEtIBfyISfyBaZz/hd6JewT/v4ozDdn5DrhlC3MmVd+pedyT+F+GR5JNqMu7xE6mgKQ
-	 YT26CGnTQp4L55HjOdsxtviLk1cDxVLz8lLdzrKjXrXrW2secAIFF0GmURH7WgbITVyRh
-	 EUXKV37Oonm5SpF9ndnNMzawhHFUmDTwWIOYjrYRyRP0tXi7WMAQvm4jWYcdM6r/YtEIb
-	 oNCwMpwi4M4dueJ1JJ4AIeMqKd/I9gGPl7c30cB90fl7RneRpd6bijCeLBuXm1iAK2A==
+	bh=VWt39zEwKeJxYiKGWW/HTDRbJweYW8nnOi04VcBydo4=;
+	b=fXu0Iz4WQCMaOlo7SEQ7mORASP+VmzeMFmJNjeTAyiK/n1M5EpMtn6Jsc1Fs9llRb4sK
+	 Nm+Kgrdt/Y+ax2j93srAZTEauSqRcVqHF3MyPMtLG+t8qbyzLTAVjSrQPUYwVnrQA8//N
+	 FKFmqsbHEkpavsQIvJ/ogi7k9l0G29ngo1lHFaGPtKGK+nyIpRozs6dAs2QsPekT1nlGM
+	 wvCgkuwVyD2t2BLti39wP4Dg/DHw05nG5lPQEPaCvEuj/+ts1FTurWxd0BJ4MFNKwfMSW
+	 Tu6VAn82DqdonkSZLHcOTWyLTIQ/6BAYXL5ltNy9xm7a13zlYiJRRiREfie/uh9Dxbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F2hNhS/R";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WShve7JH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2E2BC606A6A3;
-	Sat,  5 Dec 2026 03:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5962160A2610;
+	Sat,  5 Dec 2026 03:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2hNhS/R
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 04CE01F00A1C;
-	Sat,  5 Dec 2026 03:27:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WShve7JH
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F34A1F00A13;
+	Sat,  5 Dec 2026 03:27:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441252;
-	bh=E1QENmcA9GnJGnsxOUI6hkzBKO4OwRHA0vfyKmuBtnQ=;
+	s=k20260515; t=1796441264;
+	bh=VWt39zEwKeJxYiKGWW/HTDRbJweYW8nnOi04VcBydo4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F2hNhS/RjElem+l/wZSgkaPopOsjXrpE9xroDROjaEeMA2SxZosIf6Xdye3k7sXvz
-	 XNQ2deiOJiKM0texLEC0v0tRZM5naVpI0YBWL+mdMrgAynTZMTAA45dMDGyBO8GGk7
-	 FKwoyFXCeamsiki8463Q55C8fryyNSlwfCyXB7id62kTPqszF8W3nbdQkIJERoy1NT
-	 piacZJnL82CFhAceTahCZBggJQ5/kcrXga5DUymoNo0SWusCvjA0YM/vWzCsDeu6lX
-	 rh7aMDKvvCpuoavVtSZMycx+PaNSoZOpuhuVYQ8uWMH23ScKr0xhf5766qPoJt51fE
-	 hndohJxTTEwZg==
+	b=WShve7JH34rOeM7ETl32ykkqt/2BV51ta6zWV9OOQUB44f0s/A8ccmB7qdaomdaQg
+	 3vuHJy5C31lDORvWiCdX/tee/CnfQMlvukn0GtcInuNTuWCcy6pwFNP9Zlb/YKWicB
+	 xz9PSpLAI9xwRqTM2SMt8pXDL55qm6NzBno7bCN3T0TZr7Tx3PKu8YrpRNvu/i7744
+	 L7V0D7UubM/kcO1lCoGBBHmw42n6vSTQ7EPS1xFOzBlCMD21S+by4BNvP+8vJ3Pd7T
+	 SyVofXzq2BgkJjB0cpl76iGmPYlooN4W60QwrQqFayFgraoc5ZC7xPQPoBVLb2PNy1
+	 /U711/Vcr4RWg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 11/28] runfd: Add core infrastructure
-Date: Sat,  5 Dec 2026 05:26:16 +0200
-Message-ID: <20261205032633.1702772-12-jarkko@kernel.org>
+Subject: [RFC PATCH v10 14/28] runfd: Add RUNFD_GET_NSFD ioctl
+Date: Sat,  5 Dec 2026 05:26:19 +0200
+Message-ID: <20261205032633.1702772-15-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,288 +134,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Linux namespaces can be created and entered individually, but userspace
-orchestrators lack a single control object that binds a full detached
-namespace set and an init process lifecycle behind a pollable file
-descriptor. Because this object manages process lifecycle, wait and
-signal delivery, VFS mount delegation, and LSM state rather than
-representing an nsfs namespace entity, model it as a distinct run
-abstraction.
+Standalone namespace operations such as NS_SET_IDMAP and
+move_mount(..., MOVE_MOUNT_T_MNTNS) operate on nsfs file descriptors,
+requiring a way to obtain member namespace fds from a run file
+descriptor before any process has entered it.
 
-Add struct run, its lifecycle states, reference counting, uAPI
-flags, and anonymous inode file operations under CONFIG_RUNFD. Drop
-active and passive namespace references on final release, send SIGKILL
-to the run init thread group on close when RUNFD_AUTOKILL
-is set, and report EPOLLHUP from poll() once the run reaches
-RUNFD_DEAD.
+Add the RUNFD_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
+descriptor for a requested member namespace when the caller holds
+CAP_SYS_ADMIN in the run's user namespace, additionally requiring
+an ancestor active PID namespace and a running init process for
+CLONE_NEWPID.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/runfd.h      | 83 ++++++++++++++++++++++++++++++++
- include/uapi/linux/runfd.h | 22 +++++++++
- init/Kconfig               | 10 ++++
- kernel/Makefile            |  2 +
- kernel/runfd.c             | 96 ++++++++++++++++++++++++++++++++++++++
- 5 files changed, 213 insertions(+)
- create mode 100644 include/linux/runfd.h
- create mode 100644 include/uapi/linux/runfd.h
- create mode 100644 kernel/runfd.c
+ fs/internal.h              |  1 -
+ include/linux/nsfs.h       |  1 +
+ include/uapi/linux/runfd.h | 19 ++++++++++
+ kernel/runfd.c             | 76 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 96 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-new file mode 100644
-index 000000000000..d7faba4da949
---- /dev/null
-+++ b/include/linux/runfd.h
-@@ -0,0 +1,83 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2026 Opinsys Oy
-+ */
-+
-+#ifndef _LINUX_RUNFD_H
-+#define _LINUX_RUNFD_H
-+
-+#include <linux/refcount.h>
-+#include <linux/spinlock.h>
-+#include <linux/wait.h>
-+#include <uapi/linux/runfd.h>
-+
-+#define RUNFD_ALL_FLAGS	RUNFD_AUTOKILL
-+
-+struct file;
-+struct nsproxy;
-+struct pid;
-+struct user_namespace;
-+
-+/**
-+ * enum runfd_state - run lifecycle states
-+ * @RUNFD_INIT:	Build phase after ``runfd()`` before any
-+ *			process has entered. ``RUNFD_SHARE_NSFD`` is
-+ *			permitted, ID mappings may be configured on the owning
-+ *			user namespace, and ``"/"`` must be mounted in the
-+ *			mount namespace before entry.
-+ * @RUNFD_FORKING:	Bootstrap phase while the first
-+ *			``clone3(CLONE_INTO_RUN)`` call creates PID 1.
-+ *			Concurrent callers wait killably; reverts to
-+ *			%RUNFD_INIT if ``copy_process()`` fails, or advances
-+ *			to %RUNFD_RUNNING once PID 1 is attached.
-+ * @RUNFD_RUNNING:	Live phase while PID 1 is attached. Subsequent
-+ *			``clone3(CLONE_INTO_RUN)`` calls join the PID
-+ *			namespace until teardown begins,
-+ *			``RUNFD_GET_NSFD(CLONE_NEWPID)`` and
-+ *			``pidfd_send_signal()`` are enabled, and
-+ *			``RUNFD_SHARE_NSFD`` returns ``-EBUSY``.
-+ * @RUNFD_DEAD:	Terminal phase entered after PID 1 exits and the PID
-+ *			namespace has killed and reaped all member processes.
-+ *			``poll()`` reports ``EPOLLHUP`` and
-+ *			``waitid(P_RUNFD, ...)`` reports PID 1's exit status
-+ *			without consuming it.
-+ *
-+ * State transitions advance from %RUNFD_INIT through %RUNFD_FORKING and
-+ * %RUNFD_RUNNING to %RUNFD_DEAD, reverting from %RUNFD_FORKING to
-+ * %RUNFD_INIT only if the initial bootstrap fork fails.
-+ */
-+enum runfd_state {
-+	RUNFD_INIT	= 0,
-+	RUNFD_FORKING	= 1,
-+	RUNFD_RUNNING	= 2,
-+	RUNFD_DEAD	= 3,
-+};
-+
-+struct run {
-+	refcount_t		usage;
-+	int			exit_code;
-+	struct user_namespace	*user_ns;
-+	struct nsproxy		*ns;
-+	struct pid		*init_pid;
-+	spinlock_t		lock;		/* Guards run lifecycle state */
-+	wait_queue_head_t	waitq;
-+	unsigned int		flags;
-+	enum runfd_state	state;
-+};
-+
-+#ifdef CONFIG_RUNFD
-+void runfd_put(struct run *c);
-+bool runfd_is_file(struct file *file);
-+#else
-+static inline void runfd_put(struct run *c)
-+{
-+}
-+
-+static inline bool runfd_is_file(struct file *file)
-+{
-+	return false;
-+}
-+#endif /* CONFIG_RUNFD */
-+
-+#endif /* _LINUX_RUNFD_H */
+diff --git a/fs/internal.h b/fs/internal.h
+index 3f2fbac40f8e..ee3f796241ac 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -250,7 +250,6 @@ extern void mnt_pin_kill(struct mount *m);
+  * fs/nsfs.c
+  */
+ extern const struct dentry_operations ns_dentry_operations;
+-int open_namespace(struct ns_common *ns);
+ struct file *open_namespace_file(struct ns_common *ns);
+ 
+ /*
+diff --git a/include/linux/nsfs.h b/include/linux/nsfs.h
+index 731b67fc2fec..40912c1eb5ff 100644
+--- a/include/linux/nsfs.h
++++ b/include/linux/nsfs.h
+@@ -23,6 +23,7 @@ bool ns_match(const struct ns_common *ns, dev_t dev, ino_t ino);
+ int ns_get_name(char *buf, size_t size, struct task_struct *task,
+ 			const struct proc_ns_operations *ns_ops);
+ void nsfs_init(void);
++int open_namespace(struct ns_common *ns);
+ 
+ #define __current_namespace_from_type(__ns)				\
+ 	_Generic((__ns),						\
 diff --git a/include/uapi/linux/runfd.h b/include/uapi/linux/runfd.h
-new file mode 100644
-index 000000000000..f46a757b1159
---- /dev/null
+index f46a757b1159..7c4ecc5e4f1c 100644
+--- a/include/uapi/linux/runfd.h
 +++ b/include/uapi/linux/runfd.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-+/*
-+ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2026 Opinsys Oy
-+ */
+@@ -7,6 +7,8 @@
+ #ifndef _UAPI_LINUX_RUNFD_H
+ #define _UAPI_LINUX_RUNFD_H
+ 
++#include <linux/ioctl.h>
 +
-+#ifndef _UAPI_LINUX_RUNFD_H
-+#define _UAPI_LINUX_RUNFD_H
+ /**
+  * enum runfd_flags - Flags for runfd()
+  * @RUNFD_AUTOKILL:	Send %SIGKILL to run init on final fd release.
+@@ -19,4 +21,21 @@ enum runfd_flags {
+ 	RUNFD_AUTOKILL	= 0x00000001,
+ };
+ 
++#define RUNFD_IOCTL_MAGIC	0xB9
 +
 +/**
-+ * enum runfd_flags - Flags for runfd()
-+ * @RUNFD_AUTOKILL:	Send %SIGKILL to run init on final fd release.
++ * DOC: RUNFD_GET_NSFD
 + *
-+ * Every run created by runfd() allocates a full set of
-+ * detached namespaces owned by a fresh user namespace and sets %O_CLOEXEC
-+ * on the returned control file descriptor.
++ * ``ioctl(run_fd, RUNFD_GET_NSFD, nstype)`` opens an ``nsfs`` file
++ * descriptor (with ``O_CLOEXEC``) for the member namespace identified by
++ * ``nstype`` (one of ``CLONE_NEWNS``, ``CLONE_NEWCGROUP``,
++ * ``CLONE_NEWUTS``, ``CLONE_NEWIPC``, ``CLONE_NEWUSER``, ``CLONE_NEWPID``,
++ * ``CLONE_NEWNET``, or ``CLONE_NEWTIME``).
++ *
++ * Requires ``CAP_SYS_ADMIN`` in the run's user namespace.
++ * Opening ``CLONE_NEWPID`` additionally requires running in an ancestor
++ * active PID namespace and that run init is running.
 + */
-+enum runfd_flags {
-+	RUNFD_AUTOKILL	= 0x00000001,
-+};
++#define RUNFD_GET_NSFD	_IO(RUNFD_IOCTL_MAGIC, 0x01)
 +
-+#endif /* _UAPI_LINUX_RUNFD_H */
-diff --git a/init/Kconfig b/init/Kconfig
-index c8a7cfa60a6e..ffd0f1c19c4c 100644
---- a/init/Kconfig
-+++ b/init/Kconfig
-@@ -1281,6 +1281,16 @@ config NET_NS
- 	  Allow user space to create what appear to be multiple instances
- 	  of the network stack.
- 
-+config RUNFD
-+	bool "Container run descriptors"
-+	depends on USER_NS && PID_NS && UTS_NS && IPC_NS && NET_NS && CGROUPS
-+	help
-+	  Allow user space to open and manage isolated runs and their init
-+	  process lifecycle through an anonymous-inode control file descriptor
-+	  via runfd(), waitid(P_RUNFD), pidfd_send_signal(),
-+	  RUNFD_GET_NSFD, RUNFD_SHARE_NSFD, FSCONFIG_SET_RUN, and
-+	  clone3() with CLONE_INTO_RUN.
-+
- endif # NAMESPACES
- 
- config CHECKPOINT_RESTORE
-diff --git a/kernel/Makefile b/kernel/Makefile
-index 4ff92e24680c..eb39bd150903 100644
---- a/kernel/Makefile
-+++ b/kernel/Makefile
-@@ -152,6 +152,8 @@ KCOV_INSTRUMENT_kstack_erase.o := n
- 
- obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
- 
-+obj-$(CONFIG_RUNFD) += runfd.o
-+
- $(obj)/configs.o: $(obj)/config_data.gz
- 
- # .config is small, so it is compressed with gzip rather than the image compressor.
+ #endif /* _UAPI_LINUX_RUNFD_H */
 diff --git a/kernel/runfd.c b/kernel/runfd.c
-new file mode 100644
-index 000000000000..019e90e8bf2f
---- /dev/null
+index 6b250796c24e..b0dd7666f5d7 100644
+--- a/kernel/runfd.c
 +++ b/kernel/runfd.c
-@@ -0,0 +1,96 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2026 Opinsys Oy
-+ */
-+
-+/**
-+ * DOC: Overview
-+ *
-+ * A run is one instance of a container, from setup through init exit.
-+ * ``runfd()`` creates a run and returns its control file descriptor before
-+ * any process starts. Namespaces can be configured through file descriptors
-+ * before ``clone3()`` starts init.
-+ */
-+
-+#include <linux/poll.h>
-+#include <linux/wait.h>
-+#include <uapi/linux/wait.h>
-+#include <linux/file.h>
-+#include <linux/fs.h>
-+#include <linux/anon_inodes.h>
-+#include <linux/runfd.h>
-+#include <linux/sched/signal.h>
-+#include <linux/sched/task.h>
-+#include <linux/slab.h>
-+#include <linux/syscalls.h>
-+#include <linux/uaccess.h>
-+#include <linux/mnt_namespace.h>
-+#include <linux/nsproxy.h>
-+#include <linux/ns_common.h>
-+#include <linux/nsfs.h>
-+#include <linux/pid.h>
-+#include <linux/pid_namespace.h>
-+#include <linux/time_namespace.h>
-+#include <linux/user_namespace.h>
-+#include <linux/idr.h>
-+#include <uapi/linux/runfd.h>
-+
-+void runfd_put(struct run *c)
+@@ -25,6 +25,8 @@
+ #include <linux/slab.h>
+ #include <linux/syscalls.h>
+ #include <linux/uaccess.h>
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
+ #include <linux/mnt_namespace.h>
+ #include <linux/nsproxy.h>
+ #include <linux/ns_common.h>
+@@ -33,6 +35,8 @@
+ #include <linux/pid_namespace.h>
+ #include <linux/time_namespace.h>
+ #include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
+ #include <linux/idr.h>
+ #include <uapi/linux/runfd.h>
+ 
+@@ -65,6 +69,76 @@ static __poll_t runfd_poll(struct file *file, poll_table *wait)
+ 	return mask;
+ }
+ 
++static long runfd_get_nsfd(struct run *run, unsigned long nstype)
 +{
-+	if (!c || !refcount_dec_and_test(&c->usage))
-+		return;
++	struct ns_common *ns = NULL;
 +
-+	if (c->ns)
-+		put_nsproxy(c->ns);
-+	if (c->init_pid)
-+		put_pid(c->init_pid);
-+	if (c->user_ns) {
-+		ns_ref_active_put(c->user_ns);
-+		put_user_ns(c->user_ns);
++	if (nstype > UINT_MAX)
++		return -EINVAL;
++	if (!ns_capable(run->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (nstype == CLONE_NEWPID) {
++		if (!pidns_is_ancestor(run->ns->pid_ns_for_children,
++				       task_active_pid_ns(current)))
++			return -EXDEV;
++		if (READ_ONCE(run->state) != RUNFD_RUNNING)
++			return -ESRCH;
 +	}
-+	kfree(c);
++
++	scoped_guard(spinlock, &run->lock) {
++		switch (nstype) {
++		case CLONE_NEWNS:
++			ns = from_mnt_ns(run->ns->mnt_ns);
++			break;
++		case CLONE_NEWCGROUP:
++			ns = to_ns_common(run->ns->cgroup_ns);
++			break;
++		case CLONE_NEWUTS:
++			ns = to_ns_common(run->ns->uts_ns);
++			break;
++		case CLONE_NEWIPC:
++			ns = to_ns_common(run->ns->ipc_ns);
++			break;
++		case CLONE_NEWUSER:
++			ns = to_ns_common(run->user_ns);
++			break;
++		case CLONE_NEWPID:
++			ns = to_ns_common(run->ns->pid_ns_for_children);
++			break;
++		case CLONE_NEWNET:
++			ns = to_ns_common(run->ns->net_ns);
++			break;
++		case CLONE_NEWTIME:
++#ifdef CONFIG_TIME_NS
++			ns = to_ns_common(run->ns->time_ns);
++			break;
++#else
++			return -EOPNOTSUPP;
++#endif
++		default:
++			return -EINVAL;
++		}
++
++		if (!__ns_ref_get(ns))
++			return -ESRCH;
++	}
++
++	return open_namespace(ns);
 +}
 +
-+static __poll_t runfd_poll(struct file *file, poll_table *wait)
++static long runfd_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 +{
 +	struct run *run = file->private_data;
-+	__poll_t mask = 0;
 +
-+	poll_wait(file, &run->waitq, wait);
-+
-+	if (READ_ONCE(run->state) == RUNFD_DEAD)
-+		mask |= EPOLLHUP;
-+
-+	return mask;
-+}
-+
-+static int runfd_release(struct inode *inode, struct file *file)
-+{
-+	struct run *run = file->private_data;
-+
-+	if (run->flags & RUNFD_AUTOKILL) {
-+		struct pid *pid = NULL;
-+
-+		scoped_guard(spinlock, &run->lock) {
-+			if (run->state == RUNFD_RUNNING)
-+				pid = get_pid(run->init_pid);
-+		}
-+		if (pid) {
-+			kill_pid(pid, SIGKILL, true);
-+			put_pid(pid);
-+		}
++	switch (cmd) {
++	case RUNFD_GET_NSFD:
++		return runfd_get_nsfd(run, arg);
++	default:
++		return -ENOIOCTLCMD;
 +	}
-+	runfd_put(run);
-+	return 0;
 +}
 +
-+static const struct file_operations runfd_fops = {
-+	.poll		= runfd_poll,
-+	.release	= runfd_release,
-+};
-+
-+bool runfd_is_file(struct file *file)
-+{
-+	return file->f_op == &runfd_fops;
-+}
+ static int runfd_release(struct inode *inode, struct file *file)
+ {
+ 	struct run *run = file->private_data;
+@@ -87,6 +161,8 @@ static int runfd_release(struct inode *inode, struct file *file)
+ 
+ static const struct file_operations runfd_fops = {
+ 	.poll		= runfd_poll,
++	.unlocked_ioctl	= runfd_ioctl,
++	.compat_ioctl	= runfd_ioctl,
+ 	.release	= runfd_release,
+ };
+ 
 -- 
 2.47.3
 
