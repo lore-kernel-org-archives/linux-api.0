@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569732;
-	b=dSZIG88RP1ZLAQBsR0tdRyhNaGwfnfjQcOX/l37B9h5Qlkd/eRLvk8nMnX1zP9FBVzSO
-	 p+L7RRHVY3mw8IUHXpQaS/6BUCXOYZ6a4XGQIdvz3m0Bs6Zzy2P7MuggM2QU+ps9TF1C/
-	 NGX2C9TId6N2ljYTK6nDza3UaVJ78f/OlHiTm5H4xo1aUPDA56Y/cB5A+n9s/vUvp/4NI
-	 heSzh1DKLOOzU1VrQK9Fv2bibhFarLXKQAVLQFfEhmto34DXt7L0RN5R7m/I5IzsccXF5
-	 pmuNOjHw60u9MHf2eqKHKeGQEQMPQTGPIi1zbSuBLUBVysstq6cH5J/DxjmeLcgSeiw==
+	t=1796570335;
+	b=Mc8Eex/GcbepgBiyS23cFcDG7YY8rS3FiGnhRxwltnE8ChDa9q4ak8v8uWyKb/srhTqj
+	 DDUSVFJQn7MJOwqtunzWoycjOBfZSHeF9byxP6T09r6wQtTrh3gvrORelh4fnNa3CRTEA
+	 V/hEgIsSUXT8/iLxpoIght7xdH3JXCL8k3VMtjVG4ooXasrZw2ZGDcgx2htBFosFXyWHX
+	 i6Ma3CzJDoQbKiQDJ36hhPz1BwrSh3FrqjOIpybTAzqxyoDnqq/jtzZBUArSR1CMYSdHy
+	 PyB9jvtcOlYHzeAOaiX40Awvcf/xuIiscOFAxBL5lVcnmdrRN0wprNw38ERD4pmr49w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570335;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-	b=GDOu20/ZHMgbGlOLLZdeuPuqpeWod5nEfMWosCDH+0hbOqUXxwIq+ezsczPW7tPMD/iC
-	 1oTSNtQFikIJzWJ8HOot+X7MH+xLX1i0x4R4Sdy68Qv25ytITfAWZ+k7qBHrUSrtn0rf7
-	 VMzwS91q/0V+i6tVdMEF3GJPxKw7TF1ro2BZ4PfDLsBIWx9TX+obLd0zG5v94gCfrW48N
-	 cJ4cdNQETspdeQDDhuxLSwgLZ6VWgHgEHvlLva6n4gUAw6P49l+w9gV17RAQUEgWNejYz
-	 YuTkGNYuPU3pBYfJRR1zDEhDvUhICJzhq4OCmKD97f21u7+j75ONKQYpKal8P6lk3Gw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zCSUfr8kvncNCXxrKyg2x6qRB3X6AdX6qOtWIkxlio8=;
+	b=ZbeQs6VnDw34dCSh0yHN4yiwJFhZ1J1CyyFga0seDTSBQsLcYAK5n0qJe3jRvefMbs33
+	 O6Ff2pOd26FeYx5DFNx0/iwVTx5ECRLO6L0BSqUL1QBPoQh+X1mgKxevoGgQSXco98zH9
+	 Lcv4wndFnuOyC5b5tpw0f4mt9Ic2XJ846BK64iX6Oa6op/MA0fyTNbSIvyLe5tTaZJmJS
+	 kvw1tMSAeM3wzt2VHIZIHYeFbsmUvKJpxWbkB0AXPbiyxCI1TDOct+5vmfbT1PAXs2BT5
+	 k6aDTld1NG/HDiLmdLic/0THkUagFlQQqet9PSejLJ6F2PXXe/E6s5V57U25R2EHm9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKhHHlcy;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6CTVBiV;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD6C606A336
-	for <linux-api@vger.kernel.org>; Sun,  6 Dec 2026 15:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD6C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAB6606A31F
+	for <linux-api@vger.kernel.org>; Sun,  6 Dec 2026 15:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAB6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKhHHlcy
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso2357426f8f.1
-        for <linux-api@vger.kernel.org>; Sun, 06 Dec 2026 07:08:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6CTVBiV
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso15209185e9.0
+        for <linux-api@vger.kernel.org>; Sun, 06 Dec 2026 07:18:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796569729; x=1797174529; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-        b=DKhHHlcyPmPhPhVtbWKa8xaMZzZO6U8ujkf6EQmkTKADeus5aCQ6GbEh6bI7nxOhsU
-         3jgaTD3CiG505+gA4kw88nIuFEFHTcm2B7Btq9u0ZURVLGO/OdSmkNtIMHDPTERj7uLG
-         6ivq24LZXCVPsypXgltOm34UdFlCYh2r068oZJulyTReSKi69sMBhW2lHmN5eICPkpLZ
-         abJp+bYxOFT0Zde85HxF6Qez7whxPBgaf0MBWUGF1jgN+hr2OpvYSWngJTQcahtxbwXP
-         0k2788iupa3PhIkskkFQwctojOuPRBBmF4/l+zWCYTGI58DXRntcuKwSUam0FGp98pTi
-         4TgQ==
+        d=gmail.com; s=20260707; t=1796570332; x=1797175132; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zCSUfr8kvncNCXxrKyg2x6qRB3X6AdX6qOtWIkxlio8=;
+        b=K6CTVBiVIKuyCWNHllCL2w5OSluxzUojt/2ALOsTTXUew9SqyRFp5MKJLJ4+cROsD8
+         1D/DN4OCpZWc3qF7e50AG0N7+MiH2JbWiXtFRMQqm8VwAdCtJ+gJaxqXtsFkoR2PbSAw
+         Phh8/pg2XdEBbTnqRFV/nnBKcI4U+/FFMo19enqXa7VfSe9Joc6wInauhZWhikNI9UhH
+         ep34H9Jg52oAR7HJNGTDrMjWJxbsMsQpgsXnZ8X5mzzn06c0yC8CBxDqHZxmlTlLtwo7
+         R6Ns80ByHMa+MjqnVzygdc1eACq9pwwlfnOmgjw3uDdGM0jKJujcO70e5uOSLovd+eEC
+         FsHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796569729; x=1797174529;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-        b=Rsymexx9KUGIYYTVo6lKSYdPTtr327dbLgatXfWj1vwpph3/I3dgs7CV9QQDxLW6Su
-         X6wvpsBB7PHa1yDwLNu3Mh/5BjBcM4M7KdzTa60E9BDzf/akn/9uKp82okg+xUy3grlk
-         x//JiTid7cfQnV6fqRK9dOd7oD5Bajs6P70oDKO6UJNPsSHXLxwH+5ABOK8D8NNAK7QE
-         9Dy4n/bRThjuc7GjfElGc9GACPDC1O70D6SPanOYOhd4AgK/GaJMcGi2UcnOtTvWMM6D
-         O2g4SLgdP/mjNB6X/YP+KduHHSPtMfCrICqBPNyYTMIL+EWuaGW0t/Vndh7DYhukfgsn
-         0f+A==
-X-Forwarded-Encrypted: i=1; AL+hErGSsw4gnfmZqID4L+PrGJUNIL+QdhKHwRsqSPrgD18tzjKqMj4OHM8YJW+br4zxR9dyZSZaF8ThiXY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5unGBz5mtoh+Js77MIy5hGx/bmSON2wB2zsQnNtErkkAi4l1T
-	hWgH+9uW9bFrpRSr9yMt6Gl1DgB3dJeSaK/TJl1pAUVsS8AfS8iVhEPs
-X-Gm-Gg: AZFdTZdX0uHHJpD+/FimNt/QmGKlLD4dr/cUiSQMUDrIS6337wUci1+tnrj+VdHfDDR
-	RNeEn1OWPDbJXBwXvHfXKZIbh4bNOCEkgckf8CQOW74V4EAWCRqhlVew4hhAJiZISxsnCu3Xqha
-	S9BoBG9NDlVjGocB5BUvFI2TdXc1e1U5wyiyG9HK/C6Sv7CVJmpoLKSRAAunfBvotU9tN2kKpkW
-	TtcAHjyr0rXQc3MSvCeCYGJDMSwuLQnM9o9g4UZvn5RxSZAG9yd8pkp4O1NIHQwu6FafO23GHiW
-	zqS8i8rJXvLWGkTealkk2Fhp00O6OV2/o7az7v26Ahbck5SFY76zYeHweWvb2g/M61Z6lffDhAk
-	kRhP+HjjZHf8kR/WCGqyiEEIhfzkL0utRF6mns3BntKNlfkrOnS+Eo9LO8kaG/Q/CwW2w1c3FuP
-	xT7jq8iBKV1eGsxbl/aQVrsN0PUpilMfIAFTka3k3vXO7EXOOQob3MmDUOCO9i1AWVMmZf85WC8
-	lz5KTW4bWdaZPx53gViX/hyO5G/vZIjAcMGVGIoJEKmmDxvXhzTFKwkl52L6101sHQnh0uyb34d
-	S2Zd8Qj2+Csvu5GcL730ysPlXQ==
-X-Received: by 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id 5b1f17b1804b1-4bbeb8bb2ebmr167590685e9.14.1796569729352;
-        Sun, 06 Dec 2026 07:08:49 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm18548504f8f.47.2026.12.06.07.08.47
+        d=1e100.net; s=20260707; t=1796570332; x=1797175132;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zCSUfr8kvncNCXxrKyg2x6qRB3X6AdX6qOtWIkxlio8=;
+        b=yZ3rjhrz31+PkAaOrsAJ/uz+Y48fzf88g2bh2DWEOton/K/RZqejcAXBIl1w3Mca4m
+         eYcSWbBLbbjkK8UzD9f+tqMK/GJCN08VyNKNNR79HGO6P0v0dJ09mrT26IQhC1a1323C
+         iUgjfSndDI3Mzy/0Ov7WpXSJlhPiJydZVgSQ5/3XjSjVs9bH6VX+JFdPjQnbtz0O/O17
+         5nidzqygXAryU2xS5SqgBSUVxThF234vni1Xf7C6BrY1T4EDqXlJhcKNAcsF4tTQUzIR
+         bByAl2aX61y6IkogZuHOGw7xC+PIYHAdGhaSjw7mmR9J1zYwUq0zVHS7BvMBMCt5kuzE
+         GtCw==
+X-Forwarded-Encrypted: i=1; AL+hErGr17a1VlH3+tSP5s0eN/rwfhUqcW1EQKuffYE2g8LuZqPga/8xkoy6jYabucRyUKZw74IeAsQncAE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2WmLUcC8Yv7CwQWObLh4kwpf9onZsjrK28MpY1jyUTv2U1RBS
+	o8Jc063+3vWkNCWUTd5WQgcUVkky4nsjgoJTC1GDEGIuu611DXcs2aJ3
+X-Gm-Gg: AZFdTZeFzeDIxSGtvduIfR8yyS0hQ66RUSserj9ZTOXI8r97UgmqV119V+Qm8Vbg8yp
+	xSZGEV7E+WwddIzkVwqoED940MWHKVej6sZFKJTuZpjUyxq0TvW86aWvXsTYTQAf1X7junH6oYE
+	WrnB907vg2fy272mYSBWm+YdykttL+Nmn45tKGqvUHqhySic+u2RzMCGEr5epaBJNspEuSw7nlS
+	RzS5JdnIDOtxTJNh3xVQC7YwGxOXjb/NLUKX0HLY2p0exKZi0GiHY38178yHA/ULn66Yla3xQOt
+	JCFP5r5OS7lVDS0jQIhafd8WC13JicPOVy54487dIc9QYJFueL3R5W1wqSUbU6mNrPe5GWNrQYu
+	pwXAYDBHq3Kgjv8LGRzyCTQyVF3OZLTjJV3ts3n+LLeuRpB+aFqbd8e86thfBVzCz6EYY4qfWoR
+	Aeu3CFpYTKGCMIdxs+acFbAQ17OCPBajXYlQ3BqBMJFju+7snrTkgvKUssV6V4e+bciOsZSFg4r
+	a1MOc/pC4MpSECoSEolnqHUa3/gO4EF/4hoybVpyCw7tjUOyC2ZZSTFkoniHMLsWCgkuQsm/ppP
+	37ti7KZN0iyT1SRT/JhgQbaUU0O6PWgOOcbrEiKU4DEOTxdMaEv3AuLCRlYvnBcf89gqBEgTcG8
+	=
+X-Received: by 2002:a05:600c:3ac5:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bbeb6fc0e2mr155501855e9.3.1796570332273;
+        Sun, 06 Dec 2026 07:18:52 -0800 (PST)
+Received: from ?IPV6:2a0d:e487:419d:c934:db1f:58a0:980:8f76? ([2a0d:e487:419d:c934:db1f:58a0:980:8f76])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm214535095e9.11.2026.12.06.07.18.50
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 07:08:48 -0800 (PST)
+        Sun, 06 Dec 2026 07:18:51 -0800 (PST)
+Message-ID: <e841aa9a-2deb-4904-9bbb-2eadf8636881@gmail.com>
+Date: Sun, 6 Dec 2026 16:18:48 +0100
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -86,332 +92,251 @@ List-Subscribe: <mailto:linux-api+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 06 Dec 2026 16:08:47 +0100
-Message-Id: <DNDQTER17V4M.2U3K414GUIMNV@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v5 06/12] fs: add UAPI implementation of xflags masks to
- fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-7-koray.fra@gmail.com>
- <CAOQ4uxg00KrZjvDTOiA16treyPU2cqGVERD10+fOj8TJzcgFQA@mail.gmail.com>
-In-Reply-To: <CAOQ4uxg00KrZjvDTOiA16treyPU2cqGVERD10+fOj8TJzcgFQA@mail.gmail.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [libc-coord] [PATCH v9 06/14] futex: Use the multi-robust list
+ infrastructure for current syscalls
+To: libc-coord@lists.openwall.com, =?UTF-8?Q?Andr=C3=A9_Almeida?=
+ <andrealmeid@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
+ Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-dev@igalia.com
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+ <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+Content-Language: en-US
+From: Gabriel Ravier <gabravier@gmail.com>
+In-Reply-To: <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On 12/4/26 5:15 PM, André Almeida wrote:
+> Use the multi-robust list infrastructure for the current system calls and
+> drop robust_list and robust_list32 from struct futex_sched_data, relying
+> solely on the robust_lists member. Make use of the reserved array positions
+> for the current system call and the compat entry point.
+> 
+> For the robust_list_clear_pending() functions, walk the array of robust
+> list heads checking which one, if any, matches the pop address.
+> 
+> Syscall set_robust_list() now can return -ENOMEM in case the allocation
+> fails.
+> 
+> Signed-off-by: André Almeida <andrealmeid@igalia.com>
+> ---
+>   include/linux/futex.h       |  4 ----
+>   include/linux/futex_types.h |  4 ----
+>   kernel/futex/core.c         | 58 +++++++++++++++++++++++++++++++--------------
+>   kernel/futex/syscalls.c     | 24 +++++++++++++++----
+>   4 files changed, 59 insertions(+), 31 deletions(-)
+> 
+> diff --git a/include/linux/futex.h b/include/linux/futex.h
+> index 0da95f94cfe9..75a83f262d1c 100644
+> --- a/include/linux/futex.h
+> +++ b/include/linux/futex.h
+> @@ -72,10 +72,6 @@ static inline void futex_init_task(struct task_struct *tsk)
+>   	INIT_LIST_HEAD(&tsk->futex.pi_state_list);
+>   	tsk->futex.state = FUTEX_STATE_OK;
+>   	mutex_init(&tsk->futex.exit_mutex);
+> -	tsk->futex.robust_list = NULL;
+> -#ifdef CONFIG_COMPAT
+> -	tsk->futex.robust_list32 = NULL;
+> -#endif
+>   	tsk->futex.robust_lists = NULL;
+>   }
+>   
+> diff --git a/include/linux/futex_types.h b/include/linux/futex_types.h
+> index 20123110c80d..a2b4ec0cb125 100644
+> --- a/include/linux/futex_types.h
+> +++ b/include/linux/futex_types.h
+> @@ -21,10 +21,6 @@ struct robust_list_head;
+>    * @state:		Futex handling state to handle exit races correctly
+>    */
+>   struct futex_sched_data {
+> -	struct robust_list_head __user		*robust_list;
+> -#ifdef CONFIG_COMPAT
+> -	struct robust_list_head32 __user *robust_list32;
+> -#endif
+>   	uintptr_t				*robust_lists;
+>   	struct list_head			pi_state_list;
+>   	struct futex_pi_state			*pi_state_cache;
+> diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+> index d15906f3c80c..a0a391330408 100644
+> --- a/kernel/futex/core.c
+> +++ b/kernel/futex/core.c
+> @@ -1223,7 +1223,8 @@ static void exit_robust_list(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending(unsigned long __user *pop)
+>   {
+> -	struct robust_list_head __user *head = current->futex.robust_list;
+> +	uintptr_t *rl = current->futex.robust_lists;
+> +	unsigned int i;
+>   
+>   	if (!put_user(0UL, pop))
+>   		return true;
+> @@ -1237,8 +1238,24 @@ static bool robust_list_clear_pending(unsigned long __user *pop)
+>   	 * task exits.  Better a few stale futexes than corrupted memory. But
+>   	 * that's mostly an academic exercise.
+>   	 */
+> -	if (pop == (unsigned long __user *)&head->list_op_pending)
+> -		current->futex.robust_list = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head __user *head;
+> +
+> +		if (!rl[i] || rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT)
+> +			continue;
+> +
+> +		head = (struct robust_list_head __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned long __user *)&head->list_op_pending) {
+> +			rl[i] = (uintptr_t) NULL;
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   
+> @@ -1342,14 +1359,31 @@ static void exit_robust_list32(struct task_struct *curr,
+>   
+>   static bool robust_list_clear_pending32(u32 __user *pop)
+>   {
+> -	struct robust_list_head32 __user *head = current->futex.robust_list32;
+> +	uintptr_t *rl = current->futex.robust_lists;
+> +	unsigned int i;
+>   
+>   	if (!put_user(0U, pop))
+>   		return true;
+>   
+>   	/* See comment in robust_list_clear_pending(). */
+> -	if (pop == &head->list_op_pending)
+> -		current->futex.robust_list32 = NULL;
+> +	if (!rl)
+> +		return false;
+> +
+> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
+> +		struct robust_list_head32 __user *head;
+> +
+> +		if (!rl[i] || !(rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT))
+> +			continue;
+> +
+> +		head = (struct robust_list_head32 __user *)
+> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+> +
+> +		if (pop == (unsigned __user *)&head->list_op_pending) {
+> +			rl[i] = (uintptr_t) NULL;
+> +			break;
+> +		}
+> +	}
+> +
+>   	return false;
+>   }
+>   #else
+> @@ -1514,18 +1548,6 @@ static void futex_cleanup(struct task_struct *tsk)
+>   	if (unlikely(tsk->futex.robust_lists))
+>   		exit_robust_lists(tsk);
+>   
+> -	if (unlikely(tsk->futex.robust_list)) {
+> -		exit_robust_list(tsk, tsk->futex.robust_list);
+> -		tsk->futex.robust_list = NULL;
+> -	}
+> -
+> -#ifdef CONFIG_64BIT
+> -	if (unlikely(tsk->futex.robust_list32)) {
+> -		exit_robust_list32(tsk, tsk->futex.robust_list32);
+> -		tsk->futex.robust_list32 = NULL;
+> -	}
+> -#endif
+> -
+>   	if (unlikely(!list_empty(&tsk->futex.pi_state_list)))
+>   		exit_pi_state_list(tsk);
+>   }
+> diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
+> index 4a45bace75fc..8e7aec8fe03b 100644
+> --- a/kernel/futex/syscalls.c
+> +++ b/kernel/futex/syscalls.c
+> @@ -27,21 +27,31 @@
+>    */
+>   SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	/* The kernel knows only one size for now. */
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+> +
+> +	rl[FUTEX_ROBUST_LIST2_NATIVE_IDX] = (uintptr_t)head;
+>   	return 0;
+>   }
+>   
+>   static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
+>   {
+> +	uintptr_t *rl = p->futex.robust_lists;
+> +
+> +	if (!rl)
+> +		return NULL;
+> +
+>   #ifdef CONFIG_COMPAT
+>   	if (compat)
+> -		return p->futex.robust_list32;
+> +		return (void __user *)rl[FUTEX_ROBUST_LIST2_COMPAT_IDX];
+>   #endif
+> -	return p->futex.robust_list;
+> +	return (void __user *)rl[FUTEX_ROBUST_LIST2_NATIVE_IDX];
+>   }
+>   
+>   static void __user *futex_get_robust_list_common(int pid, bool compat)
+> @@ -76,7 +86,7 @@ static void __user *futex_get_robust_list_common(int pid, bool compat)
+>   	up_read(&p->signal->exec_update_lock);
+>   	put_task_struct(p);
+>   
+> -	return head;
+> +	return (void __user *)((uintptr_t) head & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+>   
+>   err_unlock:
+>   	up_read(&p->signal->exec_update_lock);
+> @@ -481,11 +491,15 @@ SYSCALL_DEFINE4(futex_requeue,
+>   COMPAT_SYSCALL_DEFINE2(set_robust_list, struct robust_list_head32 __user *, head,
+>   		       compat_size_t, len)
+>   {
+> +	uintptr_t *rl = futex_get_robust_lists();
+> +
+>   	if (unlikely(len != sizeof(*head)))
+>   		return -EINVAL;
+>   
+> -	current->futex.robust_list32 = head;
+> +	if (!rl)
+> +		return -ENOMEM;
+>   
+> +	rl[FUTEX_ROBUST_LIST2_COMPAT_IDX] = (uintptr_t)head | FUTEX_ROBUST_LIST2_ENTRY_32BIT;
+>   	return 0;
+>   }
+>   
+> 
 
-On Sun Dec 6, 2026 at 2:40 PM CET, Amir Goldstein wrote:
-> On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> Add fa_xflags_rw_mask and fa_xflags_ro_mask to struct file_attr, both
->> __u64 to match fa_xflags' size, and bump FILE_ATTR_SIZE_LATEST to
->> FILE_ATTR_SIZE_VER1.
->>
->> Add FSX_FILEATTR_MASK macro to define VER1+ xflags, even though we have
->> none yet, since it makes the code clearer.
->>
->> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
->> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use masks,
->> otherwise normal FS_IOC_FSSETXATTR semantics are used.
->>
->> Without AT_FILEATTR_MASKS:
->> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and strip new
->>   xflags added in or after VER1, so older programs doing RMW don't pass
->>   them back on SET;
->> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask or
->>   fa_xflags_ro_mask is non-zero; if they're zero, convert the input as
->>   necessary for masks filesystems or do normal RMW for non-masks
->>   filesystems.
->>
->> With AT_FILEATTR_MASKS:
->> - on GET: if the filesystem supports masks, they will be filled,
->>   otherwise they will be zero, either way return the full struct;
->> - on SET: convert the input as necessary for non-masks filesystems or
->>   pass the input directly to the filesystem if it supports masks; if the
->>   rw_mask is 0, reject it with -EINVAL; also reject with -EINVAL if a
->>   value xflag is in fa_xflags_rw_mask and it's cleared in fa_xflags, but
->>   the value field is non-zero.
->>
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/file_attr.c             | 104 ++++++++++++++++++++++++++++++-------
->>  include/linux/fileattr.h   |   9 +++-
->>  include/uapi/linux/fcntl.h |   6 +++
->>  include/uapi/linux/fs.h    |  31 ++++++++++-
->>  4 files changed, 127 insertions(+), 23 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 2cc06b5117f8..8b9785447e72 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -116,10 +116,10 @@ int vfs_fileattr_get(struct dentry *dentry, struct=
- file_kattr *fa)
->>                 return error;
->>
->>         if (fa->has_masks) {
->> -               fa->fsx_xflags_rw_mask &=3D FSX_FSXATTR_MASK;
->> -               fa->fsx_xflags_ro_mask &=3D FSX_FSXATTR_MASK;
->> +               fa->fsx_xflags_rw_mask &=3D FSX_FILEATTR_MASK;
->> +               fa->fsx_xflags_ro_mask &=3D FSX_FILEATTR_MASK;
->>         }
->> -       fa->fsx_xflags &=3D FSX_FSXATTR_MASK;
->> +       fa->fsx_xflags &=3D FSX_FILEATTR_MASK;
->>
->>         return 0;
->>  }
->> @@ -128,10 +128,13 @@ EXPORT_SYMBOL(vfs_fileattr_get);
->>  static void fileattr_to_file_attr(const struct file_kattr *fa,
->>                                   struct file_attr *fattr)
->>  {
->> -       __u32 mask =3D FSX_FSXATTR_MASK;
->> -
->>         memset(fattr, 0, sizeof(struct file_attr));
->> -       fattr->fa_xflags =3D fa->fsx_xflags & mask;
->> +       /* Pass the masks to userspace if underlying fs uses them. */
->> +       if (fa->has_masks) {
->> +               fattr->fa_xflags_rw_mask =3D fa->fsx_xflags_rw_mask;
->> +               fattr->fa_xflags_ro_mask =3D fa->fsx_xflags_ro_mask;
->> +       }
->> +       fattr->fa_xflags =3D fa->fsx_xflags;
->>         fattr->fa_extsize =3D fa->fsx_extsize;
->>         fattr->fa_nextents =3D fa->fsx_nextents;
->>         fattr->fa_projid =3D fa->fsx_projid;
->> @@ -167,15 +170,50 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->>  static int file_attr_to_fileattr(const struct file_attr *fattr,
->>                                  struct file_kattr *fa)
->>  {
->> -       __u64 mask =3D FSX_FSXATTR_MASK;
->> +       bool use_masks =3D fa->use_masks && fa->has_masks;
->> +       u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
->> +       u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
->>
->>         if (fattr->fa_xflags & ~mask)
->>                 return -EINVAL;
->>
->> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
->> -       fa->fsx_extsize =3D fattr->fa_extsize;
->> -       fa->fsx_projid =3D fattr->fa_projid;
->> -       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       if (!use_masks) {
->> +               fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_=
-MASK);
->> +               fa->fsx_extsize =3D fattr->fa_extsize;
->> +               fa->fsx_projid =3D fattr->fa_projid;
->> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +               return 0;
->> +       }
->> +
->> +       if (rw_user_mask & ~FSX_FILEATTR_MASK)
->> +               return -EINVAL;
->> +
->> +       /*
->> +        * Pass xflags clamped to the rw_mask, so the rest of the code c=
-an
->> +        * assume that if a flag is not in fsx_xflags, it isn't being ch=
-anged.
->> +        */
->> +       fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask);
->> +       fa->fsx_xflags_rw_mask =3D rw_user_mask;
->> +
->> +       /*
->> +        * For value attributes, clearing the xflag bit in fa_xflags whi=
-le
->> +        * selecting it in rw_mask requires the field value to be 0, to =
-prevent
->> +        * accidental resets.
->> +        */
->> +       if (fa->fsx_xflags & FSX_EXTSIZE_MASK)
->> +               fa->fsx_extsize =3D fattr->fa_extsize;
->> +       else if ((rw_user_mask & FSX_EXTSIZE_MASK) &&
->> +                fattr->fa_extsize)
->
-> nit: this line break seems unneeded and break the flow
-> FS_XFLAG_COWEXTSIZE doesn't do it
->
->> +               return -EINVAL;
->> +       else
->> +               fa->fsx_extsize =3D 0;
->> +
->> +       if (fa->fsx_xflags & FS_XFLAG_COWEXTSIZE)
->> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       else if ((rw_user_mask & FS_XFLAG_COWEXTSIZE) && fattr->fa_cowex=
-tsize)
->> +               return -EINVAL;
->> +       else
->> +               fa->fsx_cowextsize =3D 0;
->>
->>         return 0;
->>  }
->> @@ -377,7 +415,7 @@ static int fileattr_set_prepare(struct inode *inode,
->>                               struct file_kattr *fa)
->>  {
->>         u32 rw_user_mask =3D fa->has_masks ?
->> -                          fa->fsx_xflags_rw_mask : FSX_FSXATTR_MASK;
->> +                          fa->fsx_xflags_rw_mask : FSX_FILEATTR_MASK;
->>         u32 changed =3D 0;
->>         int err;
->>
->> @@ -593,7 +631,8 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -602,7 +641,10 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->> @@ -627,6 +669,17 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>                 return error;
->>
->>         fileattr_to_file_attr(&fa, &fattr);
->> +       /*
->> +        * Caller doesn't know about masks, so it also doesn't know abou=
-t
->> +        * xflags added in or after VER1.
->> +        * Zero out the masks and strip VER1+ xflags.
->> +        */
->> +       if (!(at_flags & AT_FILEATTR_MASKS)) {
->> +               fattr.fa_xflags &=3D FSX_FSXATTR_MASK;
->> +               fattr.fa_xflags_rw_mask =3D 0;
->> +               fattr.fa_xflags_ro_mask =3D 0;
->> +       }
->> +
->>         error =3D copy_struct_to_user(ufattr, usize, &fattr,
->>                                     sizeof(struct file_attr), NULL);
->>
->> @@ -646,7 +699,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -655,7 +709,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         error =3D copy_struct_from_user(&fattr, sizeof(struct file_attr)=
-, ufattr,
->> @@ -663,9 +720,9 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         if (error)
->>                 return error;
->>
->> -       error =3D file_attr_to_fileattr(&fattr, &fa);
->> -       if (error)
->> -               return error;
->> +       if (!(at_flags & AT_FILEATTR_MASKS) &&
->> +           (fattr.fa_xflags_rw_mask || fattr.fa_xflags_ro_mask))
->> +               return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->>         if (!name && dfd >=3D 0) {
->> @@ -682,6 +739,15 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>                         return error;
->>         }
->>
->> +       if (at_flags & AT_FILEATTR_MASKS) {
->> +               fa.has_masks =3D true;
->> +               fa.use_masks =3D true;
->> +       }
->> +
->> +       error =3D file_attr_to_fileattr(&fattr, &fa);
->> +       if (error)
->> +               return error;
->> +
->
-> What is the reason to move this call after the path lookup?
-> It changes the user visible error for invalid input, e.g. invalid
-> fa_xflags on a non-existing path now returns ENOENT instead of EINVAL.
->
-> I see no reason to do it and it is inconsistent with the get syscall.
+Can't this UAF?
 
-Right, it was leftover from before adding AT_FILEATTR_MASKS, removed.
+As in:
+- Reader holds exec_update_lock plus task ref
+- Does rl = p->futex.robust_lists; if (!rl) ...; then references rl[i]
+- In the meantime, the target task does exit/exec and goes to
+   futex_cleanup() (exit never takes exec_update_lock, and exec cleans up
+   in exec_mmap before down_write)
+- Reader now dereferences rl[i] simultaneously to a kfree(rl)
+   (exit_robust_lists in patch 5) -> 8-byte heap info leak to userspace
 
-> With those monir comments fixed you may add
->
-> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
->
-
-Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
-
-
-
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxV6fwAKCRDmj22qf5IG
-XLMgAQDPpZ8nMcQ5qeaRJh0vXCuxxIYPq8uKy+N5mTzEOaSEzQD/TvarKkKbx3Eh
-NnW5mgzbieLJCqUYgmRyhAaTdsg7XgM=
-=WHlt
------END PGP SIGNATURE-----
-
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71--
+Patch 5 says robust_lists is always empty, which, sure, at that point, 
+but this patch populates it :)
+(patch 9 makes futex_task_robust_list take an index but the 
+load-then-deref pattern stays the same)
