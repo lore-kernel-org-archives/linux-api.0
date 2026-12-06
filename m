@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521201;
-	b=lY5YWwZKq0othsX7Jb1ED08hXUMJQbvZdba26Yccnk1EaHK+Ah1AQ/4e8yVV5ucUnaUd
-	 by9Ed3u+7eDaZAys1sHlEfp/snRCel1ee4z8ikjcLj7OszWWbED7VHK8U2ewBbgTzTzmC
-	 0c1neHJMaWUpPaToo2emU6HjxeOuSTxoIb7Hvn/ddkSaf+KyAYFYc/IxZp4fRm3Hx0m47
-	 zQ51q/a5gsDP45ZwZx5CFUn8MvZpLd+aLea7hWCntgoawkodpUhp2jDktWJs9acgklbMO
-	 9PXKeDyAzhc/8+K6lO+wWrMNBCrvv2Hhd9SDwPT3z8sJMUoo+qWHGs6Z8rThiTuimnw==
+	t=1796521206;
+	b=ADmAY5R4Q32J53guFHXua/Z8SiIQOJBocHS1aqMHHUMfrB70U7PAKXWvJicpj9ITVfaD
+	 VR8FMRSh/Yr2UexO56ZGZat90M7m+tiGmo9Hb3Gk4DSldonqFghuHHfyr5+EkLXdJrnUU
+	 JA3ZB2/BmdkMKA/clUqnKONZ1VZK+/XnNlP7T2WL+7h3mSsRlD3sBo2A3zP4M+5PqLo15
+	 Vvxf8UF+9AnVqD3ruePq05TwhW+8tuB4UNpB86/V4/sway8UKgKq8+SO0QMs5J0yflUXA
+	 YdbsclMwjNO2c9K47YYz8uxKpG4zk1C0LWli0wcDwkN8SbHrsV9UoIBwGSfWkM1iCxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796521206;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=8nwZ7lgvZduCAXK0KXM/ldm2v+qB1bSfFB1rvOpKPFs=;
-	b=x/mn+z7GT1sa8ZllL2x4t8AvQk4aQHAkOiOcfQk/mC9xGZSRCEi3b++FK6u7vc2OwWp4
-	 6Jb+xHA+kuIP2IZF5DIH+MCvHSDxX8YmjWnrA3AENypAg8iB+nLIE7sA8lxNLRZU7zVvH
-	 75m7Fxe4Zsb6kOw0TFPDu1U9gVgHGO44oc0BmA5QCCe+JGdfbo3+MKUFSxv/WSfIuXrT+
-	 y7qanbRb2eZB1VTCyHnrK57dSzUB5slo+LC9yzLpTaMvE8tMgwWxJqZzzU95anoU8OdJ5
-	 75/HfHJ55bwlN8IuC83pCWjoQ6GD91vvzGny4qMX5EBZ4TmI7DLtTbNuANgtOMMncgQ==
+	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=;
+	b=Hoscpa7NwP6a68ib3KrCjWXHZRGKZd7WhTh4MgVP68bDtFjbpsDLHI9Xqisova5+0r8R
+	 8xhw1dJ4d0/+2zse0esbY/m8kVTnHyS+zBKCCJPsyacRv8mGM5NMEc9THX7cVLPN1DAsW
+	 SOW8E2zMyWAEmP0z875ay4sWfj2tpGiAptZ+FxVT+PQijpTDzRJ6L0dJEGwYY56xk/1s6
+	 rpcx0+uQNEoqJyxQ6zMSJDTIlbUUWaeVq79Yl8+7qoWY5JPjeqrgnFl2trlTdv/w5Foua
+	 P6nNO2fPu1s6VrkkSm6PB4rL6BpCTGTQA8m9BEWDEwao3pH89i49E8U0CihjMgcB6QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Hwl2AHlI;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="sM7CyMP/";
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307D7606A330;
-	Sun,  6 Dec 2026 01:40:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 307D7606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494F8606A321;
+	Sun,  6 Dec 2026 01:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494F8606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Hwl2AHlI
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=sM7CyMP/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=8nwZ7lgvZduCAXK0KXM/ldm2v+qB1bSfFB1rvOpKPFs=; t=1796521200; x=2111881200; 
-	b=Hwl2AHlIMev6g3W/9lOkpmM1xw9dqtyX5lvZMIQwI3bMjgWnMvpsDZ1VREA/Xhx+nbZmdg8BDvv
-	Tbh+ckiIc5MzkToMytluNQUtWSP/B/fPAg9DzDng3jnb7ZKEyQUUC2HwOyGtwqP9pI/ow4hUdjp7m
-	XFY1kRro6BNSzihQT079ipTs/wJrp+D0wcth23ds381zhQXzm1n6RlUfs3kc235zQtgddzfVTK6Ed
-	W1u7QRMkphTobppYoBJ2G//Iy08EqQqPF5m/BndvqDGhvWct7DJzkSdzoqTi2WallIi3JMO0/lKEW
-	hTk/1DZRThYi8/iy23xV4VYNmJG2bnYsMIDQ==;
+	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=; t=1796521205; x=2111881205; 
+	b=sM7CyMP/PF4dc42BGyoHL6RF8Z0IXQenA3J1ufwmPOIoDyZfvJM0LzmT1wC0tdwRF+w5kZCesOw
+	9a4G4F157P4Z/ZRBDnz1CE3NpiWyNxhSaUl0agsnHn/NVWYMmP9CooqAsEY1qbUi34IS7JGA5ZeZt
+	kdIXRNhNRo8MiRDrmYoezMKQXtmSVdczHk3De4M7Iy9TYFJAIQ7h/vgHkdkr57NFT83NqvTFzfhPF
+	GmIswHE4Qifewn2X6ljce5LAc9dfDm14oqZoDB7pNQV1sfRZuF6nbPO9BGI0m4uCoqotPJwJm2Ktm
+	C/Rb0ngeefKEjc1VC2oek2pHSeOfC86PIt7g==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xa1EL-00000002awx-3p2e;
-	Sun, 06 Dec 2026 02:39:58 +0100
+	id 1xa1ER-00000002awx-0QpE;
+	Sun, 06 Dec 2026 02:40:03 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Sat, 05 Dec 2026 22:39:20 -0300
-Subject: [PATCH v9 6/7] prctl: Add support for long user thread names
+Date: Sat, 05 Dec 2026 22:39:21 -0300
+Subject: [PATCH v9 7/7] selftests: prctl: Add test for long thread names
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
+Message-Id: <20261205-tonyk-long_name-v9-7-98244983d8b3@igalia.com>
 References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
 In-Reply-To: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -80,82 +80,135 @@ Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org,
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
 
-Add support for getting and setting long user thread names with
-PR_{SET,GET}_EXT_NAME.
+Add tests for the new interface to set and get long thread names. The
+kernel should accept the LONG_NAME and returning it accordingly. For the
+old PR_GET_NAME interface, the kernel should truncate the name up to 16
+chars. /proc/<task>/comm should return the same string ad PR_GET_NAME.
+
+While here, fix the check_is_name_correct() logic. It currently returns 1
+for success, or a negative number for error. EXPECT_TRUE() evaluates any
+non-zero value as true, so the error will be evaluated as a success. Make
+the logic more robust and straightforward by returning the results of
+strcmp() and expecting zero as success.
 
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- include/linux/sched.h      |  2 +-
- include/uapi/linux/prctl.h |  5 +++++
- kernel/sys.c               | 19 ++++++++++++++++++-
- 3 files changed, 24 insertions(+), 2 deletions(-)
+Changes in v5:
+ - fix check_is_name_correct() return logic
+---
+ tools/testing/selftests/prctl/set-process-name.c | 57 +++++++++++++++++++++---
+ 1 file changed, 50 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 02cc6f0691e0..25a61f0302a3 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2041,7 +2041,7 @@ extern void kick_process(struct task_struct *tsk);
+diff --git a/tools/testing/selftests/prctl/set-process-name.c b/tools/testing/selftests/prctl/set-process-name.c
+index 3f7b146d36df..f05053aaba85 100644
+--- a/tools/testing/selftests/prctl/set-process-name.c
++++ b/tools/testing/selftests/prctl/set-process-name.c
+@@ -9,9 +9,17 @@
  
- extern void __set_task_comm(struct task_struct *tsk, const char *from, bool exec);
- #define set_task_comm(tsk, from) ({			\
--	BUILD_BUG_ON(sizeof(from) != TASK_COMM_LEN);	\
-+	BUILD_BUG_ON(sizeof(from) < TASK_COMM_LEN);	\
- 	__set_task_comm(tsk, from, false);		\
- })
+ #include "kselftest_harness.h"
  
-diff --git a/include/uapi/linux/prctl.h b/include/uapi/linux/prctl.h
-index b6ec6f693719..b536c2fe382b 100644
---- a/include/uapi/linux/prctl.h
-+++ b/include/uapi/linux/prctl.h
-@@ -56,6 +56,11 @@
- #define PR_SET_NAME    15		/* Set process name */
- #define PR_GET_NAME    16		/* Get process name */
- 
-+#define PR_SET_EXT_NAME    17		/* Set extended process name */
-+#define PR_GET_EXT_NAME    18		/* Get extended process name */
++#ifndef PR_SET_EXT_NAME
++# define PR_SET_EXT_NAME 17
++# define PR_GET_EXT_NAME 18
++#endif
 +
+ #define CHANGE_NAME "changename"
++#define LONG_NAME	"change_to_very_long_extended_name"
++#define LONG_NAME_CAP	"change_to_very_"
+ #define EMPTY_NAME ""
+ #define TASK_COMM_LEN 16
 +#define TASK_COMM_EXT_LEN 64
-+
- /* Get/set process endian */
- #define PR_GET_ENDIAN	19
- #define PR_SET_ENDIAN	20
-diff --git a/kernel/sys.c b/kernel/sys.c
-index 6a72c7e644e7..e8867a276752 100644
---- a/kernel/sys.c
-+++ b/kernel/sys.c
-@@ -2538,7 +2538,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
- 		unsigned long, arg4, unsigned long, arg5)
- {
- 	struct task_struct *me = current;
--	unsigned char comm[TASK_COMM_LEN];
-+	unsigned char comm[TASK_COMM_EXT_LEN];
- 	long error;
+ #define MAX_PATH_LEN 50
  
- 	error = security_task_prctl(option, arg2, arg3, arg4, arg5);
-@@ -2616,6 +2616,23 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
- 		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_LEN))
- 			return -EFAULT;
- 		break;
-+	case PR_SET_EXT_NAME:
-+		if (arg3 | arg4 | arg5)
-+			return -EINVAL;
-+		comm[TASK_COMM_EXT_LEN - 1] = 0;
-+		if (strncpy_from_user(comm, (char __user *)arg2,
-+				      TASK_COMM_EXT_LEN - 1) < 0)
-+			return -EFAULT;
-+		set_task_comm(me, comm);
-+		proc_comm_connector(me);
-+		break;
-+	case PR_GET_EXT_NAME:
-+		if (arg3 | arg4 | arg5)
-+			return -EINVAL;
-+		strscpy_pad(comm, me->comm, TASK_COMM_EXT_LEN);
-+		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_EXT_LEN))
-+			return -EFAULT;
-+		break;
- 	case PR_GET_ENDIAN:
- 		error = GET_ENDIAN(me, arg2);
- 		break;
+ int set_name(char *name)
+@@ -25,6 +33,20 @@ int set_name(char *name)
+ 	return res;
+ }
+ 
++int set_ext_name(char *name)
++{
++	int res;
++
++	res = prctl(PR_SET_EXT_NAME, name, NULL, NULL, NULL);
++
++	if (res < 0)
++		return -errno;
++	return res;
++}
++
++/*
++ * Return 0 if strings match
++ */
+ int check_is_name_correct(char *check_name)
+ {
+ 	char name[TASK_COMM_LEN];
+@@ -35,7 +57,23 @@ int check_is_name_correct(char *check_name)
+ 	if (res < 0)
+ 		return -errno;
+ 
+-	return !strcmp(name, check_name);
++	return strcmp(name, check_name);
++}
++
++/*
++ * Return 0 if strings match
++ */
++int check_is_ext_name_correct(char *check_name)
++{
++	char name[TASK_COMM_EXT_LEN];
++	int res;
++
++	res = prctl(PR_GET_EXT_NAME, name, NULL, NULL, NULL);
++
++	if (res < 0)
++		return -errno;
++
++	return strcmp(name, check_name);
+ }
+ 
+ int check_null_pointer(char *check_name)
+@@ -56,8 +94,8 @@ int check_name(void)
+ 	pid = getpid();
+ 	FILE *fptr = NULL;
+ 	char path[MAX_PATH_LEN] = {};
+-	char name[TASK_COMM_LEN] = {};
+-	char output[TASK_COMM_LEN] = {};
++	char name[TASK_COMM_EXT_LEN] = {};
++	char output[TASK_COMM_EXT_LEN] = {};
+ 	int j;
+ 
+ 	j = snprintf(path, MAX_PATH_LEN, "/proc/self/task/%d/comm", pid);
+@@ -74,21 +112,26 @@ int check_name(void)
+ 	if (res < 0)
+ 		return -errno;
+ 
+-	return !strcmp(output, name);
++	return strcmp(output, name);
+ }
+ 
+ TEST(rename_process) {
+ 
+ 	EXPECT_GE(set_name(CHANGE_NAME), 0);
+-	EXPECT_TRUE(check_is_name_correct(CHANGE_NAME));
++	EXPECT_FALSE(check_is_name_correct(CHANGE_NAME));
++
++	EXPECT_GE(set_ext_name(LONG_NAME), 0);
++	EXPECT_FALSE(check_is_ext_name_correct(LONG_NAME));
++	EXPECT_FALSE(check_is_name_correct(LONG_NAME_CAP));
++	EXPECT_FALSE(check_name());
+ 
+ 	EXPECT_GE(set_name(EMPTY_NAME), 0);
+-	EXPECT_TRUE(check_is_name_correct(EMPTY_NAME));
++	EXPECT_FALSE(check_is_name_correct(EMPTY_NAME));
+ 
+ 	EXPECT_GE(set_name(CHANGE_NAME), 0);
+ 	EXPECT_LT(check_null_pointer(CHANGE_NAME), 0);
+ 
+-	EXPECT_TRUE(check_name());
++	EXPECT_FALSE(check_name());
+ }
+ 
+ TEST_HARNESS_MAIN
 
 -- 
 2.56.1
