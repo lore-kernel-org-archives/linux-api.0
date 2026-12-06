@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591489;
-	b=UViAyXydmGSISkMkcwHtkDrSV5IMHB2isRtW2z7cEBDVN1KFagDiioN7UMjZi1SKmFHi
-	 qJJEFKT/WtCZ98cRxHjydf1ytVVQFnZOH4rC52ZHJB2ZHWKwA2pMZkfD6N+mYBKoB2nbV
-	 tDBQ9ZOVO7k4E6CzS02fWRaMywfayMU/2v6Vb22JYW56FlWraTqSpXKgtLE4Z6mv58S1z
-	 0DNu7V2bV0CS++2EBnrXTVnF+5CGAhOWJaqCtTX0GW2p6tysTnQzNsoFccDVMp74/WUPW
-	 pTK1cji9rdWMksu7/192u+569e8GcPLvkrT3Sf2g3SHGXt86WKaiTb4lhmttdC7lmwA==
+	t=1796592339;
+	b=C3BEHAbnAFWlk04ehAseFHJLtlE3hj8PPXQhNIejo4V8cGQaj/lHRCtvnjSIwrIuoc3d
+	 GcSiamddFXlrcT1ykblKUvpwhqkAj8W/O5s78Lc5TG4QQ5hnBIASDFSDQA5La2X7wDmbh
+	 j5cteOVXeg6zlAvBRMIt/ZS8U27jN5qdCTxVqCv9hd94x5kk+qF8h162+VLguluWbOUcm
+	 +Pxfp6syq0JxMYnrrP4XNMxo4YMws09xeUNJVYmR8b9iFZYCYeOmMEcNbGnxXH4JXJT6C
+	 yZiWZOveIBtDKZenKaohUukfiI88vHPrVdC7pOL6GzWsWE/RkdQFkqwzWRuDfWsvpGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591489;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WxWoA4qV4xMyV9or0ZFOy9bPmTcHljfmOhG7G9UNphY=;
-	b=LyfWEk+2J2mEU6fydzXTE6QQXHJyUCUmvJXMXm4Em8CDjNsFq058BGxAq43VlzF09GG+
-	 XdG71O4q+NHqUCXTvKoijU6F6oCSMCMzrrie1a/69/qumxz0HksfNiZ8N4QdgH9DZogTq
-	 CSXr9xxKGdCG6ECj6hFtndBdCEhFY5JW8B0mtsuiJhaXySDcmi4tuW1Q8cNqGiYulGSJK
-	 pQYjDHkBRRkwG9eUkYQTdBO+BZ3M845CKnpxeiquBjOAbwUxTWegtrrjHApOROnFKgrIB
-	 ACdb7r+8po7ED/zEJDtGTcoWh7Vw5fHwjzOq0vyYkt4FqQiotbNq9ERoidOOFNikD6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592339;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
+	b=wRmcBlfPfyEnqUgkt9OXv+FLbfFD0qhQcZ297XPTBWPJ/uQJhmI70T/lmL0l3JKvL56t
+	 9bFX56l4/RzCRcYTjOoWiL1FFF++JxZ4MupKTlu3BaCPOx7xfst2uDC+MC5xMhasc0FKb
+	 TNnYP/ouz7B6X0pbI3uZSzoHtahbwB03QGYttcOmsTkzfGowWja9bhm4seR/RUZyLgibM
+	 yWyOkVlpu8wjf1WLdvWMzdYeWcbrun1XGlGPMp0SO3gL8/vcULhEfXmZss8PsAce2J2Lw
+	 6umtVMU8W7acLlTdlZ2AITBxcfxHJ6eHA2/3MOxUuUH9gjiVeuBEtdoX8Frc/uT6vzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cidEQ8b1;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Y/hqysQl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 61231606A321;
-	Sun,  6 Dec 2026 21:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 731EE606A31F;
+	Sun,  6 Dec 2026 21:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cidEQ8b1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F2A11F0093B;
-	Sun,  6 Dec 2026 21:11:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591489;
-	bh=WxWoA4qV4xMyV9or0ZFOy9bPmTcHljfmOhG7G9UNphY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cidEQ8b1Hb7/WKV1o7qhU2WR1ssRuyATLHA/RP1d/M2zvpc6ikN0QZk6wcyhdruOr
-	 507IBX5+XxvmWGNtg8OGV6cOsLKN6H6WTinMRStANVyoW3JgOH3Ev/XeTW+Sk7Kv+E
-	 4DR5G3oSgzJUeOmwQymagfwR8HXe4WW8WzTjp4pXjESQeMeCOrLB33ksLoTC5C+q3n
-	 8lGLBZNTDUtjPkU64Mg2RLHtH7eo7vNOruHQCtBWIHF1hDhI4qULcPnSa8Bd9wnqdI
-	 GYz2Mh8jqlLuD9v7cHFQ+c+M5ktxkfvLxSMmUDk2Y5uV+6xR/wObIATPtTnVXhNCEJ
-	 myTXtxN2X9ZlA==
-Date: Sun, 6 Dec 2026 23:11:25 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
-	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axXPfQwlEwKsXy0-@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y/hqysQl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6E81F0092B;
+	Sun,  6 Dec 2026 21:25:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796592339;
+	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Y/hqysQlalwh6ED8EeceQvd6aybBSR1okQ0T5uoSF0bkeNAr4QsXbBkNPbrkQpv9l
+	 EM6yvsEU3uy86ci4XrFqzzDXnk9fC/3OPppUXMVV/+qZaHu5r6pylyD1r7Pb/69561
+	 4OHzqCTsZWbuJ0buPQM1tcf2oJyoap5Z/ALh2Zyk=
+Date: Sun, 6 Dec 2026 13:25:38 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes
+ <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
+ <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, ts930@dgu.ac.kr, alx@kernel.org,
+ linux-api@vger.kernel.org, linux-man@vger.kernel.org
+Subject: Re: [PATCH RESEND 0/3] mm/mlock: make zero length requests a no-op
+ and reject wrapping ranges
+Message-Id: <20261206132538.f1ff239bcab8e3350ac358e0@linux-foundation.org>
+In-Reply-To: <20261102074412.189554-1-azpijr@gmail.com>
+References: <20261102074412.189554-1-azpijr@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -68,93 +62,259 @@ List-Subscribe: <mailto:linux-api+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261113160838.2512652-1-jiri@resnulli.us>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
-> From: Jiri Pirko <jiri@nvidia.com>
+On Mon,  2 Nov 2026 08:43:58 +0100 "Jose A. Perez de Azpillaga" <azpijr@gmail.com> wrote:
+
+> Follow-up to Park Tae-sun's patch [1], which was dropped. David asked
+> which of the cases it raised can actually be triggered, and for selftests
+> that show them. Two can.
 > 
-> Linux has several attestation interfaces, each tied to one technology.
-> Extending a measurement takes device-specific flows for TPM, CCA, TDX
-> and SEV, none of them discoverable, and requesting a signed quote takes
-> another set, SPDM included. A new root of trust has no logical home
-> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
-> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
+> Patch 1 makes a zero length mlock()/munlock() a no-op before the address
+> is rounded. Today mlock(addr + 5, 0) locks a page and munlock(addr + 5, 0)
+> unlocks one.
+> 
+> Patch 2 rejects ranges where start + len overflows, or where the end
+> overflows when rounded to a page. Today these get a silent success, act
+> on a single page, or get -ENOMEM/-EINVAL depending on CAP_IPC_LOCK.
+> 
+> Patch 3 adds both cases to mlock2-tests.
+> 
+> I could not find the commit that introduced either behaviour in the git
+> history. Both are already present in the earliest history I could find,
+> so they may predate the imported git history. There is therefore no
+> commit to use for a Fixes tag. I have not added Cc: stable since these
+> changes intentionally alter UAPI-visible behaviour.
+> 
+> The mlock-random-test failure CI reported on [1] came from that patch,
+> not the test: it assigned 0 to do_mlock()'s error, which has to stay
+> -ENOMEM for the over-limit case, so mlock() over RLIMIT_MEMLOCK without
+> CAP_IPC_LOCK returned 0 without locking anything. With [1] applied the
+> test fails 40 runs out of 40; with error set back to -ENOMEM after the
+> check_mlock_range() call it passes all 40, as it does with this series.
 
-Here's my initial thoughts on TPM2. I considered this additionally from
-SGX perspective too but that hits the wall: the trust boundary i.e.,
-kernel TCB is untrusted in the enclave threat model.
+Thanks.  A/B tested and all looks good.
 
-This one possible breakdown for ctlv-attestation-tpm2.
+: Before the series, unaligned zero-length mlock() and mlock2() locked a
+: page, zero-length munlock() unlocked one, and wrapping ranges could
+: succeed or affect a page.  With the series applied, zero-length calls
+: left VmLck unchanged and wrapping ranges returned EINVAL without
+: changing VmLck.  The native mlock2-tests passed 31/31.  Additional
+: checks of page boundaries, RLIMIT_MEMLOCK, privileges, overlapping
+: mappings, concurrent unmap and replacement, and the new overflow error
+: paths found no kernel warning or incorrect locked-page accounting.
 
-Protocol
-========
+I'll append the fixup which we dicussed.
 
-/dev/attestation/* should be auth and policy session free and statelss
-meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
-but not operations such as TPM2_Create, TPM2_EvictControl an
-TPM2_ActivateCrendetial.
+Below that is a fix for another 32-on-64 compat thing I hit.  Please
+check.
 
-Signing
-=======
+Seems that 5 or 6 selftests are needing to find out "am I a compat
+process".  And a few more should do this but forgot.  So a general
+selftest-wide is_compat_task() is needed.  This one which uses
+/sys/kernel/address_bits seems a pretty good way of doing that.
 
-TPM2 has no implicit quote key and EKs cannot sign (they can only bless
-AKs).
 
-Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
-blessed by an EK) is what I see as the only possible option.
 
-Evidence 
-========
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
+Date: Wed, 25 Nov 2026 13:05:16 -0800
 
-Initial right of the bat specs:
+ULONG_MAX has the test binary's width. A 32-bit
+binary on a 64-bit kernel passes 0xffffffff, which does not overflow
+the kernel's arithmetic. Requiring EINVAL can therefore fail on a
+correct kernel.
 
-- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
-  key object.
-- auxiliary: signing key TPM2B_PUBLIC.
-- event-log: firmware TCG2 log (base spec should use a generic TCG2
-  name rather than 'ccel').
-- cert-chain: EK X.509 certs from TCG NV indices.
+Require the calls to fail on a 32-bit binary, while retaining the EINVAL
+check on a 64-bit binary.  The mlock tests continue to check that the
+failed calls did not change VmLck.
 
-E.g., in this laptop:
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-	$ tpm2sh memory
-	HANDLE     CLASS      DETAILS
-	01c00002   nv-index   rsa-2048:sha256
-	01c0000a   nv-index   ecc-nist-p256:sha256
+ tools/testing/selftests/mm/mlock2-tests.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
-	Certificate:
-	    Data:
-		Version: 3 (0x2)
-		Serial Number: 1298017026 (0x4d5e2b02)
-		Signature Algorithm: ecdsa-with-SHA256
-		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
-		Validity
-		    Not Before: Sep 16 22:18:38 2020 GMT
-		    Not After : Sep 16 22:18:38 2035 GMT
-		Subject:
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation-fix
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -286,6 +286,13 @@ static void test_munlock_zero_length(voi
+ 	munmap(map, 2 * page_size);
+ }
+ 
++/* A 32-bit request may not wrap in a 64-bit kernel. */
++static bool overflow_rejected(int ret)
++{
++	return ret == -1 &&
++		(sizeof(unsigned long) == 4 || errno == EINVAL);
++}
++
+ static void test_mlock_length_wrap(void)
+ {
+ 	unsigned long page_size = getpagesize();
+@@ -301,7 +308,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -313,7 +320,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map + 5, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: unaligned mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -345,7 +352,7 @@ static void test_mlock_addr_overflow(voi
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, len);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
+@@ -369,18 +376,18 @@ static void test_munlock_range_overflow(
+ 		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
+ 			 "%s: munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map + 5, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
+ 			 "%s: unaligned munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	len = (size_t)(0UL - (unsigned long)map);
+ 	errno = 0;
+-	ksft_test_result(munlock(map, len) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, len)),
+ 			 "%s: munlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
+_
 
-The drawback: while I think certs at NV indexes are common, they are not
-unconditionally there. However where I've seen them being loss, is
-mostly gaming desktop PCs, and I see this like a data center feature for
-the most part. So would not think this as a show stopper either.
 
-Measurement registers
-=====================
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/mm/mlock2-tests: skip overflow tests in 32-on-64 compat mode
+Date: Wed, 25 Nov 2026 13:05:16 -0800
 
-Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
-when the current locality is not allowed to extend a register.
+The range overflow tests fail on a correct 64-bit kernel when mlock2-tests
+is built as a 32-bit program.  The largest length which such a program can
+pass is 0xffffffff, and that does not wrap in a 64-bit kernel.  The kernel
+sees an ordinary 4GB request and returns -ENOMEM.  With CAP_IPC_LOCK,
+mlock() first locks every mapping from the address up to the first hole,
+so VmLck changes as well.
 
-Open questions
-==============
+A 32-bit program cannot pass a 64-bit kernel a range which wraps, so there
+is nothing to test.  Report the nine range overflow results as skipped.
 
-device-get assumes the list of evidence objects is fixed for the
-lifetime of the device, whereas user space may make an attestation key
-persistent with TPM2_EvictControl after boot.
+/sys/kernel/address_bits has the kernel's address size in bits so use
+that.
 
-Should a provider be able to update its evidence objects dynamically?
+A 64-bit program, and a 32-bit program on a 32-bit kernel, must still get
+-EINVAL and an unchanged VmLck.
 
-Br, Jarkko
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Alejandro Colomar <alx@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Park Tae-sun <ts930@dgu.ac.kr>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+
+ tools/testing/selftests/mm/mlock2-tests.c |   43 ++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -293,6 +293,40 @@ static bool overflow_rejected(int ret)
+ 		(sizeof(unsigned long) == 4 || errno == EINVAL);
+ }
+ 
++/*
++ * Return true for a 32-bit program on a 64-bit kernel.
++ * /sys/kernel/address_bits is the size of a kernel pointer in bits.
++ */
++static bool is_compat_task(void)
++{
++	unsigned int bits = 0;
++	FILE *file;
++
++	file = fopen("/sys/kernel/address_bits", "r");
++	if (file) {
++		if (fscanf(file, "%u", &bits) != 1)
++			bits = 0;
++		fclose(file);
++	}
++
++	return bits > 8 * sizeof(long);
++}
++
++/*
++ * A 32-bit program cannot pass a 64-bit kernel a range which wraps.
++ * In that case report the test's results as skipped and return true.
++ */
++static bool skip_overflow_test(const char *test, int nr_results)
++{
++	if (!is_compat_task())
++		return false;
++
++	while (nr_results--)
++		ksft_test_result_skip("%s: 32-bit program on a 64-bit kernel\n", test);
++
++	return true;
++}
++
+ static void test_mlock_length_wrap(void)
+ {
+ 	unsigned long page_size = getpagesize();
+@@ -300,6 +334,9 @@ static void test_mlock_length_wrap(void)
+ 	char *map;
+ 	int ret;
+ 
++	if (skip_overflow_test(__func__, 4))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+@@ -340,6 +377,9 @@ static void test_mlock_addr_overflow(voi
+ 	char *map;
+ 	int ret;
+ 
++	if (skip_overflow_test(__func__, 2))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+@@ -370,6 +410,9 @@ static void test_munlock_range_overflow(
+ 	size_t len;
+ 	char *map;
+ 
++	if (skip_overflow_test(__func__, 3))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+_
+
