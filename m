@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521206;
-	b=ADmAY5R4Q32J53guFHXua/Z8SiIQOJBocHS1aqMHHUMfrB70U7PAKXWvJicpj9ITVfaD
-	 VR8FMRSh/Yr2UexO56ZGZat90M7m+tiGmo9Hb3Gk4DSldonqFghuHHfyr5+EkLXdJrnUU
-	 JA3ZB2/BmdkMKA/clUqnKONZ1VZK+/XnNlP7T2WL+7h3mSsRlD3sBo2A3zP4M+5PqLo15
-	 Vvxf8UF+9AnVqD3ruePq05TwhW+8tuB4UNpB86/V4/sway8UKgKq8+SO0QMs5J0yflUXA
-	 YdbsclMwjNO2c9K47YYz8uxKpG4zk1C0LWli0wcDwkN8SbHrsV9UoIBwGSfWkM1iCxw==
+	t=1796529968;
+	b=d3Vx3/qGsbbbtXL7JaFCUZ5HV2nlzRHvjbJ/MgMQYmnz4icsyn/G06I43jVJeJu+4xs+
+	 o74NCl3DAyrXgMeIE21vGmVjx1G+a6+8BzlD4dj9uYlLYTCJgZOgPlLoUSpkDTYQkFOyl
+	 uzd6kBprmo988Ov7Zi2qWNUp4crb9K96j+2Oybd/fToEXse2P0D6PjmKY6gQqejbLSY/g
+	 1TsYY/KE0c4I9m/0AJkMZqwqRu1A/76WThmNK9S0j38/5KZl3RoJ6uyc+iIzKocJFJnHC
+	 w4U+Zvf1Nd8+dM21JSYEnqTqD7asxOglTYkHmrXespOwjX01juxjTP1aGx48udDV7dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521206;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=;
-	b=Hoscpa7NwP6a68ib3KrCjWXHZRGKZd7WhTh4MgVP68bDtFjbpsDLHI9Xqisova5+0r8R
-	 8xhw1dJ4d0/+2zse0esbY/m8kVTnHyS+zBKCCJPsyacRv8mGM5NMEc9THX7cVLPN1DAsW
-	 SOW8E2zMyWAEmP0z875ay4sWfj2tpGiAptZ+FxVT+PQijpTDzRJ6L0dJEGwYY56xk/1s6
-	 rpcx0+uQNEoqJyxQ6zMSJDTIlbUUWaeVq79Yl8+7qoWY5JPjeqrgnFl2trlTdv/w5Foua
-	 P6nNO2fPu1s6VrkkSm6PB4rL6BpCTGTQA8m9BEWDEwao3pH89i49E8U0CihjMgcB6QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796529968;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=CwUqvb0J5Myl4+ChZo270NWWxRXWCOrkBKLlfW30KZc=;
+	b=bJwvj+V5UHR7ayHYUZaSh9nkJ8TvTVHB5dV9wUGnQENCQAYO25EzrWPb4/tGr+h/xSh5
+	 fLpNFq/5YKwCb0cpWUbWwScKCOu+xtgdr8lKAXLWQ35JDpTdwgMnkKsZcyAsI8PFDcvTC
+	 afeLfmDwsrfV4EFekmBmFSS9qkZQZWGQvJ81zFgyoy1e4Juv6qLpIIg8YC8m55KW5OS2G
+	 7PY3ADmSKPAEFC/ULiPzseAmbiQ0nFU4/pol6yjarAVrATvfoedqcAuItWJoFdS3QsBEN
+	 /UUYeEYOh3lpfuwGK9xa22hQk1INAWltrGbwg/0Qv4T0eNCRD3Tn7ShY3qCZgbSHCFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="sM7CyMP/";
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ9pCD+E;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494F8606A321;
-	Sun,  6 Dec 2026 01:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494F8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5DB606A31F;
+	Sun,  6 Dec 2026 04:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=sM7CyMP/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=mNPV/RiPin2Y8llWK6aL3DInBuHgfKh2O4iO5kyJ8ng=; t=1796521205; x=2111881205; 
-	b=sM7CyMP/PF4dc42BGyoHL6RF8Z0IXQenA3J1ufwmPOIoDyZfvJM0LzmT1wC0tdwRF+w5kZCesOw
-	9a4G4F157P4Z/ZRBDnz1CE3NpiWyNxhSaUl0agsnHn/NVWYMmP9CooqAsEY1qbUi34IS7JGA5ZeZt
-	kdIXRNhNRo8MiRDrmYoezMKQXtmSVdczHk3De4M7Iy9TYFJAIQ7h/vgHkdkr57NFT83NqvTFzfhPF
-	GmIswHE4Qifewn2X6ljce5LAc9dfDm14oqZoDB7pNQV1sfRZuF6nbPO9BGI0m4uCoqotPJwJm2Ktm
-	C/Rb0ngeefKEjc1VC2oek2pHSeOfC86PIt7g==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xa1ER-00000002awx-0QpE;
-	Sun, 06 Dec 2026 02:40:03 +0100
-From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Sat, 05 Dec 2026 22:39:21 -0300
-Subject: [PATCH v9 7/7] selftests: prctl: Add test for long thread names
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJ9pCD+E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796529966; x=1828065966;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=CwUqvb0J5Myl4+ChZo270NWWxRXWCOrkBKLlfW30KZc=;
+  b=bJ9pCD+E0CpKYseQdX25xjV5kJiKQdwrShx3ENOGZ1NEquwZOxDdunB9
+   tz7aBTZ7BPH4hZ7m6M/G+K5Gi7NHv/qDYZFjOENfkjmbh2s3nPNRfaDrG
+   PJVjL1f2EGXVKvkSSitoN8e96vePVpuDB6RV6cyzAcz46A1SC+VpTCeCe
+   4xcZcQwj5Y8a7yxYfhoNEeg/wwxlIoAmh3YCzO0gCnERzy4zbkPix59bO
+   VlsXpmr/+3r7/kqt/afw3dGWsxgg0Yzw270eipZtMpThbC1jWF57wC9Wq
+   DyDhRvX13E2Xijw0cV7FHKDEH0VyNNZYSYkneyS2H9daQUdbDmZJTAdfh
+   Q==;
+X-CSE-ConnectionGUID: RVecKybLSBCrz2TFUjaFMg==
+X-CSE-MsgGUID: Hw1RLDI7RTadBHllwaDY8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5484560"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5484560"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 20:06:05 -0800
+X-CSE-ConnectionGUID: aymvd9KIQfORtTTPUj+t9w==
+X-CSE-MsgGUID: 2hb4uQWXRrG2wYfwtY2yDw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14630307"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 05 Dec 2026 20:05:59 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa3Vc-00000001nOX-1aCv;
+	Sun, 06 Dec 2026 04:05:56 +0000
+Date: Sun, 6 Dec 2026 12:05:40 +0800
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
+	mathieu.desnoyers@efficios.com,
+	David Laight <david.laight.linux@gmail.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
+	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
+	Petr Mladek <pmladek@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+	kernel-dev@igalia.com, linux-mm@kvack.org,
+	linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
+Subject: Re: [PATCH v9 6/7] prctl: Add support for long user thread names
+Message-ID: <20261206115743.H5syVLf6-lkp@intel.com>
+References: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -60,156 +96,68 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-tonyk-long_name-v9-7-98244983d8b3@igalia.com>
-References: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
-In-Reply-To: <20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, 
- Shuah Khan <shuah@kernel.org>, willy@infradead.org, 
- mathieu.desnoyers@efficios.com, David Laight <david.laight.linux@gmail.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, akpm@linux-foundation.org, 
- Yafang Shao <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, 
- arnaldo.melo@gmail.com, Petr Mladek <pmladek@suse.com>
-Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org, 
- linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-X-Mailer: b4 0.15.2
+In-Reply-To: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
 
-Add tests for the new interface to set and get long thread names. The
-kernel should accept the LONG_NAME and returning it accordingly. For the
-old PR_GET_NAME interface, the kernel should truncate the name up to 16
-chars. /proc/<task>/comm should return the same string ad PR_GET_NAME.
+Hi André,
 
-While here, fix the check_is_name_correct() logic. It currently returns 1
-for success, or a negative number for error. EXPECT_TRUE() evaluates any
-non-zero value as true, so the error will be evaluated as a success. Make
-the logic more robust and straightforward by returning the results of
-strcmp() and expecting zero as success.
+kernel test robot noticed the following build errors:
 
-Signed-off-by: AndrÃ© Almeida <andrealmeid@igalia.com>
----
-Changes in v5:
- - fix check_is_name_correct() return logic
----
- tools/testing/selftests/prctl/set-process-name.c | 57 +++++++++++++++++++++---
- 1 file changed, 50 insertions(+), 7 deletions(-)
+[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
 
-diff --git a/tools/testing/selftests/prctl/set-process-name.c b/tools/testing/selftests/prctl/set-process-name.c
-index 3f7b146d36df..f05053aaba85 100644
---- a/tools/testing/selftests/prctl/set-process-name.c
-+++ b/tools/testing/selftests/prctl/set-process-name.c
-@@ -9,9 +9,17 @@
- 
- #include "kselftest_harness.h"
- 
-+#ifndef PR_SET_EXT_NAME
-+# define PR_SET_EXT_NAME 17
-+# define PR_GET_EXT_NAME 18
-+#endif
-+
- #define CHANGE_NAME "changename"
-+#define LONG_NAME	"change_to_very_long_extended_name"
-+#define LONG_NAME_CAP	"change_to_very_"
- #define EMPTY_NAME ""
- #define TASK_COMM_LEN 16
-+#define TASK_COMM_EXT_LEN 64
- #define MAX_PATH_LEN 50
- 
- int set_name(char *name)
-@@ -25,6 +33,20 @@ int set_name(char *name)
- 	return res;
- }
- 
-+int set_ext_name(char *name)
-+{
-+	int res;
-+
-+	res = prctl(PR_SET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+	return res;
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
- int check_is_name_correct(char *check_name)
- {
- 	char name[TASK_COMM_LEN];
-@@ -35,7 +57,23 @@ int check_is_name_correct(char *check_name)
- 	if (res < 0)
- 		return -errno;
- 
--	return !strcmp(name, check_name);
-+	return strcmp(name, check_name);
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
-+int check_is_ext_name_correct(char *check_name)
-+{
-+	char name[TASK_COMM_EXT_LEN];
-+	int res;
-+
-+	res = prctl(PR_GET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+
-+	return strcmp(name, check_name);
- }
- 
- int check_null_pointer(char *check_name)
-@@ -56,8 +94,8 @@ int check_name(void)
- 	pid = getpid();
- 	FILE *fptr = NULL;
- 	char path[MAX_PATH_LEN] = {};
--	char name[TASK_COMM_LEN] = {};
--	char output[TASK_COMM_LEN] = {};
-+	char name[TASK_COMM_EXT_LEN] = {};
-+	char output[TASK_COMM_EXT_LEN] = {};
- 	int j;
- 
- 	j = snprintf(path, MAX_PATH_LEN, "/proc/self/task/%d/comm", pid);
-@@ -74,21 +112,26 @@ int check_name(void)
- 	if (res < 0)
- 		return -errno;
- 
--	return !strcmp(output, name);
-+	return strcmp(output, name);
- }
- 
- TEST(rename_process) {
- 
- 	EXPECT_GE(set_name(CHANGE_NAME), 0);
--	EXPECT_TRUE(check_is_name_correct(CHANGE_NAME));
-+	EXPECT_FALSE(check_is_name_correct(CHANGE_NAME));
-+
-+	EXPECT_GE(set_ext_name(LONG_NAME), 0);
-+	EXPECT_FALSE(check_is_ext_name_correct(LONG_NAME));
-+	EXPECT_FALSE(check_is_name_correct(LONG_NAME_CAP));
-+	EXPECT_FALSE(check_name());
- 
- 	EXPECT_GE(set_name(EMPTY_NAME), 0);
--	EXPECT_TRUE(check_is_name_correct(EMPTY_NAME));
-+	EXPECT_FALSE(check_is_name_correct(EMPTY_NAME));
- 
- 	EXPECT_GE(set_name(CHANGE_NAME), 0);
- 	EXPECT_LT(check_null_pointer(CHANGE_NAME), 0);
- 
--	EXPECT_TRUE(check_name());
-+	EXPECT_FALSE(check_name());
- }
- 
- TEST_HARNESS_MAIN
+url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
+base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
+patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-6-98244983d8b3%40igalia.com
+patch subject: [PATCH v9 6/7] prctl: Add support for long user thread names
+config: arm64-randconfig-1001-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206115743.H5syVLf6-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206115743.H5syVLf6-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261206115743.H5syVLf6-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from arch/arm64/include/asm/pointer_auth.h:6,
+                    from arch/arm64/include/asm/processor.h:45,
+                    from include/linux/processor.h:6,
+                    from include/linux/interrupt_rc.h:17,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/mmzone.h:8,
+                    from include/linux/gfp.h:7,
+                    from include/linux/slab.h:17,
+                    from include/linux/resource_ext.h:11,
+                    from include/linux/acpi.h:14,
+                    from include/acpi/apei.h:9,
+                    from include/acpi/ghes.h:5,
+                    from include/linux/arm_sdei.h:8,
+                    from arch/arm64/kernel/asm-offsets.c:11:
+>> include/uapi/linux/prctl.h:62:27: error: expected identifier before numeric constant
+      62 | #define TASK_COMM_EXT_LEN 64
+         |                           ^~
+   include/linux/sched.h:326:9: note: in expansion of macro 'TASK_COMM_EXT_LEN'
+     326 |         TASK_COMM_EXT_LEN = 64,
+         |         ^~~~~~~~~~~~~~~~~
+   make[3]: *** [scripts/Makefile.build:185: arch/arm64/kernel/asm-offsets.s] Error 1 shuffle=1059348822
+   make[3]: Target 'prepare' not remade because of errors.
+   make[2]: *** [Makefile:1417: prepare0] Error 2 shuffle=1059348822
+   make[2]: Target 'prepare' not remade because of errors.
+   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=1059348822
+   make[1]: Target 'prepare' not remade because of errors.
+   make: *** [Makefile:248: __sub-make] Error 2 shuffle=1059348822
+   make: Target 'prepare' not remade because of errors.
+
+
+vim +62 include/uapi/linux/prctl.h
+
+    61	
+  > 62	#define TASK_COMM_EXT_LEN 64
+    63	
 
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
