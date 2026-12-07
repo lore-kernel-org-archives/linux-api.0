@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655390;
-	b=3SxvD7tqBREGoqD+XFsmC9+y3s8ktVQIrTZ1+zfu2UGsOfGgxCwGaik3UJh/kUSAjw8u
-	 thDgzAnVttqJEUPQwxi7KX66zgPac92/7qPwN+zJKBIUVS3XK0OAUQ7J3O7LKS+1yS53N
-	 dMGKr1iyGZLreiXqF7B9t4eXRKlIjj8oLJ6X+tQLmhH4fPYpFoprTg+YNCm1UWBPvMkPQ
-	 4GE0fJFrEH9f9Wq3JjQJb+lkIzVKcEL+ZB5rckXEsP45PsaJZVTCHMZUYXjzz0NRUjxAM
-	 6799rVcz5vwz3RNcRsqVB4GwisuadCCyKQGeWdb/EOrTdLxSakCvX5QeL8hoSh716MA==
+	t=1796655465;
+	b=bAvewJa6hl/gWoVIxwSvl04vc8L+nKSexcPyIS91BQyqGMLXmkdsS6mH4rSlRkpzp8ZT
+	 u3dSA83OiwstmS/BMKlHqD5mNA1ttECU9VhSX6vV8tCDs7g9OQPdzQij3xN7NYAeBIEx+
+	 0kFXcD6LG8BoO2v84sSmsD0A8fgqNKB1icuauLDVD+usyxrkHxCM+8gx3UmgyRAtyc9uC
+	 YUqMUkAYwaFfvVsf3KYLyROKTMsUcM/UFFou+Fe8XgL2h1EffNNlxcRPCCiul0sRuEilm
+	 UlepyuJTC5QiHm+Ew0puyZBs1YwgAOMfNir5KcrD9bUle7EyWmMGm8ogZtQaMlc974w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655465;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=9MMC1LQmsFJRsBK6yqIabgqG+G6UnpNV7YVkkXSZ+aQ=;
-	b=Wkemjw4rrcmlNH1lPJSkN1bb45mGT7yvTPvzsSJLclp+CT6YUYqWSAwOrCObMLyruxOA
-	 LvxbFMGwX981BUvDgf1VaBzLu6dECCt5FDPppXcmd+fr1mWphXPo3XlWWPx4if3NLbROh
-	 WYRKICovUsPrBwVEEJKvLGIS130Rt0FFOdt/XQTQr9/OYHnlC/U3LYJPRe74btqlJMcnA
-	 ViCeqLxntCx8Sk3o8wqYNpL5vZvzHuSsr0+LjCpk4towXX+EDzyW9C/YOSVF+/vw+FqWj
-	 Q9/J0k/uWcCQ4Qob2dH/ZUyexObTg/Sw0wAFXcfvlDmF/w56QN3Tnlo9GXEXJSTcVMQ==
+	bh=6YFo63pctWOMuJVt8SDrIzRFGQ3LaH6Q6Q63OSoIdQM=;
+	b=QHTCLfstm1zggr9CbQ68XEmkVp3X8+8Wz39AssBb+GdkZLQyMC3ECN/wK4bTwopl9U/E
+	 Qn31rjFGU7Md8JISKzLKXPZJy3u1Lvh/OuGkSpSaOz/ucq8Cv/wkaPiDFBtZLBW0GI+tD
+	 aFFnlaC6LpZLC1qNFvPph2zMRF/BIcEF1zO3PBLQ8zvgGed/7hWULbnVtz9NA9P6dCx8N
+	 yWL8y9KOR2aEC+nnOAoTANqsaYlKUjqkW2j+CUxhr0Myx1uX2sBsh4TjpPC/ZQGIrnNBb
+	 cRSFt7VI1J50Zf/MeaWYj6MNdvCAH6+B8na4q8I4Q3ohMk4aiP0JfKLPFWY9cvlVWSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.46
-Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
+	arc=none smtp.remote-ip=14.137.139.23
+Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC70606A6AE;
-	Mon,  7 Dec 2026 14:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC70606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CE1606A338;
+	Mon,  7 Dec 2026 14:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CE1606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
 Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jjlWf30sdzpTtx;
-	Mon,  7 Dec 2026 22:55:10 +0800 (CST)
+	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjlYL0FFBz1HCYp;
+	Mon,  7 Dec 2026 22:56:38 +0800 (CST)
 Received: from mail02.huawei.com (unknown [7.182.16.157])
-	by mail.maildlp.com (Postfix) with ESMTP id 50F2C4055C;
-	Mon,  7 Dec 2026 22:56:10 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id 5EFA44055C;
+	Mon,  7 Dec 2026 22:57:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0BmE9_cyBZrF9sCAA--.4487S3;
-	Mon, 07 Dec 2026 15:56:09 +0100 (CET)
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0CWROBKyRZrtdsCAA--.5753S2;
+	Mon, 07 Dec 2026 15:57:38 +0100 (CET)
 From: Roberto Sassu <roberto.sassu@huaweicloud.com>
 To: corbet@lwn.net,
 	skhan@linuxfoundation.org,
@@ -88,9 +88,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	kgold@linux.ibm.com,
 	linux@weissschuh.net,
 	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 06/20] digest_cache: Initialize digest caches
-Date: Mon,  7 Dec 2026 15:53:08 +0100
-Message-ID: <20261207145329.405000-4-roberto.sassu@huaweicloud.com>
+Subject: [PATCH v7 07/20] digest_cache: Add sysfs interface
+Date: Mon,  7 Dec 2026 15:53:09 +0100
+Message-ID: <20261207145329.405000-5-roberto.sassu@huaweicloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
@@ -105,214 +105,300 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:nRC2B0BmE9_cyBZrF9sCAA--.4487S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3Gr4DAr1rAw17tryxurWDXFb_yoW3Aw1Dp3
-	9Fkw1UtrsYvr1fCw17Aa1Iyr4Fvr93tF47Jw4DX34ayr4rZr1Fv3W0kw15ZryUJr48ua17
-	tr4UKw1UuryUXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPSb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
-	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
-	Av7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
-	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
-	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
-	0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43ZEXa7I
-	UnwL05UUUUU==
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAGDWsWKetchQAAsv
+X-CM-TRANSID:nRC2B0CWROBKyRZrtdsCAA--.5753S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3Ar4DJw4ktF18ZF4DKw4UJwb_yoWfAF17p3
+	9rCr1jgws5Zw43Jwn3C3W2vF1rtrWktF47uw4DXry3Aw4UZrn0va10yw1UZFyUJr4UWayx
+	AF4UKF1UurWDWaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvqb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7
+	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4
+	IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x02
+	62kKe7AKxVWrXVW3AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	Wrv_Gr1UMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2
+	IY6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
+	jsIE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26rxl6s0DYxBIdaVFxhVjvjDU0x
+	ZFpf9x07jyPfdUUUUU=
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftcnQAAsk
 
 From: Roberto Sassu <roberto.sassu@huawei.com>
 
-Introduce digest_cache_init_wait_check() to initialize a digest cache in
-digest_cache_create(). It takes as parameters the file descriptor of the
-file for which the digest cache will be used, the digest list path
-structure, the digest cache to initialize and whether or not the function
-should initialize the digest cache or wait for its initialization. The last
-parameter is true if the caller was the one which allocated dig_owner.
+Create the digest_cache directory in <sysfs>/kernel, and add the
+default_path file, to let root change/read the default path (file or
+directory) from where digest lists are looked up. Allocate
+digest_cache_def_path_str at init, so that it can always be freed with
+kfree() when it is replaced.
 
-If the init parameter is true, digest_cache_init_wait_check() clears the
-INIT_IN_PROGRESS bit in the digest cache flags and wakes up the waiters. In
-a subsequent patch, it also calls digest_cache_init() to effectively
-initialize the digest cache.
+Use the existing RW semaphore digest_cache_change_sem to modify the default
+path and bump the digest_cache_seq_num sequence number, and to read a
+stable value in default_path_show() (a reader side is already taken in
+digest_cache_new()).
 
-If the init parameter is false, the function waits until the process doing
-the initialization clears the INIT_IN_PROGRESS bit in the digest cache
-flags.
-
-Finally, digest_cache_init_wait_check() checks if the INVALID_KEEP or
-INVALID_CLEAR flags are set. The first causes dig_owner to be kept in the
-inode mark (e.g. due to parsing error, because another attempt would not
-change the situation). The second causes dig_owner to be replaced because
-the error was transient (e.g. inaccessible digest list, out of memory).
-
-If those flags are set, digest_cache_init_wait_check() releases the digest
-cache reference and returns NULL to the caller. Otherwise, it returns the
-passed digest cache pointer. If INVALID_CLEAR is set, dig_owner is also
-replaced at the next digest_cache_create() call.
+Bumping digest_cache_seq_num will be used to invalidate all the digest
+caches created up to this point, so that they are recreated based on the
+new default path.
 
 Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 ---
- fs/digest_cache/internal.h |  7 ++++
- fs/digest_cache/main.c     | 68 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 74 insertions(+), 1 deletion(-)
+ .../ABI/testing/sysfs-kernel-digest_cache     |  21 +++
+ MAINTAINERS                                   |   1 +
+ fs/digest_cache/Kconfig                       |   3 +
+ fs/digest_cache/Makefile                      |   2 +-
+ fs/digest_cache/internal.h                    |   3 +
+ fs/digest_cache/main.c                        |  19 ++-
+ fs/digest_cache/sysfs.c                       | 128 ++++++++++++++++++
+ 7 files changed, 175 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-kernel-digest_cache
+ create mode 100644 fs/digest_cache/sysfs.c
 
+diff --git a/Documentation/ABI/testing/sysfs-kernel-digest_cache b/Documentation/ABI/testing/sysfs-kernel-digest_cache
+new file mode 100644
+index 000000000000..d8d929b785f9
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-kernel-digest_cache
+@@ -0,0 +1,21 @@
++What:		/sys/kernel/digest_cache/default_path
++Date:		November 2026
++KernelVersion:	7.6
++Contact:	Roberto Sassu <roberto.sassu@huawei.com>
++Description:
++		(RW) Default path where the Integrity Digest Cache looks for
++		digest lists. The initial value is set by the
++		DIGEST_CACHE_DEFAULT_PATH kernel configuration option
++		(/etc/digest_lists by default).
++
++		The path must be absolute and must refer to either a regular
++		file or a directory. If it is a regular file, the digest cache
++		is created from that file. If it is a directory, the digest
++		list is the file in that directory named by the
++		trusted.digest_cache.list extended attribute of the file a
++		digest cache is requested for. If the extended attribute is not
++		set, the digest list is the directory itself.
++
++		A trailing newline is rejected when writing. Writing requires
++		CAP_SYS_ADMIN, and the file is only accessible to root (mode
++		0600).
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 164a6bb12565..16e866635105 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -10656,6 +10656,7 @@ FS: INTEGRITY DIGEST CACHE
+ M:	Roberto Sassu <roberto.sassu@huawei.com>
+ L:	linux-fsdevel@vger.kernel.org
+ S:	Maintained
++F:	Documentation/ABI/testing/sysfs-kernel-digest_cache
+ F:	fs/digest_cache/
+ F:	include/linux/digest_cache.h
+ 
+diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+index 0569055e51ec..708181ac7767 100644
+--- a/fs/digest_cache/Kconfig
++++ b/fs/digest_cache/Kconfig
+@@ -19,3 +19,6 @@ config DIGEST_CACHE_DEFAULT_PATH
+ 	help
+ 	  Default path where the Integrity Digest Cache expects to find digest
+ 	  lists.
++
++	  It can be changed at run-time, by writing the new path to the
++	  sysfs interface.
+diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
+index 09b5a50b4327..a6aca6901386 100644
+--- a/fs/digest_cache/Makefile
++++ b/fs/digest_cache/Makefile
+@@ -4,4 +4,4 @@
+ 
+ obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
+ 
+-digest_cache-y := main.o new.o
++digest_cache-y := main.o new.o sysfs.o
 diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-index 90761c329584..68616dafecaa 100644
+index 68616dafecaa..e345c6d9edd0 100644
 --- a/fs/digest_cache/internal.h
 +++ b/fs/digest_cache/internal.h
-@@ -13,6 +13,11 @@
- #include <linux/fsnotify_backend.h>
- #include <linux/digest_cache.h>
+@@ -158,4 +158,7 @@ struct digest_cache *digest_cache_get_from_serial(u64 serial);
+ /* new.c */
+ struct digest_cache *digest_cache_new(struct file *file_user);
  
-+/* Digest cache bits in flags. */
-+#define INIT_IN_PROGRESS	0 /* Digest cache being initialized. */
-+#define INVALID_KEEP		1 /* Digest cache invalid (keep dig_owner). */
-+#define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
++/* sysfs.c */
++int __init digest_cache_sysfs_init(void);
 +
- /**
-  * struct digest_cache - Digest cache
-  * @rcu: RCU head for freeing the digest cache after the grace period
-@@ -20,6 +25,7 @@
-  * @path_str: Path of the digest list the digest cache was created from
-  * @serial: Serial number
-  * @seq_num: Sequence number for global changes
-+ * @flags: Control flags
-  *
-  * This structure represents a cache of digests extracted from a digest list.
-  */
-@@ -29,6 +35,7 @@ struct digest_cache {
- 	char *path_str;
- 	u64 serial;
- 	u64 seq_num;
-+	unsigned long flags;
- };
- 
- /**
+ #endif /* _DIGEST_CACHE_INTERNAL_H */
 diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-index 73e2762fb677..5820019de641 100644
+index 5820019de641..f02049f45c32 100644
 --- a/fs/digest_cache/main.c
 +++ b/fs/digest_cache/main.c
-@@ -147,6 +147,7 @@ static struct digest_cache *digest_cache_alloc_init(const char *path_str,
- 	refcount_set(&digest_cache->ref_count, 1);
- 	digest_cache->serial = atomic64_inc_return(&digest_cache_next_serial);
- 	digest_cache->seq_num = seq_num;
-+	digest_cache->flags = BIT(INIT_IN_PROGRESS);
+@@ -22,7 +22,7 @@ struct fsnotify_group *digest_cache_group __ro_after_init;
+ static struct kmem_cache *digest_cache_mark_cachep __ro_after_init;
  
- 	ret = xa_insert(&digest_cache_serials,
- 			(unsigned long)digest_cache->serial, digest_cache,
-@@ -164,6 +165,57 @@ static struct digest_cache *digest_cache_alloc_init(const char *path_str,
- 	return digest_cache;
- }
+ struct cred *digest_cache_cred __ro_after_init;
+-char *digest_cache_def_path_str = CONFIG_DIGEST_CACHE_DEFAULT_PATH;
++char *digest_cache_def_path_str;
+ atomic64_t digest_cache_seq_num;
+ DECLARE_RWSEM(digest_cache_change_sem);
  
-+/**
-+ * digest_cache_init_wait_check - Init or wait for digest cache initialization
-+ * @file_user: File descriptor of the inode the digest cache will be used for
-+ * @digest_list_path: Path structure of the digest list
-+ * @digest_cache: Digest cache being created
-+ * @init: Whether the digest cache should be initialized
-+ *
-+ * If the @init parameter is true, this function clears the INIT_IN_PROGRESS bit
-+ * in the digest cache flags and wakes up the waiters. Otherwise, it waits for
-+ * the INIT_IN_PROGRESS bit to be cleared. Finally, it checks if the initialized
-+ * digest cache has the INVALID_KEEP or INVALID_CLEAR bits set, and releases the
-+ * digest cache and returns NULL to the caller if they were.
-+ *
-+ * Return: The passed digest cache if valid, NULL otherwise.
-+ */
-+static struct digest_cache *
-+digest_cache_init_wait_check(struct file *file_user,
-+			     struct path *digest_list_path,
-+			     struct digest_cache *digest_cache, bool init)
-+{
-+	if (!digest_cache)
-+		return NULL;
-+
-+	if (!init) {
-+		pr_debug("Digest cache %s:%llu, waiting for initialization\n",
-+			 digest_cache->path_str, digest_cache->serial);
-+		/* Pairs with clear_and_wake_up_bit() in the initializer. */
-+		if (wait_on_bit(&digest_cache->flags, INIT_IN_PROGRESS,
-+				TASK_KILLABLE)) {
-+			digest_cache_put(digest_cache);
-+			return NULL;
-+		}
-+		goto out;
-+	}
-+
-+	/* Notify initialization complete. */
-+	clear_and_wake_up_bit(INIT_IN_PROGRESS, &digest_cache->flags);
-+	pr_debug("Digest cache %s:%llu, initialization completed\n",
-+		 digest_cache->path_str, digest_cache->serial);
-+out:
-+	if (test_bit(INVALID_KEEP, &digest_cache->flags) ||
-+	    test_bit(INVALID_CLEAR, &digest_cache->flags)) {
-+		pr_debug("Digest cache %s:%llu is invalid, don't return it\n",
-+			 digest_cache->path_str, digest_cache->serial);
-+		digest_cache_put(digest_cache);
-+		return NULL;
-+	}
-+
-+	return digest_cache;
-+}
-+
- /**
-  * digest_cache_get_path - Retrieve the digest list path
-  * @file_user: File descriptor of the inode the digest cache will be used for
-@@ -309,7 +361,8 @@ static void digest_cache_end_query(struct digest_cache_mark *dig_mark_user)
-  * than zero. If either the request inode or the digest list inode check fails,
-  * this function returns NULL.
-  *
-- * If the previous checks succeeded and dig_owner is NULL in the inode mark,
-+ * After the checks, if dig_owner exists and has the INVALID_CLEAR flag set,
-+ * this function releases and clears it. If dig_owner is NULL in the inode mark,
-  * this function creates a new digest cache with reference count set to 1, sets
-  * it to dig_owner (consumes the reference) and consequently increments again
-  * the digest cache reference count for the reference returned to the caller.
-@@ -331,6 +384,7 @@ struct digest_cache *digest_cache_create(struct file *file_user,
- 	struct digest_cache_mark *dig_mark_user = NULL, *dig_mark;
- 	struct path digest_list_path;
- 	struct inode *inode;
-+	bool init = false;
- 	int ret;
- 
- 	ret = digest_cache_get_path(file_user, base_path, base_path_str,
-@@ -353,6 +407,12 @@ struct digest_cache *digest_cache_create(struct file *file_user,
- 	if (dig_mark->num_requests)
- 		goto out_unlock;
- 
-+	if (dig_mark->dig_owner &&
-+	    test_bit(INVALID_CLEAR, &dig_mark->dig_owner->flags)) {
-+		digest_cache_put(dig_mark->dig_owner);
-+		WRITE_ONCE(dig_mark->dig_owner, NULL);
-+	}
-+
- 	if (!dig_mark->dig_owner) {
- 		/* Ref. count is already 1 for dig_owner. */
- 		new_cache = digest_cache_alloc_init(base_path_str, filename,
-@@ -362,6 +422,7 @@ struct digest_cache *digest_cache_create(struct file *file_user,
- 
- 		/* For quick check of the pointer, without taking dig_mutex. */
- 		WRITE_ONCE(dig_mark->dig_owner, new_cache);
-+		init = true;
+@@ -592,8 +592,25 @@ static int __init digest_cache_do_init(void)
+ 		goto out_group;
  	}
  
- 	/* Increment ref. count for reference returned to the caller. */
-@@ -370,6 +431,11 @@ struct digest_cache *digest_cache_create(struct file *file_user,
- 	mutex_unlock(&dig_mark->dig_mutex);
- out_mark:
- 	digest_cache_put_mark(dig_mark);
++	digest_cache_def_path_str = kstrdup(CONFIG_DIGEST_CACHE_DEFAULT_PATH,
++					    GFP_KERNEL);
++	if (!digest_cache_def_path_str) {
++		ret = -ENOMEM;
++		goto out_cred;
++	}
 +
-+	/* Release the path after digest cache initialization is complete. */
-+	digest_cache = digest_cache_init_wait_check(file_user,
-+						    &digest_list_path,
-+						    digest_cache, init);
- out:
- 	digest_cache_end_query(dig_mark_user);
- 	path_put(&digest_list_path);
++	ret = digest_cache_sysfs_init();
++	if (ret < 0)
++		goto out_path;
++
+ 	digest_cache_group = new_group;
+ 	return 0;
++out_path:
++	kfree(digest_cache_def_path_str);
++	digest_cache_def_path_str = NULL;
++out_cred:
++	put_cred(digest_cache_cred);
++	digest_cache_cred = NULL;
+ out_group:
+ 	fsnotify_put_group(new_group);
+ 	return ret;
+diff --git a/fs/digest_cache/sysfs.c b/fs/digest_cache/sysfs.c
+new file mode 100644
+index 000000000000..2594c8caa780
+--- /dev/null
++++ b/fs/digest_cache/sysfs.c
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
++/*
++ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
++ *
++ * Author: Roberto Sassu <roberto.sassu@huawei.com>
++ *
++ * Implement the sysfs interface of the Integrity Digest Cache.
++ */
++
++#define pr_fmt(fmt) "digest_cache: "fmt
++
++#include <linux/kobject.h>
++#include <linux/sysfs.h>
++
++#include "internal.h"
++
++static struct kobject *digest_cache_kobj;
++
++/**
++ * default_path_store - Store default path
++ * @kobj: Kernel object of the sysfs interface
++ * @attr: Attributes of the kernel object
++ * @buf: Buffer with the new path
++ * @buf_len: Length of @buf
++ *
++ * This function sets the new default path where digest lists can be found.
++ * Can be either a regular file or a directory.
++ *
++ * Return: Length of path written on success, a negative value otherwise.
++ */
++static ssize_t default_path_store(struct kobject *kobj,
++				  struct kobj_attribute *attr,
++				  const char *buf, size_t buf_len)
++{
++	char *new_default_path_str, *old_default_path_str;
++	u64 seq_num;
++
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (buf[0] != '/') {
++		pr_err("Default path must be absolute\n");
++		return -EINVAL;
++	}
++
++	if (buf[buf_len - 1] == '\n') {
++		pr_err("Default path ending with newline\n");
++		return -EINVAL;
++	}
++
++	new_default_path_str = kstrndup(buf, buf_len, GFP_KERNEL);
++	if (!new_default_path_str)
++		return -ENOMEM;
++
++	down_write(&digest_cache_change_sem);
++	old_default_path_str = digest_cache_def_path_str;
++	digest_cache_def_path_str = new_default_path_str;
++	seq_num = atomic64_inc_return(&digest_cache_seq_num);
++
++	pr_debug("New path %s, sequence number %llu\n",
++		 digest_cache_def_path_str, seq_num);
++	up_write(&digest_cache_change_sem);
++	kfree(old_default_path_str);
++
++	return buf_len;
++}
++
++/**
++ * default_path_show - Show default path
++ * @kobj: Kernel object of the sysfs interface
++ * @attr: Attributes of the kernel object
++ * @buf: Buffer to fill
++ *
++ * This function returns the current default path where digest lists can be
++ * found. Can be either a regular file or a directory.
++ *
++ * Return: Length of path read on success, a negative value otherwise.
++ */
++static ssize_t default_path_show(struct kobject *kobj,
++				 struct kobj_attribute *attr, char *buf)
++{
++	int ret;
++
++	down_read(&digest_cache_change_sem);
++	ret = sysfs_emit(buf, "%s\n", digest_cache_def_path_str);
++	up_read(&digest_cache_change_sem);
++	return ret;
++}
++
++static struct kobj_attribute default_path_attr =
++					__ATTR_RW_MODE(default_path, 0600);
++
++static struct attribute *digest_cache_attrs[] = {
++	&default_path_attr.attr,
++	NULL,
++};
++
++static const struct attribute_group digest_cache_attr_group = {
++	.attrs = digest_cache_attrs,
++};
++
++/**
++ * digest_cache_sysfs_init - Initialize the sysfs interface
++ *
++ * This function initializes the sysfs interfaces, for configuration
++ * by user space.
++ *
++ * It creates 'default_path', allowing user space to change the default
++ * directory where digest lists are searched.
++ *
++ * Return: Zero on success, a negative value otherwise.
++ */
++int __init digest_cache_sysfs_init(void)
++{
++	int ret;
++
++	digest_cache_kobj = kobject_create_and_add("digest_cache", kernel_kobj);
++	if (!digest_cache_kobj)
++		return -ENOMEM;
++
++	ret = sysfs_create_group(digest_cache_kobj, &digest_cache_attr_group);
++	if (ret < 0) {
++		kobject_put(digest_cache_kobj);
++		return ret;
++	}
++
++	return 0;
++}
 -- 
 2.43.0
 
