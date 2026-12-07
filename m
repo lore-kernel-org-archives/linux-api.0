@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618563;
-	b=XX2ZAfXbdN7UYVMHvdoQoIjOCgqqD6sPT+lo2IKdFKc+/rsHuXroDwIZOrvSpXZ6vRLn
-	 O0URz0SpvvtNSHoVjtJr2lyBJFWpWHQ4MX4dQVRNVTqu4honV/cSQvY5VyTc0DaQX2cXS
-	 g73XAcM7YFE/X5bXXC+RgJxfFF6ELh1w0L3654OJCX7wa3aTqgt3mojmmWClJNATBWZBP
-	 7xSfneLX0qQbs3n1k4KFkpYRkrWyy38ce4WPnNN2uBtq93nj1/HQxmCXTpHntoKgoIw5X
-	 1SmPtW2cwOKkJi+SnLKbiE7cHy44zmadkGwHsPsdmcwf4PE+rHG1q0CwAahNiS7texg==
+	t=1796618571;
+	b=RQtwf98FRidBO9fFdR4YcTjimUIPB3z04T82Ze6guVAP4j5Yf4m780r7AAwtFfnb33R/
+	 124MVoKd09cQvSmLYiyfSM5RT8bJPy6LMyGl5p0m3c5YxO3X4HRmBILsSQ8UXrBby/S7a
+	 qy/7f2Xf2lB18I50Qnn9SJ0mOtcuzXhfezc27yoqZApLl2V2deROSuCLIH54Yt2U8DVPq
+	 mkttxZA79Z7Q3uYJJ9YNStZFdI0mVvblfBXk0Qw4XHjS31R6P0ViZDgZuY1zsYtz+LK/R
+	 8Zi/uXJdwo9Dc5DeRfNHH2kGaJXzT/DZUDpig80Im3tA/3TgPlBPCp65cpxuA1/5hEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eG02IIawsQv/qvH/ypCrxtzgr4L8iug+5m+SKGUdq54=;
-	b=ofYB9zMj+8zvi5+Ib9NASUuZ9gvQWNzTbdVfouxvbFgYGQlvWBogKVmLaK8uAgbFzfVS
-	 AYQOPnDJon0UMlHWokK70oolEE10wa+Whqy/h1HYKQU3XzIMxYXHEGxdVfR6U7crvaFNm
-	 xJ0HULn3nznzaV1v1sgOXP5+8rKXkdLRjMAZklZFxJNNFvJt6UbbajE2GHOo/aHFoRgZt
-	 Iet9w5HcXOx08eoOGD1RN13zaGSwq3IxBUna/xPSGFsDuq/cyOUtWm+GIxLeLW981SIsu
-	 NlFVMHEhPfW3jN+gypr58oKKrpR3XPYVBZCEq4cvvGKQTFa7Bl9meOJrwqYtN/aLjew==
+	bh=AoCJzsvJAjnRazEkkjrI0uh4dioIk4K8dcIY6PXdUEI=;
+	b=Dk6ioi6m2mfPPes6JKPWCcOaZa/aEhxrZ/kTvC4E5fIse4N38sHNU4KLgj4SpOvw7GWb
+	 WDrRQ7P0Lh7gh6SLW+YrBL7BNfCUPu7slvcA7cK+ncpWCQaxDNS4Wc7+srvHY0+yY0Tsb
+	 NhBkq8wQTq2YY0kn73zHu9P3fe/h2NpiwlYzTVqFiVQBpJx5EVmhGe70NkXdY9BKn0ibz
+	 1zboQGaDKryLC68ApKeklJxPtvKLeh9cForEZbLM3/wCuIUUxVkYWQZvrnBA9eRixWvtK
+	 IyZVI2yqhT+mVh2+5fX9kWytuHtI6itTf12+0maYz6aSxOiwVK//pdJClI6riEHPl6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGoCeMsE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJo5D97A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D7459606BFB8;
-	Mon,  7 Dec 2026 04:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 956AE606B581;
+	Mon,  7 Dec 2026 04:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGoCeMsE
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B60101F00A07;
-	Mon,  7 Dec 2026 04:42:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJo5D97A
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 770651F00A13;
+	Mon,  7 Dec 2026 04:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618563;
-	bh=eG02IIawsQv/qvH/ypCrxtzgr4L8iug+5m+SKGUdq54=;
+	s=k20260515; t=1796618571;
+	bh=AoCJzsvJAjnRazEkkjrI0uh4dioIk4K8dcIY6PXdUEI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XGoCeMsEFH2+vh/FBsJvI7Lw8ogQfxPe6FVui9U/UlZsZepGmx3pwqf7OTvOzOde7
-	 sPQMySPjAtN4imPxypUaBDcu23enXkYDfylYrCb7goWo3D2x9Qv1iJDF2d2Fx8f0jj
-	 05aMzJE7BQKJCshm5SU0tc0+g4Fr6LPXxXq0KF1r+7SE53djylc7gO1r9D7kiud7ll
-	 9FTzwUV0rNthv1Y5pI+kInHZ9BPXIOlfdE2qfv0TgaDrcO7zs36jAW/rcPuqQ/i8zM
-	 cJxVujIIQsd4uJbXQ15b7jlljI5BjEHGsQy+y7CimfGXHNCN5QtTkX0ekSUDn18hP+
-	 5Pf2Bg6M/9cbg==
+	b=cJo5D97AbqR5WgfTJNO7jch3uHxJBNINBSEwofhCc9Er9xngz0T802XwdK+o3Yczf
+	 GPOD6Gd5Vb6+5O97Eabbz3PXef17v9KySUrgMHGBtTJJ4INYVyiajALAY6kzkxPVJT
+	 kmSg72Tg5DhUimBcPf6+7FDe+BJVH4C9Dx7Ut3qf3lNQV+8L/ITExmzseWZ+4vTVb5
+	 lNA1FBA5wQUw6n5KhjnkDZ7Np86boGA6tmxRl9ejbA9aoQEIVBPm1rcw85PAnCr0U4
+	 wedEhpJTkCDMb/6J+GqdjshAArZpnDHisGQU10OqOyAiUltv0BxW7HpYRbO7QFlcsf
+	 3sYBTI1O+xPYA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 27/29] ioctl: Register the runfd ioctl range
-Date: Mon,  7 Dec 2026 06:40:40 +0200
-Message-ID: <20261207044042.3902629-28-jarkko@kernel.org>
+Subject: [RFC PATCH v11 29/29] MAINTAINERS: Add entry for RUNFD
+Date: Mon,  7 Dec 2026 06:40:42 +0200
+Message-ID: <20261207044042.3902629-30-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,26 +134,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
-runfd.
+Record maintainership and mailing list routing for runs across
+their uAPI headers, core implementation, and documentation.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/userspace-api/ioctl/ioctl-number.rst | 1 +
- 1 file changed, 1 insertion(+)
+ MAINTAINERS | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-index dbe462040999..c82674453d79 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
- 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
- 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
-                                                                        <mailto:linux-hyperv@vger.kernel.org>
-+0xB9  00-0F  uapi/linux/runfd.h                                        runfd uAPI
- 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
-                                                                        <mailto:pasha.tatashin@soleen.com>
- 0xC0  00-0F  linux/usb/iowarrior.h
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..da7b6a89be20 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24597,6 +24597,16 @@ L:	linux-rdma@vger.kernel.org
+ S:	Maintained
+ F:	drivers/infiniband/ulp/rtrs/
+ 
++RUNFD (CONTAINER RUN DESCRIPTORS)
++M:	David Howells <dhowells@redhat.com>
++M:	Jarkko Sakkinen <jarkko@kernel.org>
++L:	linux-fsdevel@vger.kernel.org
++S:	Maintained
++F:	Documentation/userspace-api/runfd.rst
++F:	include/linux/runfd.h
++F:	include/uapi/linux/runfd.h
++F:	kernel/runfd.c
++
+ RUNTIME VERIFICATION (RV)
+ M:	Steven Rostedt <rostedt@goodmis.org>
+ M:	Gabriele Monaco <gmonaco@redhat.com>
 -- 
 2.47.3
 
