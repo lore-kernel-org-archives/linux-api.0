@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655812;
-	b=W8htUK888ioS3H8JB/3+Z+B0v7SoDostk7QibmrEPpTUHKuryYcCshWxaMoOjYP5Z6S/
-	 lLJRbz89Kmp3h2aVRUCcU0IE6FZGw62K+ftHXwp2DwUVFlfVjwFxrDN7tS0IMnAoBU5N+
-	 GbdJoLc9RIbvLH9K0J+GjsgErp9BQHHO2UCD8t0OoTBTm9eK82kObQDBHLMd7l96xpEX2
-	 GIoWs0ZVpiPYL3pUBKwkiZIYs4WM9wDhdmxY99+e3G6KwEIeUpodxrws/qO3t1RL7DPcJ
-	 AG0qVwKyAYab2IMvnJsesSe1gRcDqoNqFmlEF6hvsaLeDsosf65ajDdLjad5zzot3mQ==
+	t=1796655903;
+	b=CVTkFDqqQNrzjE+0ww9Tu1gnaobx8hzALK5p91pFz/f8iM/m9e7lRBLjOtygDLgLflEC
+	 LTrsKDrLidqzq9mdCIfSdZuWJasxuJUzsU6BHTGkStUCVlD/k0U7p4oO1agZKJvFgcOnI
+	 79T7btcvxCfH316jzEupe5f9Xxvfh0ZouOeV4MC3Du7VrJduwoClTMrpEW7fPNeAqRri/
+	 BwkNvy8aBu3TCNKt0Vv10VcoagW82rpxrVPSC/jNCYJqlzE7p/hsAfn2BAQX9MlPbUN9V
+	 FViGzRpxbRbKMfOFNb0I86Rfo9J9XYpml7JH+2vua4kbRpjHittbJ4TH3DB+K+CIx9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655903;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=rzmdpnUvBfMzoPu6u8v2s0WimTYhzdvchrDUOFdttGY=;
-	b=3a6/m6q0Do851xD3uKkjDTBlX3qvoICofz3gPePUsj8EWwNVAvjNT39SRyEW8WtmImO3
-	 uXryZVFSR9QKEckcauHhgzS5BUjbxLtwMkHICYSMfhZmSwNlAiM8OENKQOskN3bZTNjWC
-	 kJ4N0kFeB9ykfJwfxfMksXESAOAY9Bwn3ZIC6dPiFwCaHDskat6N/8dM/E942yc8+Rd1Y
-	 wR/KcD+rLBVldwX81P7X4TosRxxYHdHlnq+0IOjwn2wY1niLylH/2QqhdNp2aQWClos1G
-	 o5OP+kwkw+ReAmvSXfQjs7lU7jqzks1x09hSgbSKpFq+t40mR0Pgyq9ebvRa2r8OEaw==
+	bh=NjmDUmBoGwMueNuBkDwkJs5n/jdl6OJrcpHpHnBerA4=;
+	b=xM9o+ajHPlGRaagIl7C2e/X1BM0poELcC/ed9kNwJcc99Vc+pOVAM2H6wosK0rFqhBZH
+	 HHMl46W3WDU5tdJntNITVxR72YMacVrq7cDCXyEEw+F4bRdOZ0JmSCNLAI1y5O+ONYQuw
+	 +sVz0RKh1A8zMUnzRvCTAfn62nM8j+yPbc6Bd51go/SOaK9lMrOWN9C3LcSfmOrjKxqjj
+	 /18UzwwpiZYZhLzTGdJv9OpI1ukYXx6srbF+eE17LD0S6NGFFYuCgZkq0djlDgrH7CHd0
+	 O6ZWlUfyP8RPQcsNDhURjBNoJmotgXdnLAuI1qmxIw6nMdtQM2qKWSekhM6tU9wiMHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
@@ -26,20 +26,20 @@ Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2AB9606A6A2;
-	Mon,  7 Dec 2026 15:03:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2AB9606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22A5606A69E;
+	Mon,  7 Dec 2026 15:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22A5606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jjlh31yC3zpTqJ;
-	Mon,  7 Dec 2026 23:02:27 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jjljj3Y4ZzpTtJ;
+	Mon,  7 Dec 2026 23:03:53 +0800 (CST)
 Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 322D1404A2;
-	Mon,  7 Dec 2026 23:03:27 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id 6833E4055F;
+	Mon,  7 Dec 2026 23:04:53 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DGZWWRyhZrzwcDAA--.2506S3;
-	Mon, 07 Dec 2026 16:03:26 +0100 (CET)
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0Dm7Wb+yhZrlwgDAA--.6832S2;
+	Mon, 07 Dec 2026 16:04:52 +0100 (CET)
 From: Roberto Sassu <roberto.sassu@huaweicloud.com>
 To: corbet@lwn.net,
 	skhan@linuxfoundation.org,
@@ -88,9 +88,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	kgold@linux.ibm.com,
 	linux@weissschuh.net,
 	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 14/20] digest_cache: Optimize digest lookup for directory digest caches
-Date: Mon,  7 Dec 2026 15:53:16 +0100
-Message-ID: <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
+Subject: [PATCH v7 15/20] digest_cache: Prefetch digest lists if requested
+Date: Mon,  7 Dec 2026 15:53:17 +0100
+Message-ID: <20261207145329.405000-13-roberto.sassu@huaweicloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
@@ -105,480 +105,383 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:2hC2B0DGZWWRyhZrzwcDAA--.2506S3
-X-Coremail-Antispam: 1UD129KBjvAXoW3CF4fArWrJF48Cw45GF4Durg_yoW8ArW8Co
-	ZYyF4UAw18WFyUAF4DuFn7Aa45W34Fqw4xAr4kJFZ8Xa18XrWUA3ZrGF1DJFy3Jr18GrZ7
-	Aw1xJws8JFW8tr97n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUO07kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr
-	4l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Cr1j6rxdM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
-	Av7VC0I7IYx2IY67AKxVWUAVWUtwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
-	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
-	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr1j6rxdMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
-	WxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW0oVCq3bIYCTnIWIevJa73UjIFyTuYvjxU
-	a8nYUUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftc8gABsK
+X-CM-TRANSID:2hC2B0Dm7Wb+yhZrlwgDAA--.6832S2
+X-Coremail-Antispam: 1UD129KBjvAXoWfJr4kJw17tr1DXFyrAF17Awb_yoW8Gw1xCo
+	ZY9F4UAw18WFyUCFs8uFn7Aay5W34Fg34xArn5GFWDX3WkXFWUGasrC3WDXFy3Jr18GF97
+	A3s7J3y5JFWUtr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUYs7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26F4UJVW0owA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7
+	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4
+	IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x02
+	62kKe7AKxVWrXVW3AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	Wrv_Gr1UMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2
+	IY6xkF7I0E14v26F4UJVW0owCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
+	aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43
+	ZEXa7IUn7CztUUUUU==
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAGDWsWKetdAAACsp
 
 From: Roberto Sassu <roberto.sassu@huawei.com>
 
-Linearly searching a digest in each digest cache pinned in the directory
-digest cache can be time consuming. In the worst case, it would be
-necessary to search in all digest caches before finding the digests.
+A desirable goal when doing integrity measurements is that they are done
+always in the same order across boots, so that the PCR value resulting from
+recording those measurements becomes predictable and suitable for sealing
+policies. However, due to parallel execution of system services at boot,
+achieving a deterministic order of measurements is difficult.
 
-To mitigate such problem, introduce a new hash table for directory digest
-cache (dir_slots member of digest_cache), and fill it with the new
-digest_cache_entry_dir structures, containing the directory entry digest
-cache pointer, and indexed by the digest similarly to the file digest
-caches counterparts. The number of hash table slots can be defined in the
-kernel configuration with CONFIG_DIGEST_CACHE_DIR_SLOTS.
+The Integrity Digest Cache is not exempted from this issue. If its users
+call it in an unpredictable way, this very likely will result in reading
+digest lists in an unpredictable order too.
 
-Introduce the digest_cache_dir_htable_init/add/lookup/free() helpers, to
-respectively initialize the directory digest cache hash table, add, lookup
-and free the digests and the hash table itself. Concurrent adds are
-protected with the digest cache spin lock, lookup is under RCU.
+Overcome this issue by introducing digest_cache_dir_lookup_filename(), to
+sequentially search the digest list the digest cache will be populated from
+by matching the file name in the parent directory, instead of directly
+accessing it with a path lookup in the VFS.
 
-Call digest_cache_dir_htable_add() in digest_cache_dir_entry_create() after
-pinning a directory entry digest cache, to index its digests in the
-directory digest cache, and store under the directory digest cache spinlock
-the current number of indexed directory entries in the directory entry
-itself. Set the number to INT_MAX on error, to force doing a digest lookup
-in the file digest cache.
+digest_cache_dir_lookup_filename(), similarly to
+digest_cache_dir_lookup_digest() iteratively searches the matching filename
+among the directory entries. If no digest cache was pinned for the current
+directory entry (checked under the directory digest cache spinlock), it
+calls digest_cache_dir_entry_create() to create and pin the digest cache,
+and index its digests in the directory digest cache hash table.
 
-Incrementing dir_entries_added with release and reading it with acquire
-ensures that a lookup that observes the counter also observes all the
-digests added before it.
+If the passed name matches a directory entry file name,
+digest_cache_dir_lookup_filename() takes a new reference of the pinned
+digest cache (if exists) and returns it to the caller. Before returning, it
+calls digest_cache_prefetch_disable() if the digests of all directory
+entries digest cache were added to the directory digest cache hash table.
 
-Call digest_cache_dir_htable_lookup() in digest_cache_dir_lookup_digest()
-after having checked for the directory digest cache mismatch, and having
-acquired the current number of added directory entries digest caches in the
-directory digest cache hash table.
+This approach ensures that digest lists are always measured in the same
+order as they appear in the directory, regardless of when they are
+requested. However, prefetching digest caches might introduce a delay due
+to processing additional files other than the desired one.
 
-If digest_cache_dir_htable_lookup() does not return a digest cache and the
-current number of directory entries is equal to the total number of
-entries (stored in the new dir_num_entries member of the digest cache,
-capped to INT_MAX - 1 and populated during the digest cache
-initialization), return from digest_cache_dir_lookup_digest() since there
-are no more directory entries to search.
+While the order in which digest lists are measured is now deterministic,
+the PCR value still depends on how many digest lists in the directory have
+been read at a certain time, and if the directory content changed for
+example due to software updates. These issues remain out of scope of this
+patch.
 
-Otherwise, when scanning the linked list of directory entries, obtain under
-the directory digest cache spinlock the number of directory entries added
-to them after pinning the digest cache and indexing the file digest cache
-digests, and skip the directory entries with value lower and equal than the
-value obtained from the directory digest cache before the optimized lookup
-(because the digest of those entries was already searched).
+Prefetching can be enabled by setting the newly introduced
+'trusted.digest_cache.prefetch' xattr to '1'.
+
+Introduce the flags member in the digest_cache_mark structure and the
+DIG_PREFETCH_CHECKED and DIG_PREFETCH_ENABLED flags to keep track of
+whether or not prefetching has been checked and is enabled. Also introduce
+digest_cache_prefetch_is_enabled() to check if prefetching is enabled from
+those flags (the xattr is read only at the first check).
+
+If digest_cache_prefetch_is_enabled() returns true, digest_cache_new()
+calls digest_cache_dir_lookup_filename() to create a digest cache from a
+digest list found by iterating on the directory entries, rather than
+calling digest_cache_create() to directly create a digest cache from a
+digest list found by the VFS with a path lookup. If the first method fails,
+fall back to directly creating the digest cache.
 
 Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 ---
- fs/digest_cache/Kconfig    |  17 +++++
- fs/digest_cache/dir.c      |  69 ++++++++++++++++++--
- fs/digest_cache/htable.c   | 126 +++++++++++++++++++++++++++++++++++++
- fs/digest_cache/internal.h |  30 +++++++++
- fs/digest_cache/main.c     |   1 +
- 5 files changed, 237 insertions(+), 6 deletions(-)
+ fs/digest_cache/dir.c      |  76 +++++++++++++++++++++++++
+ fs/digest_cache/internal.h |  16 +++++-
+ fs/digest_cache/new.c      | 111 +++++++++++++++++++++++++++++++++++++
+ include/uapi/linux/xattr.h |   3 +
+ 4 files changed, 205 insertions(+), 1 deletion(-)
 
-diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-index 9fb9781a55ea..c044582e6479 100644
---- a/fs/digest_cache/Kconfig
-+++ b/fs/digest_cache/Kconfig
-@@ -50,3 +50,20 @@ config DIGEST_CACHE_TLV_PARSER
- 
- 	  The format is flexible enough to introduce more fields without
- 	  changing the TLV parser itself.
-+
-+config DIGEST_CACHE_DIR_SLOTS
-+	int "Number of hash table slots in a directory digest cache"
-+	range 1 65536
-+	default 16384
-+	help
-+	  Specify the number of hash table slots in the directory digest cache
-+	  hash table. This hash table indexes the directory entries digest
-+	  caches by the digests they hold.
-+
-+	  Values above 65536 are not in range, since the number of possible
-+	  slots derives from the first two bytes of the digest (set in
-+	  HASH_KEY_BYTES).
-+
-+	  The default of 16384 gives about 4 candidate digest caches per slot
-+	  with 65536 digests across the directory entries. Larger values trade
-+	  memory (8 bytes per slot) for shorter lookups.
 diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
-index 05c9ccf80902..a6ccc6b1a03a 100644
+index a6ccc6b1a03a..0d850af2e61a 100644
 --- a/fs/digest_cache/dir.c
 +++ b/fs/digest_cache/dir.c
-@@ -51,6 +51,11 @@ static bool digest_cache_dir_iter(struct dir_context *__ctx, const char *name,
- 	if (d_type != DT_REG)
- 		return true;
- 
-+	if (ctx->digest_cache->dir_num_entries == INT_MAX - 1) {
-+		ctx->ret = -E2BIG;
-+		return false;
-+	}
-+
- 	new_entry = kmalloc(struct_size(new_entry, name, namelen + 1),
- 			    GFP_KERNEL);
- 	if (!new_entry) {
-@@ -62,6 +67,8 @@ static bool digest_cache_dir_iter(struct dir_context *__ctx, const char *name,
- 	new_entry->name[namelen] = '\0';
- 	new_entry->seq_num = UINT_MAX;
- 	new_entry->digest_cache = NULL;
-+	new_entry->cur_entries_added = 0;
-+	ctx->digest_cache->dir_num_entries++;
- 
- 	if (new_entry->name[0] < '0' || new_entry->name[0] > '9')
- 		goto out;
-@@ -114,6 +121,10 @@ int digest_cache_dir_add_entries(struct path *digest_list_path,
- 	};
- 	int ret;
- 
-+	ret = digest_cache_dir_htable_init(digest_cache);
-+	if (ret < 0)
-+		return ret;
-+
- 	dir_file = kernel_file_open(digest_list_path, O_RDONLY,
- 				    digest_cache_cred);
- 	if (IS_ERR(dir_file)) {
-@@ -148,7 +159,17 @@ int digest_cache_dir_add_entries(struct path *digest_list_path,
-  * digest cache. If pinning fails, it releases the reference returned by
-  * digest_cache_create().
-  *
-- * Return: The directory entry digest cache pointer on success, NULL otherwise.
-+ * Then, after pinning, this function calls digest_cache_dir_htable_add() to
-+ * associate the file digest cache digests to the respective file digest caches
-+ * in the directory digest cache hash table.
-+ *
-+ * Finally, it increases the number of directory entries added and stores the
-+ * number in the directory entry under the directory digest cache spinlock.
-+ * Incrementing the number of directory entries for which the digests were
-+ * indexed is done with release, to ensure that digest_cache_dir_lookup_digest()
-+ * sees the updated value before lookup.
-+ *
-+ * Return: A digest cache pointer on success, NULL otherwise.
-  */
- static struct digest_cache *
- digest_cache_dir_entry_create(struct file *file_user,
-@@ -157,6 +178,8 @@ digest_cache_dir_entry_create(struct file *file_user,
- 			      struct digest_cache_dir_entry *dir_entry)
- {
- 	struct digest_cache *cache, *entry_cache;
-+	unsigned int cur_added = INT_MAX;
-+	int ret;
- 
- 	cache = digest_cache_create(file_user, dir_path, dir_cache->path_str,
- 				    dir_entry->name, dir_cache->seq_num);
-@@ -177,6 +200,17 @@ digest_cache_dir_entry_create(struct file *file_user,
- 		return entry_cache;
- 	}
- 
-+	ret = digest_cache_dir_htable_add(dir_cache, cache);
-+
-+	spin_lock(&dir_cache->lock);
-+	if (!ret)
-+		/* Pairs with atomic_read_acquire() in dir lookup digest. */
-+		cur_added =
-+		  atomic_inc_return_release(&dir_cache->dir_entries_added);
-+
-+	dir_entry->cur_entries_added = cur_added;
-+	spin_unlock(&dir_cache->lock);
-+
- 	return cache;
- }
- 
-@@ -192,10 +226,16 @@ digest_cache_dir_entry_create(struct file *file_user,
-  * (to get the path structure for looking up the directory entries) and checks
-  * that the one passed to this function and the one obtained are the same.
-  *
-- * Then, it iterates over the linked list created by
-- * digest_cache_dir_add_entries(), obtains the digest cache of the
-- * others with digest_cache_dir_entry_create() if necessary, and searches the
-- * digest in them.
-+ * Then, this function calls digest_cache_dir_htable_lookup() to find the
-+ * directory entry digest cache from the digest, by using the directory digest
-+ * cache hash table first.
-+ *
-+ * If the digest is not found, and not all directory entries digest caches were
-+ * in the directory hash table before the lookup, it iterates over the linked
-+ * list created by digest_cache_dir_add_entries(), skips the directory entries
-+ * whose number of added directory entries is lower or equal than the value read
-+ * before the directory lookup, and searches the digest in the remaining
-+ * directory entries digest caches.
-  *
-  * Return: A digest cache pointer if the digest is found, NULL if not, the
-  *         -EAGAIN error pointer if the dir digest cache changed since get.
-@@ -207,6 +247,7 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 			       enum digest_cache_types type)
- {
- 	struct digest_cache *dir_cache, *cache, *found = NULL;
-+	unsigned int cur_added, cur_entries_added;
- 	struct digest_cache_dir_entry *dir_entry;
- 	struct path dir_path;
- 	int ret;
-@@ -237,8 +278,22 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 		return found;
- 	}
- 
-+	/* Pairs with atomic_inc_return_release() in dir entry create. */
-+	cur_added = atomic_read_acquire(&digest_cache->dir_entries_added);
-+
-+	found = digest_cache_dir_htable_lookup(file_user, digest_cache, digest,
-+					       algo, type);
-+	if (found || cur_added == digest_cache->dir_num_entries)
-+		goto out;
-+
- 	list_for_each_entry(dir_entry, &digest_cache->dir_entries, list) {
- 		spin_lock(&dir_cache->lock);
-+		cur_entries_added = dir_entry->cur_entries_added;
-+		if (cur_entries_added && cur_entries_added <= cur_added) {
-+			spin_unlock(&dir_cache->lock);
-+			continue;
-+		}
-+
- 		cache = dir_entry->digest_cache;
- 		spin_unlock(&dir_cache->lock);
- 
-@@ -256,7 +311,7 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 		if (found)
- 			break;
- 	}
--
-+out:
- 	digest_cache_put(dir_cache);
- 	path_put(&dir_path);
+@@ -317,6 +317,82 @@ digest_cache_dir_lookup_digest(struct file *file_user,
  	return found;
-@@ -280,4 +335,6 @@ void digest_cache_dir_free(struct digest_cache *digest_cache)
- 		list_del(&p->list);
- 		kfree(p);
- 	}
-+
-+	digest_cache_dir_htable_free(digest_cache);
  }
-diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
-index 7c011cf6fe11..60ac5f21e97f 100644
---- a/fs/digest_cache/htable.c
-+++ b/fs/digest_cache/htable.c
-@@ -382,3 +382,129 @@ void digest_cache_htable_free(struct digest_cache *digest_cache)
- 		kfree(h);
- 	}
- }
-+
+ 
 +/**
-+ * digest_cache_dir_htable_init - Initialize the dir digest cache hash table
-+ * @dir_cache: Directory digest cache
++ * digest_cache_dir_lookup_filename - Lookup a file name
++ * @file_user: File descriptor of the inode the digest cache will be used for
++ * @dir_path: Path structure of the digest list directory
++ * @path_str: Path string of the digest list directory
++ * @filename: File name of the digest list to search
++ * @seq_num: Digest cache sequence number
 + *
-+ * This function initializes the directory digest cache hash table from the
-+ * pre-defined number of slots.
++ * This function iterates over the linked list created by
++ * digest_cache_dir_add_entries() and searches for a directory entry with name
++ * matching the passed file name.
 + *
-+ * Return: Zero on success, -ENOMEM on failure.
-+ */
-+int digest_cache_dir_htable_init(struct digest_cache *dir_cache)
-+{
-+	dir_cache->dir_slots = kvcalloc(CONFIG_DIGEST_CACHE_DIR_SLOTS,
-+					sizeof(*dir_cache->dir_slots),
-+					GFP_KERNEL);
-+	if (!dir_cache->dir_slots)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+/**
-+ * digest_cache_dir_htable_add - Add dir entry digest caches to dir htable
-+ * @dir_cache: Directory digest cache
-+ * @file_cache: Directory entry digest cache
++ * If no digest cache was pinned for the current directory entry (checked under
++ * the directory digest cache spinlock), it calls
++ * digest_cache_dir_entry_create() to create and pin the digest cache, and add
++ * its digests to the directory digest cache hash table.
 + *
-+ * This function adds the directory entries digest cache keyed by their digests
-+ * in the directory digest cache hash table.
++ * If the name matches, this function takes a new reference of the directory
++ * entry digest cache (if exists) and returns it to the caller.
 + *
-+ * It takes the digest cache spinlock to protect against concurrent hash table
-+ * additions.
++ * After the digests of all directory entries digest cache are added to the
++ * directory digest cache hash table, this function calls
++ * digest_cache_prefetch_disable() to disable prefetching.
 + *
-+ * Return: Zero on success, -ENOMEM on failure.
-+ */
-+int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
-+				struct digest_cache *file_cache)
-+{
-+	struct digest_cache_entry_dir *entry_dir;
-+	struct digest_cache_entry *entry;
-+	struct digest_cache_htable *h;
-+	unsigned int key;
-+	u32 i;
-+
-+	list_for_each_entry(h, &file_cache->htables, next) {
-+		for (i = 0; i < h->num_slots; i++) {
-+			hlist_for_each_entry(entry, &h->slots[i], hnext) {
-+				entry_dir = kmalloc_obj(*entry_dir, GFP_KERNEL);
-+				if (!entry_dir)
-+					return -ENOMEM;
-+
-+				entry_dir->cache = file_cache;
-+
-+				key = digest_cache_hash_key(entry->digest,
-+						CONFIG_DIGEST_CACHE_DIR_SLOTS);
-+				spin_lock(&dir_cache->lock);
-+				hlist_add_head_rcu(&entry_dir->hnext,
-+						   &dir_cache->dir_slots[key]);
-+				spin_unlock(&dir_cache->lock);
-+			}
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * digest_cache_dir_htable_lookup - Lookup digest by dir digest cache hash table
-+ * @file_user: File descriptor of the file whose digest is looked up
-+ * @dir_cache: Dir digest cache
-+ * @digest: Digest to search
-+ * @algo: Algorithm of the digest to search
-+ * @type: Digest type
-+ *
-+ * This function retrieves under RCU read lock the directory entries digest
-+ * caches indexed by the passed digests, and then searches the digests in them.
-+ *
-+ * Return: A file digest cache if the digest is found, NULL if not.
++ * Return: A digest cache reference if the file name is found, NULL if not.
 + */
 +struct digest_cache *
-+digest_cache_dir_htable_lookup(struct file *file_user,
-+			       struct digest_cache *dir_cache, const u8 *digest,
-+			       enum hash_algo algo,
-+			       enum digest_cache_types type)
++digest_cache_dir_lookup_filename(struct file *file_user, struct path *dir_path,
++				 const char *path_str, const char *filename,
++				 u64 seq_num)
 +{
-+	struct digest_cache_entry_dir *entry_dir;
-+	struct digest_cache *found = NULL;
-+	unsigned int key;
++	struct digest_cache *dir_cache, *cache, *found = NULL;
++	struct digest_cache_dir_entry *dir_entry;
++	bool filename_found;
 +
-+	key = digest_cache_hash_key(digest, CONFIG_DIGEST_CACHE_DIR_SLOTS);
-+
-+	rcu_read_lock();
-+	hlist_for_each_entry_rcu(entry_dir, &dir_cache->dir_slots[key], hnext) {
-+		found = digest_cache_htable_lookup(file_user, entry_dir->cache,
-+						   digest, algo, type);
-+		if (found)
-+			break;
++	/* Always lookup on the current dir digest cache, even if it changed. */
++	dir_cache = digest_cache_create(file_user, dir_path, path_str, NULL,
++					seq_num);
++	if (!dir_cache) {
++		pr_debug("Cannot create dir digest cache for %s\n", path_str);
++		return NULL;
 +	}
-+	rcu_read_unlock();
++
++	list_for_each_entry(dir_entry, &dir_cache->dir_entries, list) {
++		filename_found = !strcmp(dir_entry->name, filename);
++
++		spin_lock(&dir_cache->lock);
++		cache = dir_entry->digest_cache;
++		spin_unlock(&dir_cache->lock);
++
++		if (!cache)
++			cache = digest_cache_dir_entry_create(file_user,
++							      dir_cache,
++							      dir_path,
++							      dir_entry);
++
++		if (filename_found) {
++			if (cache)
++				found = digest_cache_ref(cache);
++			break;
++		}
++	}
++
++	/*
++	 * All entries pinned and indexed: nothing left to prefetch.
++	 * No acquire needed: nothing here depends on the data published
++	 * before the _release() in dir entry create.
++	 */
++	if (atomic_read(&dir_cache->dir_entries_added) ==
++	    dir_cache->dir_num_entries)
++		digest_cache_prefetch_disable(dir_path, path_str);
++
++	digest_cache_put(dir_cache);
 +	return found;
 +}
 +
-+/**
-+ * digest_cache_dir_htable_free - Free the directory digest cache hash table
-+ * @dir_cache: Dir digest cache
-+ *
-+ * Free the directory digest cache hash table and the slots.
-+ */
-+void digest_cache_dir_htable_free(struct digest_cache *dir_cache)
-+{
-+	struct digest_cache_entry_dir *entry_dir;
-+	struct hlist_node *q;
-+	unsigned int i;
-+
-+	if (!dir_cache->dir_slots)
-+		return;
-+
-+	for (i = 0; i < CONFIG_DIGEST_CACHE_DIR_SLOTS; i++) {
-+		hlist_for_each_entry_safe(entry_dir, q,
-+					  &dir_cache->dir_slots[i], hnext) {
-+			hlist_del(&entry_dir->hnext);
-+			kfree(entry_dir);
-+		}
-+	}
-+
-+	kvfree(dir_cache->dir_slots);
-+}
+ /**
+  * digest_cache_dir_free - Free the stored file list and put digest caches
+  * @digest_cache: Dir digest cache
 diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-index 0ca5ae99bdd1..3b46e8c47bac 100644
+index 3b46e8c47bac..63c13fc9b2d4 100644
 --- a/fs/digest_cache/internal.h
 +++ b/fs/digest_cache/internal.h
-@@ -22,6 +22,19 @@
+@@ -22,6 +22,10 @@
  #define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
  #define IS_DIR			3 /* Digest cache created from dir. */
  
-+/**
-+ * struct digest_cache_entry_dir - Entry of a directory digest cache hash table
-+ * @hnext: Pointer to the next element in the collision list
-+ * @cache: File digest cache containing the digest
-+ *
-+ * This structure represents an entry of a directory digest cache hash table,
-+ * storing the file digest cache containing the digest used as index.
-+ */
-+struct digest_cache_entry_dir {
-+	struct hlist_node hnext;
-+	struct digest_cache *cache;
-+};
++/* Digest cache inode metadata bits in flags. */
++#define DIG_PREFETCH_CHECKED	0 /* Checked if prefetching enabled. */
++#define DIG_PREFETCH_ENABLED	1 /* Prefetching enabled. */
 +
  /**
-  * struct digest_cache_readdir_cb - Structure to store information for dir iter
-  * @ctx: Context structure
-@@ -41,6 +54,7 @@ struct digest_cache_readdir_cb {
-  * struct digest_cache_dir_entry - Directory entry
-  * @list: Linked list of directory entries
-  * @digest_cache: Digest cache associated to the directory entry
-+ * @cur_entries_added: Current num of dir entry caches added to dir hash table
-  * @seq_num: Sequence number of the directory entry from file name
-  * @name: File name of the directory entry
+  * struct digest_cache_entry_dir - Entry of a directory digest cache hash table
+  * @hnext: Pointer to the next element in the collision list
+@@ -176,15 +180,17 @@ struct digest_cache {
+  * @dig_owner: Digest cache created from this inode
+  * @dig_mutex: Protects the other fields except for @mark
+  * @num_requests: Number of in-flight digest lookup requests (num tasks limit)
++ * @flags: Inode-specific flags
   *
-@@ -50,6 +64,7 @@ struct digest_cache_readdir_cb {
- struct digest_cache_dir_entry {
- 	struct list_head list;
- 	struct digest_cache *digest_cache;
-+	unsigned int cur_entries_added;
- 	unsigned int seq_num;
- 	char name[];
+  * This structure contains a reference to the created digest cache, protected
+- * by a mutex.
++ * by a mutex. It also contains inode-specific flags.
+  */
+ struct digest_cache_mark {
+ 	struct fsnotify_mark mark;
+ 	struct digest_cache *dig_owner;
+ 	struct mutex dig_mutex;
+ 	unsigned int num_requests;
++	u32 flags;
  };
-@@ -126,6 +141,9 @@ struct digest_cache_htable {
-  * @rcu: RCU head for freeing the digest cache after the grace period
-  * @htables: Hash tables (one per algorithm and digest type)
-  * @dir_entries: List of files in a directory and the digest cache
-+ * @dir_slots: Directory digest cache hash table
-+ * @dir_num_entries: Num of dir entries
-+ * @dir_entries_added: Num of dir entries whose digests were added to dir htable
-  * @ref_count: Number of references to the digest cache
-  * @path_str: Path of the digest list the digest cache was created from
-  * @serial: Serial number
-@@ -140,6 +158,9 @@ struct digest_cache {
- 	struct rcu_head rcu;
- 	struct list_head htables;
- 	struct list_head dir_entries;
-+	struct hlist_head *dir_slots;
-+	unsigned int dir_num_entries;
-+	atomic_t dir_entries_added;
- 	refcount_t ref_count;
- 	char *path_str;
- 	u64 serial;
-@@ -275,6 +296,15 @@ int __init digest_cache_sysfs_init(void);
  
- /* htable.c */
- void digest_cache_htable_free(struct digest_cache *digest_cache);
-+int digest_cache_dir_htable_init(struct digest_cache *dir_cache);
-+int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
-+				struct digest_cache *file_cache);
+ extern struct fsnotify_group *digest_cache_group;
+@@ -289,6 +295,10 @@ struct digest_cache *digest_cache_create(struct file *file_user,
+ struct digest_cache *digest_cache_get_from_serial(u64 serial);
+ 
+ /* new.c */
++bool digest_cache_prefetch_is_enabled(struct path *digest_list_path,
++				      const char *path_str);
++void digest_cache_prefetch_disable(struct path *digest_list_path,
++				   const char *path_str);
+ struct digest_cache *digest_cache_new(struct file *file_user);
+ 
+ /* sysfs.c */
+@@ -329,6 +339,10 @@ digest_cache_dir_lookup_digest(struct file *file_user,
+ 			       struct digest_cache *digest_cache,
+ 			       const u8 *digest, enum hash_algo algo,
+ 			       enum digest_cache_types type);
 +struct digest_cache *
-+digest_cache_dir_htable_lookup(struct file *file_user,
-+			       struct digest_cache *dir_cache, const u8 *digest,
-+			       enum hash_algo algo,
-+			       enum digest_cache_types type);
-+void digest_cache_dir_htable_free(struct digest_cache *dir_cache);
++digest_cache_dir_lookup_filename(struct file *file_user, struct path *dir_path,
++				 const char *path_str, const char *filename,
++				 u64 seq_num);
+ void digest_cache_dir_free(struct digest_cache *digest_cache);
  
- /* parsers.c */
- int digest_cache_parse_digest_list(struct digest_cache *digest_cache,
-diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-index f04de627e800..bb5a5186bd2f 100644
---- a/fs/digest_cache/main.c
-+++ b/fs/digest_cache/main.c
-@@ -200,6 +200,7 @@ static struct digest_cache *digest_cache_alloc_init(const char *path_str,
- 	INIT_LIST_HEAD(&digest_cache->verif_data);
- 	INIT_LIST_HEAD(&digest_cache->dir_entries);
- 	spin_lock_init(&digest_cache->lock);
-+	atomic_set(&digest_cache->dir_entries_added, 0);
+ #endif /* _DIGEST_CACHE_INTERNAL_H */
+diff --git a/fs/digest_cache/new.c b/fs/digest_cache/new.c
+index ca71ab948a15..55ad190f0dfc 100644
+--- a/fs/digest_cache/new.c
++++ b/fs/digest_cache/new.c
+@@ -13,6 +13,97 @@
+ #include <linux/xattr.h>
+ #include "internal.h"
  
- 	ret = xa_insert(&digest_cache_serials,
- 			(unsigned long)digest_cache->serial, digest_cache,
++/**
++ * digest_cache_prefetch_is_enabled - Verify if prefetching is enabled for dir
++ * @digest_list_path: Path structure of the digest list directory
++ * @path_str: Path string of the digest list directory
++ *
++ * This function verifies under the dig_mutex lock whether or not digest list
++ * prefetching is enabled for the default directory. If the DIG_PREFETCH_CHECKED
++ * bit is not set, this function reads the trusted.digest_cache.prefetch xattr
++ * and sets the DIG_PREFETCH_ENABLED bit if the value is '1'.
++ *
++ * Then, in either case, this function tests the DIG_PREFETCH_ENABLED bit and
++ * returns the result to the caller.
++ *
++ * Return: True if prefetching is enabled, false otherwise.
++ */
++bool digest_cache_prefetch_is_enabled(struct path *digest_list_path,
++				      const char *path_str)
++{
++	struct digest_cache_mark *dig_mark;
++	char prefetch_value;
++	struct inode *inode;
++	bool is_enabled;
++	int ret;
++
++	inode = d_backing_inode(digest_list_path->dentry);
++	if (!S_ISDIR(inode->i_mode))
++		return false;
++
++	dig_mark = digest_cache_get_mark(inode, true);
++	if (unlikely(!dig_mark))
++		return false;
++
++	/*
++	 * __vfs_getxattr() is called without i_rwsem (per VFS doc), so
++	 * dig_mutex can be held here without inverting with callers that hold
++	 * i_rwsem and take dig_mutex (e.g. fsnotify event handlers).
++	 */
++	mutex_lock(&dig_mark->dig_mutex);
++	if (dig_mark->flags & BIT(DIG_PREFETCH_CHECKED))
++		goto out;
++
++	ret = __vfs_getxattr(digest_list_path->dentry, inode,
++			     XATTR_NAME_DIG_PREFETCH, &prefetch_value,
++			     sizeof(prefetch_value));
++	if (ret == sizeof(prefetch_value) && prefetch_value == '1') {
++		pr_debug("Prefetching has been enabled for directory %s\n",
++			 path_str);
++		dig_mark->flags |= BIT(DIG_PREFETCH_ENABLED);
++	}
++
++	dig_mark->flags |= BIT(DIG_PREFETCH_CHECKED);
++out:
++	is_enabled = (dig_mark->flags & BIT(DIG_PREFETCH_ENABLED));
++	mutex_unlock(&dig_mark->dig_mutex);
++	digest_cache_put_mark(dig_mark);
++	return is_enabled;
++}
++
++/**
++ * digest_cache_prefetch_disable - Disable prefetching for dir
++ * @digest_list_path: Path structure of the digest list directory
++ * @path_str: Path string of the digest list directory
++ *
++ * This function clears the DIG_PREFETCH_ENABLED bit under the dig_mutex lock,
++ * to disable prefetching.
++ */
++void digest_cache_prefetch_disable(struct path *digest_list_path,
++				   const char *path_str)
++{
++	struct digest_cache_mark *dig_mark;
++	struct inode *inode;
++
++	inode = d_backing_inode(digest_list_path->dentry);
++	if (!S_ISDIR(inode->i_mode))
++		return;
++
++	dig_mark = digest_cache_get_mark(inode, false);
++	if (!dig_mark)
++		return;
++
++	mutex_lock(&dig_mark->dig_mutex);
++	if (dig_mark->flags & BIT(DIG_PREFETCH_ENABLED)) {
++		pr_debug("Prefetching has been disabled for directory %s\n",
++			 path_str);
++		dig_mark->flags &= ~BIT(DIG_PREFETCH_ENABLED);
++	}
++	mutex_unlock(&dig_mark->dig_mutex);
++
++	digest_cache_put_mark(dig_mark);
++}
++
+ /**
+  * digest_cache_new - Retrieve digest list file name and request digest cache
+  * @file_user: File descriptor of the inode the digest cache will be used for
+@@ -24,6 +115,17 @@
+  * found, this function requests the creation of a digest cache on the default
+  * directory.
+  *
++ * Before creating a digest list, this function calls
++ * digest_cache_prefetch_is_enabled() to check if prefetching has been
++ * requested on the parent directory.
++ *
++ * If prefetching has been requested, this function creates the digest cache
++ * through the intermediate function digest_cache_dir_lookup_filename(), which
++ * iterates over the default directory, creates and pins the digest caches of
++ * the directory entries until the desired file name is found, and returns a
++ * reference of the matching one. If it fails, it calls digest_cache_create()
++ * to create the digest cache directly.
++ *
+  * Return: A digest cache on success, NULL on error.
+  */
+ struct digest_cache *digest_cache_new(struct file *file_user)
+@@ -92,6 +194,15 @@ struct digest_cache *digest_cache_new(struct file *file_user)
+ 		 XATTR_NAME_DIGEST_LIST, dentry_user, def_path_str,
+ 		 digest_list_filename[0] != '\0' ? digest_list_filename : NULL);
+ create:
++	if (digest_list_filename[0] != '\0' &&
++	    digest_cache_prefetch_is_enabled(&default_path, def_path_str)) {
++		digest_cache = digest_cache_dir_lookup_filename(file_user,
++						&default_path, def_path_str,
++						digest_list_filename, seq_num);
++		if (digest_cache)
++			goto out;
++	}
++
+ 	digest_cache = digest_cache_create(file_user, &default_path,
+ 					   def_path_str,
+ 					   digest_list_filename[0] != '\0' ?
+diff --git a/include/uapi/linux/xattr.h b/include/uapi/linux/xattr.h
+index 13100d2fac2d..33fe09ed1ef5 100644
+--- a/include/uapi/linux/xattr.h
++++ b/include/uapi/linux/xattr.h
+@@ -60,6 +60,9 @@ struct xattr_args {
+ #define XATTR_DIGEST_LIST_SUFFIX "list"
+ #define XATTR_NAME_DIGEST_LIST XATTR_DIG_CACHE_PREFIX XATTR_DIGEST_LIST_SUFFIX
+ 
++#define XATTR_DIG_PREFETCH_SUFFIX "prefetch"
++#define XATTR_NAME_DIG_PREFETCH XATTR_DIG_CACHE_PREFIX XATTR_DIG_PREFETCH_SUFFIX
++
+ /* Security namespace */
+ #define XATTR_EVM_SUFFIX "evm"
+ #define XATTR_NAME_EVM XATTR_SECURITY_PREFIX XATTR_EVM_SUFFIX
 -- 
 2.43.0
 
