@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667686;
-	b=ONunqrKKWp1rbCHduFO/NJOKC7oXWyY4oyWbYMAkGERI4j914asXvDdCcyyBL8W8NCf+
-	 Pl3UuPtGtX7KcvHSgnhqDIAOaIGWLJqsKyLP02HMo6024mZvosJAfcMZY/RBNoMVeE4h7
-	 0jTX7Nke71fALJgEavczJJt5n7JQ3cbMymUFwcdvrmkz+34el5jITiH1t4XSDfuSqmwaZ
-	 b8hac10fZnHnHNV9Nc2E3LTF3VnQWGWPngbYCkk53GCjsoiHcQFepOj2i3yS+3tt2QxVI
-	 NYyAx+K4eCdXTMkhKP/tGOLVlKtRIbXGjfHNKlrZozUpHPYIUEZ2tueoapy1nudOWNQ==
+	t=1796669903;
+	b=ZPICQs/F/shPaIa+6agFHs+U9xSJZSvgEV+RSb+7n+NgWWyEVrX4r7xmHTvwC6BuCnDC
+	 aZX2EhYvh0l9GGdiwNXiaHwGAgLp4n1lWTv8OUGvcif8mBI1+7qmdA2gdWi/hfNxND1ML
+	 N0+OojPqYROoSqjjwK6RIk8X1xP06p9GDFgEJnLAc1IQITshbPWpklfhgZRahJXoNy75u
+	 WSyNjU8lFYHmVsexRevJm+z6ICzeD4hb8EsFKw8T/3D8IDaBi7HX2qOqZ4HqiPkROIwFh
+	 R+46Xd2YERDMjIbazFzUn2DYcezjTWMx477blA9FT9bKT+LM26AAbC8jd87T5gJxOug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669903;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=;
-	b=IswHt2TtO9KlkCM2Ez/4ZSC1w4fEvvdBRI5TiLDcwx6SDPXggtQZoMnwcHIk+Y9LKPSw
-	 a/TApZK8QK1qQufFVk8gSeKEtVSnt8pO117Yh1JdcHDAV+iC4YDpOpDjhyG7MiOZzks66
-	 31UAY8zGvHaRrNSUGZGDhIUzeCkL2fAru9ZQAKyn6g9bbC1rEGS1vJXPAb4UjHOcqhMU6
-	 XPAVLav8KF9zySRQAXkCsB86+f5cDfgIjq0eF52T5nNLrOhyOu617u/xn+c4r4uAWVRDM
-	 kJZdaCQ6X78rR1+tt+TEKG2g6GYNUR3oVG0hmKVwoypMDJ8BI6LWDILYDHrp4f7Ap4A==
+	bh=0rOtRpTMsm4sN99NG54gY7Ry5H8ZgtQzXT1LIH+kqUY=;
+	b=WPa9goegUDXOBpVGZzq+PK22mrq8rAgCyQaK59hFZiB0Q0IC1t3ET4Fx+n0bihQ8e7rW
+	 fw6uLjR8peYKLw1RF1gZOR/EMzs9PuuMlCVE+7CAOecATRDtl6cv8fn5HalsHPxwVpQoe
+	 L8nHUpiuUS4gulMgaFqtL4X8DTr5m82cDgJJmOeCgT8RjV3IY77WOLjABuEybcWYx6jgS
+	 3baAY9LCM3DFNRc1bM1J5N/u7wM8sgcOMKEC9ZR/8ZSoJ/FwvAcnOCnitoFMVnst7M5aK
+	 9m0T8Sz0usaKaaHbiPzOdH6DKQY/ylgP4dtQCwwZv9ErKlqWr3Y+NhFdhTeb48hngiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="XR/KoWkv";
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F052606A32D;
-	Mon,  7 Dec 2026 18:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F052606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BD7606A31D;
+	Mon,  7 Dec 2026 18:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BD7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=; b=TfAz3gnRs1cbQKlH6C063C6PbT
-	uS8InOMd8qVPa5si5+xT2hn9RFbyjm02Pa5jpFcLDs3lqNLxwFPknRqpE3Vctv47BX9p3RtDD/c8E
-	tkSYg7t5xCRdXcuX58zJTsL/bhhBkZWPljpEW0TPjhJkZfgFSTdFkl7su9zb4SkJ55VTBRwSUtM0E
-	wpujhU+1RMzNfzusFVLZjSe2GGfiK6wNFrSsS6YCPGpHjCnvYl7eflXQUDBuvX6jBiBfw9lG+RKQX
-	V+HlTBtn7R3yic5unRXmIOtu05YUK6XPjTjyp0Edjg8W7VQ9XH7IBTmGoGjl+Bfa0/IId3aODF0zT
-	zDHXaghg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadKm-00000006sAi-1Rkk;
-	Mon, 07 Dec 2026 18:21:09 +0000
-Message-ID: <a20d85d3-5e8f-450e-9418-8c6d8d13c486@infradead.org>
-Date: Mon, 7 Dec 2026 10:21:06 -0800
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=XR/KoWkv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=0rOtRpTMsm4sN99NG54gY7Ry5H8ZgtQzXT1LIH+kqUY=; t=1796669902; x=2112029902; 
+	b=XR/KoWkv75lFTKYYmLORwCmwh3e37D3lUbjrqvlaxjInjz+AMRHbpJ9C8vZElkaVTE+C4VZTZWc
+	WbzkxsT8MEvXlq8QeFgDF5DC2gKDL4WwmC8dk7oM4jijB9Tetf8tKubMNMYtr8PO1/5Orj+kUnkBB
+	JZnl012IjX3JdvMjAQK7A+foAiDWYNgM3AB+focZ72m1YdQTpD28kwSbsGEJ9qbxX7kZZgNBV7LLb
+	i90uPc+3eE4Pgsy/8xiZMQyx7uDTGF4ke4+bJDoa06yBv+q4JcFG8h1ukjJefegtx2PJLmAZTwKya
+	y+IBy1ZmGi7wEDOygDlza/72ki6Jqq2LnYSA==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xaduh-00000003A0f-2AGR;
+	Mon, 07 Dec 2026 19:58:15 +0100
+Message-ID: <d2507e25-3d02-448d-8814-69047841e4d3@igalia.com>
+Date: Mon, 7 Dec 2026 15:58:22 -0300
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -59,60 +60,109 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>, corbet@lwn.net,
- skhan@linuxfoundation.org, viro@zeniv.linux.org.uk, brauner@kernel.org,
- jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+Subject: Re: [libc-coord] [PATCH v9 06/14] futex: Use the multi-robust list
+ infrastructure for current syscalls
+To: Gabriel Ravier <gabravier@gmail.com>
+Cc: Waiman Long <longman@redhat.com>, Arnd Bergmann <arnd@arndb.de>,
+ Darren Hart <dvhart@infradead.org>, Florian Weimer <fweimer@redhat.com>,
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ryan Houdek <Sonicadvance1@gmail.com>, linux-kernel@vger.kernel.org,
+ Davidlohr Bueso <dave@stgolabs.net>, Thomas Gleixner <tglx@kernel.org>,
+ linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org,
+ kernel-dev@igalia.com, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ libc-coord@lists.openwall.com
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+ <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+ <e841aa9a-2deb-4904-9bbb-2eadf8636881@gmail.com>
 Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+In-Reply-To: <e841aa9a-2deb-4904-9bbb-2eadf8636881@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+Em 06/12/2026 12:18, Gabriel Ravier escreveu:
+> On 12/4/26 5:15 PM, André Almeida wrote:
+>> Use the multi-robust list infrastructure for the current system calls and
+>> drop robust_list and robust_list32 from struct futex_sched_data, relying
+>> solely on the robust_lists member. Make use of the reserved array 
+>> positions
+>> for the current system call and the compat entry point.
+>>
+>> For the robust_list_clear_pending() functions, walk the array of robust
+>> list heads checking which one, if any, matches the pop address.
+>>
+>> Syscall set_robust_list() now can return -ENOMEM in case the allocation
+>> fails.
+>>
+>> Signed-off-by: André Almeida <andrealmeid@igalia.com>
 
+[...]
 
-On 12/7/26 6:53 AM, Roberto Sassu wrote:
-> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-> new file mode 100644
-> index 000000000000..6748cab485d6
-> --- /dev/null
-> +++ b/fs/digest_cache/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0 OR MIT
-> +config INTEGRITY_DIGEST_CACHE
-> +	bool "Integrity Digest Cache"
-> +	select FSNOTIFY
-> +	help
-> +	  This option enables a new component able to maintain a per inode cache
+>>
+> 
+> Can't this UAF?
+> 
+> As in:
+> - Reader holds exec_update_lock plus task ref
+> - Does rl = p->futex.robust_lists; if (!rl) ...; then references rl[i]
+> - In the meantime, the target task does exit/exec and goes to
+>    futex_cleanup() (exit never takes exec_update_lock, and exec cleans up
+>    in exec_mmap before down_write)
+> - Reader now dereferences rl[i] simultaneously to a kfree(rl)
+>    (exit_robust_lists in patch 5) -> 8-byte heap info leak to userspace
+> 
 
-Might as well remove "new"      ^^^
-or do you plan to submit a patch to remove it after 6 months?
+Again with the help of RCU, rewriting futex_task_robust_list() looks 
+like this:
 
-> +	  of reference digests extracted from digest list files. It allows its
-> +	  users to query a digest for a given inode and to make a decision upon
-> +	  the query result.
-> +
-> +	  Digests can be extracted from supported data formats (e.g. a
-> +	  TLV-based format). Support for more formats can be added through
-> +	  third-party kernel modules.
+static inline void __user *futex_task_robust_list(struct task_struct *p, 
+bool compat)
+{
+	uintptr_t *rl, head = 0;
+	unsigned int idx = FUTEX_ROBUST_LIST2_NATIVE_IDX;
 
--- 
-~Randy
+#ifdef CONFIG_COMPAT
+	if (compat)
+		idx = FUTEX_ROBUST_LIST2_COMPAT_IDX;
+#endif
+
+	scoped_guard(rcu) {
+		rl = rcu_dereference(p->futex.robust_lists);
+		if (!rl)
+			return NULL;
+
+		head = READ_ONCE(rl[idx]);
+	}
+
+	return (void __user *)((uintptr_t) head & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+}
+
+And in the exit_robust_lists() side, to prevent new readers of the list 
+after the exit started:
+
+static void exit_robust_lists(struct task_struct *tsk)
+{
+	uintptr_t *rl = tsk->futex.robust_lists;
+	unsigned int idx;
+
+	if (!rl)
+		return;
+
+-	tsk->futex.robust_lists = NULL;
++	RCU_INIT_POINTER(curr->futex.robust_lists, NULL);
+
+	[...]
+
+-	kfree(rl);
++	kvfree_rcu(rl);
+}
+
+Please let me know if this sounds good.
+
+Thank you very much for having a look Gabriel!
+
+> Patch 5 says robust_lists is always empty, which, sure, at that point, 
+> but this patch populates it :)
+> (patch 9 makes futex_task_robust_list take an index but the load-then- 
+> deref pattern stays the same)
 
