@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655924;
-	b=3hr7QnGz+hI3xPjnAl4s7tjKVIsQg6OcrFYteQDfB2H/k/xiu4BEHzeyyH34IqsbnPO3
-	 JCWKhPE6X7DEYqxCkR8naTSvVqhnsZUMm4NnTF0j5XYFu5mHoVrFNrM/j3ei/9eJB9xxH
-	 qoHHolZP38VJ7d+cz+WpMfO7ZkrPiYNslFjdu1m24rLpmcnTqO0LrZeht1fFVA1Loed3j
-	 Zq/2JSkLrL8IpsV2911a7s/wgZ8TAMIx89x/vQJO9gvdIlLYuQ7PzLX0cHSj8qZ5GmDwj
-	 oWZRB27dwOS9idSpO69/fcP7WAF962nd6yNv87NjzIPyi2BMjGC6XQXjk7159SQ2qMQ==
+	t=1796656011;
+	b=4pM9E/+71OVlAbQNQjig4RNl9FHGAD975gFbq1sT+l/ePFLQ8xrLunmiiNfmwLbVVaZp
+	 TjhNBX3zUQ/ym20bN4BLyjOppwGBUgL8Ra7NoKd1pyeZdQmJb2r4qnGuYWRa4R7+z6zn9
+	 +xQiIkNN6EukU5yeu+viOgX2kW19MV1qSo1Q0xB26M7G3BQ+2KMeOuI+yRwvYWramtWLv
+	 TUTsTi2BdUVcUIRcfVQut7dyYvKwaxXjWFOft3yc7aDted92v+Umyd19PM+M4BBaD0kKX
+	 ZgXVdEb/HQiHMUQitLLPu1d/JjcX8stujlF6LDzkH0xFzjmP3p2mQAJ1tT1w7zQ9wgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656011;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=KUluQFaCiQz7Uln+y/yAUy+5YVNZzEtJSYurpGC8EVI=;
-	b=NEdpZw79tU7pv4XlIxORBhps0NSV+12kVHmIHAaWNRQ9VNvfIPtl6HExj6n/4N88EdJs
-	 EgAhFBy/7GPIcQeISvKv2q7ehdLNU/8Ygz1ICuApr21UT3ublAHlnI4jeyypNGo6Pf3Qn
-	 XLIDELwa/NZHovbzs9hqzgK9grugLUdkImp2Noe7LHWF3M17PWZxXpJPOeqCF2FAnrW/+
-	 V+/qwK8J9eicjc51s4zyK+IShg7UClW1fuErVy3VE5ZQmDFGyKMiKvgvXyoCKvajm4gee
-	 vHqCu2jgWSVAwY7mN26VYYdXaH+AkSk4DXq5iM4NO/yS42tSIbQQPZQt1SfmX0ofGXw==
+	bh=Cbu5Ibkmp9/uCVJcEQZk53WmLej92V0zguOoCAeiL3c=;
+	b=UxltYM/LjzSChO6D8PbPQ2hLAtC7nYDSAjO+Ovz4FtG8yIe6xLodzuVV+1FJ6QVEGPT9
+	 TNZWcBhSc6K0CtzWny4Wk4db8zwZxulVPclwlvpevrt199DlqUy04m6XI5RPP6R8ZPGwO
+	 8ZFpIJn8NZyY7Q7nn7l9jUOUWx/JlM8fYltkvzYw3W/kusPf8D7UE2zssIG4mrjmpjxri
+	 pyBrjd3w3YczYTcTJS01suroxDDZ/1WSPKIbnOuj+mHjUD3fOow/hCc6mw02qxfXRTyj3
+	 jQE5oLx8FuaSiVpy+3f8yArepIbCH6AzJtnb/pNba0FkgOGIVjTJnL6otvvT6aSgnZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	arc=none smtp.remote-ip=14.137.139.23
+Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B978606A6B5;
-	Mon,  7 Dec 2026 15:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B978606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A350606A683;
+	Mon,  7 Dec 2026 15:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A350606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjlkC2RGGztQFm;
-	Mon,  7 Dec 2026 23:04:19 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.18.224.196])
+	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjlln34r9z1HCZK;
+	Mon,  7 Dec 2026 23:05:41 +0800 (CST)
 Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id BCBA04055C;
-	Mon,  7 Dec 2026 23:05:14 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id C354340545;
+	Mon,  7 Dec 2026 23:06:42 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0Dm7Wb+yhZrlwgDAA--.6832S3;
-	Mon, 07 Dec 2026 16:05:14 +0100 (CET)
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0AmxmVpyxZrWwkDAA--.2546S2;
+	Mon, 07 Dec 2026 16:06:42 +0100 (CET)
 From: Roberto Sassu <roberto.sassu@huaweicloud.com>
 To: corbet@lwn.net,
 	skhan@linuxfoundation.org,
@@ -88,9 +88,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	kgold@linux.ibm.com,
 	linux@weissschuh.net,
 	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 16/20] digest_cache: Reset digest cache on file/directory change
-Date: Mon,  7 Dec 2026 15:53:18 +0100
-Message-ID: <20261207145329.405000-14-roberto.sassu@huaweicloud.com>
+Subject: [PATCH v7 17/20] digest_cache: Track digest lookup results
+Date: Mon,  7 Dec 2026 15:53:19 +0100
+Message-ID: <20261207145329.405000-15-roberto.sassu@huaweicloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
@@ -105,592 +105,740 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:2hC2B0Dm7Wb+yhZrlwgDAA--.6832S3
-X-Coremail-Antispam: 1UD129KBjvAXoWfWr1fCryUWr1fuw47tr1rXrb_yoW8tF4fuo
-	ZYvF4UJw10gFy5Zrs8CFnrAa4UWw1F9w1xAr1kJFWDZ3WkWFyUJasrC3WDJFy5Jr18Gr97
-	A348Xw4rJFW5Jr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUO07kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr
-	4l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Cr1j6rxdM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
-	Av7VC0I7IYx2IY67AKxVWUAVWUtwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
-	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
-	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr1j6rxdMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
-	WxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW0oVCq3bIYCTnIWIevJa73UjIFyTuYvjxU
-	a8nYUUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftdEwABsq
+X-CM-TRANSID:2hC2B0AmxmVpyxZrWwkDAA--.2546S2
+X-Coremail-Antispam: 1UD129KBjvAXoWfAw4fKr1fZw13Cw47uw4UArb_yoW5WryUGo
+	Z0vF4UAw10gFyUZr1ku3Z7Aa47W3yF9w1xAr1kJ3y5Za18WrWUCa4DuFnrJFy5Jr18Gr97
+	Z348Jw45JFWUJr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUYs7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26F4UJVW0owA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7
+	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4
+	IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x02
+	62kKe7AKxVWrXVW3AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	Wrv_Gr1UMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2
+	IY6xkF7I0E14v26F4UJVW0owCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
+	aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43
+	ZEXa7IUn7CztUUUUU==
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAGDWsWKetdHQAAs2
 
 From: Roberto Sassu <roberto.sassu@huawei.com>
 
-Define the fsnotify mask for file and directory events respectively in
-DIGEST_CACHE_FILE_MASK and DIGEST_CACHE_DIR_MASK, and set those masks in
-digest_cache_get_mark().
+Resetting the owned digest cache depending on the digest list or digest
+list directory events is not enough. Setting or removing the
+trusted.digest_cache.list xattr on the request inodes does not cause a
+digest cache reset (no digest cache is stored in the request inodes), and
+users that made a decision based on a digest lookup would not know that the
+lookup result might have changed.
 
-DIGEST_CACHE_FILE_MASK includes FS_OPEN for file write request, FS_MODIFY
-for file write and truncate, FS_ATTRIB for unlink notification (via change
-of i_nlink) and set/removexattr notification, and FS_MOVE_SELF for file
-rename. File descriptors opened with FMODE_NONOTIFY (e.g. fanotify) will
-not generate notifications. This gap will be addressed with a different
-mechanism (such as an LSM, anyway fanotify requires CAP_SYS_ADMIN). While
-request inodes get the full mask, only the FS_ATTRIB event is processed.
+Introduce the digest_cache_result structure, to keep track of the lookup
+results for the request inodes, and store them in the results linked list
+in the digest cache mark of the request inodes, so that events can be
+delivered by fsnotify for them. A lookup result stores the serial of the
+found digest cache, without holding a reference to it. There is one lookup
+result per digest algorithm and type, since lookups of different digests of
+the same file can find different digest caches, if the digest lists are
+taken from a directory.
 
-DIGEST_CACHE_DIR_MASK includes all the events for the file mask, so that
-a directory digest cache is reset on entry reset. In addition, it includes
-FS_CREATE and FS_DELETE for directory entry creation and removal,
-FS_MOVED_FROM and FS_MOVED_TO for directory entry rename, FS_DELETE_SELF
-for the directory itself (FS_MOVE_SELF is already in the file mask),
-FS_ATTRIB additionally for trusted.digest_cache.prefetch changes.
+Rename digest_cache_lookup_digest() to _digest_cache_lookup_digest() and
+wrap it with the original function name. In the wrapper, get the digest
+cache mark of the request inode and sample the generation of its xattr
+(xattr_gen), before the lookup reads the trusted.digest_cache.list xattr.
+After a successful lookup, call digest_cache_result_set() to store the
+serial of the found digest cache in the lookup result for the digest
+algorithm and type, replacing the previous one, unless xattr_gen changed
+meanwhile.
 
-DIGEST_CACHE_DIR_MASK also includes FS_EVENT_ON_CHILD, for the directory
-to receive a notification about its children, so that the directory can
-be reset due to their changes.
+Before the full lookup, the wrapper also tries a fast path: it calls
+digest_cache_result_get() to get the digest cache of the lookup result for
+the digest algorithm and type, if still valid (without checking the digest
+cache path, can be done on revalidation), and searches the digest there.
+If found, it returns the serial of that digest cache without walking paths,
+reading the xattr or reading digest lists. This benefits the users that do
+not cache the lookup result themselves (e.g. IPE). For digest lists in a
+directory, the fast path returns the digest cache where the digest was
+previously found, even if another digest list processed earlier contains
+the same digest, which is still a valid result.
 
-Introduce the event handler digest_cache_handle_inode_event() which, for
-the events above, attempts to find dig_owner attached to the mark and sets
-the RESET bit on that digest cache. It also clears the DIG_PREFETCH_ENABLED
-and DIG_PREFETCH_CHECKED digest cache mark flags on FS_ATTRIB of the
-directory mark. Introduce also digest_cache_event_str() and the
-digest_cache_events array, to print the event as a string in debug
-messages.
+If there is an FS_ATTRIB event on a regular file (possible
+set/removexattr() on the trusted.digest_cache.list xattr), increment
+xattr_gen and remove all the lookup results of the request inode, by
+calling digest_cache_result_changed(). Lookups in progress do not store
+their result, since they sampled the previous generation.
 
-Set the RESET bit also after inode eviction, since the digest cache could
-not receive notifications after freeing the mark.
+If the mark is being attached while the event is emitted (i.e. on the
+first lookup for the request inode), the event might not be delivered,
+and the lookup relies on reading the updated xattr value. That is
+guaranteed if the filesystem serializes xattr reads and writes, but not
+if it reads xattrs locklessly, in which case the lookup might miss both
+the event and the update. Reading the xattr under the shared inode lock
+would close this window, but is currently not done.
 
-Setting the RESET bit on the digest cache causes it to be replaced with a
-new one the next time it is retrieved with digest_cache_create(). Also, if
-a digest cache is found reset by digest_cache_htable_lookup(), the latter
-returns the ERR_PTR(-EAGAIN) error pointer, and
-digest_cache_lookup_digest() retries the lookup after obtaining a new
-digest cache.
+Introduce digest_cache_lookup_revalidate() in the Client API. Users keep
+the query parameters (digest algorithm and type) and the serial returned by
+digest_cache_lookup_digest() and, later, pass them to
+digest_cache_lookup_revalidate() to know if they have to call
+digest_cache_lookup_digest() again.
 
-If digest_cache_dir_lookup_digest() and digest_cache_dir_lookup_filename()
-find the matching digest cache reset, they reset the directory digest cache
-too (which cannot be done by digest_cache_free_mark() due to not having
-access to the directory inode). This causes the directory digest cache to
-be rebuilt with fresh directory entries digest caches. The latter also
-releases the found digest cache and returns NULL to fall back to direct
-digest cache creation.
+A lookup must be redone if there is no lookup result with those criteria
+(e.g. the trusted.digest_cache.list xattr might have changed, or a new
+lookup found a different digest cache), or if the digest cache with that
+serial does not exist anymore or is reset (then the lookup result is also
+removed by digest_cache_result_check(), since it cannot become valid
+again).
 
-Introduce the digest_cache_check_reset() helper, to check the RESET bit in
-the passed digest cache, to force rebuilding it. Check also (and set the
-RESET bit) when there is a mismatch between the digest cache sequence
-number and the global sequence number (the default directory changed, or
-all digest caches are reset) and, optionally, if the digest cache is not
-connected anymore to its path (in the digest_cache_check_path() function).
-Checking the path is not done internally in the Integrity Digest Cache for
-performance reasons.
+Users can also request to check that the digest cache path still resolves
+to the digest list the digest cache was created from (if they are not
+holding the inode lock). Users must also discard their query parameters and
+serial if the file content might have changed, since the Integrity Digest
+Cache does not track it.
 
-Finally, introduce digest_cache_reset_all() to reset all digest caches
-created up to this point, by bumping digest_cache_seq_num. It will be used
-to force digest cache revalidation after a policy change by a security
-module.
+The remaining lookup results are freed together with the request inode mark
+by calling digest_cache_result_free().
 
 Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 ---
  fs/digest_cache/Makefile     |   2 +-
- fs/digest_cache/dir.c        |  26 +++++
- fs/digest_cache/htable.c     |  15 ++-
- fs/digest_cache/internal.h   |  29 +++++
- fs/digest_cache/main.c       |  23 +++-
- fs/digest_cache/reset.c      | 215 +++++++++++++++++++++++++++++++++++
- include/linux/digest_cache.h |   5 +
- 7 files changed, 305 insertions(+), 10 deletions(-)
- create mode 100644 fs/digest_cache/reset.c
+ fs/digest_cache/htable.c     |  96 ++++++++--
+ fs/digest_cache/internal.h   |  38 ++++
+ fs/digest_cache/main.c       |   2 +
+ fs/digest_cache/reset.c      |   7 +-
+ fs/digest_cache/result.c     | 345 +++++++++++++++++++++++++++++++++++
+ include/linux/digest_cache.h |  13 ++
+ 7 files changed, 488 insertions(+), 15 deletions(-)
+ create mode 100644 fs/digest_cache/result.c
 
 diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
-index 4c703c2997a0..6f910e4ab88c 100644
+index 6f910e4ab88c..031c3f9fd58a 100644
 --- a/fs/digest_cache/Makefile
 +++ b/fs/digest_cache/Makefile
 @@ -6,4 +6,4 @@ obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
  obj-$(CONFIG_DIGEST_CACHE_TLV_PARSER) += parsers/tlv.o
  
  digest_cache-y := main.o new.o sysfs.o htable.o parsers.o populate.o modsig.o \
--		  verif.o dir.o
-+		  verif.o dir.o reset.o
-diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
-index 0d850af2e61a..989f56ec5757 100644
---- a/fs/digest_cache/dir.c
-+++ b/fs/digest_cache/dir.c
-@@ -237,6 +237,10 @@ digest_cache_dir_entry_create(struct file *file_user,
-  * before the directory lookup, and searches the digest in the remaining
-  * directory entries digest caches.
-  *
-+ * Finally, it resets the directory digest cache if the digest cache with the
-+ * matching digest is reset, to rebuild the directory digest cache with fresh
-+ * directory entries digest caches.
-+ *
-  * Return: A digest cache pointer if the digest is found, NULL if not, the
-  *         -EAGAIN error pointer if the dir digest cache changed since get.
-  */
-@@ -255,6 +259,9 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 	if (list_empty(&digest_cache->dir_entries))
- 		return NULL;
- 
-+	if (digest_cache_check_reset(digest_cache, false))
-+		return ERR_PTR(-EAGAIN);
-+
- 	scoped_with_init_fs()
- 		ret = kern_path(digest_cache->path_str, 0, &dir_path);
- 	if (ret < 0) {
-@@ -312,6 +319,12 @@ digest_cache_dir_lookup_digest(struct file *file_user,
- 			break;
- 	}
- out:
-+	if (found == ERR_PTR(-EAGAIN)) {
-+		pr_debug("Resetting %s due to dir entry RESET\n",
-+			 digest_cache->path_str);
-+		set_bit(RESET, &digest_cache->flags);
-+	}
-+
- 	digest_cache_put(dir_cache);
- 	path_put(&dir_path);
- 	return found;
-@@ -341,6 +354,11 @@ digest_cache_dir_lookup_digest(struct file *file_user,
-  * directory digest cache hash table, this function calls
-  * digest_cache_prefetch_disable() to disable prefetching.
-  *
-+ * Finally, it resets the directory digest cache if the digest cache with the
-+ * matching file name is reset, to rebuild the directory digest cache with fresh
-+ * directory entries digest caches. It also releases the found digest cache and
-+ * returns NULL to fall back to direct digest cache creation.
-+ *
-  * Return: A digest cache reference if the file name is found, NULL if not.
-  */
- struct digest_cache *
-@@ -389,6 +407,14 @@ digest_cache_dir_lookup_filename(struct file *file_user, struct path *dir_path,
- 	    dir_cache->dir_num_entries)
- 		digest_cache_prefetch_disable(dir_path, path_str);
- 
-+	if (found && digest_cache_check_reset(found, false)) {
-+		pr_debug("Resetting %s due to dir entry RESET\n",
-+			 dir_cache->path_str);
-+		set_bit(RESET, &dir_cache->flags);
-+		digest_cache_put(found);
-+		found = NULL;
-+	}
-+
- 	digest_cache_put(dir_cache);
- 	return found;
- }
+-		  verif.o dir.o reset.o
++		  verif.o dir.o reset.o result.o
 diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
-index 60ac5f21e97f..c55d2f111403 100644
+index c55d2f111403..25b57dfa62e9 100644
 --- a/fs/digest_cache/htable.c
 +++ b/fs/digest_cache/htable.c
-@@ -202,7 +202,8 @@ EXPORT_SYMBOL_GPL(digest_cache_htable_add);
-  * This function searches the passed digest, algorithm and digest type in the
-  * digest cache.
+@@ -301,7 +301,7 @@ int digest_cache_lookup_digest_noretry(struct file *file_user,
+ EXPORT_SYMBOL_GPL(digest_cache_lookup_digest_noretry);
+ 
+ /**
+- * digest_cache_lookup_digest - Retrieve digest cache and search a digest
++ * _digest_cache_lookup_digest - Retrieve digest cache and search a digest
+  * @file_user: File descriptor of the inode whose digest is looked up
+  * @digest: Digest to search
+  * @algo: Algorithm of the digest to search
+@@ -319,26 +319,17 @@ EXPORT_SYMBOL_GPL(digest_cache_lookup_digest_noretry);
+  * It retries the above up to HTABLE_LOOKUP_MAX_ATTEMPTS times, if
+  * digest_cache_lookup_digest_noretry() returns -EAGAIN.
   *
-- * Return: The passed digest cache if the digest is found, NULL if not.
-+ * Return: The passed digest cache if the digest is found, NULL if not,
-+ *	   or the -EAGAIN error pointer if a digest cache reset occurred.
+- * Callers must not hold the inode lock of the request inode, due to possible
+- * lock inversion with other VFS operations (e.g. rename).
+- *
+  * Return: The digest cache serial if the digest is found, zero if not.
   */
- struct digest_cache *
- digest_cache_htable_lookup(struct file *file_user,
-@@ -219,6 +220,12 @@ digest_cache_htable_lookup(struct file *file_user,
- 	if (algo >= HASH_ALGO__LAST || type >= DIGEST_CACHE_TYPE__LAST)
- 		return NULL;
+-u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
+-			       enum hash_algo algo,
+-			       enum digest_cache_types type)
++static u64 _digest_cache_lookup_digest(struct file *file_user,
++				       const u8 *digest, enum hash_algo algo,
++				       enum digest_cache_types type)
+ {
+ 	struct digest_cache *digest_cache;
+ 	unsigned int num_attempts = 0;
+ 	u64 found_serial;
+ 	int ret;
  
-+	if (digest_cache_check_reset(digest_cache, false)) {
-+		pr_debug("Returning ERR_PTR(-EAGAIN) for %s\n",
-+			 digest_cache->path_str);
-+		return ERR_PTR(-EAGAIN);
-+	}
-+
- 	digest_len = hash_digest_size[algo];
+-	if (!S_ISREG(file_inode(file_user)->i_mode) ||
+-	    digest_cache_managed_file(file_user))
+-		return 0;
+-
+-	lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
+-
+ 	do {
+ 		digest_cache = digest_cache_get(file_user);
+ 		if (!digest_cache)
+@@ -356,6 +347,85 @@ u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
  
- 	h = lookup_htable(digest_cache, algo, type);
-@@ -263,7 +270,8 @@ EXPORT_SYMBOL_GPL(digest_cache_htable_lookup);
-  * updates the digest cache serial.
-  *
-  * Return: Zero if the digest is found, -ENOENT if the digest is not found,
-- *	   -EAGAIN if the dir digest cache changed since get.
-+ *	   -EAGAIN if the dir digest cache changed since get, or a digest cache
-+ *	   reset occurred.
-  */
- int digest_cache_lookup_digest_noretry(struct file *file_user,
- 				       struct digest_cache *digest_cache,
-@@ -458,7 +466,8 @@ int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
-  * This function retrieves under RCU read lock the directory entries digest
-  * caches indexed by the passed digests, and then searches the digests in them.
-  *
-- * Return: A file digest cache if the digest is found, NULL if not.
-+ * Return: A file digest cache if the digest is found, NULL if not,
-+ *	   or the -EAGAIN error pointer if a digest cache reset occurred.
-  */
- struct digest_cache *
- digest_cache_dir_htable_lookup(struct file *file_user,
-diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-index 63c13fc9b2d4..710750c57132 100644
---- a/fs/digest_cache/internal.h
-+++ b/fs/digest_cache/internal.h
-@@ -16,16 +16,38 @@
- 
- #define HTABLE_LOOKUP_MAX_ATTEMPTS 10
- 
-+#define DIGEST_CACHE_FILE_MASK	(FS_OPEN | FS_MODIFY | FS_ATTRIB | FS_MOVE_SELF)
-+#define DIGEST_CACHE_DIR_MASK	(DIGEST_CACHE_FILE_MASK | FS_CREATE | \
-+				 FS_DELETE | FS_MOVED_FROM | FS_MOVED_TO | \
-+				 FS_DELETE_SELF | FS_EVENT_ON_CHILD)
-+
- /* Digest cache bits in flags. */
- #define INIT_IN_PROGRESS	0 /* Digest cache being initialized. */
- #define INVALID_KEEP		1 /* Digest cache invalid (keep dig_owner). */
- #define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
- #define IS_DIR			3 /* Digest cache created from dir. */
-+#define RESET			4 /* Digest cache to be recreated. */
- 
- /* Digest cache inode metadata bits in flags. */
- #define DIG_PREFETCH_CHECKED	0 /* Checked if prefetching enabled. */
- #define DIG_PREFETCH_ENABLED	1 /* Prefetching enabled. */
- 
-+#define DIG_EV_INFO(x) { x, #x }
-+#define DIG_EV_INFO_BUF_LEN 128
-+#define DIG_EV_INFO_NAME_SELF "self"
+ 	return found_serial;
+ }
 +
 +/**
-+ * struct digest_cache_ev_info - Info about an fsnotify event
-+ * @bit: Event bit
-+ * @name: Event name
++ * digest_cache_lookup_digest - Search a digest and track the lookup result
++ * @file_user: File descriptor of the inode whose digest is looked up
++ * @digest: Digest to search
++ * @algo: Algorithm of the digest to search
++ * @type: Digest type
 + *
-+ * This structure contains info about an fsnotify event.
++ * This function first searches the digest in the digest cache of the lookup
++ * result for @algo and @type of the request inode, if the lookup result is
++ * still valid, and returns its serial if the digest is found. For performance
++ * reasons, it does not check if the digest cache is attached to its path.
++ *
++ * Otherwise, it samples the generation of the request inode xattr and calls
++ * _digest_cache_lookup_digest() to perform the full lookup. If the digest was
++ * found, it calls digest_cache_result_set() to store the digest cache serial
++ * in the lookup result for @algo and @type of the request inode, unless the
++ * xattr generation changed meanwhile.
++ *
++ * Callers can later check if the lookup result is still valid by calling
++ * digest_cache_lookup_revalidate() with the same @algo and @type and the
++ * returned serial. Callers can specify at this point if they want to check if
++ * the digest cache is attached to its path.
++ *
++ * Callers must not hold the inode lock of the request inode, due to possible
++ * lock inversion with other VFS operations (e.g. rename).
++ *
++ * Return: The digest cache serial if the digest is found, zero if not.
 + */
-+struct digest_cache_ev_info {
-+	u32 bit;
-+	const char *name;
++u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
++			       enum hash_algo algo,
++			       enum digest_cache_types type)
++{
++	struct digest_cache *digest_cache, *found;
++	struct digest_cache_mark *dig_mark;
++	u64 found_serial = 0;
++	u64 xattr_gen;
++
++	if (!S_ISREG(file_inode(file_user)->i_mode) ||
++	    digest_cache_managed_file(file_user))
++		return 0;
++
++	lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
++
++	/* Attach the mark first, to receive the events during the lookup. */
++	dig_mark = digest_cache_get_mark(file_inode(file_user), true);
++	if (!dig_mark)
++		return 0;
++
++	/* Fast path: search in the digest cache of a valid lookup result. */
++	digest_cache = digest_cache_result_get(file_user, dig_mark, algo, type,
++					       false);
++	if (digest_cache) {
++		found = digest_cache_htable_lookup(file_user, digest_cache,
++						   digest, algo, type);
++		if (!IS_ERR_OR_NULL(found))
++			found_serial = found->serial;
++
++		digest_cache_put(digest_cache);
++
++		/* The lookup result already contains the serial. */
++		if (found_serial)
++			goto out;
++	}
++
++	/* Before reading trusted.digest_cache.list during the lookup. */
++	mutex_lock(&dig_mark->dig_mutex);
++	xattr_gen = dig_mark->xattr_gen;
++	mutex_unlock(&dig_mark->dig_mutex);
++
++	found_serial = _digest_cache_lookup_digest(file_user, digest, algo,
++						   type);
++	if (found_serial)
++		digest_cache_result_set(file_user, dig_mark, xattr_gen, algo,
++					type, found_serial);
++out:
++	digest_cache_put_mark(dig_mark);
++	return found_serial;
++}
+ EXPORT_SYMBOL_GPL(digest_cache_lookup_digest);
+ 
+ /**
+diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
+index 710750c57132..6259bfe3e7d1 100644
+--- a/fs/digest_cache/internal.h
++++ b/fs/digest_cache/internal.h
+@@ -36,6 +36,26 @@
+ #define DIG_EV_INFO_BUF_LEN 128
+ #define DIG_EV_INFO_NAME_SELF "self"
+ 
++/**
++ * struct digest_cache_result - Digest cache lookup result
++ * @list: Entry in the request inode lookup result list
++ * @algo: Algorithm of the digest looked up
++ * @type: Type of the digest looked up
++ * @serial: Serial of the found digest cache
++ *
++ * This structure contains the serial of the digest cache found by the last
++ * successful lookup of a digest with algorithm @algo and type @type for the
++ * request inode. Lookups of different digests of the same file can find
++ * different digest caches, if the digest lists are taken from a directory,
++ * hence there is one lookup result per digest algorithm and type.
++ */
++struct digest_cache_result {
++	struct hlist_node list;
++	enum hash_algo algo;
++	enum digest_cache_types type;
++	u64 serial;
 +};
 +
  /**
-  * struct digest_cache_entry_dir - Entry of a directory digest cache hash table
-  * @hnext: Pointer to the next element in the collision list
-@@ -345,4 +367,11 @@ digest_cache_dir_lookup_filename(struct file *file_user, struct path *dir_path,
- 				 u64 seq_num);
- void digest_cache_dir_free(struct digest_cache *digest_cache);
+  * struct digest_cache_ev_info - Info about an fsnotify event
+  * @bit: Event bit
+@@ -203,6 +223,8 @@ struct digest_cache {
+  * @dig_mutex: Protects the other fields except for @mark
+  * @num_requests: Number of in-flight digest lookup requests (num tasks limit)
+  * @flags: Inode-specific flags
++ * @results: Lookup results for the inode, one per digest algorithm and type
++ * @xattr_gen: Generation of the inode xattr, incremented on FS_ATTRIB
+  *
+  * This structure contains a reference to the created digest cache, protected
+  * by a mutex. It also contains inode-specific flags.
+@@ -213,6 +235,8 @@ struct digest_cache_mark {
+ 	struct mutex dig_mutex;
+ 	unsigned int num_requests;
+ 	u32 flags;
++	struct hlist_head results;
++	u64 xattr_gen;
+ };
  
-+/* reset.c */
-+int digest_cache_handle_inode_event(struct fsnotify_mark *mark, u32 mask,
-+				    struct inode *inode, struct inode *dir,
-+				    const struct qstr *file_name, u32 cookie);
-+bool digest_cache_check_reset(struct digest_cache *digest_cache,
-+			      bool check_path);
+ extern struct fsnotify_group *digest_cache_group;
+@@ -374,4 +398,18 @@ int digest_cache_handle_inode_event(struct fsnotify_mark *mark, u32 mask,
+ bool digest_cache_check_reset(struct digest_cache *digest_cache,
+ 			      bool check_path);
+ 
++/* result.c */
++void digest_cache_result_set(struct file *file_user,
++			     struct digest_cache_mark *dig_mark, u64 xattr_gen,
++			     enum hash_algo algo, enum digest_cache_types type,
++			     u64 digest_cache_serial);
++struct digest_cache *
++digest_cache_result_get(struct file *file_user,
++			struct digest_cache_mark *dig_mark, enum hash_algo algo,
++			enum digest_cache_types type, bool check_path);
++void digest_cache_result_changed(const char *filename,
++				 unsigned int filename_len,
++				 struct digest_cache_mark *dig_mark);
++void digest_cache_result_free(struct digest_cache_mark *dig_mark);
 +
  #endif /* _DIGEST_CACHE_INTERNAL_H */
 diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-index bb5a5186bd2f..cac578d2b14b 100644
+index cac578d2b14b..a1d4754d1310 100644
 --- a/fs/digest_cache/main.c
 +++ b/fs/digest_cache/main.c
-@@ -65,6 +65,8 @@ struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, bool alloc)
+@@ -62,6 +62,7 @@ struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, bool alloc)
+ 		return NULL;
+ 
+ 	mutex_init(&dig_mark->dig_mutex);
++	INIT_HLIST_HEAD(&dig_mark->results);
  
  	fsnotify_init_mark(&dig_mark->mark, digest_cache_group);
  	dig_mark->mark.flags |= FSNOTIFY_MARK_FLAG_NO_IREF;
-+	dig_mark->mark.mask = S_ISDIR(inode->i_mode) ? DIGEST_CACHE_DIR_MASK :
-+						       DIGEST_CACHE_FILE_MASK;
- 
- 	ret = fsnotify_add_inode_mark(&dig_mark->mark, inode, 0);
- 	if (!ret)
-@@ -417,10 +419,11 @@ static void digest_cache_end_query(struct digest_cache_mark *dig_mark_user)
-  * this function returns NULL.
-  *
-  * After the checks, if dig_owner exists and has the INVALID_CLEAR flag set,
-- * this function releases and clears it. If dig_owner is NULL in the inode mark,
-- * this function creates a new digest cache with reference count set to 1, sets
-- * it to dig_owner (consumes the reference) and consequently increments again
-- * the digest cache reference count for the reference returned to the caller.
-+ * or the digest cache is reset, this function releases and clears it. If
-+ * dig_owner is NULL in the inode mark, this function creates a new digest cache
-+ * with reference count set to 1, sets it to dig_owner (consumes the reference)
-+ * and consequently increments again the digest cache reference count for the
-+ * reference returned to the caller.
-  *
-  * Otherwise, it simply increments the reference count of the existing
-  * dig_owner for the reference returned to the caller.
-@@ -463,7 +466,8 @@ struct digest_cache *digest_cache_create(struct file *file_user,
- 		goto out_unlock;
- 
- 	if (dig_mark->dig_owner &&
--	    test_bit(INVALID_CLEAR, &dig_mark->dig_owner->flags)) {
-+	    (test_bit(INVALID_CLEAR, &dig_mark->dig_owner->flags) ||
-+	     digest_cache_check_reset(dig_mark->dig_owner, false))) {
- 		digest_cache_put(dig_mark->dig_owner);
- 		WRITE_ONCE(dig_mark->dig_owner, NULL);
- 	}
-@@ -586,6 +590,10 @@ EXPORT_SYMBOL_GPL(digest_cache_put);
-  * On inode eviction/unlink/fs unmount, this function releases the reference
-  * to the digest cache stored in the digest_cache_mark structure, and puts the
-  * digest_cache_mark itself.
-+ *
-+ * For dig_owner, also set the RESET bit, to force users to rebuild it,
-+ * otherwise they will not get notifications on operations on the corresponding
-+ * digest list.
-  */
- static void digest_cache_free_mark(struct fsnotify_mark *inode_mark)
- {
-@@ -593,13 +601,16 @@ static void digest_cache_free_mark(struct fsnotify_mark *inode_mark)
+@@ -600,6 +601,7 @@ static void digest_cache_free_mark(struct fsnotify_mark *inode_mark)
+ 	struct digest_cache_mark *dig_mark;
  
  	dig_mark = digest_cache_mark_inode(inode_mark);
++	digest_cache_result_free(dig_mark);
  	mutex_destroy(&dig_mark->dig_mutex);
--	if (dig_mark->dig_owner)
-+	if (dig_mark->dig_owner) {
-+		set_bit(RESET, &dig_mark->dig_owner->flags);
- 		digest_cache_put(dig_mark->dig_owner);
-+	}
- 
- 	kmem_cache_free(digest_cache_mark_cachep, dig_mark);
- }
- 
- static const struct fsnotify_ops digest_cache_fsnotify_ops = {
-+	.handle_inode_event = digest_cache_handle_inode_event,
- 	.free_mark = digest_cache_free_mark,
- };
- 
+ 	if (dig_mark->dig_owner) {
+ 		set_bit(RESET, &dig_mark->dig_owner->flags);
 diff --git a/fs/digest_cache/reset.c b/fs/digest_cache/reset.c
-new file mode 100644
-index 000000000000..d8e0053aa174
---- /dev/null
+index d8e0053aa174..2247d7ed4b16 100644
+--- a/fs/digest_cache/reset.c
 +++ b/fs/digest_cache/reset.c
-@@ -0,0 +1,215 @@
+@@ -96,9 +96,14 @@ int digest_cache_handle_inode_event(struct fsnotify_mark *mark, u32 mask,
+ 
+ 	/* trusted.digest_cache.prefetch may have changed, force new check. */
+ 	if ((mask & FS_ATTRIB) && !(mask & FS_EVENT_ON_CHILD)) {
+-		if (S_ISDIR(inode->i_mode))
++		if (S_ISDIR(inode->i_mode)) {
+ 			dig_mark->flags &= ~(BIT(DIG_PREFETCH_ENABLED) |
+ 					     BIT(DIG_PREFETCH_CHECKED));
++		} else {
++			/* trusted.digest_cache.list may have changed. */
++			digest_cache_result_changed(file_name_str,
++						    file_name_len, dig_mark);
++		}
+ 	}
+ 	mutex_unlock(&dig_mark->dig_mutex);
+ 
+diff --git a/fs/digest_cache/result.c b/fs/digest_cache/result.c
+new file mode 100644
+index 000000000000..7b6c21202476
+--- /dev/null
++++ b/fs/digest_cache/result.c
+@@ -0,0 +1,345 @@
 +// SPDX-License-Identifier: GPL-2.0 OR MIT
 +/*
-+ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
++ * Copyright (C) 2026 Huawei Technologies Duesseldorf GmbH
 + *
 + * Author: Roberto Sassu <roberto.sassu@huawei.com>
 + *
-+ * Reset digest cache on digest lists/directory modifications.
++ * Manage lookup results.
 + */
 +
 +#define pr_fmt(fmt) "digest_cache: "fmt
-+#include <linux/namei.h>
 +
 +#include "internal.h"
 +
-+static const struct digest_cache_ev_info digest_cache_events[] = {
-+	DIG_EV_INFO(FS_MODIFY), DIG_EV_INFO(FS_ATTRIB), DIG_EV_INFO(FS_OPEN),
-+	DIG_EV_INFO(FS_MOVE_SELF), DIG_EV_INFO(FS_DELETE_SELF),
-+	DIG_EV_INFO(FS_CREATE), DIG_EV_INFO(FS_DELETE),
-+	DIG_EV_INFO(FS_MOVED_FROM), DIG_EV_INFO(FS_MOVED_TO),
-+	DIG_EV_INFO(FS_EVENT_ON_CHILD)
-+};
-+
 +/**
-+ * digest_cache_event_str - Print a string of the inode mark event
-+ * @mask: Event mask
-+ * @buf: Buffer the string is written to
-+ * @buf_len: Length of @buf
++ * digest_cache_result_find - Find the lookup result for algorithm and type
++ * @file_user: File descriptor of the request inode
++ * @dig_mark: Digest cache mark of the request inode
++ * @algo: Digest algorithm
++ * @type: Digest type
 + *
-+ * This function writes in the passed buffer a string of the event, taken from
-+ * the digest_cache_events array.
++ * This function searches the lookup result for @algo and @type among the
++ * lookup results of the request inode. Must be called with dig_mutex held.
 + *
-+ * Return: The passed buffer.
++ * Return: The lookup result if found, NULL otherwise.
 + */
-+static const char *digest_cache_event_str(u32 mask, char *buf, size_t buf_len)
++static struct digest_cache_result *
++digest_cache_result_find(struct file *file_user,
++			 struct digest_cache_mark *dig_mark,
++			 enum hash_algo algo, enum digest_cache_types type)
 +{
-+	size_t n = 0, i;
++	struct digest_cache_result *result, *found = NULL;
 +
-+	buf[0] = '\0';
-+	for (i = 0; i < ARRAY_SIZE(digest_cache_events); i++)
-+		if (mask & digest_cache_events[i].bit)
-+			n += scnprintf(buf + n, buf_len - n, "%s%s",
-+				       (n) ? "|" : "",
-+				       digest_cache_events[i].name);
-+	return buf;
++	lockdep_assert_held(&dig_mark->dig_mutex);
++
++	hlist_for_each_entry(result, &dig_mark->results, list) {
++		if (result->algo == algo && result->type == type) {
++			found = result;
++			break;
++		}
++	}
++
++	pr_debug("%s lookup result for file %pd, algo %s and type %s, serial %llu\n",
++		 (found) ? "Found" : "Not found", file_dentry(file_user),
++		 hash_algo_name[algo], digest_cache_types_str[type],
++		 (found) ? found->serial : 0);
++
++	return found;
 +}
 +
 +/**
-+ * digest_cache_handle_inode_event - Handle an inode mark event
-+ * @mark: Inode mark
-+ * @mask: Event mask
-+ * @inode: Inode for which the event is generated
-+ * @dir: Parent directory of @inode
-+ * @file_name: File name (can be NULL)
-+ * @cookie: Event cookie
++ * digest_cache_result_set - Store the found digest cache serial
++ * @file_user: File descriptor of the request inode
++ * @dig_mark: Digest cache mark of the request inode
++ * @xattr_gen: Generation of the request inode xattr sampled before the lookup
++ * @algo: Algorithm of the digest looked up
++ * @type: Type of the digest looked up
++ * @digest_cache_serial: Serial of the found digest cache
 + *
-+ * This function attempts to find the digest cache mark from the inode mark and
-+ * to set the RESET bit in dig_owner, if found in the digest cache mark. For
-+ * the open event, RESET is done only if there is a write (and digest cache
-+ * can be recreated only when all the writers are gone or kernel_read_file()
-+ * returns an error).
++ * This function stores @digest_cache_serial in the lookup result for @algo and
++ * @type of the request inode, replacing the previous serial, or creates the
++ * lookup result if it does not exist.
 + *
-+ * Return immediately if the event is not FS_ATTRIB and the inode is a request
-+ * inode (for which only set/removexattr events are relevant).
-+ *
-+ * This function also clears DIG_PREFETCH_ENABLED and DIG_PREFETCH_CHECKED on
-+ * the FS_ATTRIB event of the digest list directory.
-+ *
-+ * Return: Zero.
++ * Nothing is stored if the generation of the request inode xattr changed
++ * since @xattr_gen was sampled, since the trusted.digest_cache.list xattr
++ * might have changed after the lookup read it. A missing lookup result is
++ * not an error, it only causes a new lookup.
 + */
-+int digest_cache_handle_inode_event(struct fsnotify_mark *mark, u32 mask,
-+				    struct inode *inode, struct inode *dir,
-+				    const struct qstr *file_name, u32 cookie)
++void digest_cache_result_set(struct file *file_user,
++			     struct digest_cache_mark *dig_mark, u64 xattr_gen,
++			     enum hash_algo algo, enum digest_cache_types type,
++			     u64 digest_cache_serial)
 +{
-+	struct digest_cache_mark *dig_mark =
-+		container_of(mark, struct digest_cache_mark, mark);
-+	char evbuf[DIG_EV_INFO_BUF_LEN];
-+	const char *file_name_str = (file_name) ?
-+				    (const char *)file_name->name :
-+				    DIG_EV_INFO_NAME_SELF;
-+	unsigned int file_name_len = (file_name) ? file_name->len :
-+				     (sizeof(DIG_EV_INFO_NAME_SELF) - 1);
++	struct digest_cache_result *result, *new_result;
++	bool stored = false;
 +
-+	if (mask & FS_OPEN && !inode_is_open_for_write(inode))
-+		return 0;
-+
-+	if (!(mask & FS_ATTRIB) && !READ_ONCE(dig_mark->dig_owner))
-+		return 0;
++	/* May be NULL, the existing lookup result can still be updated. */
++	new_result = kzalloc_obj(*new_result);
 +
 +	mutex_lock(&dig_mark->dig_mutex);
-+	if (dig_mark->dig_owner &&
-+	    !test_and_set_bit(RESET, &dig_mark->dig_owner->flags)) {
-+		pr_debug("Resetting %.*s, reason: %s\n", (int)file_name_len,
-+			 file_name_str, digest_cache_event_str(mask, evbuf,
-+							       sizeof(evbuf)));
++	if (dig_mark->xattr_gen != xattr_gen) {
++		pr_debug("File %pd, digest cache mark (%llu)/current(%llu) xattr gen mismatch\n",
++			 file_dentry(file_user), dig_mark->xattr_gen,
++			 xattr_gen);
++		goto out;
 +	}
 +
-+	/* trusted.digest_cache.prefetch may have changed, force new check. */
-+	if ((mask & FS_ATTRIB) && !(mask & FS_EVENT_ON_CHILD)) {
-+		if (S_ISDIR(inode->i_mode))
-+			dig_mark->flags &= ~(BIT(DIG_PREFETCH_ENABLED) |
-+					     BIT(DIG_PREFETCH_CHECKED));
++	result = digest_cache_result_find(file_user, dig_mark, algo, type);
++	if (result) {
++		result->serial = digest_cache_serial;
++		stored = true;
++	} else if (new_result) {
++		new_result->algo = algo;
++		new_result->type = type;
++		new_result->serial = digest_cache_serial;
++		hlist_add_head(&new_result->list, &dig_mark->results);
++		new_result = NULL;
++		stored = true;
 +	}
++out:
 +	mutex_unlock(&dig_mark->dig_mutex);
 +
-+	return 0;
++	pr_debug("%s serial %llu to lookup result of file %pd\n",
++		 (stored) ? "Set" : "Not setting", digest_cache_serial,
++		 file_dentry(file_user));
++
++	kfree(new_result);
 +}
 +
 +/**
-+ * digest_cache_check_path - Check if a digest cache is connected to its path
-+ * @digest_cache: Digest cache to check
++ * digest_cache_result_del - Delete a lookup result with the given serial
++ * @file_user: File descriptor of the request inode
++ * @dig_mark: Digest cache mark of the request inode
++ * @algo: Digest algorithm
++ * @type: Digest type
++ * @digest_cache_serial: Serial of the digest cache in the lookup result
 + *
-+ * This function resolves the digest cache path string into the inode and checks
-+ * if the passed digest cache is the same as the digest cache attached to that
-+ * inode.
-+ *
-+ * Return: True if the digest cache is still connected to the inode the digest
-+ *         cache path resolves to, false otherwise.
++ * This function deletes the lookup result for @algo and @type, if it still
++ * contains @digest_cache_serial (a new lookup might have replaced it).
 + */
-+static bool digest_cache_check_path(struct digest_cache *digest_cache)
++static void digest_cache_result_del(struct file *file_user,
++				    struct digest_cache_mark *dig_mark,
++				    enum hash_algo algo,
++				    enum digest_cache_types type,
++				    u64 digest_cache_serial)
++{
++	struct digest_cache_result *result;
++
++	mutex_lock(&dig_mark->dig_mutex);
++	result = digest_cache_result_find(file_user, dig_mark, algo, type);
++	if (result && result->serial == digest_cache_serial)
++		hlist_del(&result->list);
++	else
++		result = NULL;
++	mutex_unlock(&dig_mark->dig_mutex);
++
++	pr_debug("%s lookup result for file %pd, algo %s, type %s and serial %llu\n",
++		 (result) ? "Deleted" : "Not found or replaced",
++		 file_dentry(file_user), hash_algo_name[algo],
++		 digest_cache_types_str[type], digest_cache_serial);
++
++	kfree(result);
++}
++
++/**
++ * digest_cache_result_check - Check the digest cache of a lookup result
++ * @file_user: File descriptor of the request inode
++ * @dig_mark: Digest cache mark of the request inode
++ * @algo: Digest algorithm of the lookup result
++ * @type: Digest type of the lookup result
++ * @digest_cache_serial: Serial of the digest cache in the lookup result
++ * @check_path: Whether to check that the digest cache path still resolves
++ *
++ * This function returns a reference of the digest cache with
++ * @digest_cache_serial, if the digest cache still exists and is not reset
++ * (also checking its path, if @check_path is true). Otherwise, it deletes the
++ * lookup result for @algo and @type, since it cannot become valid again.
++ *
++ * Return: A digest cache reference if the lookup result is valid, NULL
++ *	   otherwise.
++ */
++static struct digest_cache *
++digest_cache_result_check(struct file *file_user,
++			  struct digest_cache_mark *dig_mark,
++			  enum hash_algo algo, enum digest_cache_types type,
++			  u64 digest_cache_serial, bool check_path)
++{
++	struct digest_cache *digest_cache;
++
++	digest_cache = digest_cache_get_from_serial(digest_cache_serial);
++	if (digest_cache &&
++	    !digest_cache_check_reset(digest_cache, check_path)) {
++		pr_debug("Lookup result with serial %llu still valid\n",
++			 digest_cache_serial);
++		return digest_cache;
++	}
++
++	pr_debug("Lookup result with serial %llu of file %pd not valid anymore\n",
++		 digest_cache_serial, file_dentry(file_user));
++
++	if (digest_cache)
++		digest_cache_put(digest_cache);
++
++	digest_cache_result_del(file_user, dig_mark, algo, type,
++				digest_cache_serial);
++	return NULL;
++}
++
++/**
++ * digest_cache_result_get - Get the digest cache of a valid lookup result
++ * @file_user: File descriptor of the request inode
++ * @dig_mark: Digest cache mark of the request inode
++ * @algo: Digest algorithm
++ * @type: Digest type
++ * @check_path: Whether to check that the digest cache path still resolves
++ *
++ * This function searches the lookup result for @algo and @type, and calls
++ * digest_cache_result_check() to get a reference of its digest cache, if the
++ * lookup result is still valid.
++ *
++ * Return: A digest cache reference if the lookup result is valid, NULL
++ *	   otherwise.
++ */
++struct digest_cache *
++digest_cache_result_get(struct file *file_user,
++			struct digest_cache_mark *dig_mark, enum hash_algo algo,
++			enum digest_cache_types type, bool check_path)
++{
++	struct digest_cache_result *result;
++	u64 digest_cache_serial = 0;
++
++	mutex_lock(&dig_mark->dig_mutex);
++	result = digest_cache_result_find(file_user, dig_mark, algo, type);
++	if (result)
++		digest_cache_serial = result->serial;
++	mutex_unlock(&dig_mark->dig_mutex);
++
++	if (!digest_cache_serial)
++		return NULL;
++
++	return digest_cache_result_check(file_user, dig_mark, algo, type,
++					 digest_cache_serial, check_path);
++}
++
++/**
++ * digest_cache_lookup_revalidate - Check if a lookup must be redone
++ * @file_user: File descriptor of the inode whose digest was looked up
++ * @algo: Digest algorithm of the lookup result to revalidate
++ * @type: Digest type of the lookup result to revalidate
++ * @digest_cache_serial: Serial returned by digest_cache_lookup_digest()
++ * @check_path: Whether to check that the digest cache path still resolves
++ *
++ * This function checks if the lookup result found with a previous
++ * digest_cache_lookup_digest() call for @file_user is still valid.
++ *
++ * A lookup result is not valid anymore if the trusted.digest_cache.list xattr
++ * of the request inode might have changed, if a new lookup for the same
++ * digest algorithm and type found a different digest cache, or if the digest
++ * cache with @digest_cache_serial was reset or freed. In the latter case, the
++ * lookup result is removed, since it cannot become valid again. If
++ * @check_path is true, this function also checks that the path of the digest
++ * cache still resolves to the digest list the digest cache was created from
++ * (e.g. after renaming or mounting on its parent directories, which do not
++ * cause a reset).
++ *
++ * Callers must call digest_cache_lookup_digest() again if this function
++ * returns true. They must also discard @digest_cache_serial if the file
++ * content might have changed, since the Integrity Digest Cache does not
++ * track it.
++ *
++ * It does not read files, and walks paths only if @check_path is true. It
++ * takes dig_mutex, so it must be called in process context.
++ *
++ * If @check_path is true, callers must not hold the inode lock of the
++ * request inode, due to possible lock inversion with other VFS operations
++ * (e.g. rename).
++ *
++ * Return: True if the lookup must be redone (also if @digest_cache_serial is
++ *	   zero), false otherwise.
++ */
++bool digest_cache_lookup_revalidate(struct file *file_user,
++				    enum hash_algo algo,
++				    enum digest_cache_types type,
++				    u64 digest_cache_serial, bool check_path)
 +{
 +	struct digest_cache_mark *dig_mark;
-+	struct path digest_list_path;
-+	struct inode *inode;
-+	bool match = false;
-+	int ret;
++	struct digest_cache *digest_cache;
++	bool valid = false;
 +
-+	scoped_with_init_fs()
-+		ret = kern_path(digest_cache->path_str, 0, &digest_list_path);
-+	if (ret < 0) {
-+		pr_debug("Cannot find path %s\n", digest_cache->path_str);
-+		return false;
++	if (!digest_cache_serial)
++		return true;
++
++	if (!S_ISREG(file_inode(file_user)->i_mode) ||
++	    digest_cache_managed_file(file_user))
++		return true;
++
++	/* The path walk might take directory locks. */
++	if (check_path)
++		lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
++
++	dig_mark = digest_cache_get_mark(file_inode(file_user), false);
++	if (!dig_mark)
++		return true;
++
++	digest_cache = digest_cache_result_get(file_user, dig_mark, algo, type,
++					       check_path);
++	if (digest_cache) {
++		valid = (digest_cache->serial == digest_cache_serial);
++		digest_cache_put(digest_cache);
 +	}
 +
-+	inode = d_backing_inode(digest_list_path.dentry);
-+
-+	dig_mark = digest_cache_get_mark(inode, false);
-+	if (unlikely(!dig_mark)) {
-+		path_put(&digest_list_path);
-+		return false;
-+	}
-+
-+	match = (READ_ONCE(dig_mark->dig_owner) == digest_cache);
 +	digest_cache_put_mark(dig_mark);
-+	path_put(&digest_list_path);
-+	return match;
++	return !valid;
++}
++EXPORT_SYMBOL_GPL(digest_cache_lookup_revalidate);
++
++/**
++ * digest_cache_result_changed - Remove all the lookup results
++ * @filename: File name of the file whose results changed
++ * @filename_len: Length of @filename
++ * @dig_mark: Digest cache mark of the request inode
++ *
++ * This function increments the generation of the request inode xattr and
++ * removes all the lookup results, since the trusted.digest_cache.list xattr
++ * might have changed. Lookups in progress do not store their result, since
++ * they sampled the previous generation.
++ *
++ * Must be called with dig_mutex held.
++ */
++void digest_cache_result_changed(const char *filename,
++				 unsigned int filename_len,
++				 struct digest_cache_mark *dig_mark)
++{
++	struct digest_cache_result *result;
++	struct hlist_node *tmp;
++
++	lockdep_assert_held(&dig_mark->dig_mutex);
++
++	dig_mark->xattr_gen++;
++
++	pr_debug("File %.*s, bumped xattr gen to %llu\n", (int)filename_len,
++		 filename, dig_mark->xattr_gen);
++
++	hlist_for_each_entry_safe(result, tmp, &dig_mark->results, list) {
++		hlist_del(&result->list);
++		kfree(result);
++	}
 +}
 +
 +/**
-+ * digest_cache_check_reset - Check if a digest cache must be reset
-+ * @digest_cache: Digest cache to check
-+ * @check_path: Whether or not to check if digest cache is connected to its path
++ * digest_cache_result_free - Free the lookup results
++ * @dig_mark: Digest cache mark of the request inode
 + *
-+ * This function tests the RESET bit to determine if the current digest cache
-+ * must be reset. It also checks if the digest cache is outdated (the default
-+ * path changed, or all digest caches are reset) and, optionally, if the digest
-+ * cache is still connected to its path.
-+ *
-+ * Return: True if a reset occurred in the digest cache, false otherwise.
++ * This function frees all the lookup results stored in the digest cache mark.
++ * Called by free_mark(). The mark is no longer reachable, no locking needed.
 + */
-+bool digest_cache_check_reset(struct digest_cache *digest_cache,
-+			      bool check_path)
++void digest_cache_result_free(struct digest_cache_mark *dig_mark)
 +{
-+	u64 seq_num;
++	struct digest_cache_result *result;
++	struct hlist_node *tmp;
 +
-+	if (!digest_cache)
-+		return false;
-+
-+	if (test_bit(RESET, &digest_cache->flags)) {
-+		pr_debug("Digest cache %s:%llu, found RESET\n",
-+			 digest_cache->path_str, digest_cache->serial);
-+		return true;
++	hlist_for_each_entry_safe(result, tmp, &dig_mark->results, list) {
++		hlist_del(&result->list);
++		kfree(result);
 +	}
-+
-+	seq_num = atomic64_read(&digest_cache_seq_num);
-+
-+	if (digest_cache->seq_num != seq_num) {
-+		pr_debug("Digest cache %s:%llu seq num mismatch (found: %llu, current: %llu)\n",
-+			 digest_cache->path_str, digest_cache->serial,
-+			 digest_cache->seq_num, seq_num);
-+		set_bit(RESET, &digest_cache->flags);
-+		return true;
-+	}
-+
-+	if (check_path && !digest_cache_check_path(digest_cache)) {
-+		pr_debug("Digest cache %s:%llu not connected to its path\n",
-+			 digest_cache->path_str, digest_cache->serial);
-+		set_bit(RESET, &digest_cache->flags);
-+		return true;
-+	}
-+
-+	pr_debug("Digest cache %s:%llu, no RESET\n", digest_cache->path_str,
-+		 digest_cache->serial);
-+	return false;
 +}
-+
-+/**
-+ * digest_cache_reset_all - Reset all digest caches
-+ *
-+ * This function resets all the digest caches by bumping the global digest
-+ * cache sequence number, under digest_cache_change_sem in write mode. It must
-+ * be called after the change requiring the reset is visible (e.g. after a new
-+ * security policy is active), so that the digest caches created after the
-+ * reset observe the change.
-+ */
-+void digest_cache_reset_all(void)
-+{
-+	u64 seq_num;
-+
-+	down_write(&digest_cache_change_sem);
-+	seq_num = atomic64_inc_return(&digest_cache_seq_num);
-+	up_write(&digest_cache_change_sem);
-+
-+	pr_debug("Reset all digest caches, new seq num %llu\n", seq_num);
-+}
-+EXPORT_SYMBOL_GPL(digest_cache_reset_all);
 diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
-index ddabeca53879..6dc9dd06d26e 100644
+index 6dc9dd06d26e..67b7b1acba97 100644
 --- a/include/linux/digest_cache.h
 +++ b/include/linux/digest_cache.h
-@@ -77,6 +77,7 @@ int digest_cache_verif_set(struct file *file, const char *verif_id,
+@@ -73,6 +73,10 @@ bool digest_cache_managed_file(struct file *file);
+ u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
+ 			       enum hash_algo algo,
+ 			       enum digest_cache_types type);
++bool digest_cache_lookup_revalidate(struct file *file_user,
++				    enum hash_algo algo,
++				    enum digest_cache_types type,
++				    u64 digest_cache_serial, bool check_path);
+ int digest_cache_verif_set(struct file *file, const char *verif_id,
  			   const void *data, size_t data_len, gfp_t flags);
  ssize_t digest_cache_verif_read(u64 digest_cache_serial, const char *verif_id,
- 				void *buf, size_t buf_len, loff_t offset);
-+void digest_cache_reset_all(void);
- 
- /* Parser API */
- int digest_cache_htable_init(struct digest_cache *digest_cache,
-@@ -140,6 +141,10 @@ static inline ssize_t digest_cache_verif_read(u64 digest_cache_serial,
- 	return -EOPNOTSUPP;
+@@ -127,6 +131,15 @@ static inline u64 digest_cache_lookup_digest(struct file *file_user,
+ 	return 0;
  }
  
-+static inline void digest_cache_reset_all(void)
++static inline bool digest_cache_lookup_revalidate(struct file *file_user,
++						  enum hash_algo algo,
++						  enum digest_cache_types type,
++						  u64 digest_cache_serial,
++						  bool check_path)
 +{
++	return true;
 +}
 +
- static inline int digest_cache_htable_init(struct digest_cache *digest_cache,
- 					   u64 num_digests, enum hash_algo algo,
- 					   enum digest_cache_types type)
+ static inline int digest_cache_verif_set(struct file *file,
+ 					 const char *verif_id, const void *data,
+ 					 size_t data_len, gfp_t flags)
 -- 
 2.43.0
 
