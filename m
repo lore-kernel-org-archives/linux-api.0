@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655598;
-	b=Kau/mq4kEeUuY3a077tnx3CPX/ikf+BQyX+Fiw0DlrmgAzjmlz+kHLA2kGhikK+6Wwxz
-	 NKWR0QVZwzDz5MN+Lb1eTQF6q9tQIJOxpsEavSodrp019e5qt2VNawrFG18EnYIiHQDrJ
-	 AJZ+F11lSjs2eZdT1fO/JgVKIr6VRopcfEOdGZMB98wtB7jVcBDqcP3WuwgDfoR4fslv2
-	 RUFgrXSSSespaWNoeYFWDahSaQ/7X9cdsHTmoClta8Y7dIQ/DSWRfOYfUUZrnTi6hfK6P
-	 ncbH2J7TvYkWLvHXOJ9u+NAWurzvaG+iMFY/02cNkUBv4TKH/b+u+WoyCg9o2BnwpUw==
+	t=1796655685;
+	b=C1aWtf/mq8JF45PbKIS8cbKaGky+tOQ6derkdf2a+R+IyAuX6GhXeHJRjvOvedcK6fGK
+	 A//vyfiV/vc/DOXs1AzBbrfhEF4AO2ULaA3b/PWXtIKTQjbl0u5GiczG7xQvhT9q/G8ZJ
+	 vr2dhhnBJ/bSLr/gQd57O3uXbvrlQ9Gc2zFrUiq2QGJ80RhCeH899vY9CLGOaOwup1MwA
+	 403ouVy34IEWcpB46I8LysxmGwOwDGvfJRnTEiCCzbb67b293hGJReq068BLdnmQKyuRm
+	 mVnjXORAp79rN4uio/S0P9CopNnV//djpxS4bBPnQvYPcTYASl645N2FCD+4d0RhtBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655685;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=Bz8m46/LLSmfRL3ByTMS3vCZ09+nh6D0mJxFkQUhjAg=;
-	b=IDUl8V9O2xo7YaR3mdftSJjECCDkt0yeIGk3MHemcv5VQMcGUKq9YsiSTILZ9Unsusb5
-	 uXf7KrMv1Lf88Lnz3A3RO0XpCaZT2VEiwBowE02oRCuDW9FGX5rRJhg8YX0WClcLY3tMG
-	 nZ2Ntc2BPJDqJ2SOIGlviF7f9MC+nA1rSC8ncuJtUZUpr6bzWdjqwhHGYVAsvuQMcgzRh
-	 StvSELCXtnF6U/k0akled9leO4WnERcC8GfNTFhF6bSjScigpGp+E5WcqaJj4L5+lZGpW
-	 SPVRmr+MF+CvJ+hEbxSi/4aAbj1tlZPoIXipzU0y//duKdlsEx2LBzH0s6ZjOD1LEQg==
+	bh=6vU/qp5dOB3sNGrtSKcpSNtedkkHgzsLXCfAid7zmLE=;
+	b=O1drwtMeyANaxbbIrWMvGiku7psjuPnaH60f1BsK/7IF78qYnDH9nuo51BTP45r3f5zy
+	 kG2CxuiP+Bcqaa9qSWo8JgRiomT68h2PhOTkTMaL9fY3HTdYNTmCR9PtYLlonlPQ3jTTe
+	 mDVFRQbxV4Ci7dP0LgwHQamyCUGNy5ZDyRAQyOoloNvAzH1KShhjwbfstEkIT1YXykYXP
+	 8GPfzcaMrnfseT8B5b8hSvq2V9dW3jg+BWNEOQ69UUwVHdEZ2fDfNhaggXC1cjXwlr0KJ
+	 3Ra7m6/MRO43rRaDRgUBA9boMW0cM92f7ATXHd6r1r8r6s6uwUn2gJ0yMeVd+RauUDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.23
-Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED51606A68A;
-	Mon,  7 Dec 2026 14:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED51606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DF8606A680;
+	Mon,  7 Dec 2026 15:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DF8606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjlbs3lkVz1HCMY;
-	Mon,  7 Dec 2026 22:58:49 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id D8466404A4;
-	Mon,  7 Dec 2026 22:59:50 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjldd60hQztQNj;
+	Mon,  7 Dec 2026 23:00:21 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.157])
+	by mail.maildlp.com (Postfix) with ESMTP id 42DAE4055C;
+	Mon,  7 Dec 2026 23:01:17 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0D2lWW4yRZrKgYDAA--.2440S3;
-	Mon, 07 Dec 2026 15:59:50 +0100 (CET)
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0CWj94lyhZrNd0CAA--.2284S2;
+	Mon, 07 Dec 2026 16:01:16 +0100 (CET)
 From: Roberto Sassu <roberto.sassu@huaweicloud.com>
 To: corbet@lwn.net,
 	skhan@linuxfoundation.org,
@@ -88,9 +88,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	kgold@linux.ibm.com,
 	linux@weissschuh.net,
 	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 10/20] digest_cache: Parse tlv digest lists
-Date: Mon,  7 Dec 2026 15:53:12 +0100
-Message-ID: <20261207145329.405000-8-roberto.sassu@huaweicloud.com>
+Subject: [PATCH v7 11/20] digest_cache: Populate the digest cache from a digest list
+Date: Mon,  7 Dec 2026 15:53:13 +0100
+Message-ID: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
@@ -105,635 +105,440 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:2hC2B0D2lWW4yRZrKgYDAA--.2440S3
-X-Coremail-Antispam: 1UD129KBjvAXoW3uF17XFW3uFy3Gr48Zry8Grg_yoW8Cr4fXo
-	Z0vF4UJw4rtrsI9F48AF17t34rG3yYqFWrA3yfGr4UXa48tF45tanFka15Kas0vw48tF9F
-	yry8J3yagw40qrs7n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUO07kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr
-	4l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Cr1j6rxdM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
-	Av7VC0I7IYx2IY67AKxVWUAVWUtwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
-	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
-	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr1j6rxdMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
-	WxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW0oVCq3bIYCTnIWIevJa73UjIFyTuYvjxU
-	a8nYUUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftcvAACsH
+X-CM-TRANSID:nRC2B0CWj94lyhZrNd0CAA--.2284S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3Zw4kXrW5Xw4Uuw48CFW5Awb_yoW8Gw48Go
+	Z0vF47Xw1FgFyUuF4kCF4xAa1UWw1rKw4xAr95WrWUZF18A34UX3ZrCanrJa45Xw48trZ7
+	Z3W8Jw45J3y8tr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUYs7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26F4UJVW0owA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7
+	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4
+	IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x02
+	62kKe7AKxVWrXVW3AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	Wrv_Gr1UMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2
+	IY6xkF7I0E14v26F4UJVW0owCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
+	aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43
+	ZEXa7IUn7CztUUUUU==
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftcvAAGsD
 
 From: Roberto Sassu <roberto.sassu@huawei.com>
 
-Add digest_list_parse_tlv(), to parse TLV-formatted (Type Length Value)
-digest lists. Their structure is:
+Introduce digest_cache_populate() to populate the digest cache from a
+digest list. Call it from digest_cache_init() if the inode is a regular
+file.
 
-[field: TLV_DIGEST_LIST_ALGO, length, value]
-[field: TLV_DIGEST_LIST_DIGEST_TYPE, length, value]
-[field: TLV_DIGEST_LIST_NUM_ENTRIES, length, value]
-[field: TLV_DIGEST_LIST_ENTRY#1, length, value (below)]
- |- [TLV_DIGEST_LIST_ENTRY_DIGEST#1, length, file digest]
- |- [TLV_DIGEST_LIST_ENTRY_PATH#1, length, file path]
-[field: TLV_DIGEST_LIST_ENTRY#N, length, value (below)]
- |- [TLV_DIGEST_LIST_ENTRY_DIGEST#N, length, file digest]
- |- [TLV_DIGEST_LIST_ENTRY_PATH#N, length, file path]
+It opens the file, adds a file/digest_cache pair to the digest_cache_files
+xarray, so that digest_cache_from_file() can retrieve the digest cache from
+the file, and schedules a work to read the content (with new file type
+READING_DIGEST_LIST, so that it can be mapped to a new hook in IMA; for now
+handle it in SELinux and IPE). Scheduling a work solves the problem of
+kernel_read_file() returning -EINTR.
 
-TLV_DIGEST_LIST_ALGO, TLV_DIGEST_LIST_DIGEST_TYPE and
-TLV_DIGEST_LIST_NUM_ENTRIES must have a fixed length respectively of
-sizeof(u16), sizeof(u16) and sizeof(u32), they are all mandatory, must
-not be duplicated, and can appear in any order.
+Once the work is done, this function removes the file/digest cache pair
+from the xarray, calls digest_cache_strip_modsig() to strip a module-style
+appended signature, if present, and finally calls
+digest_cache_parse_digest_list() to parse the data.
 
-The data of the TLV_DIGEST_LIST_ENTRY field are itself in TLV format, for
-which the TLV_DIGEST_LIST_ENTRY_DIGEST and TLV_DIGEST_LIST_ENTRY_PATH
-fields are defined. A TLV_DIGEST_LIST_ENTRY entry must come after the ones
-mentioned above.
+digest_cache_strip_modsig() does not verify the signature, it just prevents
+parsing from failing due to the unexpected data. Data verification already
+occurred during the kernel_read_file() call.
 
-Currently defined fields are sufficient for measurement/appraisal of file
-data. More fields will be introduced later for file metadata.
-
-Introduce digest_list_callback() to handle the digest list fields,
-TLV_DIGEST_LIST_ALGO, TLV_DIGEST_LIST_DIGEST_TYPE,
-TLV_DIGEST_LIST_NUM_ENTRIES and TLV_DIGEST_LIST_ENTRY, and the
-respective field parsers parse_digest_list_algo(),
-parse_digest_list_digest_type(), parse_digest_list_num_entries() and
-parse_digest_list_entry().
-
-Introduce digest_list_entry_callback(), to handle the TLV_DIGEST_LIST_ENTRY
-fields, TLV_DIGEST_LIST_ENTRY_DIGEST and TLV_DIGEST_LIST_ENTRY_PATH, and
-the respective field parsers parse_digest_list_entry_digest() and
-parse_digest_list_entry_path().
-
-Ensure that the common fields have been parsed before parsing
-TLV_DIGEST_LIST_ENTRY in parse_digest_list_entry() at the first entry, and
-initialize the hash table.
-
-Check mismatch of TLV_DIGEST_LIST_NUM_ENTRIES and the parsed
-TLV_DIGEST_LIST_ENTRY entries. TLV_DIGEST_LIST_NUM_ENTRIES set to zero
-is rejected by parse_digest_list_num_entries().
-
-The TLV parser itself is implemented in lib/tlv_parser.c.
+The -ENOMEM, -ETXTBSY, -EBUSY, -EAGAIN, -EINTR and -ENOKEY errors are
+considered transient and cause the INVALID_CLEAR flag to be set in the
+digest cache, so that dig_owner is replaced at the next
+digest_cache_create() call. The remaining errors are considered permanent
+and cause INVALID_KEEP to be set, so that dig_owner is kept in the inode
+mark and the population is not retried.
 
 Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 ---
- fs/digest_cache/Kconfig              |  11 +
- fs/digest_cache/Makefile             |   1 +
- fs/digest_cache/parsers/tlv.c        | 445 +++++++++++++++++++++++++++
- include/uapi/linux/tlv_digest_list.h |  62 ++++
- 4 files changed, 519 insertions(+)
- create mode 100644 fs/digest_cache/parsers/tlv.c
- create mode 100644 include/uapi/linux/tlv_digest_list.h
+ fs/digest_cache/Makefile         |   2 +-
+ fs/digest_cache/internal.h       |  26 ++++++
+ fs/digest_cache/main.c           |  37 +++++++++
+ fs/digest_cache/modsig.c         |  67 ++++++++++++++++
+ fs/digest_cache/populate.c       | 131 +++++++++++++++++++++++++++++++
+ include/linux/kernel_read_file.h |   1 +
+ security/ipe/hooks.c             |   4 +
+ security/selinux/hooks.c         |   4 +-
+ 8 files changed, 269 insertions(+), 3 deletions(-)
+ create mode 100644 fs/digest_cache/modsig.c
+ create mode 100644 fs/digest_cache/populate.c
 
-diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-index 61571afd9939..9fb9781a55ea 100644
---- a/fs/digest_cache/Kconfig
-+++ b/fs/digest_cache/Kconfig
-@@ -39,3 +39,14 @@ config DIGEST_CACHE_HTABLE_DEPTH
- 	  A smaller number will increase the amount of hash table slots, and
- 	  make the search faster. A bigger number will decrease the number of
- 	  hash table slots, but make the search slower.
-+
-+config DIGEST_CACHE_TLV_PARSER
-+	tristate "TLV digest list parser"
-+	depends on INTEGRITY_DIGEST_CACHE
-+	select TLV_PARSER
-+	help
-+	  Add support for parsing TLV-formatted (Type Length Value)
-+	  digest list.
-+
-+	  The format is flexible enough to introduce more fields without
-+	  changing the TLV parser itself.
 diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
-index 86dcb472fd97..24a39e506685 100644
+index 24a39e506685..a5b1d3085f55 100644
 --- a/fs/digest_cache/Makefile
 +++ b/fs/digest_cache/Makefile
-@@ -3,5 +3,6 @@
- # Makefile for building the Integrity Digest Cache.
- 
+@@ -5,4 +5,4 @@
  obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
-+obj-$(CONFIG_DIGEST_CACHE_TLV_PARSER) += parsers/tlv.o
+ obj-$(CONFIG_DIGEST_CACHE_TLV_PARSER) += parsers/tlv.o
  
- digest_cache-y := main.o new.o sysfs.o htable.o parsers.o
-diff --git a/fs/digest_cache/parsers/tlv.c b/fs/digest_cache/parsers/tlv.c
+-digest_cache-y := main.o new.o sysfs.o htable.o parsers.o
++digest_cache-y := main.o new.o sysfs.o htable.o parsers.o populate.o modsig.o
+diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
+index dbbf05677e2c..d72d47bb88a7 100644
+--- a/fs/digest_cache/internal.h
++++ b/fs/digest_cache/internal.h
+@@ -12,12 +12,30 @@
+ 
+ #include <linux/fsnotify_backend.h>
+ #include <linux/digest_cache.h>
++#include <linux/workqueue.h>
+ 
+ /* Digest cache bits in flags. */
+ #define INIT_IN_PROGRESS	0 /* Digest cache being initialized. */
+ #define INVALID_KEEP		1 /* Digest cache invalid (keep dig_owner). */
+ #define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
+ 
++/**
++ * struct digest_cache_read_work - Structure to schedule reading a digest list
++ * @work: Work structure
++ * @file: File descriptor of the digest list to read
++ * @data: Digest list data (updated)
++ * @ret: Return value from kernel_read_file() (updated)
++ *
++ * This structure contains the necessary information to schedule reading a
++ * digest list.
++ */
++struct digest_cache_read_work {
++	struct work_struct work;
++	struct file *file;
++	void *data;
++	int ret;
++};
++
+ /**
+  * struct digest_cache_entry - Entry of a digest cache hash table
+  * @hnext: Pointer to the next element in the collision list
+@@ -204,4 +222,12 @@ void digest_cache_htable_free(struct digest_cache *digest_cache);
+ int digest_cache_parse_digest_list(struct digest_cache *digest_cache,
+ 				   const u8 *data, size_t data_len);
+ 
++/* populate.c */
++struct digest_cache *digest_cache_from_file(struct file *file);
++int digest_cache_populate(struct path *digest_list_path,
++			  struct digest_cache *digest_cache);
++
++/* modsig.c */
++size_t digest_cache_strip_modsig(const u8 *data, size_t data_len);
++
+ #endif /* _DIGEST_CACHE_INTERNAL_H */
+diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
+index f6251296b40c..917763d3ae36 100644
+--- a/fs/digest_cache/main.c
++++ b/fs/digest_cache/main.c
+@@ -117,6 +117,41 @@ static void digest_cache_free(struct digest_cache *digest_cache)
+ 	kfree_rcu(digest_cache, rcu);
+ }
+ 
++/**
++ * digest_cache_init - Initialize the digest cache
++ * @digest_list_path: Path structure of the digest list
++ * @digest_cache: Digest cache being created
++ *
++ * Initialize the digest cache by calling digest_cache_populate() for regular
++ * files. Set the INVALID_CLEAR digest cache flag on transient error, or
++ * INVALID_KEEP on the remaining ones (considered permanent).
++ */
++static void digest_cache_init(struct path *digest_list_path,
++			      struct digest_cache *digest_cache)
++{
++	struct inode *inode;
++	bool retry = true;
++	int ret = 0;
++
++	inode = d_backing_inode(digest_list_path->dentry);
++	if (S_ISREG(inode->i_mode))
++		ret = digest_cache_populate(digest_list_path, digest_cache);
++
++	if (ret < 0) {
++		if (ret == -ENOMEM || ret == -ETXTBSY || ret == -EBUSY ||
++		    ret == -EAGAIN || ret == -EINTR || ret == -ENOKEY) {
++			set_bit(INVALID_CLEAR, &digest_cache->flags);
++		} else {
++			set_bit(INVALID_KEEP, &digest_cache->flags);
++			retry = false;
++		}
++
++		pr_debug("Failed to initialize digest cache %s:%llu ret: %d (%s)\n",
++			 digest_cache->path_str, digest_cache->serial, ret,
++			 (retry) ? "retry" : "keep");
++	}
++}
++
+ /**
+  * digest_cache_alloc_init - Allocate and initialize a new digest cache
+  * @path_str: Path string of the digest list
+@@ -204,6 +239,8 @@ digest_cache_init_wait_check(struct file *file_user,
+ 		goto out;
+ 	}
+ 
++	digest_cache_init(digest_list_path, digest_cache);
++
+ 	/* Notify initialization complete. */
+ 	clear_and_wake_up_bit(INIT_IN_PROGRESS, &digest_cache->flags);
+ 	pr_debug("Digest cache %s:%llu, initialization completed\n",
+diff --git a/fs/digest_cache/modsig.c b/fs/digest_cache/modsig.c
 new file mode 100644
-index 000000000000..a871b2e9bff1
+index 000000000000..d7cc2e284dbc
 --- /dev/null
-+++ b/fs/digest_cache/parsers/tlv.c
-@@ -0,0 +1,445 @@
-+// SPDX-License-Identifier: GPL-2.0 OR MIT
++++ b/fs/digest_cache/modsig.c
+@@ -0,0 +1,67 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Copyright (C) 2017-2026 Huawei Technologies Duesseldorf GmbH
++ * Copyright (C) 2012 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2019  IBM Corporation
++ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
 + *
 + * Author: Roberto Sassu <roberto.sassu@huawei.com>
 + *
-+ * Parse a tlv digest list.
++ * Strip module-style appended signatures.
 + */
 +
-+#define pr_fmt(fmt) "digest_cache TLV PARSER: "fmt
++#define pr_fmt(fmt) "digest_cache: "fmt
 +#include <linux/module.h>
++#include <linux/module_signature.h>
 +#include <linux/unaligned.h>
-+#include <linux/tlv_parser.h>
-+#include <linux/digest_cache.h>
-+#include <uapi/linux/tlv_digest_list.h>
 +
-+#define kenter(FMT, ...) \
-+	pr_debug("==> %s(" FMT ")\n", __func__, ##__VA_ARGS__)
-+#define kleave(FMT, ...) \
-+	pr_debug("<== %s()" FMT "\n", __func__, ##__VA_ARGS__)
-+
-+struct tlv_callback_data {
-+	struct digest_cache *digest_cache;
-+	enum hash_algo algo;
-+	enum digest_cache_types digest_type;
-+	u32 exp_num_entries;
-+	bool exp_num_entries_parsed;
-+	u32 cur_num_entries;
-+};
-+
-+static const char * const tlv_digest_types[TLV_DIGEST_TYPE__LAST] = {
-+	[TLV_DIGEST_TYPE_CONTENT] = "content",
-+	[TLV_DIGEST_TYPE_FSVERITY] = "fsverity",
-+};
-+
-+static_assert((unsigned int)TLV_DIGEST_TYPE__LAST ==
-+	      (unsigned int)DIGEST_CACHE_TYPE__LAST);
-+
-+static const enum digest_cache_types
-+tlv_digest_types_map[TLV_DIGEST_TYPE__LAST] = {
-+	[TLV_DIGEST_TYPE_CONTENT] = DIGEST_CACHE_TYPE_CONTENT,
-+	[TLV_DIGEST_TYPE_FSVERITY] = DIGEST_CACHE_TYPE_FSVERITY,
-+};
++#include "internal.h"
 +
 +/**
-+ * parse_digest_list_entry_digest - Parse TLV_DIGEST_LIST_ENTRY_DIGEST field
-+ * @tlv_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This function parses the TLV_DIGEST_LIST_ENTRY_DIGEST field (file digest).
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+static int
-+parse_digest_list_entry_digest(struct tlv_callback_data *tlv_data,
-+			       enum tlv_digest_list_entry_fields field,
-+			       const u8 *field_data, u32 field_data_len)
-+{
-+	int ret;
-+
-+	kenter(",%u,%u", field, field_data_len);
-+
-+	if (field_data_len != hash_digest_size[tlv_data->algo]) {
-+		pr_debug("Unexpected data length %u, expected %d\n",
-+			 field_data_len, hash_digest_size[tlv_data->algo]);
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	ret = digest_cache_htable_add(tlv_data->digest_cache, field_data,
-+				      tlv_data->algo, tlv_data->digest_type);
-+out:
-+	kleave(" = %d", ret);
-+	return ret;
-+}
-+
-+/**
-+ * parse_digest_list_entry_path - Parse TLV_DIGEST_LIST_ENTRY_PATH field
-+ * @tlv_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This function handles the TLV_DIGEST_LIST_ENTRY_PATH field (file path). It
-+ * currently does not parse the data.
-+ *
-+ * Return: Zero.
-+ */
-+static int
-+parse_digest_list_entry_path(struct tlv_callback_data *tlv_data,
-+			     enum tlv_digest_list_entry_fields field,
-+			     const u8 *field_data, u32 field_data_len)
-+{
-+	kenter(",%u,%u", field, field_data_len);
-+
-+	kleave(" = 0");
-+	return 0;
-+}
-+
-+/**
-+ * digest_list_entry_callback - TLV_DIGEST_LIST_ENTRY callback
-+ * @callback_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This callback handles the fields of TLV_DIGEST_LIST_ENTRY (nested) data, and
-+ * calls the appropriate parser.
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+static int digest_list_entry_callback(void *callback_data, u16 field,
-+				      const u8 *field_data, u32 field_data_len)
-+{
-+	struct tlv_callback_data *tlv_data;
-+	int ret;
-+
-+	tlv_data = callback_data;
-+
-+	switch (field) {
-+	case TLV_DIGEST_LIST_ENTRY_DIGEST:
-+		ret = parse_digest_list_entry_digest(tlv_data, field,
-+						     field_data,
-+						     field_data_len);
-+		break;
-+	case TLV_DIGEST_LIST_ENTRY_PATH:
-+		ret = parse_digest_list_entry_path(tlv_data, field, field_data,
-+						   field_data_len);
-+		break;
-+	default:
-+		pr_debug("Unhandled field %u\n", field);
-+		/* Just ignore non-relevant fields. */
-+		ret = 0;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
-+/**
-+ * parse_digest_list_algo - Parse TLV_DIGEST_LIST_ALGO field
-+ * @tlv_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This function parses the TLV_DIGEST_LIST_ALGO field (digest algorithm).
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+static int parse_digest_list_algo(struct tlv_callback_data *tlv_data,
-+				  enum tlv_digest_list_fields field,
-+				  const u8 *field_data, u32 field_data_len)
-+{
-+	u16 algo;
-+	int ret = 0;
-+
-+	kenter(",%u,%u", field, field_data_len);
-+
-+	if (tlv_data->algo != HASH_ALGO__LAST) {
-+		pr_debug("Duplicate TLV_DIGEST_LIST_ALGO\n");
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	if (field_data_len != sizeof(algo)) {
-+		pr_debug("Unexpected data length %u, expected %zu\n",
-+			 field_data_len, sizeof(algo));
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	algo = get_unaligned_be16(field_data);
-+	if (algo >= HASH_ALGO__LAST) {
-+		pr_debug("Unexpected digest algo %u\n", algo);
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	tlv_data->algo = algo;
-+
-+	pr_debug("Digest algo: %s\n", hash_algo_name[algo]);
-+out:
-+	kleave(" = %d", ret);
-+	return ret;
-+}
-+
-+/**
-+ * parse_digest_list_digest_type - Parse TLV_DIGEST_LIST_DIGEST_TYPE field
-+ * @tlv_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This function parses the TLV_DIGEST_LIST_DIGEST_TYPE field (digest type).
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+static int parse_digest_list_digest_type(struct tlv_callback_data *tlv_data,
-+					 enum tlv_digest_list_fields field,
-+					 const u8 *field_data,
-+					 u32 field_data_len)
-+{
-+	u16 tlv_type;
-+	int ret = 0;
-+
-+	kenter(",%u,%u", field, field_data_len);
-+
-+	if (tlv_data->digest_type != DIGEST_CACHE_TYPE__LAST) {
-+		pr_debug("Duplicate TLV_DIGEST_LIST_DIGEST_TYPE\n");
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	if (field_data_len != sizeof(tlv_type)) {
-+		pr_debug("Unexpected data length %u, expected %zu\n",
-+			 field_data_len, sizeof(tlv_type));
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	tlv_type = get_unaligned_be16(field_data);
-+	if (tlv_type >= TLV_DIGEST_TYPE__LAST) {
-+		pr_debug("Unexpected digest type %u\n", tlv_type);
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	tlv_data->digest_type = tlv_digest_types_map[tlv_type];
-+
-+	pr_debug("Digest type: %s\n", tlv_digest_types[tlv_type]);
-+out:
-+	kleave(" = %d", ret);
-+	return ret;
-+}
-+
-+/**
-+ * parse_digest_list_num_entries - Parse TLV_DIGEST_LIST_NUM_ENTRIES field
-+ * @tlv_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This function parses the TLV_DIGEST_LIST_NUM_ENTRIES field (digest list
-+ * entries).
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+static int parse_digest_list_num_entries(struct tlv_callback_data *tlv_data,
-+					 enum tlv_digest_list_fields field,
-+					 const u8 *field_data,
-+					 u32 field_data_len)
-+{
-+	u32 num_entries;
-+	int ret = 0;
-+
-+	kenter(",%u,%u", field, field_data_len);
-+
-+	if (tlv_data->exp_num_entries_parsed) {
-+		pr_debug("Duplicate TLV_DIGEST_LIST_NUM_ENTRIES\n");
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	if (field_data_len != sizeof(num_entries)) {
-+		pr_debug("Unexpected data length %u, expected %zu\n",
-+			 field_data_len, sizeof(num_entries));
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	num_entries = get_unaligned_be32(field_data);
-+	if (!num_entries) {
-+		pr_debug("Number of entries cannot be zero\n");
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	tlv_data->exp_num_entries = num_entries;
-+	tlv_data->exp_num_entries_parsed = true;
-+out:
-+	kleave(" = %d", ret);
-+	return ret;
-+}
-+
-+/**
-+ * parse_digest_list_entry - Parse TLV_DIGEST_LIST_ENTRY field
-+ * @tlv_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This function parses the TLV_DIGEST_LIST_ENTRY field.
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+static int parse_digest_list_entry(struct tlv_callback_data *tlv_data,
-+				   enum tlv_digest_list_fields field,
-+				   const u8 *field_data, u32 field_data_len)
-+{
-+	int ret;
-+
-+	kenter(",%u,%u", field, field_data_len);
-+
-+	if (tlv_data->algo == HASH_ALGO__LAST ||
-+	    tlv_data->digest_type == DIGEST_CACHE_TYPE__LAST) {
-+		pr_debug("Digest algo/type not set\n");
-+		ret = -EBADMSG;
-+		goto out;
-+	}
-+
-+	if (tlv_data->cur_num_entries == 1) {
-+		ret = digest_cache_htable_init(tlv_data->digest_cache,
-+					       tlv_data->exp_num_entries,
-+					       tlv_data->algo,
-+					       tlv_data->digest_type);
-+		if (ret < 0)
-+			goto out;
-+	}
-+
-+	ret = tlv_parse(digest_list_entry_callback, tlv_data, field_data,
-+			field_data_len);
-+out:
-+	kleave(" = %d", ret);
-+	return ret;
-+}
-+
-+/**
-+ * digest_list_callback - Digest list callback
-+ * @callback_data: Callback data
-+ * @field: Field identifier
-+ * @field_data: Field data
-+ * @field_data_len: Length of @field_data
-+ *
-+ * This callback handles the digest list fields, and calls the appropriate
-+ * parser.
-+ *
-+ * Return: Zero on success, a negative value otherwise.
-+ */
-+static int digest_list_callback(void *callback_data, u16 field,
-+				const u8 *field_data, u32 field_data_len)
-+{
-+	struct tlv_callback_data *tlv_data;
-+	int ret;
-+
-+	tlv_data = callback_data;
-+
-+	switch (field) {
-+	case TLV_DIGEST_LIST_ALGO:
-+		ret = parse_digest_list_algo(tlv_data, field, field_data,
-+					     field_data_len);
-+		break;
-+	case TLV_DIGEST_LIST_DIGEST_TYPE:
-+		ret = parse_digest_list_digest_type(tlv_data, field, field_data,
-+						    field_data_len);
-+		break;
-+	case TLV_DIGEST_LIST_NUM_ENTRIES:
-+		ret = parse_digest_list_num_entries(tlv_data, field, field_data,
-+						    field_data_len);
-+		break;
-+	case TLV_DIGEST_LIST_ENTRY:
-+		if (++tlv_data->cur_num_entries > tlv_data->exp_num_entries) {
-+			pr_debug("Excess of digest list entries\n");
-+			return -EBADMSG;
-+		}
-+
-+		ret = parse_digest_list_entry(tlv_data, field, field_data,
-+					      field_data_len);
-+		break;
-+	default:
-+		pr_debug("Unhandled field %u\n", field);
-+		/* Just ignore non-relevant fields. */
-+		ret = 0;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
-+/**
-+ * digest_list_parse_tlv - Parse a tlv digest list
-+ * @digest_cache: Digest cache
++ * digest_cache_strip_modsig - Strip module-style appended sig from digest list
 + * @data: Data to parse
 + * @data_len: Length of @data
 + *
-+ * This function parses a tlv digest list.
++ * This function strips the module-style appended signature from a digest list,
++ * if present.
 + *
-+ * Return: Zero on success, a negative value otherwise.
++ * Return: Size of stripped data on success, original size otherwise.
 + */
-+static int digest_list_parse_tlv(struct digest_cache *digest_cache,
-+				 const u8 *data, size_t data_len)
++size_t digest_cache_strip_modsig(const u8 *data, size_t data_len)
 +{
-+	struct tlv_callback_data tlv_data = {
-+		.digest_cache = digest_cache,
-+		.algo = HASH_ALGO__LAST,
-+		.digest_type = DIGEST_CACHE_TYPE__LAST,
-+		.exp_num_entries = 0,
-+		.exp_num_entries_parsed = false,
-+		.cur_num_entries = 0,
-+	};
-+	int ret;
++	const size_t marker_len = strlen(MODULE_SIGNATURE_MARKER);
++	const struct module_signature *sig;
++	size_t parsed_data_len = data_len;
++	size_t sig_len;
++	const void *p;
 +
-+	ret = tlv_parse(digest_list_callback, &tlv_data, data, data_len);
-+	if (ret < 0)
-+		return ret;
++	/* From ima_modsig.c */
++	if (data_len <= marker_len + sizeof(*sig))
++		return data_len;
 +
-+	if (tlv_data.algo == HASH_ALGO__LAST ||
-+	    tlv_data.digest_type == DIGEST_CACHE_TYPE__LAST ||
-+	    !tlv_data.exp_num_entries_parsed) {
-+		pr_debug("Missing mandatory fields\n");
-+		return -EBADMSG;
++	p = data + parsed_data_len - marker_len;
++	if (memcmp(p, MODULE_SIGNATURE_MARKER, marker_len))
++		return data_len;
++
++	parsed_data_len -= marker_len;
++	sig = (const struct module_signature *)(p - sizeof(*sig));
++	sig_len = get_unaligned_be32(&sig->sig_len);
++
++	/* From module_signature.c */
++	if (sig_len >= parsed_data_len - sizeof(*sig))
++		return data_len;
++
++	/* Unlike for module signatures, accept all signature types. */
++	if (sig->algo != 0 ||
++	    sig->hash != 0 ||
++	    sig->signer_len != 0 ||
++	    sig->key_id_len != 0 ||
++	    sig->__pad[0] != 0 ||
++	    sig->__pad[1] != 0 ||
++	    sig->__pad[2] != 0) {
++		pr_debug("Signature info has unexpected non-zero params\n");
++		return data_len;
 +	}
 +
-+	if (tlv_data.cur_num_entries != tlv_data.exp_num_entries) {
-+		pr_debug("Mismatch of declared and parsed number of digest list entries\n");
-+		return -EBADMSG;
-+	}
-+
-+	return 0;
++	parsed_data_len -= sig_len + sizeof(*sig);
++	return parsed_data_len;
 +}
-+
-+static struct digest_list_parser tlv_parser = {
-+	.name = "tlv",
-+	.owner = THIS_MODULE,
-+	.func = digest_list_parse_tlv,
-+};
-+
-+static int __init tlv_parser_init(void)
-+{
-+	return digest_cache_register_parser(&tlv_parser);
-+}
-+
-+static void __exit tlv_parser_exit(void)
-+{
-+	digest_cache_unregister_parser(&tlv_parser);
-+}
-+
-+module_init(tlv_parser_init);
-+module_exit(tlv_parser_exit);
-+
-+MODULE_AUTHOR("Roberto Sassu <roberto.sassu@huawei.com>");
-+MODULE_DESCRIPTION("TLV digest list parser");
-+MODULE_LICENSE("Dual MIT/GPL");
-diff --git a/include/uapi/linux/tlv_digest_list.h b/include/uapi/linux/tlv_digest_list.h
+diff --git a/fs/digest_cache/populate.c b/fs/digest_cache/populate.c
 new file mode 100644
-index 000000000000..96ecf34f0405
+index 000000000000..5046b9728a7a
 --- /dev/null
-+++ b/include/uapi/linux/tlv_digest_list.h
-@@ -0,0 +1,62 @@
-+/* SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR MIT) */
++++ b/fs/digest_cache/populate.c
+@@ -0,0 +1,131 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
 +/*
-+ * Copyright (C) 2017-2026 Huawei Technologies Duesseldorf GmbH
++ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
 + *
 + * Author: Roberto Sassu <roberto.sassu@huawei.com>
 + *
-+ * Export definitions of the tlv digest list.
++ * Implement the code to populate a digest cache.
 + */
 +
-+#ifndef _UAPI_LINUX_TLV_DIGEST_LIST_H
-+#define _UAPI_LINUX_TLV_DIGEST_LIST_H
++#define pr_fmt(fmt) "digest_cache: "fmt
++#include <linux/vmalloc.h>
++#include <linux/xarray.h>
++#include <linux/kernel_read_file.h>
 +
-+#include <linux/types.h>
++#include "internal.h"
++
++static DEFINE_XARRAY(digest_cache_files);
 +
 +/**
-+ * enum tlv_digest_list_fields - TLV digest list fields
-+ * @TLV_DIGEST_LIST_ALGO: Digest algorithm
-+ * @TLV_DIGEST_LIST_NUM_ENTRIES: Number of TLV_DIGEST_LIST_ENTRY records
-+ * @TLV_DIGEST_LIST_ENTRY: Digest list entry record
-+ * @TLV_DIGEST_LIST_DIGEST_TYPE: Type of digest
-+ * @TLV_DIGEST_LIST_FIELD__LAST: Last element
++ * digest_cache_from_file - Obtain the digest cache being created from file desc
++ * @file: File descriptor of the digest list
 + *
-+ * Enumerates the digest list fields.
++ * This function returns the digest cache keyed by the file descriptor pointer
++ * value. There is no risk of pointer reuse because the xarray entry remains
++ * in the xarray only while the file descriptor is still referenced. Also, no
++ * digest cache reference is taken since the one from digest_cache_populate()
++ * is valid while the entry is in the xarray.
++ *
++ * Return: The digest cache keyed by the file descriptor on success,
++ *	   NULL otherwise.
 + */
-+enum tlv_digest_list_fields {
-+	TLV_DIGEST_LIST_ALGO,
-+	TLV_DIGEST_LIST_NUM_ENTRIES,
-+	TLV_DIGEST_LIST_ENTRY,
-+	TLV_DIGEST_LIST_DIGEST_TYPE,
-+	TLV_DIGEST_LIST_FIELD__LAST
-+};
++struct digest_cache *digest_cache_from_file(struct file *file)
++{
++	return xa_load(&digest_cache_files, (unsigned long)file);
++}
 +
 +/**
-+ * enum tlv_digest_list_entry_fields - TLV_DIGEST_LIST_ENTRY fields
-+ * @TLV_DIGEST_LIST_ENTRY_DIGEST: File digest
-+ * @TLV_DIGEST_LIST_ENTRY_PATH: File path
-+ * @TLV_DIGEST_LIST_ENTRY_FIELD__LAST: Last element
++ * digest_cache_read_digest_list - Read a digest list
++ * @work: Work structure
 + *
-+ * Enumerates the TLV_DIGEST_LIST_ENTRY fields.
++ * This function is invoked by schedule_work() to read a digest list.
++ *
++ * It does not return a value, but stores the result in the passed structure.
 + */
-+enum tlv_digest_list_entry_fields {
-+	TLV_DIGEST_LIST_ENTRY_DIGEST,
-+	TLV_DIGEST_LIST_ENTRY_PATH,
-+	TLV_DIGEST_LIST_ENTRY_FIELD__LAST
-+};
++static void digest_cache_read_digest_list(struct work_struct *work)
++{
++	struct digest_cache_read_work *w;
++
++	w = container_of(work, struct digest_cache_read_work, work);
++
++	w->ret = kernel_read_file(w->file, 0, &w->data, INT_MAX, NULL,
++				  READING_DIGEST_LIST);
++}
 +
 +/**
-+ * enum tlv_digest_types - Digest types
-+ * @TLV_DIGEST_TYPE_CONTENT: Digest of the file content
-+ * @TLV_DIGEST_TYPE_FSVERITY: fsverity file digest
-+ * @TLV_DIGEST_TYPE__LAST: Last element
++ * digest_cache_populate - Populate a digest cache from a digest list
++ * @digest_list_path: Path structure of the digest list
++ * @digest_cache: Digest cache
 + *
-+ * Enumerates the type of digests (written as big endian in
-+ * TLV_DIGEST_LIST_DIGEST_TYPE).
++ * This function opens the digest list for reading it, and adds the file
++ * descriptor/digest cache pair to an xarray so that the latter can be
++ * retrieved from the former (during the security hook kernel_post_read_file).
++ *
++ * There is no need to take a new digest cache reference because the passed
++ * one does not go away while this function is executed, and the xarray entry
++ * is added/deleted here.
++ *
++ * Then, this function schedules a work to read the digest list and, once the
++ * work is done, it removes the xarray entry, calls digest_cache_strip_modsig()
++ * to strip a module-style appended signature and
++ * digest_cache_parse_digest_list() for extracting and adding digests to the
++ * digest cache.
++ *
++ * Return: Zero on success, a negative value otherwise.
 + */
-+enum tlv_digest_types {
-+	TLV_DIGEST_TYPE_CONTENT,
-+	TLV_DIGEST_TYPE_FSVERITY,
-+	TLV_DIGEST_TYPE__LAST
-+};
++int digest_cache_populate(struct path *digest_list_path,
++			  struct digest_cache *digest_cache)
++{
++	struct digest_cache_read_work w;
++	struct file *file;
++	void *data;
++	size_t data_len;
++	int ret;
 +
-+#endif /* _UAPI_LINUX_TLV_DIGEST_LIST_H */
++	file = kernel_file_open(digest_list_path, O_RDONLY, digest_cache_cred);
++	if (IS_ERR(file)) {
++		pr_debug("Unable to open digest list %s, ret: %ld\n",
++			 digest_cache->path_str, PTR_ERR(file));
++		return PTR_ERR(file);
++	}
++
++	ret = xa_err(xa_store(&digest_cache_files, (unsigned long)file,
++			      digest_cache, GFP_KERNEL));
++	if (ret < 0) {
++		pr_debug("Cannot cache file descriptor of digest list %s, ret: %d\n",
++			 digest_cache->path_str, ret);
++		fput(file);
++		return ret;
++	}
++
++	w.data = NULL;
++	w.file = file;
++	INIT_WORK_ONSTACK(&w.work, digest_cache_read_digest_list);
++
++	queue_work(system_dfl_wq, &w.work);
++	flush_work(&w.work);
++	destroy_work_on_stack(&w.work);
++
++	xa_erase(&digest_cache_files, (unsigned long)file);
++	fput(file);
++
++	ret = w.ret;
++	data = w.data;
++
++	if (ret < 0) {
++		pr_debug("Unable to read digest list %s, ret: %d\n",
++			 digest_cache->path_str, ret);
++		return ret;
++	}
++
++	data_len = digest_cache_strip_modsig(data, ret);
++
++	/* Digest list parsers initialize the hash table and add the digests. */
++	ret = digest_cache_parse_digest_list(digest_cache, data, data_len);
++	if (ret < 0)
++		pr_debug("Error parsing digest list %s, ret: %d\n",
++			 digest_cache->path_str, ret);
++
++	vfree(data);
++	return ret;
++}
+diff --git a/include/linux/kernel_read_file.h b/include/linux/kernel_read_file.h
+index d613a7b4dd35..abfdb6b2c754 100644
+--- a/include/linux/kernel_read_file.h
++++ b/include/linux/kernel_read_file.h
+@@ -15,6 +15,7 @@
+ 	id(POLICY, security-policy)		\
+ 	id(X509_CERTIFICATE, x509-certificate)	\
+ 	id(MODULE_COMPRESSED, kernel-module-compressed) \
++	id(DIGEST_LIST, digest-list)	\
+ 	id(MAX_ID, )
+ 
+ #define __fid_enumify(ENUM, dummy) READING_ ## ENUM,
+diff --git a/security/ipe/hooks.c b/security/ipe/hooks.c
+index d878b52ceec8..274d48476d07 100644
+--- a/security/ipe/hooks.c
++++ b/security/ipe/hooks.c
+@@ -161,6 +161,10 @@ int ipe_kernel_read_file(struct file *file, enum kernel_read_file_id id,
+ 	case READING_X509_CERTIFICATE:
+ 		op = IPE_OP_X509;
+ 		break;
++	case READING_DIGEST_LIST:
++		/* No dedicated operation yet, use the global default action. */
++		op = IPE_OP_INVALID;
++		break;
+ 	default:
+ 		op = IPE_OP_INVALID;
+ 		WARN(1, "no rule setup for kernel_read_file enum %d", id);
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 3f4a6ddee322..f294a47586e9 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -4528,7 +4528,7 @@ static int selinux_kernel_read_file(struct file *file,
+ {
+ 	int rc = 0;
+ 
+-	BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
++	BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
+ 			 "New kernel_read_file_id introduced; update SELinux!");
+ 
+ 	switch (id) {
+@@ -4565,7 +4565,7 @@ static int selinux_kernel_load_data(enum kernel_load_data_id id, bool contents)
+ {
+ 	int rc = 0;
+ 
+-	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
++	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
+ 			 "New kernel_load_data_id introduced; update SELinux!");
+ 
+ 	switch (id) {
 -- 
 2.43.0
 
