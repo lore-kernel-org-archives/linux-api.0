@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618500;
-	b=HstdeKw1LOTjo+xwiqxn00A+2rFzYUmPcQmMV3W5jm5O7nC0EuyJRdeZdBjMp6POOYb/
-	 vFnu+T7H5VE2ghBYhnFj26dkziqiXrYENhmGI3DovmSnlfyct7+tHzpnbaJqEaPUllSrw
-	 h+ZgW17NteiXrcd5g87AVDs3WGfVD/biMTgKwVWxPwN/OOSjoPz6+qgtJbeoJmSd75Bcs
-	 REdLrFV/OEgkIbdTvqRqUoLrk/FMGDqWGSVfYk7930TrI9+iKIrQNaVBNeiIDs4s2CRWd
-	 xXc9OWS7/atsX07IT22SRjskDEVfR9tRTjaLaVkdzChONHiHXE091OpFuC7JORhMNlQ==
+	t=1796618504;
+	b=v4wyfmJ13NlrX5RXZRIM84NzsFthn1YTwNcGERwJQ0IgaxIXLoM4N1Rj+AWr6Ac/w/JF
+	 bFTMLUmf+sQdfrKu75LRgEV/N0/AKQDz1GYdz76zF6ZJhh9n6IgDpv5nOzBCKHBAXznu3
+	 vKw7l6T1Lm1xIprwrRostTPRgVP5GXERKQwyzH3QcN5bKKf7LdurE1Vv8je22llXEe0DI
+	 at86+diybgYontMkDahFOs8smcbnx20KwPdhSOIXYOIM9/gC2XyUcMST77vyNtPeIGKuE
+	 IOaO6Tw8PMNKIDZ99vlL2yaTknEds6GN1mJJeTd5g5bLsgV7D3KHpJnSU/NmAZfARrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ce7UtxtVecDScK9A8H4uu/iUZMeth+ndBTK8iwKeKrI=;
-	b=3THVvnk7054xRS1e3pZzBhNMMNsPk+nF4XnrBCEx33ePBdHgOYvZEj/V78Ua/j+1IN1q
-	 PcdV51WmiswJ1LEuLiVPFYcbK0lQr1r0Rj673dqXQgVbiAgZGDCS7gL+gYfcOyyUJGULZ
-	 G/vbhFPB1dt/dd3oi4IQPJG7bwnYFojmqV+f67SvGedEhAv4xveksug2B9TbmG3urIT4S
-	 snqI5CRgqgOD26YmOmYF582Ixh6ldaKtEgS5OIAvXsroTiAO3maHIBsdsdoATOhIAyKUh
-	 zI0BOLrGpcQ0sUxsHKxp6jKmGcW+4pru2kL8pOdX6dJi9atULI7pGzvncNQAhj+hPmQ==
+	bh=JGcAxv3B4Ukf6aB19bcdEvZ73nOfYRZM6r8gQKkn178=;
+	b=Tz2K+bHkvYklOaJ0TTM8l52tVLty2k6z9Mw6HO7LhGjDo2mf2U95gvy+pyDYs6NMrNyk
+	 cuJzKeUcnXMJ8Qz5O8sZ3nBupguVLexdjgPhPQxClobB2N+U6HAMdVCAvOCpq9s7h4xdC
+	 rWteXOfG9LYqng9fhiaOGpb18R9y690ZlNo3LmuPkdAviaTUoY+oBAmjSdk3fPYJ5LICu
+	 nuPrM0p1KQF3aT92HXbIalqT37SAS/nu4ZOTE5vOKsyqNemkvZih94JHOF5YaTOkGGT7/
+	 lQyoijm4MD1wf6u4/D6X8pUzfRxhVRyEkt9K6UGLHr/C851BlRPDwVlWos/pb8vmMtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYd25PH6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkChCLcK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9426C606A6B1;
-	Mon,  7 Dec 2026 04:41:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E7C5606A6B0;
+	Mon,  7 Dec 2026 04:41:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYd25PH6
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8992E1F00A13;
-	Mon,  7 Dec 2026 04:41:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkChCLcK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 684AE1F0093B;
+	Mon,  7 Dec 2026 04:41:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618500;
-	bh=Ce7UtxtVecDScK9A8H4uu/iUZMeth+ndBTK8iwKeKrI=;
+	s=k20260515; t=1796618504;
+	bh=JGcAxv3B4Ukf6aB19bcdEvZ73nOfYRZM6r8gQKkn178=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gYd25PH6+L1IhRKH8ftGDUmQAs3JOwc5ELm50RCdulLMUYOAD/LB0r5JKDcBpAJzz
-	 QfnZFeg76NivZeMKjL8Z8A6bi2jqDfrO+1PX/KAs/5lYC+WQb8GHR2wuSXCFZ4Wral
-	 zY9mS+PXE6ThfTiEJRKGv6oiu4thI9VASBx1m6PooFA9PZQySrB2MO+fVGNzgXLfhR
-	 kkdIVX001GQlHQ9V9Y9hf3CCY8yYFPUIkZpjvNCthjAv9vzsU7pj+M/llD79Lo3v9K
-	 oz78qMKi1Z+g0xv49ObjKFhqUXlklNalLxdvkpfNTRFaEF7CasbMyuoxRxxOj5ENCM
-	 cZ+kIYrsgOOTQ==
+	b=SkChCLcK97++shvSZMO/3aWW+rjzgCnbiFs5RmRJhyEd67DdJMDOGM9v/1c/pxeCn
+	 nQ3FMKGnfx2Uvu14oGnudcq/OkJ91DDHxMEBG4ZFQDCh8BLDX1JrXJBSRiJIuoL7TT
+	 ld1Jx2SKfaedMrqOzRvDAEsD8qB7seUv15Rdlst9ctgwoxhGrVfe2gsp+8JLGbyhHe
+	 CPk/L6E09kjsz+ZCQz5VDlHJUB2WRLjH1jV/eYTLHobm8mO+p4HxG6Gr1pUwAKtqrq
+	 WpeCR6q1WK7X7U0tzBAFKVFQmN0eyh+l8jTXWACzZJIe0XWdRs0HPeFYy49AnjgvED
+	 xvrfEn/vSKAcw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 11/29] security: Add namespace_use hook
-Date: Mon,  7 Dec 2026 06:40:24 +0200
-Message-ID: <20261207044042.3902629-12-jarkko@kernel.org>
+Subject: [RFC PATCH v11 12/29] landlock: Use the common namespace use hook
+Date: Mon,  7 Dec 2026 06:40:25 +0200
+Message-ID: <20261207044042.3902629-13-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,108 +134,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-namespace_install is called only from setns() and receives the nsset
-being configured, so policies cannot use it to mediate other ways of
-using an existing namespace that do not go through setns().
-
-Add a namespace_use hook that takes only the namespace, call it from
-security_namespace_install() before namespace_install, and mark it
-sleepable for BPF LSM programs.
+Landlock checks namespace use in namespace_install, which covers only
+setns(). Move the check to namespace_use so it covers every path that
+uses an existing namespace.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/lsm_hook_defs.h |  1 +
- include/linux/security.h      |  6 ++++++
- kernel/bpf/bpf_lsm.c          |  1 +
- security/security.c           | 20 ++++++++++++++++++++
- 4 files changed, 28 insertions(+)
+ security/landlock/ns.c                     | 14 +++++---------
+ tools/testing/selftests/landlock/ns_test.c |  7 +++----
+ 2 files changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 005a350681c3..8ab37fead906 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -269,6 +269,7 @@ LSM_HOOK(int, 0, userns_create, const struct cred *cred)
- LSM_HOOK(int, 0, namespace_init, struct ns_common *ns)
- LSM_HOOK(void, LSM_RET_VOID, namespace_free, struct ns_common *ns)
- LSM_HOOK(int, 0, namespace_install, const struct nsset *nsset, struct ns_common *ns)
-+LSM_HOOK(int, 0, namespace_use, struct ns_common *ns)
- LSM_HOOK(int, 0, ipc_permission, struct kern_ipc_perm *ipcp, short flag)
- LSM_HOOK(void, LSM_RET_VOID, ipc_getlsmprop, struct kern_ipc_perm *ipcp,
- 	 struct lsm_prop *prop)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 9c8f8da83251..bcfc6806413a 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -550,6 +550,7 @@ int security_create_user_ns(const struct cred *cred);
- int security_namespace_init(struct ns_common *ns);
- void security_namespace_free(struct ns_common *ns);
- int security_namespace_install(const struct nsset *nsset, struct ns_common *ns);
-+int security_namespace_use(struct ns_common *ns);
- int security_ipc_permission(struct kern_ipc_perm *ipcp, short flag);
- void security_ipc_getlsmprop(struct kern_ipc_perm *ipcp, struct lsm_prop *prop);
- int security_msg_msg_alloc(struct msg_msg *msg);
-@@ -1457,6 +1458,11 @@ static inline void security_namespace_free(struct ns_common *ns)
- {
- }
+diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+index 3d443599b16f..44999f21e163 100644
+--- a/security/landlock/ns.c
++++ b/security/landlock/ns.c
+@@ -11,7 +11,6 @@
+ #include <linux/lsm_hooks.h>
+ #include <linux/ns/ns_common_types.h>
+ #include <linux/ns_common.h>
+-#include <linux/nsproxy.h>
+ #include <uapi/linux/landlock.h>
  
-+static inline int security_namespace_use(struct ns_common *ns)
-+{
-+	return 0;
-+}
-+
- static inline int security_namespace_install(const struct nsset *nsset,
- 					     struct ns_common *ns)
- {
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index ae23511fd811..d24fa8952c79 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -404,6 +404,7 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
- BTF_ID(func, bpf_lsm_userns_create)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_setintegrity)
-+BTF_ID(func, bpf_lsm_namespace_use)
- BTF_SET_END(sleepable_lsm_hooks)
- 
- BTF_SET_START(untrusted_lsm_hooks)
-diff --git a/security/security.c b/security/security.c
-index c93c94103d2e..edef3bb3b939 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
- 	ns->ns_security = NULL;
- }
- 
-+/**
-+ * security_namespace_use() - Check permission to use an existing namespace
-+ * @ns: the namespace being used
-+ *
-+ * Check permission before allowing an existing namespace to be used, such as
-+ * by installing it via setns(2).
-+ *
-+ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-+ */
-+int security_namespace_use(struct ns_common *ns)
-+{
-+	return call_int_hook(namespace_use, ns);
-+}
-+
- /**
-  * security_namespace_install() - Check permission to install a namespace
-  * @nsset: the target nsset being configured
-@@ -3443,6 +3457,12 @@ void security_namespace_free(struct ns_common *ns)
+ #include "cred.h"
+@@ -92,11 +91,9 @@ static const struct access_masks ns_permission = {
+  * @ns: The namespace being allocated or installed.
+  * @request_type: Namespace operation reported on denial.
+  *
+- * Shared check for namespace_init (creation via clone(2), unshare(2),
+- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+- * when the namespace type is not in the domain's allowed set.  At allocation
+- * time @ns->ns_id is already set even though the namespace is not reachable
+- * from user space yet.
++ * Shared check for namespace creation and use. Denies when the namespace
++ * type is outside the domain's allowed set. At allocation time @ns->ns_id
++ * is already set even though the namespace is unreachable from user space.
+  *
+  * Return: 0 if allowed, -EPERM if denied.
   */
- int security_namespace_install(const struct nsset *nsset, struct ns_common *ns)
- {
-+	int ret;
-+
-+	ret = security_namespace_use(ns);
-+	if (ret)
-+		return ret;
-+
- 	return call_int_hook(namespace_install, nsset, ns);
+@@ -135,15 +132,14 @@ static int hook_namespace_init(struct ns_common *const ns)
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
  }
  
+-static int hook_namespace_install(const struct nsset *const nsset,
+-				  struct ns_common *const ns)
++static int hook_namespace_use(struct ns_common *const ns)
+ {
+ 	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
+ }
+ 
+ static struct security_hook_list landlock_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+-	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
++	LSM_HOOK_INIT(namespace_use, hook_namespace_use),
+ };
+ 
+ __init void landlock_add_ns_hooks(void)
+diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+index 52206ad94eca..8baced1cd794 100644
+--- a/tools/testing/selftests/landlock/ns_test.c
++++ b/tools/testing/selftests/landlock/ns_test.c
+@@ -768,10 +768,9 @@ TEST_F(ns_create, clone3)
+ }
+ 
+ /*
+- * setns exercises the namespace install path: validate_ns() ->
+- * security_namespace_install() -> hook_namespace_install().  This is a
+- * different LSM hook than creation, so it must be tested separately for each
+- * type.
++ * setns exercises the common namespace use hook via
++ * security_namespace_install().  This is a different LSM hook than creation,
++ * so it must be tested separately for each type.
+  *
+  * Mount namespace setns requires both CAP_SYS_ADMIN and CAP_SYS_CHROOT (checked
+  * by mntns_install), so the allowed variant sets both.
 -- 
 2.47.3
 
