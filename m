@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687544;
-	b=2NvzEMsaQnCeuv9rG/pFHELnYCt3HnTj1TfURiLzAeDVPIbVqcyh2NZ5T0vF3L0O/5Cv
-	 wSeb+ZEVGXdkOyuNM83FUZr69DJV1Mt1VfQ3958W19gXcrT3tc+UKYuar6ykgqe/E/9xa
-	 unS2CR56wsu5x1/JflPrLahHG/gDbYazLB6Z/GRh2cfS7vFWPwlgKPD0fUfPCxcPEsQQk
-	 qOjviqHclTkcUJS1B54iWI/Bafrb8ZQ2kL3lJz/8Q1NQuXNdd1OYm42A2lVa3K+swe1pL
-	 4w3wIZK/NgKmJpz9ko/5d+RalNtwuM1Z1WRjP9cVzZQsSjAiIYgDJPoHBrJOnYd1c1w==
+	t=1796687547;
+	b=B8MgpNlQj5SJDRv7fV7SIs0Kvzzp01A86EJfhilwV62sYak5SHTr+oEgyDEXlSncQ7gg
+	 HlGtcFf1rwIS3ktbFqNRIrV49QYeo8hdbhwzp7rJeB/b6jz78T8t/e1kafY/1e03G3j0d
+	 GJQGJ1vPDAPLnt8gyZCmQKa1iwhe/xDy5hvEWx2KvTTw5cOjoBz7lMNDWAbgrwbpeuRPb
+	 uRPck+MOBSJChfyQCN3B338dimBMsQZoXiJEVocOugDbcoLWlUAIdZDQKbDeqppJ1r7PG
+	 gk2H83LbL2Js0kovEKPP1ZU52d/sh+FX7irBoFMHctZ+gjIG2YOcSuH5RYReNA21Q5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687547;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CZTTdqRCUX8sbRiWAQHatD5maw4GsTKtf1NAGrYumuE=;
-	b=F3iR/0+gwBcCJKidjX9mJ4EbSeLefHkMD6XNyKWGvIu4H4mzCF/jT6YtW9EjHJxv1kWi
-	 sCU5bj2yuM/6txnRfQFYAo3D0EaemPhml7bzjwFaC/voTNVqOdp3NLZq8Pb9Bs3RtMqvk
-	 ZvrgsBmnvkNn8bhH6ZlCX6VnXcs31cIbRlBnGXYkt5LyjA+IXnP9hXUG6bqxTwClxKcZT
-	 R26flCWJLxHOk1At8t2oeXUnt/tKwUlDRtoRoRib3fo2C9VjevAVnYkOozYjci1zm5el7
-	 FfioY1Ch+BgOdJzzIaLgnnfUUsMDTKR0GhQMvTf/vfvOeM9GxIoiOmfNPDVKHKvefAQ==
+	bh=98AOFFpHZyiH8PKTBtOdCmcYZY5/r6ekY+GrpdENE7o=;
+	b=MRVUCmOQsr8ah7c9SE8TWjEwOFGCI4X1BJbJ/mzT6ieGxTpVjp56RscTWD0rnv8LH1vT
+	 jSx0e2YNZ9S7fymH9PaSYKmZpVZRx3E//Y/mnAWmiRA8z2ey4S4nKs822kpB9sYoivj0Z
+	 F/hhMgPhFYF8tqLqvuQZ2lu4nIu0ME/AokxWQl7d/kTlLp646KIWhlF95yF2j3CsJWcnY
+	 iiTGhQuZjWrj9kycTquRsl9cwBV00A+PrAfZSJd6nCsawTrQHTDQHIBob+/H1OPlcL1pe
+	 mGra9m4pvgFtPUBs+RYTGPRTE7AbbfI/j6TBuBnkv9zRJa+H0ohhpfhlErMAvFNlF1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ2LuH0c;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t2ycxxdh;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDC6606A69A
-	for <linux-api@vger.kernel.org>; Mon,  7 Dec 2026 23:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CDC6606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A74606A6BA
+	for <linux-api@vger.kernel.org>; Mon,  7 Dec 2026 23:52:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A74606A6BA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ2LuH0c
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso33105735e9.1
-        for <linux-api@vger.kernel.org>; Mon, 07 Dec 2026 15:52:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t2ycxxdh
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so39099225e9.2
+        for <linux-api@vger.kernel.org>; Mon, 07 Dec 2026 15:52:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687543; x=1797292343; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796687544; x=1797292344; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CZTTdqRCUX8sbRiWAQHatD5maw4GsTKtf1NAGrYumuE=;
-        b=sZ2LuH0cdc3eTX2n2l50+9Pr5nX7rbVDmP5CUkOxpOv/2s3aor4lkWbhSeSPYp7QxL
-         EXKy6CGDZSvMf6ZuS681o+yYhe+2T7jqhAUv1IwKO6+OqvKu5e5pHZzGCivmO1OU/LYn
-         Um9ogZBePhS/1/Mb79x+pVmmkKqsaWCAH2JJFXIl7tdFv64Y646ZOyXaK0pAspLWsVDC
-         gG2R1bveRpVXJrNOq1H/E0euaAbDGK++qRUsJsmIJwt4x1dhP2oz8uI8LOVHykhLaPX0
-         cNIhSlOSsW3S+3p+REyg4F7uQnXNnjiEC0e02dwTTBrcTsLmCy5yjcJZ3W+/k855r6KU
-         3sog==
+        bh=98AOFFpHZyiH8PKTBtOdCmcYZY5/r6ekY+GrpdENE7o=;
+        b=t2ycxxdhwzVWPyy/75+40LBjxtiielhwsrZpoLrryM3tbcDN2w3ctHnQb9brfvbwCD
+         33UZEkohxUduxaqFsx2QJ6siKLTn3bkcxNHkvn4MlWDTA92LBTN1fSp3vg19/3br4P+Q
+         N+6TRqIMoz94MxEws4QrDKYEsNq+6wFET05gN/le91Xcs2RcoBYxnVwRDUZO1nJypcMk
+         dUIwcvcFpovLdS07KUtpgkLMBOBfnZ+w4MKwhL601MqZU/rzJq7IPKotReW92wBjj0Bo
+         IlucGdF0gKxkkW8vN8qGGc4YeygWy/zGbXnwtj4BfXKiMcoiJSOyHotFCtXbfEbVW3uF
+         1h6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687543; x=1797292343;
+        d=1e100.net; s=20260707; t=1796687544; x=1797292344;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CZTTdqRCUX8sbRiWAQHatD5maw4GsTKtf1NAGrYumuE=;
-        b=FUsBOa1dwyvGBCtzSkkYMjfaB6DJP/DtVGOHYSnjoHM1Qks9ZFhOPalGuWc2EcsW4m
-         hIQqpMl8qoXqYNWd1/Ht17bNz/fuC0EDlv7NQx7kL1o7BVIA0JP2LybEyz0U9HSTwE49
-         ZcjPDUk3p13hKl7OKrlvqrbH5/SCvpXMuaDwkltwQ6AFDFyK1/kJh1SYni93ehHGiihD
-         q/Q8T5GBUMpCD2NuBJa//gFnbYF3kc+T+ncJ+p5rT9UnKukLX6OxxR0LdapCUnlKRB6V
-         Xz+5w9qCswPd8nDPl5ypdP1q4zIMFKJoSwB1L2X2hO9PvD3RMybmkWGgzhARgjsnoq9N
-         Q7Fw==
-X-Forwarded-Encrypted: i=1; AL+hErFrRZwTy6QIxThd8dg96RfuOOzNmEN7hHoAN8N3NohALSatja5v01gPUuCJWIXmLhfl6PSfXZjr2uY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NkwAB6PCItLYrAuHmF82oE41rQaIHz0Dhoukd9SmLqJSE8jDV
-	RG4FgKQE/PFPPl/4U2fezGVRkLCdCuEjDbsNgV7lAxUioqt1t+P76NOZ
-X-Gm-Gg: AZFdTZd6ajbuoZqKjF/03nC0ytZXWM8L+9tMvhc6v4UKYVh01FfqM7QafY+LANpG+p8
-	zz3paY30G1BscziLNmbnd6gwL5L0Ciq369pt2yEVP+S8rqKdniULMM+QtThA5r0X1Cd41aEkkQ7
-	SH4Ua+aI2vsPrqFdgDemBuNZZKjmbq760ZMKHxkxza6Tpe0OSwkHb/sL435X49ipMjvKjiTLA7/
-	4lzv1jV6R+F5GVIP1huB4TpA7bpZXMWpLsjGPHckFGFQgflR+dtpHMT9eSlBP84ZxP8RKCc1Qp4
-	H+pE5kQJi1SH0GD/R2U2b8NDKhMM/vjK6H3GurAoigBThJFgP7HMQlc3gG5JD52SLWMa1n4UyEv
-	5kAlOMtrXNo22/zSfmWWyQvXJx+2oOI/yC1IA4LdAPmjW5O9WCoOCsfaWehyyDqq3jGrpf0PcrR
-	UDe1TtLZurfg2d19V/4/GDtqtiDPNvWfjECbA2bZ2wmIW/zGNKLzSk6FgxoTdb1kd13AxykA8xJ
-	dbG8ICZX5b6nx0+rnFyjh/kByM8gH8wELBUXXoUahZAXkOsHaTTYdRr7ceLkgLqf7GNQTeFkDg7
-	FX0Y8uFgm8LpTENZswWXu5Xh
-X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr217844065e9.25.1796687542579;
-        Mon, 07 Dec 2026 15:52:22 -0800 (PST)
+        bh=98AOFFpHZyiH8PKTBtOdCmcYZY5/r6ekY+GrpdENE7o=;
+        b=NoL4KZnaFDmYasrVdABcKI0I9fIOKXpBdMq6Y/MpnKiXsHLvUeeQUC5uT90KKAoD+6
+         FlvXx5qAaqpjXjYx9yPdYvVI9Y2oQunUiRVTInaNa5mjvmuEdXRoGRNP6NeSB26Z40gH
+         fXw5DDW1orEjbkF8sdZ8IHShzRTQiXhheSTAmSrM8iSKluG52fCKfqUS/a5IGrWmCNuA
+         lzoL+28WxfPp9Ix6Yolne5sIYJybdCSnjRHu5N30lDtHO1eYmzmX8gbH+bHYWNWRMjxa
+         uWrZCvkvwZEvdiF0/QhzMOGiJ62VuFGM4lxJG/jD3COHoIv0fLmAMOlKmH+T+DLA2xL9
+         hW4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHfsRV4qIwV1S6VPgfZFBxhApAX+JuylSEHLbBHVIhYNr64O09CcLTi7689qRqJyaqjzah4arWJ69Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QiRKDfcsWRKWpLJXPkoYJJ8oxcKevf5RhJjr87IhYfBNLqR+a
+	fSA1ElTTkI8JkxdXustSm1WXR8xznkk2tDG5NDTEDQiWEEr3WWycNBZA
+X-Gm-Gg: AZFdTZdSJzw28BKKtqMXl9efS6DIMXnFVAWaZb6aiHrxy7vV3uto9C4ug0QokYgcXkD
+	+3zhrEkdxTuhRxCdHAC0QsO+pZ8xe8OGXkZVt3g4e0/GSAoKg0hmZ2nkEWJj6Ki8HOKh/9vwnsg
+	YGj+GRkFgdqF32KYwavBMM4q0+p4Xyfskwr/o+2oNKnRSs5d2VtVSIOt8hwMM0PkJK+5m24Tepj
+	IeIZR0Tj/u7vr/CQpLmkyyXM4CGs55s5A5pUejrlw23LfRV0acm13bXB9neKF1HrE8moN+bsCA5
+	DL4qw0clt15Q+K9vp7CQJqvDoBl7sbIKq4Ngb/PoEahNL/FP1BQRAYlGJfPYQgQCzN1w70HMA4l
+	WdyU4YHJb/H+rYY8U9LSC8f2oegvvCrGZoKlNhnVhYBtB33gee6IPzpEeQyBX48tOAkMnkB9p8d
+	E9FDG6La2ZX8+T+oqr3gHCgcz9OILcbpX1oyKWBNgn9xCg+NlcWKwrNnSmXxywOUojYi06a3gqm
+	zCmkMdZvm40q6mEjoXt2wPEswDvWxgkVIYctTOsSn9IB2LcIYVrD+PYzxvhHU4QbOvvijLwTlE1
+	e6omOL2n1tdhAa5WXdaFwAnK
+X-Received: by 2002:a05:600c:8b33:b0:49f:e8bf:8f9b with SMTP id 5b1f17b1804b1-4bbeb6ec9c5mr233202335e9.4.1796687544275;
+        Mon, 07 Dec 2026 15:52:24 -0800 (PST)
 Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm34475722f8f.9.2026.12.07.15.52.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm34475722f8f.9.2026.12.07.15.52.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 15:52:22 -0800 (PST)
+        Mon, 07 Dec 2026 15:52:23 -0800 (PST)
 From: koraynilay <koray.fra@gmail.com>
 To: Namjae Jeon <linkinjeon@kernel.org>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
@@ -111,9 +111,9 @@ Cc: Eric Biggers <ebiggers@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-unionfs@vger.kernel.org,
 	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v6 01/12] fs: use goto out on error in vfs_fileattr_set()
-Date: Tue,  8 Dec 2026 00:51:54 +0100
-Message-ID: <20261207235205.2180813-2-koray.fra@gmail.com>
+Subject: [PATCH v6 02/12] fs: rename FS_XFLAGS_MASK and shorten other internal macro names
+Date: Tue,  8 Dec 2026 00:51:55 +0100
+Message-ID: <20261207235205.2180813-3-koray.fra@gmail.com>
 X-Mailer: git-send-email 2.56.1.dirty
 In-Reply-To: <20261207235205.2180813-1-koray.fra@gmail.com>
 References: <20261207235205.2180813-1-koray.fra@gmail.com>
@@ -128,74 +128,203 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Switch from using if (!err) { ... } to the cleaner if (err) goto out;
-in the main body of vfs_fileattr_set().
+Rename FS_XFLAGS_MASK to FSX_FSXATTR_MASK and make the internal xflags
+collection macros' names shorter so the code that uses them can be
+cleaner and more readable.
 
-Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+Add an explanatory comment for FS_COMMON_FL/FSX_COMMON, FSX_RDONLY_MASK
+and FSX_FSXATTR_MASK, so it's clearer which xflags they include.
+
+Also add FSX_EXTSIZE_MASK to avoid long lines caused only by OR'ing
+FS_XFLAG_EXTSIZE and FS_XFLAG_EXTSZINHERIT.
+
+Don't touch the names of the actual xflags macros as those are exposed
+to userspace so they can't be easily changed.
+
 Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: koraynilay <koray.fra@gmail.com>
 ---
- fs/file_attr.c | 45 +++++++++++++++++++++++----------------------
- 1 file changed, 23 insertions(+), 22 deletions(-)
+v6 changes:
+- remove ",overlayfs" from title.
+
+ fs/file_attr.c           | 16 ++++++++--------
+ fs/overlayfs/copy_up.c   |  2 +-
+ fs/overlayfs/inode.c     |  2 +-
+ include/linux/fileattr.h | 34 +++++++++++++++++++++++-----------
+ 4 files changed, 33 insertions(+), 21 deletions(-)
 
 diff --git a/fs/file_attr.c b/fs/file_attr.c
-index 3b249a0a6b36..0f2975c9b7bc 100644
+index 0f2975c9b7bc..cc1621d3b710 100644
 --- a/fs/file_attr.c
 +++ b/fs/file_attr.c
-@@ -285,30 +285,31 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+@@ -102,7 +102,7 @@ EXPORT_SYMBOL(vfs_fileattr_get);
+ static void fileattr_to_file_attr(const struct file_kattr *fa,
+ 				  struct file_attr *fattr)
+ {
+-	__u32 mask = FS_XFLAGS_MASK;
++	__u32 mask = FSX_FSXATTR_MASK;
  
- 	inode_lock(inode);
- 	err = vfs_fileattr_get(dentry, &old_ma);
--	if (!err) {
--		/* initialize missing bits from old_ma */
--		if (fa->flags_valid) {
--			fa->fsx_xflags |= old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
--			fa->fsx_extsize = old_ma.fsx_extsize;
--			fa->fsx_nextents = old_ma.fsx_nextents;
--			fa->fsx_projid = old_ma.fsx_projid;
--			fa->fsx_cowextsize = old_ma.fsx_cowextsize;
--		} else {
--			fa->flags |= old_ma.flags & ~FS_COMMON_FL;
--		}
--
--		err = fileattr_set_prepare(inode, &old_ma, fa);
--		if (err)
--			goto out;
--		err = security_inode_file_setattr(dentry, fa);
--		if (err)
--			goto out;
--		err = inode->i_op->fileattr_set(idmap, dentry, fa);
--		if (err)
--			goto out;
--		fsnotify_xattr(dentry);
-+	if (err)
-+		goto out;
-+
-+	/* initialize missing bits from old_ma */
-+	if (fa->flags_valid) {
-+		fa->fsx_xflags |= old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
-+		fa->fsx_extsize = old_ma.fsx_extsize;
-+		fa->fsx_nextents = old_ma.fsx_nextents;
-+		fa->fsx_projid = old_ma.fsx_projid;
-+		fa->fsx_cowextsize = old_ma.fsx_cowextsize;
-+	} else {
-+		fa->flags |= old_ma.flags & ~FS_COMMON_FL;
- 	}
+ 	memset(fattr, 0, sizeof(struct file_attr));
+ 	fattr->fa_xflags = fa->fsx_xflags & mask;
+@@ -122,7 +122,7 @@ static void fileattr_to_file_attr(const struct file_kattr *fa,
+ int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __user *ufa)
+ {
+ 	struct fsxattr xfa;
+-	__u32 mask = FS_XFLAGS_MASK;
++	__u32 mask = FSX_FSXATTR_MASK;
  
-+	err = fileattr_set_prepare(inode, &old_ma, fa);
-+	if (err)
-+		goto out;
-+	err = security_inode_file_setattr(dentry, fa);
-+	if (err)
-+		goto out;
-+	err = inode->i_op->fileattr_set(idmap, dentry, fa);
-+	if (err)
-+		goto out;
-+	fsnotify_xattr(dentry);
+ 	memset(&xfa, 0, sizeof(xfa));
+ 	xfa.fsx_xflags = fa->fsx_xflags & mask;
+@@ -141,12 +141,12 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
+ static int file_attr_to_fileattr(const struct file_attr *fattr,
+ 				 struct file_kattr *fa)
+ {
+-	__u64 mask = FS_XFLAGS_MASK;
++	__u64 mask = FSX_FSXATTR_MASK;
+ 
+ 	if (fattr->fa_xflags & ~mask)
+ 		return -EINVAL;
+ 
+-	fileattr_fill_xflags(fa, fattr->fa_xflags & ~FS_XFLAG_RDONLY_MASK);
++	fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
+ 	fa->fsx_extsize = fattr->fa_extsize;
+ 	fa->fsx_projid = fattr->fa_projid;
+ 	fa->fsx_cowextsize = fattr->fa_cowextsize;
+@@ -158,7 +158,7 @@ static int copy_fsxattr_from_user(struct file_kattr *fa,
+ 				  struct fsxattr __user *ufa)
+ {
+ 	struct fsxattr xfa;
+-	__u32 mask = FS_XFLAGS_MASK;
++	__u32 mask = FSX_FSXATTR_MASK;
+ 
+ 	if (copy_from_user(&xfa, ufa, sizeof(xfa)))
+ 		return -EFAULT;
+@@ -166,7 +166,7 @@ static int copy_fsxattr_from_user(struct file_kattr *fa,
+ 	if (xfa.fsx_xflags & ~mask)
+ 		return -EOPNOTSUPP;
+ 
+-	fileattr_fill_xflags(fa, xfa.fsx_xflags & ~FS_XFLAG_RDONLY_MASK);
++	fileattr_fill_xflags(fa, xfa.fsx_xflags & ~FSX_RDONLY_MASK);
+ 	fa->fsx_extsize = xfa.fsx_extsize;
+ 	fa->fsx_nextents = xfa.fsx_nextents;
+ 	fa->fsx_projid = xfa.fsx_projid;
+@@ -247,7 +247,7 @@ static int fileattr_set_prepare(struct inode *inode,
+ 
+ 	/* Extent size hints of zero turn off the flags. */
+ 	if (fa->fsx_extsize == 0)
+-		fa->fsx_xflags &= ~(FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT);
++		fa->fsx_xflags &= ~FSX_EXTSIZE_MASK;
+ 	if (fa->fsx_cowextsize == 0)
+ 		fa->fsx_xflags &= ~FS_XFLAG_COWEXTSIZE;
+ 
+@@ -290,7 +290,7 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 
+ 	/* initialize missing bits from old_ma */
+ 	if (fa->flags_valid) {
+-		fa->fsx_xflags |= old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
++		fa->fsx_xflags |= old_ma.fsx_xflags & ~FSX_COMMON;
+ 		fa->fsx_extsize = old_ma.fsx_extsize;
+ 		fa->fsx_nextents = old_ma.fsx_nextents;
+ 		fa->fsx_projid = old_ma.fsx_projid;
+diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
+index c147ad155b79..20f369863faf 100644
+--- a/fs/overlayfs/copy_up.c
++++ b/fs/overlayfs/copy_up.c
+@@ -220,7 +220,7 @@ static int ovl_copy_fileattr(struct inode *inode, const struct path *old,
+ 	newfa.flags &= ~OVL_COPY_FS_FLAGS_MASK;
+ 	newfa.flags |= (oldfa.flags & OVL_COPY_FS_FLAGS_MASK);
+ 
+-	BUILD_BUG_ON(OVL_COPY_FSX_FLAGS_MASK & ~FS_XFLAG_COMMON);
++	BUILD_BUG_ON(OVL_COPY_FSX_FLAGS_MASK & ~FSX_COMMON);
+ 	newfa.fsx_xflags &= ~OVL_COPY_FSX_FLAGS_MASK;
+ 	newfa.fsx_xflags |= (oldfa.fsx_xflags & OVL_COPY_FSX_FLAGS_MASK);
+ 
+diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+index f1c6df39d0ae..92df4f5c071e 100644
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -709,7 +709,7 @@ int ovl_fileattr_set(const struct mnt_idmap *idmap,
+ static void ovl_fileattr_prot_flags(struct inode *inode, struct file_kattr *fa)
+ {
+ 	BUILD_BUG_ON(OVL_PROT_FS_FLAGS_MASK & ~FS_COMMON_FL);
+-	BUILD_BUG_ON(OVL_PROT_FSX_FLAGS_MASK & ~FS_XFLAG_COMMON);
++	BUILD_BUG_ON(OVL_PROT_FSX_FLAGS_MASK & ~FSX_COMMON);
+ 
+ 	if (inode->i_flags & S_APPEND) {
+ 		fa->flags |= FS_APPEND_FL;
+diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+index 09e32b84e02a..79371aa93a61 100644
+--- a/include/linux/fileattr.h
++++ b/include/linux/fileattr.h
+@@ -3,37 +3,49 @@
+ #ifndef _LINUX_FILEATTR_H
+ #define _LINUX_FILEATTR_H
+ 
+-/* Flags shared betwen flags/xflags */
++/*
++ * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via either UAPI
++ * flavor. They must NOT include flags that are read-write via one API flavor
++ * and read-only in another (e.g. CASEFOLD).
++ */
+ #define FS_COMMON_FL \
+ 	(FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
+ 	 FS_NODUMP_FL |	FS_NOATIME_FL | FS_DAX_FL | \
+ 	 FS_PROJINHERIT_FL | FS_VERITY_FL)
+ 
+-#define FS_XFLAG_COMMON \
++#define FSX_COMMON \
+ 	(FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
+ 	 FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
+ 	 FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
+ 
+-/* Read-only inode flags */
+-#define FS_XFLAG_RDONLY_MASK \
++/*
++ * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
++ * The respective flags may still be read-write via FS_IOC_SETFLAGS.
++ */
++#define FSX_RDONLY_MASK \
+ 	(FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
+ 	 FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
+ 
+ /* Flags to indicate valid value of fsx_ fields */
+-#define FS_XFLAG_VALUES_MASK \
++#define FSX_VALUES_MASK \
+ 	(FS_XFLAG_EXTSIZE | FS_XFLAG_COWEXTSIZE)
+ 
+ /* Flags for directories */
+-#define FS_XFLAG_DIRONLY_MASK \
++#define FSX_DIRONLY_MASK \
+ 	(FS_XFLAG_RTINHERIT | FS_XFLAG_NOSYMLINKS | FS_XFLAG_EXTSZINHERIT)
+ 
+ /* Misc settable flags */
+-#define FS_XFLAG_MISC_MASK \
++#define FSX_MISC_MASK \
+ 	(FS_XFLAG_REALTIME | FS_XFLAG_NODEFRAG | FS_XFLAG_FILESTREAM)
+ 
+-#define FS_XFLAGS_MASK \
+-	(FS_XFLAG_COMMON | FS_XFLAG_RDONLY_MASK | FS_XFLAG_VALUES_MASK | \
+-	 FS_XFLAG_DIRONLY_MASK | FS_XFLAG_MISC_MASK)
++/* Flags for fa/fsx_extsize value fields */
++#define FSX_EXTSIZE_MASK \
++	(FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT)
 +
- out:
- 	inode_unlock(inode);
- 	return err;
++/* Flags supported by FS_IOC_FS[GS]ETXATTR and file_[gs]etattr() */
++#define FSX_FSXATTR_MASK \
++	(FSX_COMMON | FSX_RDONLY_MASK | FSX_VALUES_MASK | \
++	 FSX_DIRONLY_MASK | FSX_MISC_MASK)
+ 
+ /*
+  * Merged interface for miscellaneous file attributes.  'flags' originates from
+@@ -69,7 +81,7 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 flags);
+ static inline bool fileattr_has_fsx(const struct file_kattr *fa)
+ {
+ 	return fa->fsx_valid &&
+-		((fa->fsx_xflags & ~FS_XFLAG_COMMON) || fa->fsx_extsize != 0 ||
++		((fa->fsx_xflags & ~FSX_COMMON) || fa->fsx_extsize != 0 ||
+ 		 fa->fsx_projid != 0 ||	fa->fsx_cowextsize != 0);
+ }
+ 
 -- 
 2.56.1.dirty
 
