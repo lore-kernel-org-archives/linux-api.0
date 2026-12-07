@@ -1,114 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674378;
-	b=3Oaud5+hoKI+t0KPVFGti19Fj669beDz6c0VtGXxq1QONNx0/Y9gX7QCa0WjHaWH3DxQ
-	 kGgQrSpl6WAbKD8ZZ7GQXG868ld6MTN+dp1M1sbrhvZlejIbNL8KovOg++vYqkl1dHuji
-	 C8GX9eEX5DDYvN1fbtyblSYRFhcCf0EsNWaTZrClMKTRdUVOLWAydh0o9Y2nbCaSyvhBD
-	 Q5nV+B6sol08x7nlWjhlYZiGFH15FGZ1lhP02GRTWADTjXO/RWqbg+YMXTBReQawIMtax
-	 UrqSMhlWAWGV0pMrwgHofNcxXdqEVsuS2HnJYINw+NaGMHIAvZV6ngvt029L9Zfk+7g==
+	t=1796679006;
+	b=V/tXCkHT9r/kq3mm54LSGL6n9Lr6TvNRsKIP87JkkaQKmZunNOEjGoEzZsoLshYpxFZT
+	 J3O486OiEHfdyIKQyzmV7DHd5ZHBKdwYfb8+gcyaOZHSs6hRGP7fxvIQYnTykIAOBNiGO
+	 Y3KVuKFFouRc94cTUvUEeP2HNc/DDg0TAwwJTMbNS60OE+IDeMszZffQeeRFz/VTG+v0J
+	 ovsFxqgYn34DrEDU1yB6BnhKZgK3+QMyjIBVDoCsrJCBojfa7NHHK8u1ThJf3WdKmmgia
+	 x70jQB9mJUWy7Otm5h1YGoHO4RC4w89V7REg3D6B0Ym2aklIoKAvG87PKEvjmBAsofA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679006;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
-	b=aHxQTrxBlg1wz3ZJOEcu9GzqVShZujmpU2FM5Oegm3+qO7LWjfmtpGtE5NEzoTt/swf2
-	 7FUV3F+D0EfdgH4t4i7CFKMN7yi0uthcUDpH2UtLbxGTtraDRUSSfCYyohcMamDRjr9Oh
-	 gQwe1zqW5aAXtZGl0YjqDZ3D78WGlOLG8PKRMSY/U8X90Xh5Ju3AOeF41YKpFCVopZw9g
-	 YSCujQvWCZpQFanuzNToLvriSEkQiyfFPW2PkJbIkCOfkff7iKXocOpoz5/dnHiC82OhE
-	 BGd73MYyi9lDlx0m38oJv9LLbvZ1Y8SNbbfeV87tytOaBLe2kC8hwCM2NOpil4JPpKQ==
+	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
+	b=Lj3IIUTJUqRQa9Bg2olEtDyZHeqokgbBfBhTJrvKm99KMyBXbXn5rxeUuNFnPwf+ybkQ
+	 v3XkHsvMyP/dR46m0k/oLKOvbikOvBjHHuO9/nmGxhdxjdLABdBbOWpyJo2IZwATmiOw2
+	 /uw46j/1UBBTRyaQcRAze2+XvTQw3v0PEebs9rxO6T6/awqBwNbEXc3C3VxFKRE4MbaKA
+	 uJ8pnF1WCDBnGrmbjGJFTw3b4y/yi2zmJ5eAB0051BiLf5+4RgU1jsERRgJFx38kdEIO3
+	 hLZ6bPEV6t1wO5XfJJIMyUKtwF4xi09VEW6SR2QL56OQQE1dbrExlBr2SgIFPh7YLjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DBB90606A31C;
-	Mon,  7 Dec 2026 20:12:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A03606A687;
+	Mon,  7 Dec 2026 21:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DE1221F00936;
-	Mon,  7 Dec 2026 20:12:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838ED1F00A07;
+	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674378;
-	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
+	s=k20260515; t=1796679005;
+	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KU2V1fpt8ugaKHRKpOJUcNNKfsXGXeFYQcXloPe7Zsv5i7/FydQDUKrDm+1E8BbnR
-	 lNj+aLNITKN/GrUk8YnGOo2kLQZ6gmJO62mpjVHXaFAs6Pohs1Z3ShK277Z8tw/4k/
-	 PWQu6xddWQnRRe2aFeqO+3e7Cn52NKYF+/QeNbDMyu0RD4BBGW+j81DCY7YkqUdviw
-	 4fZWvzNuJLP05GqzsWsA9fSSda/bWIadduTaWpIfjUQ2QalN6HJ7JXUwXLU2/Yhrwt
-	 G91/Yg8u3xXDDKbOtTT9+wQV9b0g5+TVN9wxYHT/qKlykt/4wdr9Fv6OCo2G04V32Y
-	 Psc3KoEtXwxwA==
-Date: Mon, 7 Dec 2026 22:12:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
+	b=Wy3Fj1f7OajTkdKkbo2kHtq28CWbitIqojo18zotz2UYt+LYbLT+1W1yadQKQd4El
+	 n7DFdRoPOBjYYXycIr6xxzx6FfXQkmrcILh93RpduGM00Vset9SAMHm9UA0o8qaboJ
+	 xeQ1s6D2PclcNmx3X49FFFb9js5NNMlEywWVqMFVHpk8FwQ5zCD7f+QdYlgKVSses+
+	 buKaSW2huEgkqMDwpOkMHhcOs2quHSMrxFTO3MT2Q4HdxeiIIiImirJZSKum9TMsBd
+	 qNsud4xX3CdWPBS6Z/4hrbYE8yjQEawzqbhCjaX/1Y0nthRc0w4XnBNOMbwOTI1Hoh
+	 EgTk1TJk5qblg==
+Date: Mon, 7 Dec 2026 21:30:03 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axcTRvhNbcwpRFoN@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-22-jarkko@kernel.org>
- <axcSYFV-Cjia8tPy@kernel.org>
+	"Theodore Y . Ts'o" <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
+	Lauri Gates <lauri.gates@gmail.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Dave Chinner <dgc@kernel.org>, linux-btrfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, ntfs@lists.linux.dev,
+	linux-nfs@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
+ FS_COMPR_FL/FS_ENCRYPT_FL
+Message-ID: <20261207213003.GF1010416@google.com>
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-4-koray.fra@gmail.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -120,77 +80,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axcSYFV-Cjia8tPy@kernel.org>
+In-Reply-To: <20261129024233.2361718-4-koray.fra@gmail.com>
 
-On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> > safely mutate process-wide filesystem state in place before spawning a
-> > child into a target namespace set.
-> > 
-> > Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> > whose root mount has been installed. Transition the run from
-> > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> > process so it becomes PID 1, serialize concurrent entrants on waitq
-> > until bootstrap resolves, and admit subsequent callers into the running
-> > PID namespace until teardown begins.
-> > 
-> > Derive child credentials from current, require CAP_SYS_ADMIN and
-> > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> > namespace, preserve caller umask, reset dumpability when exec_state
-> > originates outside the target user namespace, commit time namespace vvar
-> > mappings after copy_process() succeeds, and look up the live mount
-> > namespace root. Call security_namespace_use() for each namespace of
-> > the run that current is not a member of. Restrict companion flags to
-> > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
-> > 
-> > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> > teardown scan between PID allocation and publication can miss the
-> > child. For forks that cross into a different PID namespace, also
-> > check the ancestors because the caller may not be visible to the scan.
-> > For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> > teardown as before. Reuse the ancestor check in runfd.
-> > 
-> > Co-developed-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: David Howells <dhowells@redhat.com>
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> My current standing with clone3() is that it depends:
-> 
-> 1. If a container is a task_struct with extra jingles attached, clone3()
->    is actually by force majeure way to go. In the case runfd(), there
->    is nothing but task_struct's. Some of them are pinned with runs
->    but they are still task_structs.
-> 2. If a container is an object that is not a transmutation of a
->    task_struct i.e. but instead a parallel entity, using clone3()
->    is by force majeure forbidden. Then it absolutely makes sense
->    to have something PIDNS_EMPTY.
-> 
-> What is quite interesting neutral observation about Cells and runfd()
-> and somehow intriguing is that they are completely disjoint. I.e.  you
-> can have both features in the same kernel image without them fighting
-> with each other (tested with few minor tweaks). It's just fascinating
-> how you can end up from so completely different angles to two different
-> features aiming the similar goals with no much at all intersection.
-> 
-> Considering just how complex both are, I just think what are the odds
-> of this happening but that's how it is. There goes my lottery...
-> Anyway, for what it is worth you could have them as independent
-> defence layers too.
-> 
-> That proves at least the claim I originally had i.e., that I'm not
-> doing the same thing as Cells BUT without weighting over another.
-> This is actually really favoring property for both patch sets.
-> 
-> I.e., just formally speaking, I've not formally stepped over anyone's
-> toes ;-) I've done zero lines of code of that. Weird.
+On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
+> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
+> _masks API upgrade for fs/ntfs ([1] and newer versions).
 
-And for this reason I can also say that I'm eagerly waiting for new
-Cells series and can help on making it better because these are not
-formally competing features.
+Do we really need yet another way to request the same information?  To
+check whether a file is encrypted we already have FS_IOC_GETFLAGS,
+statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
 
-It's benefical to pursue these orthogonal ideas further.
+Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
+for fscrypt, yet this patchset makes ntfs return it for NTFS encrypted
+files (which are unrelated to fscrypt).  If it is intended to have a
+filesystem-specific meaning then the documentation should say so.
 
-Br, Jarkko
+- Eric
