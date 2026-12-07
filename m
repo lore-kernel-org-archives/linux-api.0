@@ -1,74 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679006;
-	b=V/tXCkHT9r/kq3mm54LSGL6n9Lr6TvNRsKIP87JkkaQKmZunNOEjGoEzZsoLshYpxFZT
-	 J3O486OiEHfdyIKQyzmV7DHd5ZHBKdwYfb8+gcyaOZHSs6hRGP7fxvIQYnTykIAOBNiGO
-	 Y3KVuKFFouRc94cTUvUEeP2HNc/DDg0TAwwJTMbNS60OE+IDeMszZffQeeRFz/VTG+v0J
-	 ovsFxqgYn34DrEDU1yB6BnhKZgK3+QMyjIBVDoCsrJCBojfa7NHHK8u1ThJf3WdKmmgia
-	 x70jQB9mJUWy7Otm5h1YGoHO4RC4w89V7REg3D6B0Ym2aklIoKAvG87PKEvjmBAsofA==
+	t=1796684207;
+	b=H4bXL9GFtJXhrJ/YtjRpog1h6ssoMIDooPePT28ol1fBlIOQgnmpMvfYLb8NgbnV+fG+
+	 vr68UpJA/qUim6HwYYvq4Ax8x05z+DKZQA2EZwLSUK9OpXREHdcH5hUhcNoJZ1bzQ/a02
+	 Rkcaw5TDtpzndxMT5BKsk621g5BhpAcIHMle9yGCu77ayns5bjBHy23drS2hlPHGkkzGK
+	 9MCLzfT5tvncxrl4x988zpK5prrIU2r+ek3Bss6MObRjiGxHik31AGy+eaAb79Kq2juis
+	 RrTqzsTw793e/9fgOmvsuQ25E4jSnyMEVgMoxeCDf24TIV/mStvlBvzyJL69odx43kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684207;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
-	b=Lj3IIUTJUqRQa9Bg2olEtDyZHeqokgbBfBhTJrvKm99KMyBXbXn5rxeUuNFnPwf+ybkQ
-	 v3XkHsvMyP/dR46m0k/oLKOvbikOvBjHHuO9/nmGxhdxjdLABdBbOWpyJo2IZwATmiOw2
-	 /uw46j/1UBBTRyaQcRAze2+XvTQw3v0PEebs9rxO6T6/awqBwNbEXc3C3VxFKRE4MbaKA
-	 uJ8pnF1WCDBnGrmbjGJFTw3b4y/yi2zmJ5eAB0051BiLf5+4RgU1jsERRgJFx38kdEIO3
-	 hLZ6bPEV6t1wO5XfJJIMyUKtwF4xi09VEW6SR2QL56OQQE1dbrExlBr2SgIFPh7YLjA==
+	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
+	b=OtQF3zhHKtZZXPXmzyD5MmERx7sU/ksU7UI128P51+kBdhqXzEB0YDy0WeeOzI65f78s
+	 F3x0Fm8i9X+KvjgtcJ0MZZl3KwL8NlRVaD8lXAPK8FYUnEumc3D1y91L+XxgmS/xrkfpt
+	 cZwpyjWEXd9gzA5RujA7uTxIDuYmO3UiOnTBg95KX54aHrUFBiW16xNfJ7mXbCE3pe+24
+	 XiqSF7QvtnKOpqsE32vzA3/pB98bH/yneVm5xejpaDQxGLp0UtS/YVf7syBb4HjPYFHx7
+	 WgYVykhl4RIcqwCGIYVzpHK5hRaBgLSC1iAf7DfoFbldx3QEf5MNoOI+qg5j/GxjO4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A03606A687;
-	Mon,  7 Dec 2026 21:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42F87606A32D;
+	Mon,  7 Dec 2026 22:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838ED1F00A07;
-	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 67CA91F00936;
+	Mon,  7 Dec 2026 22:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679005;
-	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
+	s=k20260515; t=1796684207;
+	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wy3Fj1f7OajTkdKkbo2kHtq28CWbitIqojo18zotz2UYt+LYbLT+1W1yadQKQd4El
-	 n7DFdRoPOBjYYXycIr6xxzx6FfXQkmrcILh93RpduGM00Vset9SAMHm9UA0o8qaboJ
-	 xeQ1s6D2PclcNmx3X49FFFb9js5NNMlEywWVqMFVHpk8FwQ5zCD7f+QdYlgKVSses+
-	 buKaSW2huEgkqMDwpOkMHhcOs2quHSMrxFTO3MT2Q4HdxeiIIiImirJZSKum9TMsBd
-	 qNsud4xX3CdWPBS6Z/4hrbYE8yjQEawzqbhCjaX/1Y0nthRc0w4XnBNOMbwOTI1Hoh
-	 EgTk1TJk5qblg==
-Date: Mon, 7 Dec 2026 21:30:03 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	"Theodore Y . Ts'o" <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
+	b=aRRkwtPZnEf7psmpQkoBkbCH5OSPEDEVn+kmwPQzDa+vwxZBB7fJSx2KeYtIU+fPA
+	 qti5fsJT8+0GNf+Rdj1CM41fA8Xlepp9mI5OC4fGMOAvEkHr/0WKK4z4ImNUHmvTnG
+	 tjOg7km6lUkJJxqSy5Fg/CYsmxR2zpAF2uOKdAXTphAK5jd0eIBJmCm6tn7qW4uGch
+	 5Xn5t50XJEU0TUCSjup2GnBZR51NsBLsGx8uXGsjx7/9G56LU9rVfpJ/jGFufgyD0E
+	 qSkdf1pgb0vEi4hcA4qv8isXDIGgXkw0gkDAEwj6/ZYqsi1VvnNZFLfrW8L8YtFT9e
+	 vU+zib7fSR11A==
+Date: Tue, 8 Dec 2026 00:56:43 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
 	Christian Brauner <brauner@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>,
-	Alexander Aring <alex.aring@gmail.com>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
-	Lauri Gates <lauri.gates@gmail.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Dave Chinner <dgc@kernel.org>, linux-btrfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, ntfs@lists.linux.dev,
-	linux-nfs@vger.kernel.org, linux-api@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-Message-ID: <20261207213003.GF1010416@google.com>
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axc5q52-q8FOfBJG@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
+ <axcOa43CJu14IM6S@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -80,19 +121,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129024233.2361718-4-koray.fra@gmail.com>
+In-Reply-To: <axcOa43CJu14IM6S@kernel.org>
 
-On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
-> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
-> _masks API upgrade for fs/ntfs ([1] and newer versions).
+On Mon, Dec 07, 2026 at 09:52:15PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> > Add a page that pulls in the existing runfd kernel-doc, describes how
+> > NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> > up a run, and link it from the userspace API index.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 
+> As the next step I will reintroduce kselftest because only now it is
+> has an anchor, and I know how it should be in order to make any sense.
+> 
+> It'll be a model-based test with randomized runs and printed seed for
+> replayability. I'll figure out a common sense model that intersects
+> with the majority of the runfd.rst constraints.
+> 
+> Then, idea of runfd() will have implementations:
+> 
+> 1. The kernel source code.
+> 2. The specification.
+> 3. The kselftest model.
+> 
+> The invariant is that they must be always in-sync while still being
+> fully decoupled. Redundancy is good if it has a different viewpoint.
+> They essentially give the rails for a long-term feature life-cycle.
 
-Do we really need yet another way to request the same information?  To
-check whether a file is encrypted we already have FS_IOC_GETFLAGS,
-statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
+This is around the ballpark what I'm talking about:
 
-Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
-for fscrypt, yet this patchset makes ntfs return it for NTFS encrypted
-files (which are unrelated to fscrypt).  If it is intended to have a
-filesystem-specific meaning then the documentation should say so.
+	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/tree/tools/testing/selftests/runfd/runfd_test.c?h=runfd
 
-- Eric
+It's not yet cross-checked with the spec but I think it will stretch to
+that.
+
+I think the kselftest is pretty good:
+
+1. It's written in C, which is a better choice than Python, given that
+   this is CPU-only race-sensitive feature. I did not know what I was
+   after with kselftest, which made it a moving target. Now I do.
+2. It has an object-oriented clean design to support better test model
+   building, and clean rollbacks. I.e., it is a test suite that is
+   implemented as it was real program. Each failing case tests also
+   recovers from the failure and provides more depth than a
+   traditional unit test in this sense. If the current snapshot
+   does not, it is due to be fixed. And overall recovery is a
+   constant target for improvement.
+
+   I.e., kselftest is not filled with "do_foobar()" type of procedural
+   rot and collapses to asserts as error recovery. I consider unit
+   tests harmful for the workload in question at least (actually
+   would want to say overall).
+
+   To summarize, the kselftest is doing best effort on "how it would
+   really work". It does not substitute real workloads but is still
+   pretty great; and extendable.
+3. Still, only 637 lines of C. As a design decision I avoided comments.
+   I.e., if it turns out like a mess, I rather want to refine the
+   harness architecture than add yellow notes.
+
+Br, Jarkko
