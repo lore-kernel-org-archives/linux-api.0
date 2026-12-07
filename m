@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655685;
-	b=C1aWtf/mq8JF45PbKIS8cbKaGky+tOQ6derkdf2a+R+IyAuX6GhXeHJRjvOvedcK6fGK
-	 A//vyfiV/vc/DOXs1AzBbrfhEF4AO2ULaA3b/PWXtIKTQjbl0u5GiczG7xQvhT9q/G8ZJ
-	 vr2dhhnBJ/bSLr/gQd57O3uXbvrlQ9Gc2zFrUiq2QGJ80RhCeH899vY9CLGOaOwup1MwA
-	 403ouVy34IEWcpB46I8LysxmGwOwDGvfJRnTEiCCzbb67b293hGJReq068BLdnmQKyuRm
-	 mVnjXORAp79rN4uio/S0P9CopNnV//djpxS4bBPnQvYPcTYASl645N2FCD+4d0RhtBQ==
+	t=1796655704;
+	b=XuyQTAMWQEDYAcFMBUAgic0oaoV1xmeNHIA0IETmgMl7g4sSWVT9Y+uFF9iY7doVyZFL
+	 jSzYoWPcdwyGNzTYYa+9D7fblKzw2zTVHpCQbKPEZS6SJ5xVayKkC3wTdR9bKXa06Gvlo
+	 RehNkcVRJp9w/tWChDSDOJXL66Zf2i/y443daKJPq7khrWPmui7ZMHDdoS04lKYpP97Jp
+	 LP56R+zY7SmQqkn65j9XLzI9Zqi0lSUaCmt2eDeJr93FNB4JE/Mw+Qx1iYg8gGpiF70H9
+	 CkdjZSKnTHG/rRLNQr/TFM1srjmoV2JVcYUvS6gdfE/nK20PoGPSqzgHjQcNTU5Uxnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655704;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=6vU/qp5dOB3sNGrtSKcpSNtedkkHgzsLXCfAid7zmLE=;
-	b=O1drwtMeyANaxbbIrWMvGiku7psjuPnaH60f1BsK/7IF78qYnDH9nuo51BTP45r3f5zy
-	 kG2CxuiP+Bcqaa9qSWo8JgRiomT68h2PhOTkTMaL9fY3HTdYNTmCR9PtYLlonlPQ3jTTe
-	 mDVFRQbxV4Ci7dP0LgwHQamyCUGNy5ZDyRAQyOoloNvAzH1KShhjwbfstEkIT1YXykYXP
-	 8GPfzcaMrnfseT8B5b8hSvq2V9dW3jg+BWNEOQ69UUwVHdEZ2fDfNhaggXC1cjXwlr0KJ
-	 3Ra7m6/MRO43rRaDRgUBA9boMW0cM92f7ATXHd6r1r8r6s6uwUn2gJ0yMeVd+RauUDg==
+	bh=OzNZp0sw4I3ZfyzTmsrjMxB0DnN6+8ivg946YzbsqZo=;
+	b=mAkDRMyRIT2+GaJF+fJ+eaIUrt18V7RNZrOTnixsB497aST6ad1WiOvOrABPtDmctgpm
+	 YA5p1Bgko2igCDj46rpE4iOjx4BRZA/TRcYlf7QYWc7sEPY9+bsAMz34B2cy89fzZFhtB
+	 d+DZTnl8Yvu+v6zW6sjx0iOa/NE++zLDIbEWSsMvGWdYkzxr+Ks/N377ROauiF+sxQOiG
+	 o8MlZpH5DSXl9Gb/o2ui9+0xlnhbX6kwr1jLH1kVUkhz7v0sJ19RwLLqBFnglz1p5DPAn
+	 C5l5YMUzJvpyirL8azdstG8uLmwYbIl1H4wKAy0cDAzsmRk+FBya7yppnNu1vidTRyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	arc=none smtp.remote-ip=14.137.139.46
+Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DF8606A680;
-	Mon,  7 Dec 2026 15:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DF8606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCCF606A6AC;
+	Mon,  7 Dec 2026 15:01:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCCF606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
 Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjldd60hQztQNj;
-	Mon,  7 Dec 2026 23:00:21 +0800 (CST)
+	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jjldy68KbzpTZK;
+	Mon,  7 Dec 2026 23:00:38 +0800 (CST)
 Received: from mail02.huawei.com (unknown [7.182.16.157])
-	by mail.maildlp.com (Postfix) with ESMTP id 42DAE4055C;
-	Mon,  7 Dec 2026 23:01:17 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id BF80540559;
+	Mon,  7 Dec 2026 23:01:38 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0CWj94lyhZrNd0CAA--.2284S2;
-	Mon, 07 Dec 2026 16:01:16 +0100 (CET)
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0CWj94lyhZrNd0CAA--.2284S3;
+	Mon, 07 Dec 2026 16:01:38 +0100 (CET)
 From: Roberto Sassu <roberto.sassu@huaweicloud.com>
 To: corbet@lwn.net,
 	skhan@linuxfoundation.org,
@@ -88,9 +88,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	kgold@linux.ibm.com,
 	linux@weissschuh.net,
 	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 11/20] digest_cache: Populate the digest cache from a digest list
-Date: Mon,  7 Dec 2026 15:53:13 +0100
-Message-ID: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
+Subject: [PATCH v7 12/20] digest_cache: Add management of verification data
+Date: Mon,  7 Dec 2026 15:53:14 +0100
+Message-ID: <20261207145329.405000-10-roberto.sassu@huaweicloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
@@ -105,440 +105,419 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:nRC2B0CWj94lyhZrNd0CAA--.2284S2
-X-Coremail-Antispam: 1UD129KBjvAXoW3Zw4kXrW5Xw4Uuw48CFW5Awb_yoW8Gw48Go
-	Z0vF47Xw1FgFyUuF4kCF4xAa1UWw1rKw4xAr95WrWUZF18A34UX3ZrCanrJa45Xw48trZ7
-	Z3W8Jw45J3y8tr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUYs7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
-	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
-	7I0E14v26F4UJVW0owA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7
-	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
-	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4
-	IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x02
-	62kKe7AKxVWrXVW3AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	Wrv_Gr1UMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2
-	IY6xkF7I0E14v26F4UJVW0owCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
-	aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43
-	ZEXa7IUn7CztUUUUU==
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftcvAAGsD
+X-CM-TRANSID:nRC2B0CWj94lyhZrNd0CAA--.2284S3
+X-Coremail-Antispam: 1UD129KBjvAXoWfGr15XFW5GFyDuF4xZr1kZrb_yoW8Jw43Ko
+	Z0kay2yw48WFyUur4DAF17AayUWw1Sgw1xAr1kGFWUZFyxJ34UJayDGFsxJFW3Wr1rGrZ7
+	Aw18AwsrJFWUtr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUO07kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr
+	4l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Cr1j6rxdM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
+	Av7VC0I7IYx2IY67AKxVWUAVWUtwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
+	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
+	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
+	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr1j6rxdMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
+	WxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW0oVCq3bIYCTnIWIevJa73UjIFyTuYvjxU
+	a8nYUUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftc2gAAsj
 
 From: Roberto Sassu <roberto.sassu@huawei.com>
 
-Introduce digest_cache_populate() to populate the digest cache from a
-digest list. Call it from digest_cache_init() if the inode is a regular
-file.
+The Integrity Digest Cache can support its users in their decisions of
+granting access to file data and metadata.
 
-It opens the file, adds a file/digest_cache pair to the digest_cache_files
-xarray, so that digest_cache_from_file() can retrieve the digest cache from
-the file, and schedules a work to read the content (with new file type
-READING_DIGEST_LIST, so that it can be mapped to a new hook in IMA; for now
-handle it in SELinux and IPE). Scheduling a work solves the problem of
-kernel_read_file() returning -EINTR.
+However, the information alone about whether a digest was found in a digest
+cache might not be sufficient, because for example the users wouldn't know
+about the integrity of the digest list digests were extracted from. The
+users might want to consider such information before making their
+decisions.
 
-Once the work is done, this function removes the file/digest cache pair
-from the xarray, calls digest_cache_strip_modsig() to strip a module-style
-appended signature, if present, and finally calls
-digest_cache_parse_digest_list() to parse the data.
+Introduce digest_cache_verif_set() to the Client API, to let the chosen
+Integrity Providers evaluate the digest list being used to create a digest
+cache at the time the Integrity Digest Cache opens it. The Integrity
+Providers can find that a digest list is being opened from the file type
+(READING_DIGEST_LIST) passed to the security hooks.
 
-digest_cache_strip_modsig() does not verify the signature, it just prevents
-parsing from failing due to the unexpected data. Data verification already
-occurred during the kernel_read_file() call.
+digest_cache_verif_set() receives as argument the digest list file
+descriptor opened by the Integrity Digest Cache, and retrieves the digest
+cache the verification data should be attached to by calling
+digest_cache_from_file().
 
-The -ENOMEM, -ETXTBSY, -EBUSY, -EAGAIN, -EINTR and -ENOKEY errors are
-considered transient and cause the INVALID_CLEAR flag to be set in the
-digest cache, so that dig_owner is replaced at the next
-digest_cache_create() call. The remaining errors are considered permanent
-and cause INVALID_KEEP to be set, so that dig_owner is kept in the inode
-mark and the population is not retried.
+digest_cache_verif_set() then calls digest_cache_verif_add(), which
+searches if verification data were already provided for the verifier ID
+also passed as argument and, if not present, proceeds adding a copy of the
+supplied verification data to the digest cache.
+
+Multiple providers are supported, in the event there are multiple
+integrity security modules active. Each provider should also provide a
+unique verifier ID as an argument to digest_cache_verif_set(), so that
+verification data can be distinguished. Concurrent accesses to the
+verification data are protected by the new spinlock lock added to the
+digest cache (verification data can be added from a non-sleepable context,
+such as a kprobe handler).
+
+Also introduce digest_cache_verif_read() to the Client API, to read the
+verification data with the passed verifier ID.
+
+Finally, introduce digest_cache_verif_free() to the internal API, to free
+all the verification data when the digest cache is freed.
+
+Only file-based digest caches are expected to have verification data
+attached, since verification data most likely come from the verification
+of the content of the digest list file.
 
 Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 ---
- fs/digest_cache/Makefile         |   2 +-
- fs/digest_cache/internal.h       |  26 ++++++
- fs/digest_cache/main.c           |  37 +++++++++
- fs/digest_cache/modsig.c         |  67 ++++++++++++++++
- fs/digest_cache/populate.c       | 131 +++++++++++++++++++++++++++++++
- include/linux/kernel_read_file.h |   1 +
- security/ipe/hooks.c             |   4 +
- security/selinux/hooks.c         |   4 +-
- 8 files changed, 269 insertions(+), 3 deletions(-)
- create mode 100644 fs/digest_cache/modsig.c
- create mode 100644 fs/digest_cache/populate.c
+ fs/digest_cache/Makefile     |   3 +-
+ fs/digest_cache/internal.h   |  24 ++++
+ fs/digest_cache/main.c       |   3 +
+ fs/digest_cache/verif.c      | 210 +++++++++++++++++++++++++++++++++++
+ include/linux/digest_cache.h |  18 +++
+ 5 files changed, 257 insertions(+), 1 deletion(-)
+ create mode 100644 fs/digest_cache/verif.c
 
 diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
-index 24a39e506685..a5b1d3085f55 100644
+index a5b1d3085f55..4b78931e2cba 100644
 --- a/fs/digest_cache/Makefile
 +++ b/fs/digest_cache/Makefile
-@@ -5,4 +5,4 @@
+@@ -5,4 +5,5 @@
  obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
  obj-$(CONFIG_DIGEST_CACHE_TLV_PARSER) += parsers/tlv.o
  
--digest_cache-y := main.o new.o sysfs.o htable.o parsers.o
-+digest_cache-y := main.o new.o sysfs.o htable.o parsers.o populate.o modsig.o
+-digest_cache-y := main.o new.o sysfs.o htable.o parsers.o populate.o modsig.o
++digest_cache-y := main.o new.o sysfs.o htable.o parsers.o populate.o modsig.o \
++		  verif.o
 diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-index dbbf05677e2c..d72d47bb88a7 100644
+index d72d47bb88a7..e44eff99fcd4 100644
 --- a/fs/digest_cache/internal.h
 +++ b/fs/digest_cache/internal.h
-@@ -12,12 +12,30 @@
- 
- #include <linux/fsnotify_backend.h>
- #include <linux/digest_cache.h>
-+#include <linux/workqueue.h>
- 
- /* Digest cache bits in flags. */
- #define INIT_IN_PROGRESS	0 /* Digest cache being initialized. */
+@@ -19,6 +19,23 @@
  #define INVALID_KEEP		1 /* Digest cache invalid (keep dig_owner). */
  #define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
  
 +/**
-+ * struct digest_cache_read_work - Structure to schedule reading a digest list
-+ * @work: Work structure
-+ * @file: File descriptor of the digest list to read
-+ * @data: Digest list data (updated)
-+ * @ret: Return value from kernel_read_file() (updated)
++ * struct digest_cache_verif - Verification data of a digest list
++ * @list: Linked list
++ * @verif_id: Identifier of who verified the digest list
++ * @data: Opaque data set by the digest list verifier
++ * @data_len: Length of @data
 + *
-+ * This structure contains the necessary information to schedule reading a
-+ * digest list.
++ * This structure contains opaque data containing the result of verification
++ * of the digest list by a verifier.
 + */
-+struct digest_cache_read_work {
-+	struct work_struct work;
-+	struct file *file;
-+	void *data;
-+	int ret;
++struct digest_cache_verif {
++	struct list_head list;
++	char *verif_id;
++	u8 *data;
++	size_t data_len;
 +};
 +
  /**
-  * struct digest_cache_entry - Entry of a digest cache hash table
-  * @hnext: Pointer to the next element in the collision list
-@@ -204,4 +222,12 @@ void digest_cache_htable_free(struct digest_cache *digest_cache);
- int digest_cache_parse_digest_list(struct digest_cache *digest_cache,
- 				   const u8 *data, size_t data_len);
+  * struct digest_cache_read_work - Structure to schedule reading a digest list
+  * @work: Work structure
+@@ -78,6 +95,8 @@ struct digest_cache_htable {
+  * @serial: Serial number
+  * @seq_num: Sequence number for global changes
+  * @flags: Control flags
++ * @verif_data: Verification data regarding the digest list
++ * @lock: Protects verification data modifications
+  *
+  * This structure represents a cache of digests extracted from a digest list.
+  */
+@@ -89,6 +108,8 @@ struct digest_cache {
+ 	u64 serial;
+ 	u64 seq_num;
+ 	unsigned long flags;
++	struct list_head verif_data;
++	spinlock_t lock;
+ };
  
-+/* populate.c */
-+struct digest_cache *digest_cache_from_file(struct file *file);
-+int digest_cache_populate(struct path *digest_list_path,
-+			  struct digest_cache *digest_cache);
-+
-+/* modsig.c */
-+size_t digest_cache_strip_modsig(const u8 *data, size_t data_len);
+ /**
+@@ -230,4 +251,7 @@ int digest_cache_populate(struct path *digest_list_path,
+ /* modsig.c */
+ size_t digest_cache_strip_modsig(const u8 *data, size_t data_len);
+ 
++/* verif.c */
++void digest_cache_verif_free(struct digest_cache *digest_cache);
 +
  #endif /* _DIGEST_CACHE_INTERNAL_H */
 diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-index f6251296b40c..917763d3ae36 100644
+index 917763d3ae36..cf31a1ff5310 100644
 --- a/fs/digest_cache/main.c
 +++ b/fs/digest_cache/main.c
-@@ -117,6 +117,41 @@ static void digest_cache_free(struct digest_cache *digest_cache)
- 	kfree_rcu(digest_cache, rcu);
- }
+@@ -110,6 +110,7 @@ static void digest_cache_free(struct digest_cache *digest_cache)
+ 		   digest_cache, NULL, 0);
  
-+/**
-+ * digest_cache_init - Initialize the digest cache
-+ * @digest_list_path: Path structure of the digest list
-+ * @digest_cache: Digest cache being created
-+ *
-+ * Initialize the digest cache by calling digest_cache_populate() for regular
-+ * files. Set the INVALID_CLEAR digest cache flag on transient error, or
-+ * INVALID_KEEP on the remaining ones (considered permanent).
-+ */
-+static void digest_cache_init(struct path *digest_list_path,
-+			      struct digest_cache *digest_cache)
-+{
-+	struct inode *inode;
-+	bool retry = true;
-+	int ret = 0;
-+
-+	inode = d_backing_inode(digest_list_path->dentry);
-+	if (S_ISREG(inode->i_mode))
-+		ret = digest_cache_populate(digest_list_path, digest_cache);
-+
-+	if (ret < 0) {
-+		if (ret == -ENOMEM || ret == -ETXTBSY || ret == -EBUSY ||
-+		    ret == -EAGAIN || ret == -EINTR || ret == -ENOKEY) {
-+			set_bit(INVALID_CLEAR, &digest_cache->flags);
-+		} else {
-+			set_bit(INVALID_KEEP, &digest_cache->flags);
-+			retry = false;
-+		}
-+
-+		pr_debug("Failed to initialize digest cache %s:%llu ret: %d (%s)\n",
-+			 digest_cache->path_str, digest_cache->serial, ret,
-+			 (retry) ? "retry" : "keep");
-+	}
-+}
-+
- /**
-  * digest_cache_alloc_init - Allocate and initialize a new digest cache
-  * @path_str: Path string of the digest list
-@@ -204,6 +239,8 @@ digest_cache_init_wait_check(struct file *file_user,
- 		goto out;
- 	}
+ 	digest_cache_htable_free(digest_cache);
++	digest_cache_verif_free(digest_cache);
  
-+	digest_cache_init(digest_list_path, digest_cache);
-+
- 	/* Notify initialization complete. */
- 	clear_and_wake_up_bit(INIT_IN_PROGRESS, &digest_cache->flags);
- 	pr_debug("Digest cache %s:%llu, initialization completed\n",
-diff --git a/fs/digest_cache/modsig.c b/fs/digest_cache/modsig.c
+ 	pr_debug("Freed digest cache %s:%llu\n", digest_cache->path_str,
+ 		 digest_cache->serial);
+@@ -187,6 +188,8 @@ static struct digest_cache *digest_cache_alloc_init(const char *path_str,
+ 	digest_cache->flags = BIT(INIT_IN_PROGRESS);
+ 
+ 	INIT_LIST_HEAD(&digest_cache->htables);
++	INIT_LIST_HEAD(&digest_cache->verif_data);
++	spin_lock_init(&digest_cache->lock);
+ 
+ 	ret = xa_insert(&digest_cache_serials,
+ 			(unsigned long)digest_cache->serial, digest_cache,
+diff --git a/fs/digest_cache/verif.c b/fs/digest_cache/verif.c
 new file mode 100644
-index 000000000000..d7cc2e284dbc
+index 000000000000..1ce57620ab35
 --- /dev/null
-+++ b/fs/digest_cache/modsig.c
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2012 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2019  IBM Corporation
-+ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-+ *
-+ * Author: Roberto Sassu <roberto.sassu@huawei.com>
-+ *
-+ * Strip module-style appended signatures.
-+ */
-+
-+#define pr_fmt(fmt) "digest_cache: "fmt
-+#include <linux/module.h>
-+#include <linux/module_signature.h>
-+#include <linux/unaligned.h>
-+
-+#include "internal.h"
-+
-+/**
-+ * digest_cache_strip_modsig - Strip module-style appended sig from digest list
-+ * @data: Data to parse
-+ * @data_len: Length of @data
-+ *
-+ * This function strips the module-style appended signature from a digest list,
-+ * if present.
-+ *
-+ * Return: Size of stripped data on success, original size otherwise.
-+ */
-+size_t digest_cache_strip_modsig(const u8 *data, size_t data_len)
-+{
-+	const size_t marker_len = strlen(MODULE_SIGNATURE_MARKER);
-+	const struct module_signature *sig;
-+	size_t parsed_data_len = data_len;
-+	size_t sig_len;
-+	const void *p;
-+
-+	/* From ima_modsig.c */
-+	if (data_len <= marker_len + sizeof(*sig))
-+		return data_len;
-+
-+	p = data + parsed_data_len - marker_len;
-+	if (memcmp(p, MODULE_SIGNATURE_MARKER, marker_len))
-+		return data_len;
-+
-+	parsed_data_len -= marker_len;
-+	sig = (const struct module_signature *)(p - sizeof(*sig));
-+	sig_len = get_unaligned_be32(&sig->sig_len);
-+
-+	/* From module_signature.c */
-+	if (sig_len >= parsed_data_len - sizeof(*sig))
-+		return data_len;
-+
-+	/* Unlike for module signatures, accept all signature types. */
-+	if (sig->algo != 0 ||
-+	    sig->hash != 0 ||
-+	    sig->signer_len != 0 ||
-+	    sig->key_id_len != 0 ||
-+	    sig->__pad[0] != 0 ||
-+	    sig->__pad[1] != 0 ||
-+	    sig->__pad[2] != 0) {
-+		pr_debug("Signature info has unexpected non-zero params\n");
-+		return data_len;
-+	}
-+
-+	parsed_data_len -= sig_len + sizeof(*sig);
-+	return parsed_data_len;
-+}
-diff --git a/fs/digest_cache/populate.c b/fs/digest_cache/populate.c
-new file mode 100644
-index 000000000000..5046b9728a7a
---- /dev/null
-+++ b/fs/digest_cache/populate.c
-@@ -0,0 +1,131 @@
++++ b/fs/digest_cache/verif.c
+@@ -0,0 +1,210 @@
 +// SPDX-License-Identifier: GPL-2.0 OR MIT
 +/*
 + * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
 + *
 + * Author: Roberto Sassu <roberto.sassu@huawei.com>
 + *
-+ * Implement the code to populate a digest cache.
++ * Manage verification data regarding digest lists.
 + */
 +
 +#define pr_fmt(fmt) "digest_cache: "fmt
-+#include <linux/vmalloc.h>
-+#include <linux/xarray.h>
-+#include <linux/kernel_read_file.h>
-+
 +#include "internal.h"
 +
-+static DEFINE_XARRAY(digest_cache_files);
-+
 +/**
-+ * digest_cache_from_file - Obtain the digest cache being created from file desc
-+ * @file: File descriptor of the digest list
++ * free_verif - Free a digest_cache_verif structure
++ * @verif: digest_cache_verif structure
 + *
-+ * This function returns the digest cache keyed by the file descriptor pointer
-+ * value. There is no risk of pointer reuse because the xarray entry remains
-+ * in the xarray only while the file descriptor is still referenced. Also, no
-+ * digest cache reference is taken since the one from digest_cache_populate()
-+ * is valid while the entry is in the xarray.
-+ *
-+ * Return: The digest cache keyed by the file descriptor on success,
-+ *	   NULL otherwise.
++ * Free the space allocated for a digest_cache_verif structure.
 + */
-+struct digest_cache *digest_cache_from_file(struct file *file)
++static void free_verif(struct digest_cache_verif *verif)
 +{
-+	return xa_load(&digest_cache_files, (unsigned long)file);
++	kfree(verif->data);
++	kfree(verif->verif_id);
++	kfree(verif);
 +}
 +
 +/**
-+ * digest_cache_read_digest_list - Read a digest list
-+ * @work: Work structure
++ * digest_cache_verif_add - Add digest cache verification data
++ * @digest_cache: Digest cache verification data are added to
++ * @verif_id: Verifier ID
++ * @data: Verification data (opaque)
++ * @data_len: Length of @data
++ * @flags: Allocation flags
 + *
-+ * This function is invoked by schedule_work() to read a digest list.
-+ *
-+ * It does not return a value, but stores the result in the passed structure.
-+ */
-+static void digest_cache_read_digest_list(struct work_struct *work)
-+{
-+	struct digest_cache_read_work *w;
-+
-+	w = container_of(work, struct digest_cache_read_work, work);
-+
-+	w->ret = kernel_read_file(w->file, 0, &w->data, INT_MAX, NULL,
-+				  READING_DIGEST_LIST);
-+}
-+
-+/**
-+ * digest_cache_populate - Populate a digest cache from a digest list
-+ * @digest_list_path: Path structure of the digest list
-+ * @digest_cache: Digest cache
-+ *
-+ * This function opens the digest list for reading it, and adds the file
-+ * descriptor/digest cache pair to an xarray so that the latter can be
-+ * retrieved from the former (during the security hook kernel_post_read_file).
-+ *
-+ * There is no need to take a new digest cache reference because the passed
-+ * one does not go away while this function is executed, and the xarray entry
-+ * is added/deleted here.
-+ *
-+ * Then, this function schedules a work to read the digest list and, once the
-+ * work is done, it removes the xarray entry, calls digest_cache_strip_modsig()
-+ * to strip a module-style appended signature and
-+ * digest_cache_parse_digest_list() for extracting and adding digests to the
-+ * digest cache.
++ * This function lets the caller supply verification data for the passed digest
++ * cache. Verifier ID must be unique.
 + *
 + * Return: Zero on success, a negative value otherwise.
 + */
-+int digest_cache_populate(struct path *digest_list_path,
-+			  struct digest_cache *digest_cache)
++static int digest_cache_verif_add(struct digest_cache *digest_cache,
++				  const char *verif_id, const void *data,
++				  size_t data_len, gfp_t flags)
 +{
-+	struct digest_cache_read_work w;
-+	struct file *file;
-+	void *data;
-+	size_t data_len;
-+	int ret;
++	struct digest_cache_verif *new_verif, *verif;
++	int ret = -ENOMEM;
 +
-+	file = kernel_file_open(digest_list_path, O_RDONLY, digest_cache_cred);
-+	if (IS_ERR(file)) {
-+		pr_debug("Unable to open digest list %s, ret: %ld\n",
-+			 digest_cache->path_str, PTR_ERR(file));
-+		return PTR_ERR(file);
++	new_verif = kzalloc_obj(*new_verif, flags);
++	if (!new_verif)
++		goto out;
++
++	new_verif->verif_id = kstrdup(verif_id, flags);
++	if (!new_verif->verif_id) {
++		free_verif(new_verif);
++		goto out;
 +	}
 +
-+	ret = xa_err(xa_store(&digest_cache_files, (unsigned long)file,
-+			      digest_cache, GFP_KERNEL));
-+	if (ret < 0) {
-+		pr_debug("Cannot cache file descriptor of digest list %s, ret: %d\n",
-+			 digest_cache->path_str, ret);
-+		fput(file);
-+		return ret;
++	new_verif->data = kmemdup(data, data_len, flags);
++	if (!new_verif->data) {
++		free_verif(new_verif);
++		goto out;
 +	}
 +
-+	w.data = NULL;
-+	w.file = file;
-+	INIT_WORK_ONSTACK(&w.work, digest_cache_read_digest_list);
++	new_verif->data_len = data_len;
 +
-+	queue_work(system_dfl_wq, &w.work);
-+	flush_work(&w.work);
-+	destroy_work_on_stack(&w.work);
-+
-+	xa_erase(&digest_cache_files, (unsigned long)file);
-+	fput(file);
-+
-+	ret = w.ret;
-+	data = w.data;
-+
-+	if (ret < 0) {
-+		pr_debug("Unable to read digest list %s, ret: %d\n",
-+			 digest_cache->path_str, ret);
-+		return ret;
++	spin_lock(&digest_cache->lock);
++	list_for_each_entry(verif, &digest_cache->verif_data, list) {
++		if (!strcmp(verif->verif_id, verif_id)) {
++			spin_unlock(&digest_cache->lock);
++			free_verif(new_verif);
++			ret = -EEXIST;
++			goto out;
++		}
 +	}
 +
-+	data_len = digest_cache_strip_modsig(data, ret);
++	list_add_tail(&new_verif->list, &digest_cache->verif_data);
++	spin_unlock(&digest_cache->lock);
++	ret = 0;
 +
-+	/* Digest list parsers initialize the hash table and add the digests. */
-+	ret = digest_cache_parse_digest_list(digest_cache, data, data_len);
++	pr_debug("Set verif %s with length %zu for digest cache %s:%llu\n",
++		 verif_id, data_len, digest_cache->path_str,
++		 digest_cache->serial);
++out:
 +	if (ret < 0)
-+		pr_debug("Error parsing digest list %s, ret: %d\n",
-+			 digest_cache->path_str, ret);
++		pr_debug("Cannot set verification data %s to digest cache %s:%llu\n",
++			 verif_id, digest_cache->path_str,
++			 digest_cache->serial);
 +
-+	vfree(data);
 +	return ret;
 +}
-diff --git a/include/linux/kernel_read_file.h b/include/linux/kernel_read_file.h
-index d613a7b4dd35..abfdb6b2c754 100644
---- a/include/linux/kernel_read_file.h
-+++ b/include/linux/kernel_read_file.h
-@@ -15,6 +15,7 @@
- 	id(POLICY, security-policy)		\
- 	id(X509_CERTIFICATE, x509-certificate)	\
- 	id(MODULE_COMPRESSED, kernel-module-compressed) \
-+	id(DIGEST_LIST, digest-list)	\
- 	id(MAX_ID, )
++
++/**
++ * digest_cache_verif_set - Set digest cache verification data
++ * @file: File descriptor of the digest list used to populate digest cache
++ * @verif_id: Verifier ID
++ * @data: Verification data (opaque)
++ * @data_len: Length of @data
++ * @flags: Allocation flags
++ *
++ * This function lets a verifier supply verification data about a digest list
++ * being read to populate the digest cache. Verifier ID must be unique.
++ *
++ * Return: Zero on success, a negative value otherwise.
++ */
++int digest_cache_verif_set(struct file *file, const char *verif_id,
++			   const void *data, size_t data_len, gfp_t flags)
++{
++	struct digest_cache *digest_cache;
++
++	/* File descriptor not opened by the Integrity Digest Cache. */
++	if (!digest_cache_managed_file(file))
++		return -EINVAL;
++
++	digest_cache = digest_cache_from_file(file);
++	if (!digest_cache)
++		return -ENOENT;
++
++	return digest_cache_verif_add(digest_cache, verif_id, data, data_len,
++				      flags);
++}
++EXPORT_SYMBOL_GPL(digest_cache_verif_set);
++
++/**
++ * digest_cache_verif_read - Read digest cache verification data
++ * @digest_cache_serial: Digest cache serial
++ * @verif_id: Verifier ID
++ * @buf: Buffer data are copied to (updated)
++ * @buf_len: Length of @buf
++ * @offset: Requested offset
++ *
++ * This function reads the verification data previously set by a verifier
++ * into the supplied buffer.
++ *
++ * Return: Amount of bytes read on success, a negative value otherwise.
++ */
++ssize_t digest_cache_verif_read(u64 digest_cache_serial,
++				const char *verif_id, void *buf, size_t buf_len,
++				loff_t offset)
++{
++	struct digest_cache *digest_cache = NULL;
++	struct digest_cache_verif *verif;
++	ssize_t ret = -ENOENT, to_read = 0;
++	size_t verif_data_len = 0;
++
++	if (buf_len > SSIZE_MAX) {
++		ret = -E2BIG;
++		goto out;
++	}
++
++	digest_cache = digest_cache_get_from_serial(digest_cache_serial);
++	if (!digest_cache) {
++		ret = -ENOENT;
++		goto out;
++	}
++
++	spin_lock(&digest_cache->lock);
++	list_for_each_entry(verif, &digest_cache->verif_data, list) {
++		if (!strcmp(verif->verif_id, verif_id)) {
++			verif_data_len = verif->data_len;
++			if (offset < 0 || (size_t)offset > verif_data_len) {
++				ret = -EINVAL;
++				break;
++			}
++
++			to_read = (ssize_t)min_t(size_t, buf_len,
++						 verif_data_len - offset);
++			memcpy(buf, verif->data + offset, to_read);
++			ret = 0;
++			break;
++		}
++	}
++	spin_unlock(&digest_cache->lock);
++out:
++	ret = (ret < 0) ? ret : to_read;
++
++	pr_debug("Read of %zu bytes at offset %lld (verif: %s, verif length: %zu) for digest cache %s:%llu, ret: %zd\n",
++		 buf_len, offset, verif_id, verif_data_len,
++		 (digest_cache) ? digest_cache->path_str : "",
++		 (digest_cache) ? digest_cache->serial : digest_cache_serial,
++		 ret);
++
++	if (digest_cache)
++		digest_cache_put(digest_cache);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(digest_cache_verif_read);
++
++/**
++ * digest_cache_verif_free - Free all digest_cache_verif structures
++ * @digest_cache: Digest cache
++ *
++ * This function frees the space allocated for all digest_cache_verif
++ * structures in the digest cache.
++ */
++void digest_cache_verif_free(struct digest_cache *digest_cache)
++{
++	struct digest_cache_verif *p, *q;
++
++	/*
++	 * No need to lock, called when nobody else has a reference to the
++	 * digest cache.
++	 */
++	list_for_each_entry_safe(p, q, &digest_cache->verif_data, list) {
++		pr_debug("Deleted verif %s from digest cache %s:%llu\n",
++			 p->verif_id, digest_cache->path_str,
++			 digest_cache->serial);
++
++		list_del(&p->list);
++		free_verif(p);
++	}
++}
+diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
+index cd5c1dc9f26b..ddabeca53879 100644
+--- a/include/linux/digest_cache.h
++++ b/include/linux/digest_cache.h
+@@ -73,6 +73,10 @@ bool digest_cache_managed_file(struct file *file);
+ u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
+ 			       enum hash_algo algo,
+ 			       enum digest_cache_types type);
++int digest_cache_verif_set(struct file *file, const char *verif_id,
++			   const void *data, size_t data_len, gfp_t flags);
++ssize_t digest_cache_verif_read(u64 digest_cache_serial, const char *verif_id,
++				void *buf, size_t buf_len, loff_t offset);
  
- #define __fid_enumify(ENUM, dummy) READING_ ## ENUM,
-diff --git a/security/ipe/hooks.c b/security/ipe/hooks.c
-index d878b52ceec8..274d48476d07 100644
---- a/security/ipe/hooks.c
-+++ b/security/ipe/hooks.c
-@@ -161,6 +161,10 @@ int ipe_kernel_read_file(struct file *file, enum kernel_read_file_id id,
- 	case READING_X509_CERTIFICATE:
- 		op = IPE_OP_X509;
- 		break;
-+	case READING_DIGEST_LIST:
-+		/* No dedicated operation yet, use the global default action. */
-+		op = IPE_OP_INVALID;
-+		break;
- 	default:
- 		op = IPE_OP_INVALID;
- 		WARN(1, "no rule setup for kernel_read_file enum %d", id);
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 3f4a6ddee322..f294a47586e9 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -4528,7 +4528,7 @@ static int selinux_kernel_read_file(struct file *file,
- {
- 	int rc = 0;
+ /* Parser API */
+ int digest_cache_htable_init(struct digest_cache *digest_cache,
+@@ -122,6 +126,20 @@ static inline u64 digest_cache_lookup_digest(struct file *file_user,
+ 	return 0;
+ }
  
--	BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
-+	BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
- 			 "New kernel_read_file_id introduced; update SELinux!");
- 
- 	switch (id) {
-@@ -4565,7 +4565,7 @@ static int selinux_kernel_load_data(enum kernel_load_data_id id, bool contents)
- {
- 	int rc = 0;
- 
--	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
-+	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
- 			 "New kernel_load_data_id introduced; update SELinux!");
- 
- 	switch (id) {
++static inline int digest_cache_verif_set(struct file *file,
++					 const char *verif_id, const void *data,
++					 size_t data_len, gfp_t flags)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline ssize_t digest_cache_verif_read(u64 digest_cache_serial,
++					      const char *verif_id, void *buf,
++					      size_t buf_len, loff_t offset)
++{
++	return -EOPNOTSUPP;
++}
++
+ static inline int digest_cache_htable_init(struct digest_cache *digest_cache,
+ 					   u64 num_digests, enum hash_algo algo,
+ 					   enum digest_cache_types type)
 -- 
 2.43.0
 
