@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655243;
-	b=oF/2NKEj+VgQfIc8OdENr84pc7NHOz4ymwA5hs0QitPElQ4I6fPjAilyJURdcblhFiR/
-	 kNeJT8C0HwhpWJJUsDPpEiWSMDw+HfnrHutNDv96A6jYbNYEtlo17KbyRoSJiYDHTVo05
-	 cDmoKpNDJbCrdhmA4ANt/Ahv62S5UNt/iFNMLSHWlTKB2gPaEIV+dOeQvkPLXbxC/cCxp
-	 +/YUyg8iu3xmS+3hCxgvATwrr8fdbFSRq+FX2o9/DsGBYTKJy8ZbX9VxotRCizuuI0azK
-	 ng3VaUsl2TYSz7wYvRDxgcrm9gkcDOkoukjGMrtB8HiHu+J6IBkPBIgDrj1EiG46Cyg==
+	t=1796655264;
+	b=fvBoCPtXnmyU5vpfwxjW0vk9TxybYyTzaX86jBv3WFpx+OdFD/yKyFCqqMRQqQaFpywZ
+	 EdOLNRhlTGgn3z4eF1bw4PXf5W6Gm9LGYlw8JHKWZPesygFWjpmYfKp2hm906YN+zmCmS
+	 rEzO13yCo6Swbp/GoriS8lp9EH+jp1GmwjsKPXkyNBeTM3BYN1XCtp0UgZte5NvP/XFzk
+	 7WM7TrfLXj8unS7VtPDyIWpOhYo/oZQ8MhwSfWWaBhLTqM9wq4L9jB1+DiaOAK89NWcVF
+	 QUM2fKreqUCTPKnZziol8AOXzw0iKatGt+7dz2ZIufITT8Clnk+r5GFjINM1WqOD31w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655264;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=NOkG6EVS7DIdhmhAEbaomXy9n3ZcIRgb/rfozyRIl8s=;
-	b=DY6O21yWQiRMyFyqtZgBxdCqzaALF3vXRUCAbs1g4+RYUOqw7FNBTURrXGSgCH65sOVU
-	 nFXoZ7nvUS3Mz1pcspn1XWL/oUO7L6WSJwfUvTtu/4hFZWaOx1NWcK8QrnxCUh0kHNTyd
-	 gkxw7znZk4jiEDC/fSd+D0uvD3GEoy413QcKi2TCp48qEyGlsnfTVdXdeAHInFCJ85wxN
-	 8Ale0PQ+ElcFv/7F8fIw0ZO+flTrvb8PCB0CZKXhwnD2TASLgeI/YQJL+HK7IR+5vjLK1
-	 8beC0C1aXSVuYkAebyJFraiw9zQGi/dwwTyrvWfkgYDklJKndbkX64PVd9Fzen+gfFw==
+	bh=6dlWCUWlbVldAW6mzKMGcx9HZbpdUJQfGLdfHlERtv4=;
+	b=zPNyyiDmtQ8ZzZa4yoUuoU7E9PU0dSZliiWRdnANWbNX1adjSnet0sOSd9wm+3Huk1PO
+	 9gDHnsZ7d1yLJwoilcJqPxVtIdPjtnihTuibnrBDW2Ub7FwUN3FHo1ws3jpnymy2PwcwO
+	 GX1F2r16U/hlKG6/g9wNYUoPQfmKXQaOVeZrtNr9aBIaTc1pTRy9RvKQDchiT7MwjJye8
+	 08bMkpMJJ3qdNVW9vEfLZrxi++lK2SwDS/eNp5R+3bwmrHEEJ9TgoxlNscpm7pE4t//JF
+	 ekYqmiBbn0AqQmhBEuby1pxlIQDgtvpZIwTEp69KrhZ60dsMcN12RM/4Vfx5o5vaBoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	arc=none smtp.remote-ip=14.137.139.23
+Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB0A606A32F;
-	Mon,  7 Dec 2026 14:54:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB0A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C2C606A33D;
+	Mon,  7 Dec 2026 14:54:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C2C606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
 Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjlTC4jWDztQPR;
-	Mon,  7 Dec 2026 22:53:03 +0800 (CST)
+	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjlTX1Hbkz1HCK7;
+	Mon,  7 Dec 2026 22:53:20 +0800 (CST)
 Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 14C7C404A2;
-	Mon,  7 Dec 2026 22:53:59 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id 838AE40491;
+	Mon,  7 Dec 2026 22:54:21 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DmhWVuyBZr5wMDAA--.2385S2;
-	Mon, 07 Dec 2026 15:53:58 +0100 (CET)
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DmhWVuyBZr5wMDAA--.2385S3;
+	Mon, 07 Dec 2026 15:54:20 +0100 (CET)
 From: Roberto Sassu <roberto.sassu@huaweicloud.com>
 To: corbet@lwn.net,
 	skhan@linuxfoundation.org,
@@ -88,12 +88,13 @@ Cc: linux-fsdevel@vger.kernel.org,
 	kgold@linux.ibm.com,
 	linux@weissschuh.net,
 	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
-Date: Mon,  7 Dec 2026 15:53:05 +0100
-Message-ID: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+Subject: [PATCH v7 04/20] digest_cache: Add nesting mechanism
+Date: Mon,  7 Dec 2026 15:53:06 +0100
+Message-ID: <20261207145329.405000-2-roberto.sassu@huaweicloud.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -104,524 +105,216 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:2hC2B0DmhWVuyBZr5wMDAA--.2385S2
-X-Coremail-Antispam: 1UD129KBjvAXoW3ZryDtr4ktryrJrWUCF43GFg_yoW8Ar1xCo
-	ZYyF4UJw40gFyUZFs8uFn7Ca4UWwnYkw1xArn5JrWUZ3W8ZFyUJa4DGFn8JFy5Jr18Kr97
-	A348Xw4rJFWUJr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUY37kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
-	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF
-	7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6x
-	kF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02
-	F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4I
-	kC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7Cj
-	xVAaw2AFwI0_Wrv_ZF1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2
-	IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v2
-	6rWY6r4UJwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI
-	8IcVCY1x0267AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
-	87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW0oVCq3bIYCTnIWIevJa73Uj
-	IFyTuYvjxU3bAwUUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftcZgAAsf
+X-CM-TRANSID:2hC2B0DmhWVuyBZr5wMDAA--.2385S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gr1fXrWfGr1UAFWDuFyUKFg_yoWxCF47p3
+	9rCr1UKrs5Zr13Kw1fA3WIvr1Fy3s7tF47Jw45Wr13Aw429ryjvw18Aw15ZFyUGr48Wa12
+	yr45Ka4Uur1UXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPSb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
+	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	W8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
+	Av7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
+	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
+	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
+	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
+	0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43ZEXa7I
+	UnUKsUUUUUU==
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftccgAAsL
 
 From: Roberto Sassu <roberto.sassu@huawei.com>
 
-Introduce the Integrity Digest Cache, a component that extracts a set of
-reference digests from a file called digest list, and allows its users
-(e.g. security modules) to query a digest among those reference digests for
-a given inode. The Integrity Digest Cache then determines which digest list
-to use depending on the default path plus the last component stored in the
-trusted.digest_cache.list xattr of that inode (optional).
+The Integrity Digest Cache is meant to be used by other kernel components
+for evaluating operations on regular files.
 
-Introduce the digest_cache structure, to store in a subsequent patch a set
-of hash tables (one per algorithm and digest type) containing the reference
-digests. For now, store the full path of the digest list the digests were
-extracted from, a reference count, a serial number, a sequence number for
-invalidation on global changes, and an RCU head to free the digest cache
-after a grace period, for the lookups by serial under RCU.
+A kernel component could invoke as Integrity User the Integrity Digest
+Cache to verify a given inode but, before the call terminates, that
+component can be recursively invoked as Integrity Provider to evaluate the
+digest list opened by the Integrity Digest Cache itself with another digest
+cache.
 
-Introduce the digest_cache_mark structure, to reference the digest_cache
-structures from the inodes, by leveraging the inode marks of fsnotify. The
-dig_owner pointer is set if the inode is the one reference digests are
-extracted from. The dig_mutex mutex protects its check and assignment.
+Particular care must be taken if the kernel component invokes the Integrity
+Digest Cache in a critical section guarded by a mutex. If the Integrity
+Digest Cache recursively invokes that component on the same inode, a
+deadlock would occur because the mutex is still held for the initial call,
+and could not be released because the kernel component attempts to take the
+same lock again.
 
-Introduce a new fsnotify group for the Integrity Digest Cache-specific
-inode marks, and allocate it at module init. Register the fsnotify group
-operations, and set digest_cache_free_mark() as implementation of the
-free_mark method, to release the digest_cache reference when an inode is
-evicted, unlinked or the filesystem is unmounted. Define the mark mask in a
-subsequent patch.
+Introduce the global credentials digest_cache_cred (with all capabilities
+dropped), to be used internally by the Integrity Digest Cache in the
+subsequent patches to open all file descriptors. Choose this instead of the
+current process credentials, since they might not be enough to open the
+digest lists, and anyway they don't prevent the process from using already
+created digest cache (if created by a process with enough privileges).
+Process credentials are still used for path lookup in the init filesystem
+root, since likely the directory search permission would be allowed by
+security policies.
 
-Introduce digest_cache_get_mark() to get a digest_cache_mark structure for
-a given inode, and allocate it if the alloc parameter is true (the mark
-does not pin the inode). Since there is a window between checking the mark
-and adding it, handle the -EEXIST error when adding own mark by giving up
-on it and by fetching the existing mark. Introduce also
-digest_cache_put_mark() to release the returned reference.
+Since digest_cache_cred is attached to the f_cred member of the file
+descriptor at the open, the newly introduced function
+digest_cache_managed_file() in the Client API can reliably determine if the
+file descriptor is managed by the Integrity Digest Cache or not.
 
-Allocate the digest_cache_mark structures from a dedicated kmem cache,
-created at module init, so that their size is not rounded up to the next
-kmalloc size, since there can be many of them (up to one per inode).
+As a contract with its users, the Integrity Digest Cache will provide three
+guarantees: it will never try to open the same inode for which a digest
+cache was requested; if the digest list inode differs from the inode of the
+request, it will never recurse into itself anyway, to eliminate the
+possibility of deadlock due to chaining inode locks (no AA on external
+locks); and it will never concurrently allow the request inode to be
+verified with the digest list inode and vice versa (no ABBA on external
+locks).
 
-Finally, introduce the digest_cache_ref/unref() helpers for increasing
-and decreasing the digest_cache reference count, and
-digest_cache_put/free() to release a reference and free the digest cache if
-the released reference is the last. Export digest_cache_put() to the public
-Debug API.
-
-digest_cache_ref/unref() and digest_cache_put() are wrappers of the same
-functions with underscore prepended, passing the additional information
-about the caller and line, to diagnose reference count imbalances.
-Introduce also the digest_cache_ref_not_zero() variant, to grab a digest
-cache reference if it is not going to be freed.
+As a consequence, the kernel components can use digest_cache_managed_file()
+for their lockdep annotation of the nested inode mutex lock, to tell
+lockdep that nesting is safe.
 
 Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 ---
- MAINTAINERS                  |   7 ++
- fs/Kconfig                   |   2 +
- fs/Makefile                  |   1 +
- fs/digest_cache/Kconfig      |  13 +++
- fs/digest_cache/Makefile     |   7 ++
- fs/digest_cache/internal.h   | 140 +++++++++++++++++++++++++++++
- fs/digest_cache/main.c       | 169 +++++++++++++++++++++++++++++++++++
- include/linux/digest_cache.h |  29 ++++++
- 8 files changed, 368 insertions(+)
- create mode 100644 fs/digest_cache/Kconfig
- create mode 100644 fs/digest_cache/Makefile
- create mode 100644 fs/digest_cache/internal.h
- create mode 100644 fs/digest_cache/main.c
- create mode 100644 include/linux/digest_cache.h
+ fs/digest_cache/internal.h   |  1 +
+ fs/digest_cache/main.c       | 54 ++++++++++++++++++++++++++++++++++++
+ include/linux/digest_cache.h |  8 ++++++
+ 3 files changed, 63 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f5ef90c79030..164a6bb12565 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -10652,6 +10652,13 @@ F:	Documentation/power/freezing-of-tasks.rst
- F:	include/linux/freezer.h
- F:	kernel/freezer.c
- 
-+FS: INTEGRITY DIGEST CACHE
-+M:	Roberto Sassu <roberto.sassu@huawei.com>
-+L:	linux-fsdevel@vger.kernel.org
-+S:	Maintained
-+F:	fs/digest_cache/
-+F:	include/linux/digest_cache.h
-+
- FSCRYPT: FILE SYSTEM LEVEL ENCRYPTION SUPPORT
- M:	Eric Biggers <ebiggers@kernel.org>
- M:	Theodore Y. Ts'o <tytso@mit.edu>
-diff --git a/fs/Kconfig b/fs/Kconfig
-index e05917adcd60..1754a3adf37a 100644
---- a/fs/Kconfig
-+++ b/fs/Kconfig
-@@ -125,6 +125,8 @@ source "fs/verity/Kconfig"
- 
- source "fs/notify/Kconfig"
- 
-+source "fs/digest_cache/Kconfig"
-+
- source "fs/quota/Kconfig"
- 
- source "fs/autofs/Kconfig"
-diff --git a/fs/Makefile b/fs/Makefile
-index 055dfc23d82b..4d712fee2ff4 100644
---- a/fs/Makefile
-+++ b/fs/Makefile
-@@ -31,6 +31,7 @@ obj-$(CONFIG_AIO)               += aio.o
- obj-$(CONFIG_FS_DAX)		+= dax.o
- obj-$(CONFIG_FS_ENCRYPTION)	+= crypto/
- obj-$(CONFIG_FS_VERITY)		+= verity/
-+obj-$(CONFIG_INTEGRITY_DIGEST_CACHE)	+= digest_cache/
- obj-$(CONFIG_FILE_LOCKING)      += locks.o
- obj-$(CONFIG_BINFMT_MISC)	+= binfmt_misc.o
- obj-$(CONFIG_BINFMT_MISC_BPF)	+= binfmt_misc_bpf.o
-diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-new file mode 100644
-index 000000000000..6748cab485d6
---- /dev/null
-+++ b/fs/digest_cache/Kconfig
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: GPL-2.0 OR MIT
-+config INTEGRITY_DIGEST_CACHE
-+	bool "Integrity Digest Cache"
-+	select FSNOTIFY
-+	help
-+	  This option enables a new component able to maintain a per inode cache
-+	  of reference digests extracted from digest list files. It allows its
-+	  users to query a digest for a given inode and to make a decision upon
-+	  the query result.
-+
-+	  Digests can be extracted from supported data formats (e.g. a
-+	  TLV-based format). Support for more formats can be added through
-+	  third-party kernel modules.
-diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
-new file mode 100644
-index 000000000000..e79adb6b2b89
---- /dev/null
-+++ b/fs/digest_cache/Makefile
-@@ -0,0 +1,7 @@
-+# SPDX-License-Identifier: GPL-2.0 OR MIT
-+#
-+# Makefile for building the Integrity Digest Cache.
-+
-+obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
-+
-+digest_cache-y := main.o
 diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-new file mode 100644
-index 000000000000..af61548d7a35
---- /dev/null
+index af61548d7a35..ec9b4ff7a910 100644
+--- a/fs/digest_cache/internal.h
 +++ b/fs/digest_cache/internal.h
-@@ -0,0 +1,140 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR MIT */
-+/*
-+ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-+ *
-+ * Author: Roberto Sassu <roberto.sassu@huawei.com>
-+ *
-+ * Internal header of the Integrity Digest Cache.
-+ */
+@@ -47,6 +47,7 @@ struct digest_cache_mark {
+ };
+ 
+ extern struct fsnotify_group *digest_cache_group;
++extern struct cred *digest_cache_cred;
+ 
+ /**
+  * digest_cache_mark_inode - Get digest cache mark from inode
+diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
+index 78d062b0e324..14e44e429ced 100644
+--- a/fs/digest_cache/main.c
++++ b/fs/digest_cache/main.c
+@@ -9,12 +9,16 @@
+ 
+ #define pr_fmt(fmt) "digest_cache: "fmt
+ 
++#include <linux/init_task.h>
+ #include <linux/module.h>
++#include <linux/cred.h>
+ #include "internal.h"
+ 
+ struct fsnotify_group *digest_cache_group __ro_after_init;
+ static struct kmem_cache *digest_cache_mark_cachep __ro_after_init;
+ 
++struct cred *digest_cache_cred __ro_after_init;
 +
-+#ifndef _DIGEST_CACHE_INTERNAL_H
-+#define _DIGEST_CACHE_INTERNAL_H
-+
-+#include <linux/fsnotify_backend.h>
-+#include <linux/digest_cache.h>
-+
+ /**
+  * digest_cache_get_mark - Get/set digest cache mark
+  * @inode: Inode the digest cache mark is obtained from/set to
+@@ -71,6 +75,21 @@ struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, bool alloc)
+ 	return digest_cache_mark_inode(inode_mark);
+ }
+ 
 +/**
-+ * struct digest_cache - Digest cache
-+ * @rcu: RCU head for freeing the digest cache after the grace period
-+ * @ref_count: Number of references to the digest cache
-+ * @path_str: Path of the digest list the digest cache was created from
-+ * @serial: Serial number
-+ * @seq_num: Sequence number for global changes
++ * digest_cache_managed_file - Check if the passed file desc is managed by us
++ * @file: File descriptor to check
 + *
-+ * This structure represents a cache of digests extracted from a digest list.
++ * Determine if the passed file descriptor is managed by the Integrity Digest
++ * Cache.
++ *
++ * Return: True if yes, false otherwise.
 + */
-+struct digest_cache {
-+	struct rcu_head rcu;
-+	refcount_t ref_count;
-+	char *path_str;
-+	u64 serial;
-+	u64 seq_num;
-+};
-+
-+/**
-+ * struct digest_cache_mark - Digest cache pointer in the inode mark
-+ * @mark: Filesystem mark
-+ * @dig_owner: Digest cache created from this inode
-+ * @dig_mutex: Protects the other fields except for @mark
-+ *
-+ * This structure contains a reference to the created digest cache, protected
-+ * by a mutex.
-+ */
-+struct digest_cache_mark {
-+	struct fsnotify_mark mark;
-+	struct digest_cache *dig_owner;
-+	struct mutex dig_mutex;
-+};
-+
-+extern struct fsnotify_group *digest_cache_group;
-+
-+/**
-+ * digest_cache_mark_inode - Get digest cache mark from inode
-+ * @inode_mark: Inode fsnotify mark
-+ *
-+ * This function gets the digest cache mark from the inode fsnotify mark.
-+ *
-+ * Return: The digest cache mark.
-+ */
-+static inline struct digest_cache_mark *
-+digest_cache_mark_inode(struct fsnotify_mark *inode_mark)
++bool digest_cache_managed_file(struct file *file)
 +{
-+	return container_of(inode_mark, struct digest_cache_mark, mark);
++	return (file->f_cred == digest_cache_cred);
++}
++EXPORT_SYMBOL_GPL(digest_cache_managed_file);
++
+ /**
+  * digest_cache_free - Free all memory occupied by the digest cache
+  * @digest_cache: Digest cache
+@@ -143,6 +162,31 @@ static const struct fsnotify_ops digest_cache_fsnotify_ops = {
+ 	.free_mark = digest_cache_free_mark,
+ };
+ 
++/**
++ * digest_cache_init_cred - Initialize the Integrity Digest Cache credentials
++ *
++ * This function initializes the Integrity Digest Cache credentials, used for
++ * internal file open. It clears all the capabilities, since they are not
++ * necessary for the operations.
++ *
++ * Return: The created credentials on success, NULL on error.
++ */
++static struct cred *digest_cache_init_cred(void)
++{
++	struct cred *cred;
++
++	cred = prepare_kernel_cred(&init_task);
++	if (!cred)
++		return NULL;
++
++	cap_clear(cred->cap_inheritable);
++	cap_clear(cred->cap_permitted);
++	cap_clear(cred->cap_effective);
++	cap_clear(cred->cap_bset);
++	cap_clear(cred->cap_ambient);
++	return cred;
 +}
 +
-+/**
-+ * digest_cache_put_mark - Put digest cache mark
-+ * @dig_mark: Digest cache fsnotify mark
-+ *
-+ * Release a digest cache mark.
-+ */
-+static inline void digest_cache_put_mark(struct digest_cache_mark *dig_mark)
-+{
-+	fsnotify_put_mark(&dig_mark->mark);
-+}
-+
-+/**
-+ * _digest_cache_ref - Increase the digest cache reference count
-+ * @digest_cache: Digest cache
-+ * @caller: Calling function
-+ * @line: Line in the source file of the function call
-+ * @not_zero: Increment only if the counter didn't reach zero.
-+ *
-+ * This function increases the reference count of the passed digest cache.
-+ *
-+ * Return: The passed digest cache, or NULL if @not_zero is true and the
-+ *	   reference count is zero.
-+ */
-+static inline struct digest_cache *
-+_digest_cache_ref(struct digest_cache *digest_cache, const char *caller,
-+		  int line, bool not_zero)
-+{
-+	if (not_zero) {
-+		if (!refcount_inc_not_zero(&digest_cache->ref_count))
-+			return NULL;
-+	} else {
-+		refcount_inc(&digest_cache->ref_count);
+ /**
+  * digest_cache_do_init - Initialize the Integrity Digest Cache
+  *
+@@ -151,6 +195,7 @@ static const struct fsnotify_ops digest_cache_fsnotify_ops = {
+ static int __init digest_cache_do_init(void)
+ {
+ 	struct fsnotify_group *new_group;
++	int ret;
+ 
+ 	digest_cache_mark_cachep = KMEM_CACHE(digest_cache_mark, SLAB_PANIC);
+ 
+@@ -158,8 +203,17 @@ static int __init digest_cache_do_init(void)
+ 	if (IS_ERR(new_group))
+ 		return PTR_ERR(new_group);
+ 
++	digest_cache_cred = digest_cache_init_cred();
++	if (!digest_cache_cred) {
++		ret = -ENOMEM;
++		goto out_group;
 +	}
 +
-+	pr_debug("Ref (+) digest cache %s:%llu (ref count: %d, [%s:%d])\n",
-+		 digest_cache->path_str, digest_cache->serial,
-+		 refcount_read(&digest_cache->ref_count), caller, line);
-+	return digest_cache;
-+}
-+
-+/**
-+ * _digest_cache_unref - Decrease the digest cache reference count
-+ * @digest_cache: Digest cache
-+ * @caller: Calling function
-+ * @line: Line in the source file of the function call
-+ *
-+ * This function decreases the reference count of the passed digest cache.
-+ *
-+ * Return: The passed digest cache if ref. count becomes zero, NULL otherwise.
-+ */
-+static inline struct digest_cache *
-+_digest_cache_unref(struct digest_cache *digest_cache, const char *caller,
-+		    int line)
-+{
-+	bool ref_is_zero;
-+
-+	/* Unreliable ref. count, but cannot decrement before print (UAF). */
-+	pr_debug("Ref (-) digest cache %s:%llu (ref count: %d [%s:%d])\n",
-+		 digest_cache->path_str, digest_cache->serial,
-+		 refcount_read(&digest_cache->ref_count) - 1, caller, line);
-+
-+	ref_is_zero = refcount_dec_and_test(&digest_cache->ref_count);
-+	return (ref_is_zero) ? digest_cache : NULL;
-+}
-+
-+#define digest_cache_ref(cache) \
-+	_digest_cache_ref(cache, __func__, __LINE__, false)
-+#define digest_cache_ref_not_zero(cache) \
-+	_digest_cache_ref(cache, __func__, __LINE__, true)
-+#define digest_cache_unref(cache) _digest_cache_unref(cache, __func__, __LINE__)
-+
-+/* main.c */
-+struct digest_cache_mark *digest_cache_get_mark(struct inode *inode,
-+						bool alloc);
-+
-+#endif /* _DIGEST_CACHE_INTERNAL_H */
-diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-new file mode 100644
-index 000000000000..78d062b0e324
---- /dev/null
-+++ b/fs/digest_cache/main.c
-@@ -0,0 +1,169 @@
-+// SPDX-License-Identifier: GPL-2.0 OR MIT
-+/*
-+ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-+ *
-+ * Author: Roberto Sassu <roberto.sassu@huawei.com>
-+ *
-+ * Implement the main code of the Integrity Digest Cache.
-+ */
-+
-+#define pr_fmt(fmt) "digest_cache: "fmt
-+
-+#include <linux/module.h>
-+#include "internal.h"
-+
-+struct fsnotify_group *digest_cache_group __ro_after_init;
-+static struct kmem_cache *digest_cache_mark_cachep __ro_after_init;
-+
-+/**
-+ * digest_cache_get_mark - Get/set digest cache mark
-+ * @inode: Inode the digest cache mark is obtained from/set to
-+ * @alloc: Whether or not the digest cache mark should be allocated
-+ *
-+ * This function attempts to get the Integrity Digest Cache-specific inode
-+ * fsnotify mark. If not present and @alloc is true, allocate, initialize and
-+ * add one. The reference must be released by calling fsnotify_put_mark().
-+ *
-+ * Since there is a window between getting and adding a mark, it can happen that
-+ * a mark already exists when trying to add one. In that case, put the
-+ * constructed one and use the added one. Otherwise, return the added mark.
-+ *
-+ * Return: A digest_cache_mark structure if found/allocated, NULL otherwise.
-+ */
-+struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, bool alloc)
-+{
-+	struct fsnotify_mark *inode_mark;
-+	struct digest_cache_mark *dig_mark;
-+	int ret;
-+
-+	if (!digest_cache_group)
-+		return NULL;
-+
-+	inode_mark = fsnotify_find_inode_mark(inode, digest_cache_group);
-+	if (inode_mark)
-+		return digest_cache_mark_inode(inode_mark);
-+
-+	if (!alloc)
-+		return NULL;
-+
-+	dig_mark = kmem_cache_zalloc(digest_cache_mark_cachep, GFP_KERNEL);
-+	if (!dig_mark)
-+		return NULL;
-+
-+	mutex_init(&dig_mark->dig_mutex);
-+
-+	fsnotify_init_mark(&dig_mark->mark, digest_cache_group);
-+	dig_mark->mark.flags |= FSNOTIFY_MARK_FLAG_NO_IREF;
-+
-+	ret = fsnotify_add_inode_mark(&dig_mark->mark, inode, 0);
-+	if (!ret)
-+		return dig_mark;
-+
-+	fsnotify_put_mark(&dig_mark->mark);
-+
-+	if (ret != -EEXIST)
-+		return NULL;
-+
-+	inode_mark = fsnotify_find_inode_mark(inode, digest_cache_group);
-+	if (!inode_mark)
-+		return NULL;
-+
-+	return digest_cache_mark_inode(inode_mark);
-+}
-+
-+/**
-+ * digest_cache_free - Free all memory occupied by the digest cache
-+ * @digest_cache: Digest cache
-+ *
-+ * This function frees the memory occupied by the digest cache.
-+ */
-+static void digest_cache_free(struct digest_cache *digest_cache)
-+{
-+	pr_debug("Freed digest cache %s:%llu\n", digest_cache->path_str,
-+		 digest_cache->serial);
-+	kfree(digest_cache->path_str);
-+	kfree_rcu(digest_cache, rcu);
-+}
-+
-+/**
-+ * _digest_cache_put - Release a digest cache reference
-+ * @digest_cache: Digest cache
-+ * @caller: Calling function
-+ * @line: Line in the source file of the function call
-+ *
-+ * This function decrements the reference count of the digest cache passed as
-+ * argument. If the reference count reaches zero, it calls digest_cache_free()
-+ * to free the digest cache.
-+ */
-+static void _digest_cache_put(struct digest_cache *digest_cache,
-+			      const char *caller, int line)
-+{
-+	struct digest_cache *to_free;
-+
-+	to_free = _digest_cache_unref(digest_cache, caller, line);
-+	if (!to_free)
-+		return;
-+
-+	digest_cache_free(to_free);
-+}
-+
-+/**
-+ * digest_cache_put - Release a digest cache reference
-+ * @digest_cache: Digest cache
-+ *
-+ * Call _digest_cache_put() with the caller information.
-+ */
-+void digest_cache_put(struct digest_cache *digest_cache)
-+{
-+	_digest_cache_put(digest_cache, __func__, __LINE__);
-+}
-+EXPORT_SYMBOL_GPL(digest_cache_put);
-+
-+/**
-+ * digest_cache_free_mark - free mark and release the digest cache reference
-+ * @inode_mark: Inode fsnotify mark
-+ *
-+ * On inode eviction/unlink/fs unmount, this function releases the reference
-+ * to the digest cache stored in the digest_cache_mark structure, and puts the
-+ * digest_cache_mark itself.
-+ */
-+static void digest_cache_free_mark(struct fsnotify_mark *inode_mark)
-+{
-+	struct digest_cache_mark *dig_mark;
-+
-+	dig_mark = digest_cache_mark_inode(inode_mark);
-+	mutex_destroy(&dig_mark->dig_mutex);
-+	if (dig_mark->dig_owner)
-+		digest_cache_put(dig_mark->dig_owner);
-+
-+	kmem_cache_free(digest_cache_mark_cachep, dig_mark);
-+}
-+
-+static const struct fsnotify_ops digest_cache_fsnotify_ops = {
-+	.free_mark = digest_cache_free_mark,
-+};
-+
-+/**
-+ * digest_cache_do_init - Initialize the Integrity Digest Cache
-+ *
-+ * This function initializes the Integrity Digest Cache.
-+ */
-+static int __init digest_cache_do_init(void)
-+{
-+	struct fsnotify_group *new_group;
-+
-+	digest_cache_mark_cachep = KMEM_CACHE(digest_cache_mark, SLAB_PANIC);
-+
-+	new_group = fsnotify_alloc_group(&digest_cache_fsnotify_ops, 0);
-+	if (IS_ERR(new_group))
-+		return PTR_ERR(new_group);
-+
-+	digest_cache_group = new_group;
-+	return 0;
-+}
-+
-+module_init(digest_cache_do_init);
-+
-+MODULE_AUTHOR("Roberto Sassu <roberto.sassu@huawei.com>");
-+MODULE_DESCRIPTION("Integrity Digest Cache module for digest lookup");
-+MODULE_LICENSE("Dual MIT/GPL");
+ 	digest_cache_group = new_group;
+ 	return 0;
++out_group:
++	fsnotify_put_group(new_group);
++	return ret;
+ }
+ 
+ module_init(digest_cache_do_init);
 diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
-new file mode 100644
-index 000000000000..5bf562d10c6a
---- /dev/null
+index 5bf562d10c6a..25988e615e47 100644
+--- a/include/linux/digest_cache.h
 +++ b/include/linux/digest_cache.h
-@@ -0,0 +1,29 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR MIT */
-+/*
-+ * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-+ *
-+ * Author: Roberto Sassu <roberto.sassu@huawei.com>
-+ *
-+ * Public API of the Integrity Digest Cache.
-+ */
+@@ -19,11 +19,19 @@ struct digest_cache;
+ /* Debug API */
+ void digest_cache_put(struct digest_cache *digest_cache);
+ 
++/* Client API */
++bool digest_cache_managed_file(struct file *file);
 +
-+#ifndef _LINUX_DIGEST_CACHE_H
-+#define _LINUX_DIGEST_CACHE_H
-+
-+#include <linux/fs.h>
-+#include <crypto/hash_info.h>
-+
-+struct digest_cache;
-+
-+#ifdef CONFIG_INTEGRITY_DIGEST_CACHE
-+/* Debug API */
-+void digest_cache_put(struct digest_cache *digest_cache);
-+
-+#else
-+
-+static inline void digest_cache_put(struct digest_cache *digest_cache)
+ #else
+ 
+ static inline void digest_cache_put(struct digest_cache *digest_cache)
+ {
+ }
+ 
++static inline bool digest_cache_managed_file(struct file *file)
 +{
++	return false;
 +}
 +
-+#endif /* CONFIG_INTEGRITY_DIGEST_CACHE */
-+#endif /* _LINUX_DIGEST_CACHE_H */
+ #endif /* CONFIG_INTEGRITY_DIGEST_CACHE */
+ #endif /* _LINUX_DIGEST_CACHE_H */
 -- 
 2.43.0
 
