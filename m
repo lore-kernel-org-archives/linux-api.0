@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741123;
-	b=WvwEAfMmqiMFfoDtnyKu/eRj2W/epk41bPDRuLlmUVQr6CpyJ8yVtVQUyW4Zbz6BqjAb
-	 3J5EePMQ+anY7mx915mMoLSC5PmnIU6Gno66P8MkCY1ODDfvEzVEMqDPksHp8ZeWGrxWY
-	 jctqbTdN254QKfGOa+yhu62b96W6AA+TGIoCvZtxbmqkZQoSNIl5HDO+hK/Mbi8Hx9zS7
-	 lEBRsN6FnLpNhDFlYYuSzzElny+BIKQqw0PlQSBVUm5RV5R0ezEMPVy25mW16h4H3bAYd
-	 XJoqZZtMDGDAD9DUDyobvuOJG/tierRKb9hZKr8PolHZ2sj7Cc/Nu7110mgeo7AWvqA==
+	t=1796741127;
+	b=EXETYB95jw/WZ2H+nUZFOaLMR1SFfDjMEIBysvauvxpIp6wAZYssabE/EOgtKwBOdhgW
+	 qYVlPG4uuYZxjR2lYXF5Fjw9Dcjvgh0hX2Md8okTo0QqS8H3gMGw+yHexFL0YClfXG9QR
+	 gla09uhbO7i5nKjVHJbVnnqb4dFrd1+h3TC+KnhfkgTugpOD12Jsxx68rGVmja9HcRhRQ
+	 bIUou8vuS+i1OGmDxVLA2cJ4HZhdNZoO96hZHS08lF9DoPy0I36htX9AppXE076+iQwwj
+	 wGIoQHG/CoX3jvQV1UuE2TxElc/KzLR2z4AYsE5b375Lz8/49iGom0chhN+koxuMTkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741127;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DvcjGI/c31/6L7nJrk5FdxKP71GauyhC8X9v1W01Ck0=;
-	b=WL6BsH55A4UnNyxU3V2vIofPfDhyhc7RJfAF6Oe5kwS4U1leGE08zWT5a7kHMQ+czvGD
-	 OoSAOlucmjX2QWPl/q1d7kRJn4F1xs36BCPI58eY/Fg3541t/VXTOtw311a1oyrfcxU0M
-	 aoyY9OhQc9/P7Ny/X+UaxIZ6QHNbiTtxmFBgJbL6RGkhPK7mgNI068I23ys8hD6+ozUKS
-	 IyrH7aFtCEE69FMZVJ62ugPXmod8QboEWthMOnTL0HPJhUzQ6fTP/DP/hgLpd0L6jHA8l
-	 CEYiuVmXb1HSbBpAbfL9KAbHYCTzeJTs6U4sWXTsFuMqGBT6JatUC1FiZftGyI6f9cw==
+	bh=ks7VSf6u9v9/XsxGxbdDyxeRg60b27m5eUTTAQaeGeE=;
+	b=kXMGmASh/AvD5+TWtRrXHeSZlwuwI2s6CymWI2//j+j0zuqMtfmhDQOHwiG0pkLlccDm
+	 w1Cq6Z0XUlviiZNkEdlwx0Em9HtKpFev6W1fWTC1qHdLkjqIeh9ndOFVRF7rwgoZtRWVU
+	 dlqHH9pOpcAEbhVs/YyAyWX6/7D7bP/EdovM7z1q6tJJML5L7FWD8WiKslxBxorzgUI+t
+	 zcFKheeV/Y0y6lqkuld0pRZiW9bxoXHlGxkzHb6fpukSlxRPINX2GvjjEJkjRQIs+VMXS
+	 yteRhFzTarYAkyu16q5mtV5cVcItAS+DcGH/KxHj+YTlAO7Vc1OxFDvG3LN9IGSFeXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr2rwiDz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnKVbM13;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1792F606A33B;
-	Tue,  8 Dec 2026 14:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 39F82606A31D;
+	Tue,  8 Dec 2026 14:45:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr2rwiDz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 33B3E1F00A07;
-	Tue,  8 Dec 2026 14:45:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnKVbM13
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2C4001F00936;
+	Tue,  8 Dec 2026 14:45:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741122;
-	bh=DvcjGI/c31/6L7nJrk5FdxKP71GauyhC8X9v1W01Ck0=;
+	s=k20260515; t=1796741126;
+	bh=ks7VSf6u9v9/XsxGxbdDyxeRg60b27m5eUTTAQaeGeE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gr2rwiDzW2uO7hmm/EA8Kn7RIdnsf2jGKR0kg7o8vRZ9LWqPp/2OQXZRUtuuWUwqO
-	 gQhO5ufceQ9oa6N38M17ucZ8StPnxq8wo8nHfX3b6sIanDSfrSJchxPDknkdxkR/wv
-	 Qjt1YA4yOCIXisklj5jxs4sYjHdSe8iCoOVq8fp509m2vHVl8K7v2u2dhvkjXQa8W4
-	 UQ7jxrei8OstOv2cq4/kuup7T0dPuh0fqZF5dkJ7rualCpq6T3K2Xk7AAZCTFyQoqE
-	 /OeBXMJHSDiWvXSVplao7gj3WawxW2YScyQ2HyZjVuMV3rW9T6thlVhwpaLbejYyVS
-	 rFFLDuKSpg27A==
+	b=FnKVbM13VntcOgJVpYaLYZ97DBpKlwT7rfJ6JeeU91mw7PFA2WAxJc/2vGR+o4CNT
+	 XFziY9D8o1u+B8R+H0bYpR4nKkTsukDPAZp34ow5MCteuUAzjjEAs8kat50urKuNA4
+	 VPFSxHPftHhMU4UY40Hb21R31dLuDOG7IpWCi75m8JVxOuPHoZBn4VSCFIUM/s95bp
+	 lY+Csjm++0n6XG0Y4nHtX2BzYxnlS71aq+WiQr8kmfuZyZkNAgdzZoy0vHiPUwTYPI
+	 POcimTRv3t8qyn3KyNdIOMy26UsRkfs5sO5Z57vO3y+vQDdXRmSSSo4m7n6hs2kJhT
+	 vGmYDemaEzPQw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 03/30] mount: Add mnt_ns_get_root()
-Date: Tue,  8 Dec 2026 16:44:33 +0200
-Message-ID: <20261208144501.1176622-4-jarkko@kernel.org>
+Subject: [RFC PATCH v12 04/30] mount: Enforce mount_too_revealing() for foreign mntns
+Date: Tue,  8 Dec 2026 16:44:34 +0200
+Message-ID: <20261208144501.1176622-5-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,82 +134,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Empty mount namespaces created with CLONE_EMPTY_MNTNS start with only an
-internal nullfs root mount until a real root filesystem is mounted over
-it, and external callers have no helper to resolve the live root path of
-an unentered mount namespace.
+mount_too_revealing() skips visibility checks whenever
+current->nsproxy->mnt_ns belongs to init_user_ns, assuming the caller
+holds CAP_SYS_ADMIN in its current mount namespace. That assumption does
+not hold when an unprivileged caller creates mounts for a child user
+namespace while running in init_mnt_ns or another foreign mount
+namespace.
 
-Add mnt_ns_get_root() to take a reference to the topmost overmount
-under mount_lock. Return -ENOENT if the namespace has no live root.
-Walking the overmount chain under the lock avoids returning an internal
-cover mount during concurrent unmount.
+Require CAP_SYS_ADMIN in init_user_ns before bypassing
+mount_too_revealing() for init_mnt_ns, reject chrooted callers lacking
+CAP_SYS_ADMIN in their current mount namespace, and treat existing
+mounts and child overmounts in a foreign mount namespace as locked
+during mnt_already_visible() checks. Hold mount_lock while examining
+mount flags so concurrent remounts cannot expose a partial update.
 
+Fixes: 5e8969bd1927 ("mount: add FSMOUNT_NAMESPACE")
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c                | 27 +++++++++++++++++++++++++++
- include/linux/mnt_namespace.h |  2 ++
- 2 files changed, 29 insertions(+)
+ fs/namespace.c | 36 ++++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 229b9be6d610..a8692ee2724b 100644
+index a8692ee2724b..394feef98260 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -6753,6 +6753,33 @@ static void mntns_put(struct ns_common *ns)
- 	put_mnt_ns(to_mnt_ns(ns));
+@@ -6625,7 +6625,7 @@ bool current_chrooted(void)
+ 
+ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 				const struct super_block *sb,
+-				int *new_mnt_flags)
++				int *new_mnt_flags, bool foreign_ns)
+ {
+ 	int new_flags = *new_mnt_flags;
+ 	struct mount *mnt;
+@@ -6650,12 +6650,18 @@ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 		if (sb_visible->s_iflags & SB_I_RESTRICTED_VARIANT)
+ 			continue;
+ 
+-		/* A local view of the mount flags */
+-		mnt_flags = mnt->mnt.mnt_flags;
+-
+-		/* Don't miss readonly hidden in the superblock flags */
+-		if (sb_rdonly(mnt->mnt.mnt_sb))
+-			mnt_flags |= MNT_LOCK_READONLY;
++		/* Mount flags can change without changing the mount topology. */
++		scoped_guard(mount_locked_reader) {
++			mnt_flags = mnt->mnt.mnt_flags;
++			/* Don't miss readonly hidden in the superblock flags. */
++			if (sb_rdonly(sb_visible))
++				mnt_flags |= MNT_LOCK_READONLY;
++		}
++		if (foreign_ns) {
++			if (mnt_flags & MNT_READONLY)
++				mnt_flags |= MNT_LOCK_READONLY;
++			mnt_flags |= MNT_LOCK_ATIME;
++		}
+ 
+ 		/* Verify the mount flags are equal to or more permissive
+ 		 * than the proposed new mount.
+@@ -6674,7 +6680,8 @@ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 		list_for_each_entry(child, &mnt->mnt_mounts, mnt_child) {
+ 			struct inode *inode = child->mnt_mountpoint->d_inode;
+ 			/* Only worry about locked mounts */
+-			if (!(child->mnt.mnt_flags & MNT_LOCKED))
++			if (!foreign_ns && !(READ_ONCE(child->mnt.mnt_flags) &
++					     MNT_LOCKED))
+ 				continue;
+ 			/* Is the directory permanently empty? */
+ 			if (!is_empty_dir_inode(inode))
+@@ -6694,14 +6701,19 @@ static bool mount_too_revealing(const struct super_block *sb, int *new_mnt_flags
+ 	const unsigned long required_iflags = SB_I_NOEXEC | SB_I_NODEV;
+ 	struct mnt_namespace *ns = current->nsproxy->mnt_ns;
+ 	unsigned long s_iflags;
+-
+-	if (ns->user_ns == &init_user_ns)
+-		return false;
++	bool foreign_ns;
+ 
+ 	/* Can this filesystem be too revealing? */
+ 	if (!(sb->s_type->fs_flags & FS_USERNS_MOUNT_RESTRICTED))
+ 		return false;
+ 
++	foreign_ns = !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN);
++	if (ns->user_ns == &init_user_ns && !foreign_ns)
++		return false;
++
++	if (foreign_ns && current_chrooted())
++		return true;
++
+ 	s_iflags = sb->s_iflags;
+ 	if ((s_iflags & required_iflags) != required_iflags) {
+ 		WARN_ONCE(1, "Expected s_iflags to contain 0x%lx\n",
+@@ -6716,7 +6728,7 @@ static bool mount_too_revealing(const struct super_block *sb, int *new_mnt_flags
+ 	if (s_iflags & SB_I_RESTRICTED_VARIANT)
+ 		return false;
+ 
+-	return !mnt_already_visible(ns, sb, new_mnt_flags);
++	return !mnt_already_visible(ns, sb, new_mnt_flags, foreign_ns);
  }
  
-+/**
-+ * mnt_ns_get_root - get the live root of a mount namespace
-+ * @mnt_ns: non-anonymous mount namespace with an active reference held
-+ * @root: storage for the referenced root path
-+ *
-+ * On success the caller must release @root with path_put(). If no filesystem
-+ * covers the initial root, clear @root and return -ENOENT.
-+ *
-+ * Context: Without mount_lock held.
-+ * Return: 0 on success or -ENOENT.
-+ */
-+int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
-+{
-+	struct mount *mnt;
-+
-+	guard(mount_locked_reader)();
-+	mnt = topmost_overmount(mnt_ns->root);
-+	if (mnt == mnt_ns->root) {
-+		*root = (struct path){};
-+		return -ENOENT;
-+	}
-+
-+	root->mnt = mntget(&mnt->mnt);
-+	root->dentry = dget(mnt->mnt.mnt_root);
-+	return 0;
-+}
-+
- static int mntns_install(struct nsset *nsset, struct ns_common *ns)
- {
- 	struct nsproxy *nsproxy = nsset->nsproxy;
-diff --git a/include/linux/mnt_namespace.h b/include/linux/mnt_namespace.h
-index 0acd1089d149..98188d1f7428 100644
---- a/include/linux/mnt_namespace.h
-+++ b/include/linux/mnt_namespace.h
-@@ -8,6 +8,7 @@
- 
- struct mnt_namespace;
- struct fs_struct;
-+struct path;
- struct user_namespace;
- struct ns_common;
- 
-@@ -15,6 +16,7 @@ extern struct mnt_namespace init_mnt_ns;
- 
- extern struct mnt_namespace *copy_mnt_ns(u64, struct mnt_namespace *,
- 		struct user_namespace *, struct fs_struct *);
-+int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root);
- extern void put_mnt_ns(struct mnt_namespace *ns);
- DEFINE_FREE(put_mnt_ns, struct mnt_namespace *, if (!IS_ERR_OR_NULL(_T)) put_mnt_ns(_T))
- extern struct ns_common *from_mnt_ns(struct mnt_namespace *);
+ bool mnt_may_suid(struct vfsmount *mnt)
 -- 
 2.47.3
 
