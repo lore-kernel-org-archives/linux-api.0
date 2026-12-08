@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765833;
-	b=e8oNHRoCLDl34SHu+6zP8bOw7QnlyjuDlUp6UAxDRy0jfMxzcAMBJR+il0pUVPBFvDjy
-	 PGln3uYZPFCdWX1P0oiYvVSFa2MupVFkpCjatasmyT0m8FnE/tE13Dd44+SuncQLdZqVD
-	 xdT8Pqm7YVfPYKZgkUrI2jXKr7H8nXQ/QQr/vsCz3W8KKqWRzp9MJSVW/znQk9AocbXlx
-	 HElJXWMisAHZzXF/DeNdnkyEIEfRFzLR7j6KQ2IbgWZvsSRJgDfk8CvvkgWAGNSm+GCSf
-	 YZibSKc0W4MWsFw3R/cbP6ZDkPJ4oPqBmxOlFxaXsF/ur4QwJ1f8xfkjqaiybSsPW3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765833;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
-	b=Eeb/4WVhR5/sbT1Fixi6R6sdbs0P2aTdng/bDDADr94X03a2ymMTez9EuCEgw7QCj0ht
-	 DutA2/dlCaJ4hgBmnIfNv+AYp3lsWjjMVPXbSQ1OqdZVYI+m5z+XPvlWtPp7D2lwnYysc
-	 hE+rCp1vxjAxy4iWfs3JUYxE+8gAg7BYCHSLTjK0Xe3rrFzT7FrMTE24sSYxHlyHPwZDv
-	 zlyhr9smPkPLAk4uYpeEqYVweAFclq2DeW4VGQ5aksnZQUbicVOcv90dbp2kYuUGMN89V
-	 whIb++6ZPMc3CkftkuHRnRXMj9H2FouFOKm53wpFa4H+41FrQEO6tTHbl4O+AvCVNDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="IyPLt/Xk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796769033;
+	b=143SXAY4lOYyfYgOi7vwDShyrSnv9mHMMYRTmko0iW/jjCqvjyxhEpd+dUp2Y65FxSuP
+	 dMqOKAU9PBR9Meyq37eigxuOMapsth16kkXyxY1XjJN5TffHa7CbmvPs5mmnWA+wI6KeZ
+	 ybTHwKsk0N+PRQMjMiqeNw2pynf4H875BSgoY/rrkF2MVY1yWk7r6XsXmHTMUtDoYq+Pn
+	 ijcCI5anNlmzvUwJSvPhTS3nXAfH+h56HmrliWo4rWJBd4Oxt5T06tVZ5lW3+YhVy3Tm6
+	 VkkUunv2kfLgqnaf7hrlHtm/ueF6NrpOLQyDP3QsljQdYCQVbpYZZgzHAyv1pkLlMIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769033;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
+	b=qSQdLGaYJ84ggFwfBhPhVXNhm2FpmWTKPUHN72ulBWHoVcCUGe2OSD5c4za1B5cSmHA4
+	 aIAgw9sR8b9dHdQT+TPitl+vVidJbDKp9MWFOYgFW8bG8vk04xoQcUQEb+m3WUjL0O/5b
+	 o9VkOaMtBcFpaAaCz0Pbh5sV1+0DpJx7EpWbd4mytdKmnUELLsebkmN5ombcFYZHr6NjM
+	 yCC1P0DhggftwxwfTkO2dyB3b95uHzSSDkcYP40O+mnC0U9uBa+bX3/KCjpZFfkKTxUcz
+	 4O6b3Olp1kbXMea7gf23YFwIxJZlEjsmmUcAhhCf8NK/4SgIfjpKSKw0DWSKFqNbOyA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1601F606A334
-	for <linux-api@vger.kernel.org>; Tue,  8 Dec 2026 21:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1601F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D94E3606A31D;
+	Tue,  8 Dec 2026 22:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=IyPLt/Xk
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso2044085ad.0
-        for <linux-api@vger.kernel.org>; Tue, 08 Dec 2026 13:37:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796765832; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E5AuRSXq/XxFcEpL5RAwBbok640ktOINmXOaA3oL7at2cCIwHFDZdLCAfFNWvxKS67
-         RAfVvSP89brqlmEODZmBBFYogFFslVpK03RxqjwHUQpcXIZMhTVkVDPX8AX/7I/zMqAS
-         h/JDialyYLc3+QaA31JLohCxV6TDRgvzTS8KMCLCA0SOT235bZAQt3WByYeVDnGFCAth
-         kW3qfDaMbVwW6oSF1wAjnHjaqQTsD/mCNonbL9x/9gapzL/QEMD1RqS2jvXW1ToXnghj
-         T9bkZ/QbA0/tMVJmT9AiP+asqPjYESKUyehjgMhpLO4NLKlmnKz5uTBXDsJoNZZSaNdF
-         mwiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
-        fh=2SLFpU8diOLOziN1bFR4h1GLAN2XXYysTatSSvJbyXA=;
-        b=LfRWsXLfCqyHWh3eaIPN5IAfY56OK3PpGwtotfFxK9Ll20fj6H9raUXtblc0FrsWC1
-         548hXWi9CsBYOZeebDjRbRTzEtHmVTk3ZMF27uV8D6b/lpVMbfakP4sIXYw4l8jkdg+X
-         9qiP3xbpRe44fZi7j+v/Gd3OsKZg5e6ugyR+bk8rXT1Nf1pq68+nOzrH4KoCNrhuXO1J
-         XGztGoX/U8Wnm2yVBXlO5MmvzextvongZYzn/Mfu38F0w+0gbc3S1jl/DTQuyXhhSKyJ
-         LPNpLZ6vQBPt8Eck2E6KkvcccPFWHjerIQo7+He+TYbP7fpztlYNCn/BCjgjnBNhBNyn
-         FtLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796765832; x=1797370632; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
-        b=IyPLt/XkbFncc3z5CqaiXhMaoLvcXYfSaeJ+5FwLNgP1bHOMA/hSndNmNax9RYzl/t
-         IvTf1x37vV5tnpfTuCHKzY7AilyS+4ymUp4pTiLmGFFOWNIzNGX8ENnio6p9f6OInsKi
-         jdHGc5OJ6ShJe1+vQhB5DdQ9hiLtuKc6Ui7KEKcPMh8k4slVeNrzvobKkPr0ix9B9Y/y
-         mUlyMXnnAmoe6qFrxon7a5Av4j1bCBIbNZw+5DTMbIdrDtvFeWyM3WVsxwWRJ7b2TgAX
-         YvtEqkcyxhLPZtklb/TzFkYR4KJ9FZjxHk7OFFCj15dj0LsR5RARK8oOiO2OudynQADO
-         BtJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765832; x=1797370632;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
-        b=WlfNaBcKkb/PVXez5hVOFj7tNdFXlZczwHFPj9XNtBgE5z8WJ0otmAJuLG21TeiuBt
-         b8fBoHuUsVuq+D7KvFbrV+AF/k1cwP9uUYghfh7/p4UP6xblm3n2+bIZfzWrLc8KLteb
-         DmIFvL7tyWnr2o4yJXLrR4H2VJsHPB6KA3aqa2lbdmAd9dBMQp8Nc510L/DZN9psAsyP
-         KU+B3cY3AXeT558N28u/VGbTcxlnd5lt5xoLx/LMZSz52vUeqiLPyflGDXmwFVlmgv27
-         3TEKGw3flKtVdHhp5d8aGIA3D7bdw2bqRwnRiOxWRjqlv0eiPJHsZEX07VVS2S783mKz
-         IxAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKHrvxcfKhTdYOH5CDPU55daYlkkRsfkUIil2ljXphTO0q5pRddzSi91IYBPUrAoQ0j8tYpzA3fHg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMPk1NNFwaGR1IltKcnUzhCv6m9KoUFt9pBTmgRn6kqmCoSjYt
-	1UG5FSr5ea7SNve+22j+DuoXIMx8iLqcs4sUHl9/ny6F04nri0YuIJ8m6T1ZrweMGGtNM/l8g9f
-	ZrROcoDx5gRIbs8/3UvWQWKtszHgsv0sypw98WFPH
-X-Gm-Gg: AZFdTZelpmOoy65eDIfOGFCrbCncumDScvg6xoM/+rHXqsgFizQF+/PY99B13i9Sh8/
-	E55pdz1j2F1b2kx7F+E2jxVHzqkz/ZqpsWMyqDI9YcyLqSwz5DC544sAvbS3EqXMTpceEax7YNW
-	C0NfkqHbKqv5WHYbRManrW2hpI/kA9s+qIXDSEvpd+yhN4pWn0bjykOTk9DTBEXmCUJOVShSsqn
-	rxqyuGHeh+G+bfMYw2uLvJVGI8swjHJWcJUOvNarYkAx7Qt2ESzh8HoIFvCmVFekrgsBKhsTUKc
-	IbfjiI/uhNWXj+egZQK2xW4J5znCicwe4w7tk6GR3zwmEwg8uQ7q30Rj0ICPesbKrJA3/tArSx4
-	hg4FnC95a+Lu0sy17eyMgz5Sv33/UILCQIsCJ/ZDs7YU7cbCaBDbNOyPamtiqAh31BoJb
-X-Received: by 2002:a17:902:f291:b0:2f3:ff8d:10fa with SMTP id
- d9443c01a7336-2f42c58b877mr3098845ad.36.1796765832386; Tue, 08 Dec 2026
- 13:37:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB9BE1F0092B;
+	Tue,  8 Dec 2026 22:30:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796769033;
+	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oOejBpq3REsSx8Xv8aTSHq1Xv8m528K71vLZSTH3/aVeAvSphntnMsuiy2DNJsNIh
+	 RVMHy8ltn3Y405hCDOrtXmVM1c9lcm/dCqZSm67ADL+G0rWGFKzIIMmtToLo+qAvNc
+	 kw0tvo4YQOA4aPdO/AQ7/XjXnzH+JkbKm2li1ZCAexaNUUyHIKynhXvd5zlHRRkMMw
+	 lUqptvClx32qES4yMJZ+K26del1QMrFD5fl/AiB+MhORCDJ6OLa4m/FzFmF0TKqZRe
+	 nteJlL9DiCodHGo5/fOYPs2ozcKgHTEqgMPfnCmbFiWkyXONgpuGcqsboINPSbMbPJ
+	 LXO61Si9Lw2QA==
+Date: Wed, 9 Dec 2026 00:30:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axiFBSrKLr-Waw6X@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -104,130 +116,57 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com> <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 8 Dec 2026 16:37:00 -0500
-X-Gm-Features: Aa3M54oQWLI2kT0fA5VcihjQJeV0x059coQjZHZFc4LAXIQBXjbZ8lO2rGtbJwo
-Message-ID: <CAHC9VhQYLnBMFKHxnc29sOuMXbujCHX=v4UXx3nF0nB9iiT3Yw@mail.gmail.com>
-Subject: Re: [PATCH v7 11/20] digest_cache: Populate the digest cache from a
- digest list
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org, 
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com, 
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, 
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com, 
-	linux-integrity@vger.kernel.org, pbrobinson@gmail.com, zbyszek@in.waw.pl, 
-	hch@lst.de, mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com, 
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com, 
-	lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net, 
-	Roberto Sassu <roberto.sassu@huawei.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
 
-On Mon, Dec 7, 2026 at 10:01=E2=80=AFAM Roberto Sassu
-<roberto.sassu@huaweicloud.com> wrote:
-> From: Roberto Sassu <roberto.sassu@huawei.com>
->
-> Introduce digest_cache_populate() to populate the digest cache from a
-> digest list. Call it from digest_cache_init() if the inode is a regular
-> file.
->
-> It opens the file, adds a file/digest_cache pair to the digest_cache_file=
-s
-> xarray, so that digest_cache_from_file() can retrieve the digest cache fr=
-om
-> the file, and schedules a work to read the content (with new file type
-> READING_DIGEST_LIST, so that it can be mapped to a new hook in IMA; for n=
-ow
-> handle it in SELinux and IPE). Scheduling a work solves the problem of
-> kernel_read_file() returning -EINTR.
->
-> Once the work is done, this function removes the file/digest cache pair
-> from the xarray, calls digest_cache_strip_modsig() to strip a module-styl=
-e
-> appended signature, if present, and finally calls
-> digest_cache_parse_digest_list() to parse the data.
->
-> digest_cache_strip_modsig() does not verify the signature, it just preven=
-ts
-> parsing from failing due to the unexpected data. Data verification alread=
-y
-> occurred during the kernel_read_file() call.
->
-> The -ENOMEM, -ETXTBSY, -EBUSY, -EAGAIN, -EINTR and -ENOKEY errors are
-> considered transient and cause the INVALID_CLEAR flag to be set in the
-> digest cache, so that dig_owner is replaced at the next
-> digest_cache_create() call. The remaining errors are considered permanent
-> and cause INVALID_KEEP to be set, so that dig_owner is kept in the inode
-> mark and the population is not retried.
->
-> Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
-> ---
->  fs/digest_cache/Makefile         |   2 +-
->  fs/digest_cache/internal.h       |  26 ++++++
->  fs/digest_cache/main.c           |  37 +++++++++
->  fs/digest_cache/modsig.c         |  67 ++++++++++++++++
->  fs/digest_cache/populate.c       | 131 +++++++++++++++++++++++++++++++
->  include/linux/kernel_read_file.h |   1 +
->  security/ipe/hooks.c             |   4 +
->  security/selinux/hooks.c         |   4 +-
->  8 files changed, 269 insertions(+), 3 deletions(-)
->  create mode 100644 fs/digest_cache/modsig.c
->  create mode 100644 fs/digest_cache/populate.c
+On Tue, Dec 08, 2026 at 03:57:13PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/8/26 15:44, Jarkko Sakkinen wrote:
+> > This is an outcome of my own analysis, which I'm quite happy about after
+> > all this, as I could understand the role of Cells finaly, and harmonize
+> > the architecture accordingly. My personal take is that the sum is better
+> > than its parts.
+> > 
+> > This is a pretty good ending for this season. I think, despite the mayhem,
+> > it was good that I took this to the end up to this point. I would never
+> > have been able to understand Cells as well as I do now, and get is
+> > value, if I had not gone through the rabbit hole. I'll just leave it
+> > there.
+> > 
+> > Hope this provides some insight, regardless of standing point on this
+> > matter. The definition of Cells can be freely corrected as I just wrote
+> > down my informal understanding of it.
+> > 
+> > Thank you.
+> 
+> I think you now sent 5 revisions since a human last replied.
+> 
+> Please stop sending new revisions until you received some proper feedback on the
+> approach from relevant maintainers.
 
-...
+This is something I conceptualized already early this year, time has
+gone, and there's still no suitable tool to patch these issues. When I
+saw Cells LWN article I realized that container management comes first,
+and let's see a few years more... I got fed up to the situation, and
+thought that if no one bothers to fix the toilet, then I'll have to fix
+it
 
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index 3f4a6ddee322..f294a47586e9 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-> @@ -4528,7 +4528,7 @@ static int selinux_kernel_read_file(struct file *fi=
-le,
->  {
->         int rc =3D 0;
->
-> -       BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
-> +       BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
->                          "New kernel_read_file_id introduced; update SELi=
-nux!");
->
->         switch (id) {
-> @@ -4565,7 +4565,7 @@ static int selinux_kernel_load_data(enum kernel_loa=
-d_data_id id, bool contents)
->  {
->         int rc =3D 0;
->
-> -       BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
-> +       BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
->                          "New kernel_load_data_id introduced; update SELi=
-nux!");
->
->         switch (id) {
+I think with the current AI madness giving 8 moths of window to have
+others their own solutions is a lot in such an urgent issue.
 
-Instead of just bumping the BUILD_BUG_ON_MSG() test, we should add a
-READING_DIGEST_LIST case to both selinux_kernel_read_file() and
-selinux_kernel_load_data().  In both cases the code would be just
-three lines, looking something like this:
+What we absolutely cannot do is to handcuff the management goal and
+security goals. We need a faster path for legacy patching.
 
-  case READING_DIGEST_LIST:
-    rc =3D selinux_kernel_load_file_file(file, SYSTEM__DIGEST_LIST);
-    break;
+The code surface of runfd() has no formally any obvious top subsystem
+maintainer. And since I based this a lot on SGX experiences and this
+was never taken this far in 2019, I have very few others than David
+than myself from who to ask. I think it was better that I did this
+semi-offensive mode just to spark some fresh thinking.
 
-... you would also need to add the "digest_list" permission to the
-system object class, but that's a one-liner in
-security/selinux/include/classmap.h:
+For the independent NS features e.g., NS_SET_IDMAP they are of course
+have a maintainer but they I still decoupled from runns().  It moves
+the arrows in the sequence diagram fully to the left lane in every
+IRL softwware package I tried to patch so a practical LLM sec
+problem provably attenuated.
 
-  { "system",
-    { "ipc_info", ..., "digest_list", NULL } },
-
---=20
-paul-moore.com
+Br, Jarkko
