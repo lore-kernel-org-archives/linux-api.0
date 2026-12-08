@@ -1,111 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756922;
-	b=C17SI/SwFPhdHEfBuDWlHp9fxFYYZrCHMTQ/Q6n+LG3QuNdVR94MJni3yMpPgfTA0qNQ
-	 yDfxmK1EvqcqVvlc1WJqgcG4Em4EZ2FdjU+0338Py1Py8GQQLN2mx6Dzq4hR0oKUgQmHC
-	 Z+fF49WN0aFs47jjxHKcGWgBG4AlSM8vOVswrVMZmmN+qPMEdnB2io/TM5GtiKJatBeqR
-	 aHZFcTsPDtQ8uDZHWEXtN5KbQXyCrYOvpf6Yw+82wjWkj8l3d5+AVOv2fvUwR4tHUKDWT
-	 j7ha/IaWotZKGjEmzJ6wEgNQijSRU5nZChbEw1kcBPH+wIrRSt/unTQr3DttE/GAPpQ==
+	t=1796758905;
+	b=ZO4D+hYcETQ2sMXbkRosALRNTRm3PxfhSPmqofAmvaKIpzGvvYoQJ3CSzr4vLrw+lI2P
+	 M4sLP8tXOKdujr+fLSOKdTrZgiCWe7MWhDryQYsqom2x5TvQZnRrXX0jJ2khOul/vYMFa
+	 4EmhBfeYsCcZ9fgYqqi8qqh+UobqjvpJob5TWfJfebmu2bykLiMCJ5g0ee/OTDdX/iqZ6
+	 7CPrvXXGsff8u8+ceIi17u9d0L92+j9/6tF8HSv/BTj7qWHi/M8ETAYLbfeOqDlqB4Qgx
+	 OjP82KJphjfK2vlTLu6SJRr7r7/keVl6WeypD6SiPNGY0bTpTFCKnn5mP6OZWzQun5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756922;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=;
-	b=cy6dOaAg5ru7woZS0yvWMW1qsVb4xGhzGTC0MPok4HbDSgZ4U32sOiFvkZWVQbyHPLWu
-	 8ltm2WO6+0qXQ4otg8clwfwXLQArHH073LoCdNFV7tCYHjmoEyGHGHMRXGF9B9aonl2Fj
-	 gvpQ3xQsoNjsMXAJqr3yjpOh61xMraOvzb0LQzwfXHWWpu9+aKK7zatFOdAfxYQLUBY+y
-	 zJQl7u0hEww4WPR9bi08EZWuwA4cDaD5i5MEB6k+XdWinSawtunSypKomFwsy93pnl1Fd
-	 r2tjz9jWKFTUfvpj/PHmeBEjP08ohL+R0/28Y5F1KnCNmu/IWvjAh+TnwOReBVm30Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758905;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
+	b=uj/mkhphad5osz1m1YqaMnOdI7C2v0Kte1eXXiIjUz7IPLoTJ/F2wMBPtBpHlAn9fc2m
+	 qtf6djCGhuIy26Nbulkw5Pt6RFRy9CzTaXKbRKDVK5XFbb+bZteENhZZsMBiDfcPkhcPL
+	 BroBvqcMDThSpzfb0fG6CBtcIWF1eIxQbZOjuwu6Je/471SrvNQsbAjmCDR9bm8AB6JWj
+	 XLYxyg2G5dnugVPvbjmWSCFrHUNV+3a6JFagsFw4NOpHiPnT/ZgXnBllk+5P8NdaTakuW
+	 9BnreaKznnAgxeP+E80k437u0ApX0OO1SRJH7ADi35Qhrnx6t0iLclzOHORR1L4UIHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65;
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=RFlZBtJ4;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05CFF60A2616
-	for <linux-api@vger.kernel.org>; Tue,  8 Dec 2026 19:08:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05CFF60A2616
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392E6606A330
+	for <linux-api@vger.kernel.org>; Tue,  8 Dec 2026 19:41:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392E6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 477921D0007C
-	for <linux-api@vger.kernel.org>; Tue,  8 Dec 2026 14:08:41 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 14:08:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796756916;
-	 x=1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=
-	fECOY7l7uMaWIj4iFn/y+2xMUGw6HJ31f63EI0nNeQnfOoOJ35GgMi9X5ajoBlIz
-	+BL9GN22PnHT4iLqeen47aoR8E9FaaYdIsaXG3/ZavZLCnjx50Lji1q2kAB59zFt
-	jO8JrCVUxW7XRT5++a5eqIkdmIhz6wnYXQaa7qsvC5llPzqYR0Nzg2kRKqtb1KpJ
-	YFEgFHUYu9lnLK6ZZZcCa5DvBEzEu3CoL0WR00IvOTnKNKpEYFhlku/vhpCfLijN
-	+OY/8+gsvBEnQa37lW5RUQy6VSLdr1PK/e10sq1p62tmP6e13v0V7En4m6LTn3DF
-	QIsRvYTJ7RwsKnDS0Xjv7w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796756916; x=
-	1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=q
-	ymQHL658jS3bCTiXjbbyW69lU9mnRIgP2OEtY4wWuql/AFGDnZ2uxnzDwIkUGBVQ
-	vo/Yf+0pZP/hi1/oSvwhxxBQhPhp8z7Jv8H8tjmYB8DU6ftoy4P3MHmdo7aQK9Z6
-	vvQtFCJcLvbu3Rp2hya0AJQYYzb5hweVX9910r+HISVulggaMhNFrdPyRla34xmq
-	nFBQOVhbF9RhD+D9eJp+vuC+vFmz0C7CWdPHzof4UbD8azEjXw6ed+MP3s9A/8QU
-	7A65L2DUOiqVKDPsqtb24XTE03vnc12W7hhKWW7zbUMJfg31NzkFXGCTAMw51Tnq
-	sUSG788Edc7ZWJ9kCgRmQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796756916; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:epn49QAC26jjkNWOLZWKN2Ohx9SS8yagMcyBxh6C1ESCAOa
-	XK5bYiKC5O6Ss0qQW9TkCGE7XmPU7oT+5adkb1RhT7i28/duiCFuaP9lWhaG7EQh
-	EDKOGUuyVjJql+Qbnw3jfM5pd/Rn/6xahnAcjPQtVTQGdjsF3zXm8L060GWnpqeL
-	ROAIji0wpZ4CIp2XBasFgjyXhOdKfEMSQeB4GMCwQdXFw6GTkEsaI1B0ZqDm1cL1
-	ZXATGVsR1BUkjDGd349EEj6wXnUTYvsFcqWEP1C1pgWVs9Mo6pwZbZbVeT1kwh3u
-	V+0EDn04R2fdLsJ0d3WOsFOl00KeVoNVycTNp8w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:59exMnocIvxv2s1fKFIH+CUxvbj2xDGj3680wYWFgGY=:HLSe2gzLvn3WyIZm3faVWfE24LDyveKAt2kU2A+NlwE=;
-X-ME-Sender: <xms:sFUYa4DUxKiAYjfFk0bstQJZ-LgU_aBn1wVB6_CFnDIOCmKqc8WzMw>
-    <xme:sFUYa1VOSHSmhdJ3jsnjl-8cKnQD0nPW_xG8MVpDWlGioq2IIk9ckcHyaEKhMNJky
-    RsYYY8izp7xzVKpruR3rpjdLnV7dPkQ69lqbZPWihgTNrUIqsu-Nu0O>
-X-ME-Proxy-Cause: dmFkZTFpGrqmgUkJoF70JbDys+FgI895qHbOKahB+q3XJaEMvSUzmn6M+4TuW2P1TnygJN
-    d1EDkGVcFl4OwTZFTAT8Iw967EJZPIEIJQtg5ZAhQkktSx7YKeDEFc1376pEMr0dWooEJx
-    c7blWdotV4hgI65kiBhx6rc9Q8LrNoQWsAgOLClD8TuJlyBO8uHHbv/2aNIAM5mR3ggaE5
-    gGXRT25HSYOWilzMoi29TYV91DDjYfKJ3+A4kvvzjioKGyFCQAucdvRs3nYItko2AirqSv
-    z8B+6fN451R4mXMEBGrAwhYBbokm2xfHbWrq/cI+STziYujE9mB1D9/Hfw4+8Pb4dIGrVU
-    qyuIi3wagtyn0K3EPuHohLbLmPknS+zE+fh5pM0qqUvhG44+mCYxb5U1R0Ao0C7/D/jyG+
-    uDVTiAYsZ3r+1S4PfT/Ax7ywj5m8Z0FYvQjCz5jinSn7YKACyXcWM6VGvCZskFV4yT6TRf
-    XaRGyQCgkRo6iyy0cqKKlFraMzruyx5IkQpEw2GLTnUHG/HVQwAAMt/pDdX9pCu3yTEBXa
-    aHIDzlDly2KpqnSvl6SiLcJxS/Rb2fMz/WMduWw71QMe1KgBp0r0pf77vU+deKiZQGdoew
-    Ypj4mBL/9GsY2Uvb3Wnvz7NLXUXSketNC8XZweeV+MUgMV2ehdYhTq+uD5Pw
-X-ME-Proxy: <xmx:slUYa1TJwc43vX0DzGFMn-BEPyelTSJotdDcJXPJMd1NBHv6scMXwQ>
-    <xmx:slUYa1TQQfov7E3UsP_m68s7mi9edv_nVy8W8SoUG9fkEwlk8dzZnw>
-    <xmx:slUYa402iy18xrkEgS344s94CLSv9wNcM7ea1_MMyqzBF_gXb9FiWw>
-    <xmx:slUYa_wz7xR25mTVHvbrjeAYEh9MsaoVEg1eDSiV7-yJGYpDH4X5AA>
-    <xmx:tFUYazYASxs80KHqZcjb54FgxuDKO4Kb5QsWOnz2cLiZR7eltjQ4lRqW>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 3AD8232A009E; Tue,  8 Dec 2026 14:08:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=RFlZBtJ4
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so913025e9.3
+        for <linux-api@vger.kernel.org>; Tue, 08 Dec 2026 11:41:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796758902; x=1797363702; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
+        b=RFlZBtJ4rHSRkdiPzqv5FkJE9aXqfBkKAFyKKkXSwAqiisr2tfeUHsY5mWOuL0IMSz
+         +q/+w3zs3dr+ueI4tc/fO/0F0YuMHN2fqAEX2wp8jUAcU8n8ktug5AG7vDTS0pEJ2VNt
+         XJEbDsZSbhz5HcidGpVP3y8UYFewrJPBbQpTPeffRHp3Ms4Zkto1kDMFU/6ibqr1DcZH
+         gWE4ladHjj8IyxbgLmLpvQrlUMSyyR3lgzrVKzp/96hlih8nuuBkzY8VkzdTLuusHpis
+         vc8fA+IQGb41bHazd2kCGKrsy72yyMaVGrxKOHph1feqEd2TVWw3Z1kNUtAkGYe345zS
+         gelQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796758902; x=1797363702;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
+        b=FfaAzdbLhJixonyyLw33/58gZ0Q8k7A1tFf10veHxFHqXfHluxpdlm+y2zCZedZLn3
+         LUJaOSMZuB6x76UtFo70hCBdiNlMsudSoF7vnl5l5146y/QfsJ9Tmpcs13HG8QLSOUKi
+         NgWQqqytJQ14hLdhBgxeXhynDKbFc/mn1lrtnN3xDbTHJtAUi+tFsFZEeSrMLwQu0KEy
+         hLc4x2G0V9dCON5EsOXpUjzW8NnJgwei7sf/32ATBOzTNep2tU/xTvgf8selI4Ua07bu
+         rpFwdSY0e+GMYwqYIWtqkMdC7aFBez/hzSgROW4f19TYK1nJIlM4bvT2n/vqdYAS+w+P
+         6jtg==
+X-Forwarded-Encrypted: i=1; AL+hErFBqJbX/oIGBunlQX1PQeMsNFWRLzpKe1/1AVlJpq5hL+zTGK3jI/4PLs71rSAYyHgPON4dnuv7Xic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9E4VKqEhhCYL+wWaWaWUYLwEwhNra9NlccWbJHOqEfhmNUSQZt
+	q4FhgtF0+EnuzKV9dXt2FmyTrKEg58ktPwjRsHDlTjZxO6oGSjTZ3gWbyx08rR+OhWA=
+X-Gm-Gg: AZFdTZcalJoW0lyIKQzyT2GGCvYg11GE0YXQuBdN09VYxg8ss7jNm+wu/Xljera+01w
+	aNxsABxKbM8MfoKNuK76Wd87lp5C4kyKgbbrMdIPVrkp8xtY3uN5L0AOLyrSaLeLtnNSqRjFy0x
+	Hq69QcQhD7mXNQ+KZhpa8vUj9gV3XRpIU1ydREpLjtPtpIiuglpfuRkGykU6DS/QhVJYBbKK1Xj
+	KjDTdw2DZu/D4XDeuziBuPtvzEZSWU32C0s9yG/4Qbbec9X2+b9VitAgoSLFhTdS5BY88ZMthPN
+	+7ZFFH2yhzqh1IJEb8cMS9YN87HmpFKyCKgFpOvAmkKDXsmqoyWrJk8+1LQNWhZf2pPtpP9pIIa
+	cQSXmzdyUmhDIBKQ4Me9R6t6c9kRU7ux0ZTonkM9GmpeP5bSJrLaq+NpaKQdhBUdfYjtIOdAtZ2
+	Db56lSPoF1KD69CFM3e4aIdIgkVU5IoRh/2WBckZFYYgE7AsJ/faZKRwdeKNNJaF4qQj/aEaKSt
+	pYe6GGABjrRYDEBTCs5YsdtRHmDvP+HUU1PRoZa2BPNtgOeXDiJarykce+P4g3NCKnfLx6Z8tdA
+	+acgl9dYLDdhulJrX3ZmB4S9SuSVuGmiemdg
+X-Received: by 2002:a05:600c:8b10:b0:4bc:5e8:80ea with SMTP id 5b1f17b1804b1-4bc0ed192bemr8073195e9.18.1796758901704;
+        Tue, 08 Dec 2026 11:41:41 -0800 (PST)
+Received: from localhost ([128.77.52.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ec5dda6sm8849375e9.2.2026.12.08.11.41.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:41:41 -0800 (PST)
+Date: Tue, 8 Dec 2026 20:41:37 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axhdAjPGvwVCrCd5@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axa9Zw07B2rlh06m@FV6GYCPJ69>
+ <20261208172119.GD139675@nvidia.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -115,59 +113,86 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: An1zanAEgf6J
-Date: Tue, 08 Dec 2026 20:08:11 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Hilliard" <james.hilliard1@gmail.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Cc: "Jens Axboe" <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-serial@vger.kernel.org,
- linux-api@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <8792ca35-9d61-4c03-844f-bd9647087ada@app.fastmail.com>
-In-Reply-To: 
- <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
-References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
- <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
-Subject: Re: [PATCH 2/7] serial: core: add atomic framed transmit execution
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208172119.GD139675@nvidia.com>
 
-On Tue, Dec 8, 2026, at 18:56, James Hilliard wrote:
+Tue, Dec 08, 2026 at 06:21:19PM +0100, jgg@nvidia.com wrote:
+>On Mon, Dec 07, 2026 at 03:17:33PM +0100, Jiri Pirko wrote:
+>> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>> >>> >> +  # A layout of an evidence object that one vendor defines, given by the
+>> >>> >> +  # device's family.
+>> >>> >> +  evidence-vendor-format: extension
+>> >>> >
+>> >>> >I find this 'standard' 'vendor' distinction confusing. Is this an
+>> >>> >artifact of the compilation process?
+>> >>> >
+>> >>> >This would be more usable if there was one enum but both this yaml and
+>> >>> >the driver yaml can contribute values to it. If we made an 'extendable
+>> >>> >enum' then the values could be full 64 bit ID numbers with the tree
+>> >>> >coding so that the extension works the same way as a op and record?
+>> >>> >
+>> >>> >Though I'm a bit nervous about what happens if something in a driver
+>> >>> >turns into a standard. It would be nice to be able to make the
+>> >>> >driver's ID promoted to a global ID without changing the ID. That
+>> >>> >sounds like something the generator could learn to do later I guess.
+>> >>> 
+>> >>> I see your point. Bit if we have 64bit enum value what included the
+>> >>> family id, we still have per-family namespace of enum values. Hard to
+>> >>> "promote to global id". We would have to have one range of enum values,
+>> >>> some of which would be driver, some global. How exactly you see this
+>> >>> happening?
+>> >>
+>> >>I would just do the dumb simple thing, if we put something in a driver
+>> >>and realise later it was really global, then have some syntax like
+>> >>
+>> >>  xx:
+>> >>    - new_global = 0x1212342345
+>> >
+>> >Ugh, hate this... Will try to figure something else up.
+>> 
+>> I was thinking about this:
+>> 
+>> Say we have extendable enum values, where child adds values prefixed by
+>> it's family prefix. It is a bit confusing to see such in userspace, as
+>> the parent values do not have any prefix. So should we add the family id
+>> prefixes to *all* enum values according to where it is defined?
+>
+>I think if we have an "Extendable enum" I would follow the same ID
+>generation scheme as ops and attributes. No need to differ, IMHO.
+>
+>Userspace should never look at the values of these generated IDs. The
+>generation algorithm should be entirely opaque.
 
-> +static int uart_framed_copy_header(struct serial_ioc_message __user 
-> *user,
-> +				   struct serial_ioc_message *header)
-> +{
-> +	if (copy_from_user(header, user, sizeof(*header)))
-> +		return -EFAULT;
-> +
-> +	if (header->version != SERIAL_MSG_ABI_VERSION || header->flags ||
-> +	    memchr_inv(header->reserved, 0, sizeof(header->reserved)))
-> +		return -EINVAL;
+Okay. Makes sense. Will try.
 
-Please do not add version fields to ioctl ABIs. Just define a new
-command if this needs to change in the future.
 
-> +	for (i = 0; i < count; i++) {
-> +		const struct serial_ioc_transfer *transfer = &transfers[i];
-> +
-> +		if (!transfer->tx_buf || !transfer->len || transfer->flags ||
-> +		    transfer->guard_ns > UART_MSG_MAX_DELAY_NS ||
-> +		    transfer->min_interval_ns > UART_MSG_MAX_DELAY_NS ||
-> +		    memchr_inv(transfer->reserved, 0, sizeof(transfer->reserved)))
-> +			return -EINVAL;
-> +		if (transfer->len > UART_MSG_MAX_BYTES - total)
-> +			return -EMSGSIZE;
-> +		total += transfer->len;
-> +	}
-> +
-> +	buf = kvmalloc(total, GFP_KERNEL);
-
-Why do you need such larger transfers? Would it be possible to make
-UART_MSG_MAX_BYTES a lot smaller and use the cheaper kmalloc() here
-in place of kvmalloc()?
-
-       Arnd
+>
+>> Also, regarding promotion. How likely is that some vendor-specific thing
+>> (format, etc) is going to get promoted to something "generic"? I would
+>> rather think that instead something new will replace it.
+>
+>I don't know it is hard to predict. Hopefully not likely.
+>
+>> I think that 2 fields, evidence-format and evidence-vendor-format give
+>> to the user very clear distinction about what it reads:
+>> 1) evidence-format X -> generic format
+>> 2) evidence-vendor-format A -> vendor/provider specific format
+>
+>I really dislike the vendor-format, an extendable enum is much better
+>and easier for everything to use. It fits in more logically with the
+>rest of the extension system.
+>
+>I want to make enum extensions for things like SPDM too, those should
+>not go in a vendor bucket.
+>
+>My main ask here was to remove it.
+>
+>It seems trivial because it is just fully re-using the existing ops
+>numerology..
+>
+>If it helps down the road for a promotion then that's a nice benifit.
+>
+>Jason
