@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741212;
-	b=ASyvMUTlLAdB2EltItwfGpXxPhq/AfqRJZwIFfbTF2j4HolnBcoXlxnoDHQRYaX2Q5uX
-	 GwpcBnTsY4/4YuDhPf45yMDLvwKqW1lph4BoeF4y3+NnfQqoTpEiYDYcPxki0/TcxTzZx
-	 ca/lu13S/JjvxLQUFUciJENX5NA9zDPvvbOhEQs8BToMjEgI4Nb4wr/NQcMnuVOV1q96s
-	 gLLKB47/MuqlLJPUTMSveGiqfzGePjlWRYT2VkUBcFinHQadK2MQlMVPMvqj+XJcpuMZ4
-	 2NluMRtAICD9IZpnJPFyRIJcJMDclGzMw9mLFyeRZPU/ZnHkA0l/onoJONVA8FAt2Bg==
+	t=1796741220;
+	b=PIw4JwWOk8IA2K78h5r7Zc0RPipVjd7vIYWZDtUwSobCZ34DWnnAjPkRCSJZrSmnMJxo
+	 wFjBIHbD+DuLc5OhsXDIp1zvGz+Azr8VqaRuXf96bqx3dFD7M++CgwQYx8XqvHLgwI8lM
+	 dl14Vx6to+kjlMoPMwpv2+HS6DCEeKXwq3tO+SeJR/QieHskyl3zCzJKxYaLklOmnmACI
+	 p39rujJqxTV1gSz/TJYR1666M2l/FPEQ9kZ9qNRcfYz9bVOgI7DPtQYkNuPRKYAiJgn66
+	 75GhHDlO4K0keJnv9wAs9bCIj85ocZ5TpbE+7fw0sAM8zSgRkKs7QzRCmqDo2QVBOcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
-	b=nmmMhvEEacVtiYB/lPjUmD3zpn7kkCBjKpN+Tt0Gz6h3Vlxo2yzfQkq7knNiWcvogWNr
-	 vqd5d/1CfCHobu73jZI4VyaT+YfY6ey4fgkkUIbW+Tow1bW9hpCTIZYEuQrGsA+vUm2XA
-	 RsjKKKVIaMYt7qNsLKu4JTPf9Ug8GpzhbbfOR0JlypzVuL6H54il7XoE8mE3MZloaagxf
-	 eNWGuWi7R1FL1mOmylDzNkh7i50WQy5Fn8ADOFQ3QZRrj1NFN5xCqUbqH1Bxa3VKOsA2r
-	 XK4J7VClplvkawhi3ZI1arVu7GvqvJGmFV3MzfMBdGEB6X7e5tmJsuiz4LhORC+4tUw==
+	bh=HgJknNVhN77wx/naZmrJrEmIyiR5V2M/uSsaNJnYBqM=;
+	b=eO5hxHmxRJKqTqgSYumV4TSOFsEPzjZMuXiivKFCb8AId/W2vPjmiAP+o3bpa7Vr/pZL
+	 QWR2uEZYT0sHOslp3CkrycN5Wg/bt2gIg1djpx3aMPyjBYouzxzX506pbXeAJc60cAFqU
+	 NVLGkUagYZbcect6XAFP3RFVyXDxp3cv01pkMSTZuLjxv4kvtlYMWEMlWwEGkdpxCn173
+	 SEoeGOPBQDE1NmjfcshMJwJ5/Myb2jgVFLUZ46rD3Ndx9FngJBmSgZbuxzU66U2PafrD2
+	 MUi8AfPP7W+prPxayX9c4plzsmVY62OM4hzLCJ2rcG9Pi0gQxJgAzoIKFeCy2fBm0AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvRjLOyP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC0NARsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 48DC4606A686;
-	Tue,  8 Dec 2026 14:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33AFA606A686;
+	Tue,  8 Dec 2026 14:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvRjLOyP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 26FBC1F00A04;
-	Tue,  8 Dec 2026 14:46:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC0NARsD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D30671F0092B;
+	Tue,  8 Dec 2026 14:46:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741211;
-	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
+	s=k20260515; t=1796741219;
+	bh=HgJknNVhN77wx/naZmrJrEmIyiR5V2M/uSsaNJnYBqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BvRjLOyPGRy1EpGviP81sT5NjhrdzPI/Rashn4ZyyKkElDKCvWzXbi3AzZoIDonKc
-	 NBwMDZsVJLeVcyaFnLR6oqHfc3b5utwkZGnkTPraT1QOIswBXghOoR5lcVHiZCaxuD
-	 9VB/mMzJEHrHQmzOGoSDqJWPGZ8qwVSxWN4lGIrZ0LPmJG1sGG7YK8Dzt5S4FmK6cq
-	 XlZZNNcmkdRzVExYYpii2kc5cm5h6JORWexM75G5LPKV0Fo8ysWfzfF77VGBwzwegD
-	 MV3evVop0CUDMEv7ZJoMPbaaF7iA6udQZ2439WhDQpzw9kcVS99BR6vONTHh1GBgPM
-	 cYV4/15l9NB0w==
+	b=VC0NARsDS/2Nmh2S77P4PZrQFSGRWvzrM6U3YsXCQpHrVX/OphDnNI32Bfpu3vhCi
+	 D61fXJGavFpvxFmf2syvfGzAN3/439R8VA/cg2nX0BI06WvyMhUisXBPAYflxNNw5i
+	 AL8NodWjj+7ftzX832cjKi1AWCekz82LISlEMBPvZMjwqcLTivyakUEa+vJWg7y3m5
+	 4BtnyiuDLpVy3SvSl1fiTs3WuFcdLZH426aSKp/Xg/ggkS0fp3px68o6xGiwRt0tNf
+	 Y5jzUzI3b/LUGeSuDH96fvU2TnzBsXTXnxUm8NDw7fuRLRU/szQjxNPlUNxEHIutdI
+	 2BvrAJ6mBDa9w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 26/30] arch: Wire up runfd() system call
-Date: Tue,  8 Dec 2026 16:44:56 +0200
-Message-ID: <20261208144501.1176622-27-jarkko@kernel.org>
+Subject: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
+Date: Tue,  8 Dec 2026 16:44:58 +0200
+Message-ID: <20261208144501.1176622-29-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,329 +134,843 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Now that run lifecycle and VFS mount-tree installation are in
-place, expose runfd() (473, 583 on Alpha) across all
-architecture system call tables, asm-generic unistd.h, and the mirrored
-copies under tools/.
+The selftest is a seeded test executing artificial container runs. The test
+makes indeterministic choices on each step taken, and executes total 32
+runs.
+
+The ideal is to keep this in par with runfd.rst, which is done with best
+effort i.e., improved over time.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- arch/alpha/kernel/syscalls/syscall.tbl              | 1 +
- arch/arm/tools/syscall.tbl                          | 1 +
- arch/arm64/tools/syscall_32.tbl                     | 1 +
- arch/m68k/kernel/syscalls/syscall.tbl               | 1 +
- arch/microblaze/kernel/syscalls/syscall.tbl         | 1 +
- arch/mips/kernel/syscalls/syscall_n32.tbl           | 1 +
- arch/mips/kernel/syscalls/syscall_n64.tbl           | 1 +
- arch/mips/kernel/syscalls/syscall_o32.tbl           | 1 +
- arch/parisc/kernel/syscalls/syscall.tbl             | 1 +
- arch/powerpc/kernel/syscalls/syscall.tbl            | 1 +
- arch/s390/kernel/syscalls/syscall.tbl               | 1 +
- arch/sh/kernel/syscalls/syscall.tbl                 | 1 +
- arch/sparc/kernel/syscalls/syscall.tbl              | 1 +
- arch/x86/entry/syscalls/syscall_32.tbl              | 1 +
- arch/x86/entry/syscalls/syscall_64.tbl              | 1 +
- arch/xtensa/kernel/syscalls/syscall.tbl             | 1 +
- include/uapi/asm-generic/unistd.h                   | 6 +++++-
- scripts/syscall.tbl                                 | 1 +
- tools/include/uapi/asm-generic/unistd.h             | 6 +++++-
- tools/perf/arch/arm/entry/syscalls/syscall.tbl      | 1 +
- tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl | 1 +
- tools/perf/arch/powerpc/entry/syscalls/syscall.tbl  | 1 +
- tools/perf/arch/s390/entry/syscalls/syscall.tbl     | 1 +
- tools/perf/arch/sh/entry/syscalls/syscall.tbl       | 1 +
- tools/perf/arch/sparc/entry/syscalls/syscall.tbl    | 1 +
- tools/perf/arch/x86/entry/syscalls/syscall_32.tbl   | 1 +
- tools/perf/arch/x86/entry/syscalls/syscall_64.tbl   | 1 +
- tools/perf/arch/xtensa/entry/syscalls/syscall.tbl   | 1 +
- tools/scripts/syscall.tbl                           | 1 +
- 29 files changed, 37 insertions(+), 2 deletions(-)
+ tools/testing/selftests/Makefile           |   1 +
+ tools/testing/selftests/runfd/Makefile     |   5 +
+ tools/testing/selftests/runfd/config       |  15 +
+ tools/testing/selftests/runfd/runfd_test.c | 769 +++++++++++++++++++++
+ 4 files changed, 790 insertions(+)
+ create mode 100644 tools/testing/selftests/runfd/Makefile
+ create mode 100644 tools/testing/selftests/runfd/config
+ create mode 100644 tools/testing/selftests/runfd/runfd_test.c
 
-diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
-index 52e3538cc7df..ff7cd33dff15 100644
---- a/arch/alpha/kernel/syscalls/syscall.tbl
-+++ b/arch/alpha/kernel/syscalls/syscall.tbl
-@@ -512,3 +512,4 @@
- 580	common	listns				sys_listns
- 581	common	rseq_slice_yield		sys_rseq_slice_yield
- 582	common	fchroot				sys_fchroot
-+583	common	runfd				sys_runfd
-diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
-index 55717ed32c27..9ed325268843 100644
---- a/arch/arm/tools/syscall.tbl
-+++ b/arch/arm/tools/syscall.tbl
-@@ -487,3 +487,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/arm64/tools/syscall_32.tbl b/arch/arm64/tools/syscall_32.tbl
-index df2d1d82fb3c..9c4bf7000658 100644
---- a/arch/arm64/tools/syscall_32.tbl
-+++ b/arch/arm64/tools/syscall_32.tbl
-@@ -484,3 +484,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
-index ba7a4d8903d0..a5aa9abbde17 100644
---- a/arch/m68k/kernel/syscalls/syscall.tbl
-+++ b/arch/m68k/kernel/syscalls/syscall.tbl
-@@ -472,3 +472,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
-index 76d7cbe2a133..dafd96846faa 100644
---- a/arch/microblaze/kernel/syscalls/syscall.tbl
-+++ b/arch/microblaze/kernel/syscalls/syscall.tbl
-@@ -478,3 +478,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
-index 9ae88e4eac61..8dd8659744ef 100644
---- a/arch/mips/kernel/syscalls/syscall_n32.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
-@@ -411,3 +411,4 @@
- 470	n32	listns				sys_listns
- 471	n32	rseq_slice_yield		sys_rseq_slice_yield
- 472	n32	fchroot				sys_fchroot
-+473	n32	runfd				sys_runfd
-diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
-index 83dc93a0712f..912884b56767 100644
---- a/arch/mips/kernel/syscalls/syscall_n64.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
-@@ -387,3 +387,4 @@
- 470	n64	listns				sys_listns
- 471	n64	rseq_slice_yield		sys_rseq_slice_yield
- 472	n64	fchroot				sys_fchroot
-+473	n64	runfd				sys_runfd
-diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
-index 9c62429c9b7b..28747fa27c53 100644
---- a/arch/mips/kernel/syscalls/syscall_o32.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
-@@ -460,3 +460,4 @@
- 470	o32	listns				sys_listns
- 471	o32	rseq_slice_yield		sys_rseq_slice_yield
- 472	o32	fchroot				sys_fchroot
-+473	o32	runfd				sys_runfd
-diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
-index 88adc4016cce..90d728826d5b 100644
---- a/arch/parisc/kernel/syscalls/syscall.tbl
-+++ b/arch/parisc/kernel/syscalls/syscall.tbl
-@@ -471,3 +471,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
-index cfbb70039ff0..c54bdbad7fd2 100644
---- a/arch/powerpc/kernel/syscalls/syscall.tbl
-+++ b/arch/powerpc/kernel/syscalls/syscall.tbl
-@@ -563,3 +563,4 @@
- 470	common	listns				sys_listns
- 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	nospu	runfd				sys_runfd
-diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
-index 1b45e68a217b..d151b4194701 100644
---- a/arch/s390/kernel/syscalls/syscall.tbl
-+++ b/arch/s390/kernel/syscalls/syscall.tbl
-@@ -399,3 +399,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
-index ace068dff0de..bfdb1c3b0ffb 100644
---- a/arch/sh/kernel/syscalls/syscall.tbl
-+++ b/arch/sh/kernel/syscalls/syscall.tbl
-@@ -476,3 +476,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
-index 5b9fe0e8140f..d6285e223698 100644
---- a/arch/sparc/kernel/syscalls/syscall.tbl
-+++ b/arch/sparc/kernel/syscalls/syscall.tbl
-@@ -518,3 +518,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
-index 2c172ef48dfd..48bf4d1c87fd 100644
---- a/arch/x86/entry/syscalls/syscall_32.tbl
-+++ b/arch/x86/entry/syscalls/syscall_32.tbl
-@@ -478,3 +478,4 @@
- 470	i386	listns			sys_listns
- 471	i386	rseq_slice_yield	sys_rseq_slice_yield
- 472	i386	fchroot			sys_fchroot
-+473	i386	runfd			sys_runfd
-diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
-index d5b6045b0090..be371f958850 100644
---- a/arch/x86/entry/syscalls/syscall_64.tbl
-+++ b/arch/x86/entry/syscalls/syscall_64.tbl
-@@ -397,6 +397,7 @@
- 470	common	listns			sys_listns
- 471	common	rseq_slice_yield	sys_rseq_slice_yield
- 472	common	fchroot			sys_fchroot
-+473	common	runfd			sys_runfd
- 
- #
- # Due to a historical design error, certain syscalls are numbered differently
-diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
-index d354bb231796..161b868fa478 100644
---- a/arch/xtensa/kernel/syscalls/syscall.tbl
-+++ b/arch/xtensa/kernel/syscalls/syscall.tbl
-@@ -443,3 +443,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
-index 5b7e77a7c736..5800afe963c0 100644
---- a/include/uapi/asm-generic/unistd.h
-+++ b/include/uapi/asm-generic/unistd.h
-@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
- #define __NR_fchroot 472
- __SYSCALL(__NR_fchroot, sys_fchroot)
- 
-+/* kernel/runfd.c */
-+#define __NR_runfd 473
-+__SYSCALL(__NR_runfd, sys_runfd)
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
+index 07c3719f8b04..732d3832aab2 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -119,6 +119,7 @@ TARGETS += riscv
+ TARGETS += rlimits
+ TARGETS += rseq
+ TARGETS += rtc
++TARGETS += runfd
+ TARGETS += rust
+ TARGETS += sched_ext
+ TARGETS += seccomp
+diff --git a/tools/testing/selftests/runfd/Makefile b/tools/testing/selftests/runfd/Makefile
+new file mode 100644
+index 000000000000..391811fe5285
+--- /dev/null
++++ b/tools/testing/selftests/runfd/Makefile
+@@ -0,0 +1,5 @@
++# SPDX-License-Identifier: GPL-2.0-only
++CFLAGS += -Wall -Wextra $(KHDR_INCLUDES)
++TEST_GEN_PROGS := runfd_test
 +
- #undef __NR_syscalls
--#define __NR_syscalls 473
-+#define __NR_syscalls 474
- 
- /*
-  * 32 bit systems traditionally used different
-diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
-index 0ab531605120..a36bbed7670f 100644
---- a/scripts/syscall.tbl
-+++ b/scripts/syscall.tbl
-@@ -413,3 +413,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/tools/include/uapi/asm-generic/unistd.h b/tools/include/uapi/asm-generic/unistd.h
-index 5b7e77a7c736..5800afe963c0 100644
---- a/tools/include/uapi/asm-generic/unistd.h
-+++ b/tools/include/uapi/asm-generic/unistd.h
-@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
- #define __NR_fchroot 472
- __SYSCALL(__NR_fchroot, sys_fchroot)
- 
-+/* kernel/runfd.c */
-+#define __NR_runfd 473
-+__SYSCALL(__NR_runfd, sys_runfd)
++include ../lib.mk
+diff --git a/tools/testing/selftests/runfd/config b/tools/testing/selftests/runfd/config
+new file mode 100644
+index 000000000000..9a4784945c3e
+--- /dev/null
++++ b/tools/testing/selftests/runfd/config
+@@ -0,0 +1,15 @@
++CONFIG_CGROUPS=y
++CONFIG_IPC_NS=y
++CONFIG_MULTIUSER=y
++CONFIG_NAMESPACES=y
++CONFIG_NET=y
++CONFIG_NET_NS=y
++CONFIG_PID_NS=y
++CONFIG_PROC_FS=y
++CONFIG_RUNFD=y
++CONFIG_SHMEM=y
++CONFIG_SYSVIPC=y
++CONFIG_TMPFS=y
++CONFIG_UNIX=y
++CONFIG_USER_NS=y
++CONFIG_UTS_NS=y
+diff --git a/tools/testing/selftests/runfd/runfd_test.c b/tools/testing/selftests/runfd/runfd_test.c
+new file mode 100644
+index 000000000000..786bfce78408
+--- /dev/null
++++ b/tools/testing/selftests/runfd/runfd_test.c
+@@ -0,0 +1,769 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <linux/mount.h>
++#include <linux/nsfs.h>
++#include <linux/runfd.h>
++#include <linux/sched.h>
++#include <poll.h>
++#include <signal.h>
++#include <stdint.h>
++#include <sys/ioctl.h>
++#include <sys/random.h>
++#include <sys/socket.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <unistd.h>
 +
- #undef __NR_syscalls
--#define __NR_syscalls 473
-+#define __NR_syscalls 474
- 
- /*
-  * 32 bit systems traditionally used different
-diff --git a/tools/perf/arch/arm/entry/syscalls/syscall.tbl b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
-index 55717ed32c27..9ed325268843 100644
---- a/tools/perf/arch/arm/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
-@@ -487,3 +487,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
-index 83dc93a0712f..912884b56767 100644
---- a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
-+++ b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
-@@ -387,3 +387,4 @@
- 470	n64	listns				sys_listns
- 471	n64	rseq_slice_yield		sys_rseq_slice_yield
- 472	n64	fchroot				sys_fchroot
-+473	n64	runfd				sys_runfd
-diff --git a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
-index cfbb70039ff0..c54bdbad7fd2 100644
---- a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
-@@ -563,3 +563,4 @@
- 470	common	listns				sys_listns
- 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	nospu	runfd				sys_runfd
-diff --git a/tools/perf/arch/s390/entry/syscalls/syscall.tbl b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
-index 1b45e68a217b..d151b4194701 100644
---- a/tools/perf/arch/s390/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
-@@ -399,3 +399,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/tools/perf/arch/sh/entry/syscalls/syscall.tbl b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
-index ace068dff0de..bfdb1c3b0ffb 100644
---- a/tools/perf/arch/sh/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
-@@ -476,3 +476,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
-index 5b9fe0e8140f..d6285e223698 100644
---- a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
-@@ -518,3 +518,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
-index 2c172ef48dfd..48bf4d1c87fd 100644
---- a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
-+++ b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
-@@ -478,3 +478,4 @@
- 470	i386	listns			sys_listns
- 471	i386	rseq_slice_yield	sys_rseq_slice_yield
- 472	i386	fchroot			sys_fchroot
-+473	i386	runfd			sys_runfd
-diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
-index d5b6045b0090..be371f958850 100644
---- a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
-+++ b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
-@@ -397,6 +397,7 @@
- 470	common	listns			sys_listns
- 471	common	rseq_slice_yield	sys_rseq_slice_yield
- 472	common	fchroot			sys_fchroot
-+473	common	runfd			sys_runfd
- 
- #
- # Due to a historical design error, certain syscalls are numbered differently
-diff --git a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
-index d354bb231796..161b868fa478 100644
---- a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
-+++ b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
-@@ -443,3 +443,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
-diff --git a/tools/scripts/syscall.tbl b/tools/scripts/syscall.tbl
-index 0ab531605120..a36bbed7670f 100644
---- a/tools/scripts/syscall.tbl
-+++ b/tools/scripts/syscall.tbl
-@@ -413,3 +413,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	runfd				sys_runfd
++#include "../kselftest.h"
++
++#if !defined(__NR_runfd) || !defined(__NR_clone3)
++int main(void)
++{
++	ksft_print_header();
++	ksft_exit_skip("runfd() and clone3() are required\n");
++}
++#else
++#define TIMEOUT_MS 5000
++#define INIT_EXIT_STATUS 42
++
++struct member {
++	pid_t pid;
++	int pidfd;
++	int socket;
++};
++
++struct member_view {
++	pid_t pid;
++	uid_t uid;
++	gid_t gid;
++	int marker_error;
++};
++
++static int member_main(int socket, bool init)
++{
++	struct member_view view = { .pid = getpid(), .uid = geteuid(), .gid = getegid() };
++	char byte;
++	ssize_t n;
++
++	if (access("/mnt/marker", F_OK) < 0)
++		view.marker_error = errno;
++	if (send(socket, &view, sizeof(view), MSG_NOSIGNAL) != sizeof(view))
++		return EXIT_FAILURE;
++	if (!init)
++		return EXIT_SUCCESS;
++	do {
++		n = recv(socket, &byte, sizeof(byte), 0);
++	} while (n < 0 && errno == EINTR);
++	return n == 0 ? INIT_EXIT_STATUS : EXIT_FAILURE;
++}
++
++static int member_check(const struct member *m, bool init, bool mounted)
++{
++	struct pollfd pfd = { .fd = m->socket, .events = POLLIN };
++	struct member_view view;
++	ssize_t n;
++	int ret;
++
++	ret = poll(&pfd, 1, TIMEOUT_MS);
++	if (ret <= 0)
++		return ret < 0 ? -errno : -ETIMEDOUT;
++	n = recv(m->socket, &view, sizeof(view), MSG_DONTWAIT);
++	if (n < 0)
++		return -errno;
++	if (n != sizeof(view))
++		return -EPROTO;
++	if ((init ? view.pid != 1 : view.pid <= 1) || view.uid || view.gid ||
++	    view.marker_error != (mounted ? 0 : ENOENT)) {
++		ksft_print_msg("%s in run: pid=%d uid=%u gid=%u /mnt/marker: %s\n",
++			       init ? "init" : "joined child", view.pid, view.uid,
++			       view.gid, strerror(view.marker_error));
++		return -EPROTO;
++	}
++	return 0;
++}
++
++static int member_reap(struct member *m, int *status)
++{
++	struct pollfd pfd = { .fd = m->pidfd, .events = POLLIN };
++	int ret;
++
++	do {
++		ret = poll(&pfd, 1, TIMEOUT_MS);
++	} while (ret < 0 && errno == EINTR);
++	if (ret <= 0)
++		return ret < 0 ? -errno : -ETIMEDOUT;
++	if (!(pfd.revents & POLLIN))
++		return -EPROTO;
++	do {
++		ret = waitpid(m->pid, status, WNOHANG);
++	} while (ret < 0 && errno == EINTR);
++	if (ret < 0)
++		return -errno;
++	if (!ret)
++		return -EPROTO;
++	m->pid = 0;
++	return 0;
++}
++
++static int member_destroy(struct member *m)
++{
++	int ret = 0;
++	int status;
++	int err;
++
++	if (m->socket >= 0) {
++		close(m->socket);
++		m->socket = -1;
++	}
++	if (m->pid) {
++		if (syscall(__NR_pidfd_send_signal, m->pidfd, SIGKILL, NULL, 0) < 0 &&
++		    errno != ESRCH)
++			ret = -errno;
++		err = member_reap(m, &status);
++		if (!ret)
++			ret = err;
++	}
++	if (m->pidfd >= 0) {
++		close(m->pidfd);
++		m->pidfd = -1;
++	}
++	return ret;
++}
++
++struct run {
++	int fd;
++	int uts;
++	struct member init;
++	struct member child;
++};
++
++static int run_create(struct run *r, unsigned int run_flags)
++{
++	int fd, flags;
++	*r = (struct run) {
++		.fd = -1,
++		.uts = -1,
++		.init = { .pidfd = -1, .socket = -1 },
++		.child = { .pidfd = -1, .socket = -1 },
++	};
++	r->fd = syscall(__NR_runfd, run_flags);
++	if (r->fd < 0)
++		return -errno;
++	flags = fcntl(r->fd, F_GETFD);
++	if (flags < 0)
++		return -errno;
++	if (!(flags & FD_CLOEXEC))
++		return -EPROTO;
++
++	fd = syscall(__NR_runfd, CLONE_NEWUTS);
++	if (fd < 0)
++		return errno == EINVAL ? 0 : -errno;
++	close(fd);
++	return -EPROTO;
++}
++
++static int run_destroy(struct run *r)
++{
++	int child;
++	int init;
++
++	if (r->fd >= 0) {
++		close(r->fd);
++		r->fd = -1;
++	}
++	if (r->uts >= 0) {
++		close(r->uts);
++		r->uts = -1;
++	}
++	child = member_destroy(&r->child);
++	init = member_destroy(&r->init);
++	return child ? child : init;
++}
++
++static int run_map_ids(const struct run *r)
++{
++	struct userns_idmap_extent uid = { .lower_first = geteuid(), .count = 1 };
++	struct userns_idmap_extent gid = { .lower_first = getegid() };
++	struct userns_idmap ids = {
++		.nr_uid_extents = 1,
++		.nr_gid_extents = 1,
++		.uid_extents = (uintptr_t)&uid,
++		.gid_extents = (uintptr_t)&gid,
++	};
++	int ret = -EPROTO;
++	int fd;
++
++	fd = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWUSER);
++	if (fd < 0)
++		return -errno;
++	if (ioctl(fd, NS_SET_IDMAP, &ids) != -1 || errno != EINVAL) {
++		ksft_print_msg("NS_SET_IDMAP accepted a bad extent or did not return EINVAL\n");
++		goto out;
++	}
++	gid.count = 1;
++	if (ioctl(fd, NS_SET_IDMAP, &ids) < 0) {
++		ret = -errno;
++		ksft_print_msg("NS_SET_IDMAP retry: %s\n", strerror(-ret));
++		goto out;
++	}
++	if (ioctl(fd, NS_SET_IDMAP, &ids) == -1 && errno == EPERM)
++		ret = 0;
++	else
++		ksft_print_msg("NS_SET_IDMAP on an installed map did not return EPERM\n");
++out:
++	close(fd);
++	return ret;
++}
++
++static int run_check_uts(const struct run *r, bool shared)
++{
++	struct stat target;
++	struct stat host;
++	int ret = 0;
++	int fd;
++
++	fd = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWUTS);
++	if (fd < 0)
++		return -errno;
++	if (fstat(r->uts, &host) < 0 || fstat(fd, &target) < 0)
++		ret = -errno;
++	else if (shared != (host.st_dev == target.st_dev &&
++			    host.st_ino == target.st_ino))
++		ret = -EPROTO;
++	close(fd);
++	return ret;
++}
++
++static int run_setup(struct run *r)
++{
++	int ret = run_map_ids(r);
++
++	if (ret)
++		return ret;
++	r->uts = open("/proc/self/ns/uts", O_RDONLY | O_CLOEXEC);
++	if (r->uts < 0)
++		return -errno;
++	ret = run_check_uts(r, false);
++	if (ret)
++		return ret;
++	if (ioctl(r->fd, RUNFD_SHARE_NSFD, r->uts) < 0)
++		return -errno;
++	return run_check_uts(r, true);
++}
++
++static int run_spawn(struct run *r, struct member *m, int *error)
++{
++	struct clone_args args = {
++		.flags = CLONE_INTO_RUNFD | CLONE_PIDFD,
++		.pidfd = (uintptr_t)&m->pidfd,
++		.exit_signal = SIGCHLD,
++		.runfd = r->fd,
++	};
++	int sockets[2];
++	int ret;
++
++	if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, sockets) < 0)
++		return -errno;
++	ret = syscall(__NR_clone3, &args, sizeof(args));
++	if (!ret) {
++		close(sockets[0]);
++		if (r->init.socket >= 0)
++			close(r->init.socket);
++		if (r->init.pidfd >= 0)
++			close(r->init.pidfd);
++		close(r->uts);
++		close(r->fd);
++		_exit(member_main(sockets[1], m == &r->init));
++	}
++	if (ret > 0) {
++		m->pid = ret;
++		m->socket = sockets[0];
++	} else {
++		*error = errno;
++		m->pidfd = -1;
++		close(sockets[0]);
++	}
++	close(sockets[1]);
++	return 0;
++}
++
++static int run_tmpfs(const struct run *r)
++{
++	int tree;
++	int fs;
++
++	fs = syscall(__NR_fsopen, "tmpfs", FSOPEN_CLOEXEC);
++	if (fs < 0)
++		return -errno;
++	if (syscall(__NR_fsconfig, fs, FSCONFIG_SET_RUNFD, NULL, NULL, r->fd) < 0 ||
++	    syscall(__NR_fsconfig, fs, FSCONFIG_CMD_CREATE, NULL, NULL, 0) < 0) {
++		tree = -errno;
++	} else {
++		tree = syscall(__NR_fsmount, fs, FSMOUNT_CLOEXEC, 0);
++		if (tree < 0)
++			tree = -errno;
++	}
++	close(fs);
++	return tree;
++}
++
++static int run_mount(const struct run *r, bool root, int *error)
++{
++	unsigned int flags = MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS;
++	const char *target = root ? "/" : "mnt";
++	int ret = 0;
++	int marker;
++	int tree;
++	int ns;
++
++	tree = run_tmpfs(r);
++	if (tree < 0)
++		return tree;
++	if (root) {
++		if (mkdirat(tree, "mnt", 0755) < 0)
++			ret = -errno;
++	} else {
++		marker = openat(tree, "marker", O_CREAT | O_EXCL | O_WRONLY, 0644);
++		if (marker < 0)
++			ret = -errno;
++		else
++			close(marker);
++	}
++	if (ret)
++		goto out;
++	ns = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWNS);
++	if (ns < 0) {
++		ret = -errno;
++		goto out;
++	}
++	if (syscall(__NR_move_mount, tree, "", ns, target, flags) < 0)
++		*error = errno;
++	close(ns);
++out:
++	close(tree);
++	return ret;
++}
++
++static int run_stop(struct run *r, bool force)
++{
++	struct pollfd pfd = { .fd = r->fd };
++	int ret;
++
++	if (force) {
++		if (syscall(__NR_pidfd_send_signal, r->fd, SIGKILL, NULL, 0) < 0)
++			return -errno;
++	} else {
++		ret = close(r->init.socket);
++		r->init.socket = -1;
++		if (ret < 0)
++			return -errno;
++	}
++	ret = poll(&pfd, 1, TIMEOUT_MS);
++	if (ret <= 0)
++		return ret < 0 ? -errno : -ETIMEDOUT;
++	return pfd.revents & POLLHUP ? 0 : -EPROTO;
++}
++
++static int run_check_autokill(void)
++{
++	struct run r;
++	int cleanup, dupfd, error = 0, ret, status;
++
++	ret = run_create(&r, RUNFD_AUTOKILL);
++	if (!ret)
++		ret = run_setup(&r);
++	if (!ret)
++		ret = run_mount(&r, true, &error);
++	if (!ret && !error)
++		ret = run_spawn(&r, &r.init, &error);
++	if (!ret && error)
++		ret = -error;
++	if (ret)
++		goto out;
++	ret = member_check(&r.init, true, false);
++	if (ret)
++		goto out;
++
++	dupfd = dup(r.fd);
++	if (dupfd < 0) {
++		ret = -errno;
++		goto out;
++	}
++	close(r.fd);
++	r.fd = dupfd;
++	if (syscall(__NR_pidfd_send_signal, r.fd, 0, NULL, 0) < 0) {
++		ret = -errno;
++		goto out;
++	}
++	close(r.fd);
++	r.fd = -1;
++	ret = member_reap(&r.init, &status);
++	if (!ret && (!WIFSIGNALED(status) || WTERMSIG(status) != SIGKILL))
++		ret = -EPROTO;
++out:
++	cleanup = run_destroy(&r);
++	return ret ? ret : cleanup;
++}
++
++enum phase {
++	NO_ROOT, ROOT_READY, ROOT_WITH_CHILD_MOUNT, LIVE, LIVE_WITH_CHILD_MOUNT,
++	EXITED, KILLED,
++};
++
++enum action {
++	INSTALL_ROOT, MOUNT_CHILD, CLONE, SHARE_UTS, JOIN, EXIT_INIT, KILL_INIT,
++};
++
++struct transition {
++	enum phase from;
++	enum phase to;
++	enum action action;
++	int error;
++};
++
++static const struct transition lifecycle[] = {
++	{ NO_ROOT, NO_ROOT, CLONE, ENOENT },
++	{ NO_ROOT, NO_ROOT, MOUNT_CHILD, ENOENT },
++	{ NO_ROOT, ROOT_READY, INSTALL_ROOT, 0 },
++	{ ROOT_READY, ROOT_READY, INSTALL_ROOT, EBUSY },
++	{ ROOT_READY, ROOT_WITH_CHILD_MOUNT, MOUNT_CHILD, 0 },
++	{ ROOT_READY, LIVE, CLONE, 0 },
++	{ ROOT_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, CLONE, 0 },
++	{ LIVE, LIVE, SHARE_UTS, EBUSY },
++	{ LIVE, LIVE, JOIN, 0 },
++	{ LIVE, LIVE_WITH_CHILD_MOUNT, MOUNT_CHILD, 0 },
++	{ LIVE_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, SHARE_UTS, EBUSY },
++	{ LIVE_WITH_CHILD_MOUNT, LIVE_WITH_CHILD_MOUNT, JOIN, 0 },
++	{ LIVE_WITH_CHILD_MOUNT, EXITED, EXIT_INIT, 0 },
++	{ LIVE_WITH_CHILD_MOUNT, KILLED, KILL_INIT, 0 },
++	{ EXITED, EXITED, CLONE, ESRCH },
++	{ EXITED, EXITED, SHARE_UTS, EBUSY },
++	{ KILLED, KILLED, CLONE, ESRCH },
++	{ KILLED, KILLED, SHARE_UTS, EBUSY },
++};
++
++static const char * const phase_name[] = {
++	[NO_ROOT] = "no root",
++	[ROOT_READY] = "root ready",
++	[ROOT_WITH_CHILD_MOUNT] = "root and child mount ready",
++	[LIVE] = "init live",
++	[LIVE_WITH_CHILD_MOUNT] = "init live with child mount",
++	[EXITED] = "init exited",
++	[KILLED] = "init killed",
++};
++
++static const char * const action_name[] = {
++	[INSTALL_ROOT] = "mount(/)",
++	[MOUNT_CHILD] = "mount(/mnt)",
++	[CLONE] = "clone3(CLONE_INTO_RUNFD)",
++	[SHARE_UTS] = "share_ns(UTS)",
++	[JOIN] = "join",
++	[EXIT_INIT] = "exit(init)",
++	[KILL_INIT] = "signal(SIGKILL)",
++};
++
++struct run_view {
++	int pidns_error;
++	int signal_error;
++	int status_error;
++	short events;
++	uint32_t status;
++};
++
++static int run_observe(const struct run *r, struct run_view *view)
++{
++	struct pollfd pfd = { .fd = r->fd, .events = POLLIN };
++	int ns;
++
++	*view = (struct run_view) {};
++	ns = ioctl(r->fd, RUNFD_GET_NSFD, CLONE_NEWPID);
++	if (ns < 0)
++		view->pidns_error = errno;
++	else
++		close(ns);
++	if (syscall(__NR_pidfd_send_signal, r->fd, 0, NULL, 0) < 0)
++		view->signal_error = errno;
++	if (ioctl(r->fd, RUNFD_GET_EXIT_STATUS, &view->status) < 0)
++		view->status_error = errno;
++	if (poll(&pfd, 1, 0) < 0)
++		return -errno;
++	view->events = pfd.revents;
++	return 0;
++}
++
++static int run_check(const struct run *r, enum phase phase)
++{
++	uint32_t status = phase == KILLED ? SIGKILL : INIT_EXIT_STATUS << 8;
++	bool live = phase == LIVE || phase == LIVE_WITH_CHILD_MOUNT;
++	bool dead = phase == EXITED || phase == KILLED;
++	int status_error = dead ? 0 : EAGAIN;
++	int ns_error = live ? 0 : ESRCH;
++	struct run_view view;
++	int ret;
++
++	ret = run_check_uts(r, true);
++	if (ret) {
++		ksft_print_msg("%s: shared UTS lookup: %s\n",
++			       phase_name[phase], strerror(-ret));
++		return ret;
++	}
++	ret = run_observe(r, &view);
++	if (ret)
++		return ret;
++	if (view.pidns_error != ns_error || view.signal_error != ns_error ||
++	    view.status_error != status_error || view.events != (dead ? POLLHUP : 0) ||
++	    (dead && view.status != status)) {
++		ksft_print_msg("%s: pidns=%s signal(0)=%s poll=%#x status=%s (%#x)\n",
++			       phase_name[phase], strerror(view.pidns_error),
++			       strerror(view.signal_error), view.events,
++			       strerror(view.status_error), view.status);
++		return -EPROTO;
++	}
++	return 0;
++}
++
++static int run_join(struct run *r, bool mounted)
++{
++	int error = 0;
++	int status;
++	int ret;
++
++	ret = run_spawn(r, &r->child, &error);
++	if (ret || error)
++		return ret ? ret : -error;
++	ret = member_check(&r->child, false, mounted);
++	if (ret)
++		return ret;
++	ret = member_reap(&r->child, &status);
++	if (ret)
++		return ret;
++	if (!WIFEXITED(status) || WEXITSTATUS(status))
++		return -EPROTO;
++	return member_destroy(&r->child);
++}
++
++/* Keep fixture errors separate from the syscall result the edge checks. */
++static int run_apply(struct run *r, const struct transition *edge, int *error)
++{
++	switch (edge->action) {
++	case INSTALL_ROOT:
++	case MOUNT_CHILD:
++		return run_mount(r, edge->action == INSTALL_ROOT, error);
++	case CLONE:
++		return run_spawn(r, r->init.pid ? &r->child : &r->init, error);
++	case SHARE_UTS:
++		if (ioctl(r->fd, RUNFD_SHARE_NSFD, r->uts) < 0)
++			*error = errno;
++		return 0;
++	case JOIN:
++		return run_join(r, edge->from == LIVE_WITH_CHILD_MOUNT);
++	case EXIT_INIT:
++	case KILL_INIT:
++		return run_stop(r, edge->action == KILL_INIT);
++	}
++	return -EINVAL;
++}
++
++struct model {
++	enum phase phase;
++	unsigned int seed;
++	const struct transition *trace[ARRAY_SIZE(lifecycle)];
++	unsigned int count;
++};
++
++static int model_step(struct model *m, struct run *r, const struct transition *edge)
++{
++	bool mounted = edge->to == LIVE_WITH_CHILD_MOUNT;
++	int error = 0;
++	int ret;
++
++	if (m->count == ARRAY_SIZE(m->trace))
++		return -ELOOP;
++	m->trace[m->count++] = edge;
++	ret = run_apply(r, edge, &error);
++	if (ret) {
++		ksft_print_msg("%s: %s\n", action_name[edge->action], strerror(-ret));
++		return ret;
++	}
++	if (error != edge->error) {
++		ksft_print_msg("%s: expected %s, got %s\n", action_name[edge->action],
++			       strerror(edge->error), strerror(error));
++		return error ? -error : -EPROTO;
++	}
++	ret = run_check(r, edge->to);
++	if (ret || edge->error)
++		return ret;
++	if (edge->action == CLONE) {
++		ret = member_check(&r->init, true, mounted);
++		if (ret) {
++			ksft_print_msg("read init report: %s\n", strerror(-ret));
++			return ret;
++		}
++	}
++	m->phase = edge->to;
++	return 0;
++}
++
++static int model_walk(struct model *m, struct run *r)
++{
++	unsigned int loop_seed = m->seed;
++	int ret;
++
++	ret = run_check(r, m->phase);
++	while (!ret) {
++		const struct transition *loops[ARRAY_SIZE(lifecycle)];
++		const struct transition *next[ARRAY_SIZE(lifecycle)];
++		unsigned int nr_loops = 0;
++		unsigned int nr_next = 0;
++		unsigned int i;
++
++		for (i = 0; i < ARRAY_SIZE(lifecycle); i++) {
++			const struct transition *edge = &lifecycle[i];
++
++			if (edge->from != m->phase)
++				continue;
++			if (edge->from == edge->to)
++				loops[nr_loops++] = edge;
++			else
++				next[nr_next++] = edge;
++		}
++
++		/* Exercise every self-loop in random order before advancing. */
++		while (nr_loops) {
++			i = nr_loops > 1 ? rand_r(&loop_seed) % nr_loops : 0;
++			ret = model_step(m, r, loops[i]);
++			if (ret)
++				return ret;
++			loops[i] = loops[--nr_loops];
++		}
++		if (!nr_next)
++			break;
++		ret = model_step(m, r, next[rand_r(&m->seed) % nr_next]);
++	}
++	return ret;
++}
++
++static int model_run(struct model *m, struct run *r)
++{
++	uint32_t observed;
++	int status;
++	int ret;
++
++	ret = model_walk(m, r);
++	if (!ret) {
++		if (m->phase != EXITED && m->phase != KILLED)
++			ret = -EPROTO;
++		else
++			ret = member_reap(&r->init, &status);
++		if (!ret && m->phase == EXITED &&
++		    (!WIFEXITED(status) || WEXITSTATUS(status) != INIT_EXIT_STATUS))
++			ret = -EPROTO;
++		if (!ret && m->phase == KILLED &&
++		    (!WIFSIGNALED(status) || WTERMSIG(status) != SIGKILL))
++			ret = -EPROTO;
++		if (!ret && ioctl(r->fd, RUNFD_GET_EXIT_STATUS, &observed) < 0)
++			ret = -errno;
++		if (!ret && observed != (uint32_t)status)
++			ret = -EPROTO;
++		if (ret)
++			ksft_print_msg("reap init: %s\n", strerror(-ret));
++	}
++	return ret;
++}
++
++static void model_print_trace(const struct model *m, unsigned int seed)
++{
++	unsigned int i;
++
++	if (!m->count)
++		return;
++	ksft_print_msg("seed %u: ", seed);
++	for (i = 0; i < m->count; i++) {
++		const struct transition *edge = m->trace[i];
++
++		printf("%s%s", i ? ", " : "", action_name[edge->action]);
++		if (edge->action == JOIN)
++			printf("(marker=%s)", edge->from == LIVE_WITH_CHILD_MOUNT ?
++			       "present" : "absent");
++		if (edge->error)
++			printf(" [expect %s]", strerror(edge->error));
++	}
++	putchar('\n');
++}
++
++int main(int argc, char **argv)
++{
++	unsigned int seeds[32] = { 0, 4 };
++	unsigned int count;
++	unsigned int i;
++	int autokill;
++
++	ksft_print_header();
++	if (argc > 2) {
++		ksft_print_msg("usage: %s [seed]\n", argv[0]);
++		return KSFT_FAIL;
++	}
++
++	if (argc == 2) {
++		unsigned long seed;
++		char *end;
++
++		errno = 0;
++		seed = strtoul(argv[1], &end, 0);
++		if (errno || end == argv[1] || *end || argv[1][0] == '-' || seed > UINT_MAX) {
++			ksft_print_msg("invalid seed: %s\n", argv[1]);
++			return KSFT_FAIL;
++		}
++		seeds[0] = seed;
++		count = 1;
++	} else {
++		ssize_t bytes = sizeof(seeds) - 2 * sizeof(*seeds);
++
++		if (getrandom(&seeds[2], bytes, 0) != bytes) {
++			ksft_print_msg("could not read random seeds\n");
++			return KSFT_FAIL;
++		}
++		count = ARRAY_SIZE(seeds);
++	}
++
++	for (i = 0; i < count; i++) {
++		struct model model = { .phase = NO_ROOT, .seed = seeds[i] };
++		struct run run;
++		int cleanup;
++		int ret;
++
++		ret = run_create(&run, 0);
++		if (!i && ret == -ENOSYS)
++			ksft_exit_skip("runfd is not available\n");
++		if (!i)
++			ksft_set_plan(count + 1);
++		ksft_print_msg("seed %u\n", seeds[i]);
++		fflush(stdout);
++		if (!ret) {
++			ret = run_setup(&run);
++			if (ret)
++				ksft_print_msg("set up IDs and UTS: %s\n", strerror(-ret));
++		}
++		if (!ret)
++			ret = model_run(&model, &run);
++		cleanup = run_destroy(&run);
++		model_print_trace(&model, seeds[i]);
++		if (ret)
++			ksft_print_msg("run failed: %s\n", strerror(-ret));
++		if (cleanup)
++			ksft_print_msg("cleanup failed: %s\n", strerror(-cleanup));
++		ksft_test_result(!ret && !cleanup, "runfd seed %u\n", seeds[i]);
++		if (cleanup)
++			break;
++	}
++	if (i == count) {
++		autokill = run_check_autokill();
++		ksft_test_result(!autokill, "RUNFD_AUTOKILL final close: %s\n",
++				 strerror(-autokill));
++	}
++	ksft_finished();
++}
++#endif
 -- 
 2.47.3
 
