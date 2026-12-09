@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785112;
-	b=ww4pHcikYE50y/oXNa9ZccBq/Qz2DW2MaCn3noVyDKMU49tp1KSZEtHX97Mi5mc5brNF
-	 BuMHCfxcSpdwVIevh4pIaqEeNkwSMTnL1yY3Wvy3GtYE1pOtXcHx92jdxGDxQc6+pdwKJ
-	 ZST55/gSrpimHhIBTPWk+QO1QiJ58EMQ5ZBeTpnOr1lDTNxF62NYJgB5oX5Zh9XHhyIKS
-	 ryVU/cqtX8Ib2AnbdvLcxdaEOKLTJcrWBNGa7SiW9aUfx2+PPv7w+Chm3XSYa52Ql2n4n
-	 u512f6QyzHhDSY6ofTHoaikdIF+sF0xzPioXrsRx5PHIh1OsgKdhoEO7iwpruSUPLqg==
+	t=1796785747;
+	b=pAP7sXIPLI0hFzl1RFQCnFloNZvePwSSstKQLs9RT7bbdRkzJpfX/2NiYHI4B5J9Qii4
+	 7FhTenChNHc2ZJKjHyebY1YodGJ0hd3qM2yN8F4PrfSbZsz9S2+0TmTZ9/kh3+elDDsGF
+	 Bmnwk+Pas7KkOa72GAetm5ydeDYRqWJryEXeAkdrwlvnDPIeA5VVGNdWHrScw3+CB6rAL
+	 vS7c3kJj+aumK9OnPcZ9mRKsVZC5fjUX0kmt5MgT3lEHL72p3sDj7KwkIBpGKXs3ksXk3
+	 DhP0s6EfB2N3duqdLHTbgvZCdBCK/eZvCvklsrzQ4FLCTS0E7ecY0BslVtKj2Fd0xQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785747;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sSC8ci+rnSftdsqBcG7sbOgiB2zyePuhjwDAriBiJbs=;
-	b=VfGjd8XxjdDGKdeW8Ju/fZiT0UpT28U2bB0B571B2szHbLN0vqAlR3DTWingY/oWZ2eE
-	 izWM68NafBkfMhuOtSlyxY0yWDA9mCC24MhpJxmKO/gR+astSDzoGQPPlmGKHHPSSP6J1
-	 rbofH2Dp5poiaPXBb8FNoK3+pmuoSnEg87rkSN2hMyMszZV/SZpoDe1Dz2wtYxkdMnvvn
-	 NANh4YA4amBq8r+v9sqojHdiiB5Iv2Kocuib66D8NV35MZFVlCpOmRc/V2ou3E3JQSlMT
-	 j5BqHgxavj6s62SAa1o9Fu+t28NYXC9c3an51MtsO/D9NZylDq+GVg/c+0VXFKTzVtQ==
+	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
+	b=WOY51dUSn7cF/J6git6siJupXvZtvdQS0qRyelq1DChwMVmj+zmMGoifF7vX0w8iAq0G
+	 43h9mjkM4z8z9Q4eLoSGQQQ7skqYHzrU3drFauIsUEFkU2fxeU8Zto0Za86ZWiM448xWP
+	 vgg5D6NuoNPAdj4CHmkaHrPulisU48XzwjHcRiOgCQgiTGmSjsaszbpz5WurDgFmTcRHn
+	 8ZwWv+0A91g765asGUK4yTkQbbhRmHYqGfdD3yA4a/OVSg2giSNp3XR7TmnMtD24CIpdD
+	 6JtetIj/hXKd1JAs9uidToyMsRzWF5v1V6Md3nB7I6U8NUXyTPs88zpIHCq+qbN5odw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdwOwgJg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D26A606A31D;
-	Wed,  9 Dec 2026 02:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABFF606A31D;
+	Wed,  9 Dec 2026 03:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdwOwgJg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96A71F0092B;
-	Wed,  9 Dec 2026 02:58:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EE81F0092B;
+	Wed,  9 Dec 2026 03:09:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785112;
-	bh=sSC8ci+rnSftdsqBcG7sbOgiB2zyePuhjwDAriBiJbs=;
+	s=k20260515; t=1796785747;
+	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JdwOwgJgF1e1YKwGl37yoim/IHw/OAQ3cnEBEdfYtctLFIiDV5S4V6CL/yGynoxyL
-	 w5t3Tj4AMJgMX6MwvPhEPnlWUe2PVlOvAto1SLW72Otafqy6sdml4k8b5dL3TVRVvk
-	 yqJFoTd6y/pVddc6BwvMsqe2Ke4ANZV6m1l8yHr/ueRBOwWw4wjiCuzNEXcGEC2hXx
-	 5mts2ItmPWSqC5qkrsxb1KX4U324Gv2OCNV7m6bTm2bH9eL/6UHN5bYStG/cAHNyR0
-	 N9Zbrl9vzdWS+60jwagHzjy+LgeQvit3KWqaSIcnqEjBkx98agHHk0Wumt2G0/ZfJB
-	 +lXHJ3aeNgYrA==
-Date: Tue, 8 Dec 2026 18:58:29 -0800
+	b=d06sqYK4w/mIDCN8l8fZ+nR5PWbsCYS1VTs+Fl1hdRUC0wFs90ks4JkWlcdPhEFb4
+	 jZfb+8383X4lShfBKB2wnHeH0glwzJMkg/0NoXhn/zZLzh3bu8HhKRDxzkZFG3dsGJ
+	 lMCxn5326HdXQx5YwauOywqWQloCmLHbuYQFIM18/Y+TS8H2r1OJqB7YXlVUDxr3Et
+	 HQAgRE0cWl5JSnHTFjko55v1UmD3THtySVRdlCUdgAe5cZy8TyJIGz9nzuF8EAYwZL
+	 skggm+Ma+uS87NJFUXM0cB1d5RHMWZHrvncSvq558AT03+3OqjT2dk5pRkgyCABvOy
+	 UclyWkMMapAVw==
+Date: Tue, 8 Dec 2026 19:09:04 -0800
 From: Eric Biggers <ebiggers@kernel.org>
 To: Roberto Sassu <roberto.sassu@huaweicloud.com>
 Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
@@ -61,10 +61,9 @@ Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
 	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
 	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
 	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 01/20] lib: Add TLV parser
-Message-ID: <20261209025829.GB2380@sol>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261209030904.GC2380@sol>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -76,17 +75,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
 
-On Mon, Dec 07, 2026 at 03:45:41PM +0100, Roberto Sassu wrote:
-> From: Roberto Sassu <roberto.sassu@huawei.com>
-> 
-> Add a parser of a generic Type-Length-Value (TLV) format:
+On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
+> Digest lists are retrieved from the default path, a file or a
+> directory set at build time and changeable at run time through sysfs.
 
-Will this be another case like lib/digsig.c where something pretends to
-be generic library code when it's actually specific to IMA / EVM?
+From what I understand from looking at the actual users of this API in
+your git repo (which were not sent out for some reason), this feature
+opens the file /etc/digest_lists at runtime through LSM hooks for file
+operations (e.g., bprm_check, file_mmap).
 
-The format also doesn't seem like a good choice for a security critical
-digest list.  A simple flat format would likely be much better.
+This seems like a very bad design choice that will cause a huge number
+of problems.
+
+If this feature is really needed it should work via a "push" model
+instead, where userspace explicitly loads this data ahead of time via a
+UAPI for that purpose.  That's how everything else works.
+
+The concept of dynamically loading "parsers" via a custom in-kernel
+re-implementation of modprobe also seems broken.  If they are so
+critical that they are needed for the real modprobe to work, then they
+should just be built into the kernel.
 
 - Eric
