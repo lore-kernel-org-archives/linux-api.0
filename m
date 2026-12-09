@@ -1,114 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780584;
-	b=xV9moC1DNw44TBX5ZS08rJk5vcbPnC8KwXY7WcSpZOpaROOefOrhjeriOA0WV4LVeayG
-	 pKoZUS+b9AWY2ysAZZLwQlFYQK0OJsJKuzxkbYPTFf+Us3AuyKImjm5ebakvFLQIQHKXN
-	 fZzO08wXkhAEPoJyXelHybwZWx5Y0mByjY0zFNIZxlrh2ICftEsrIAUlyHUf6WSnFK7I+
-	 05FLmhz880cy6sQ7qXPRt3X2VJRvoIV0fKQaXAOO+AipLxzQaPy4GIZWPzahq+YfP1uBf
-	 h9LN/K6Abbu0AAug23/LA7Pjxcze0lrQYMmAoYRvM76qpYnRQRE0xgF/Kze52oewgKg==
+	t=1796784581;
+	b=DUhWXi5/4CTIDt0eFvzzSJl6N9Tt/1EF4kQdel2s8dwKTQ734TfxYe6MG7t7K6mnJZ94
+	 Bjua3zatE26mFsiydy6OASjfGqEZ4fyxrbmls3RkPoegS6zhRDhKzyHgsfxR52XEJcvz8
+	 aVci0EYmF3tW1cdXJnr4oozN5n+9tM/9lsDx8/ly64NdfPPvvKmL+EmigDiygns0W+WBr
+	 1+5XeCKSg6XiPwvNOSE2x4eVAJfUhEccA8mupp4urAgcKK1kEqjtImE1rHYnDOaW/q2Jw
+	 pNAi8c1XKwHZ2z9OItIrWX3l0lsssvxTUf7u2Bi7SSdqedhs5dDH32Q1E2AFoz2fBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784581;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
-	b=ULcL8jedhaOiEUs2yBpy4v2c58+SOpVXXXzpq/Cx6o14SMeEFg++YI810zmnuElavp99
-	 p6H0r6CDz+DDBS6nbkzgd0KXd0sMVCNm1GW9wl1PLJDETKkgwdu5a1NU42180WxXu9U0C
-	 gZzoQ/+JxCkGuSGtPy6KGn/UAaU8Qr2o0E9XlFeHm+U6hlMdjkbCfNUGN+VQI8v4iUk+h
-	 MX+ruLUsQ/ZvPjj2KqPXR2Wj5i0C3rvs8YRxmNC0ydsydVwe5jT7KmvSxDLM+26GfXjj1
-	 h4Mk0kDiTngHZn++07EYWXPg5YOjNkFp7hvXjv+svGmj+N0wPRxI61n5Hqi31QqgZRA==
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
+	b=ehooxiqZ0Ih6hCN/+DsDn6+CsnDHFi8FwAa+JubdZNKkO+cOAD3tFCetBV6uxt2EMR+7
+	 Ku3WZwpDmNXKpnd2rZTeMidMCT+rMJu8Z0itZu1OAZBpnf5EP5iLOI98J1bUMdJHH4dnv
+	 RroNFNclAUI4J/Un9eFcuxNPKa3QIRGWXIt1F9R1cNq3cFFMbK1Fbh+pdDU/uvEW4nE+3
+	 RG4aGePkHbT/WEn5LyIISUJ2JdBEF3OKP6H9SOsb8n5mOqT3E1RUspF7w7wNCINNTiQsc
+	 XKwVDFTX4HfmOEuAENaEStncN/G0cZ/MxfbF/TYay0GjWnCWTgXcQpD2achh8vFNQ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3D164606A31D;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F8C606A31D;
+	Wed,  9 Dec 2026 02:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0ECBD1F0092B;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8F51F0092B;
+	Wed,  9 Dec 2026 02:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796780583;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
+	s=k20260515; t=1796784580;
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CgFRZ+TN3hDJC7tiuPPzD7lb3tym/DWgZpe8EKqN03S2eWblpcG+ujOVOD1IUSCgr
-	 FYhWrU8lQOWJs7cbJ9ZA8eUNziC28QOxuf61tpnVDIQSvdDGv1hiTPxNb9FT7uukIX
-	 /qdjUy8uPAviTai76vpNtPL4SmiOo+Rd/6KkKIzkutG5kaVwdFCFlQodxFVgoWQatJ
-	 4TdC5wRdU/fpFQeKuFSs+1vUhUVtPhTMEXRBH57ALu8UrznGOYkorIsrvJcsYtU27F
-	 D+mAEgbK7hx7TXpFuK+cd7mcbh0EK0DUVzZBrKAB3JuLKfqIMuEMSSxH0LC42JPMWW
-	 94Hf7tTVkcz6A==
-Date: Wed, 9 Dec 2026 03:43:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axiyJGxQSObSNuj7@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <axirN3FwHMSZ1AYN@kernel.org>
- <axit_jH7TaDSkzkE@kernel.org>
+	b=T7Hg1eyZcFtuk5SiMl4VokjquLtBBxsxVCQdXcmaVEKVmRkZ0tXsOj4T/eS8osh6e
+	 PyA000jNm45Q3Bx2DVrfZkMQilHSVuxS4Q+f3BCPcDQ19gk/4sWYVCyc5Hmeii5uah
+	 t8bFuE1s1a10InmGPhB0Wu6qBIpED+BBQZrxglz0OmjLlkb21Z2qBHwOzSjKs9JFBZ
+	 W7wz4wewZ7sDo32Kukhh5UodalYysESuQk5kmjjoT/+JviOOA1GAa07XmgPla/X5v7
+	 Ei1t9ps7dbdGhknU2hX91OimyYZoYtsCfta7WzIr/nxbZlbCee4XwPT54sjQfjQmr2
+	 LZ1uiR/6lrX+Q==
+Date: Tue, 8 Dec 2026 18:49:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 09/20] digest_cache: Allow registration of digest list
+ parsers
+Message-ID: <20261209024937.GA2380@sol>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -120,68 +78,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axit_jH7TaDSkzkE@kernel.org>
+In-Reply-To: <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 
-On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> > On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
-> > > This is an outcome of my own analysis, which I'm quite happy about after
-> > > all this, as I could understand the role of Cells finaly, and harmonize
-> > > the architecture accordingly. My personal take is that the sum is better
-> > > than its parts.
-> > > 
-> > > This is a pretty good ending for this season. I think, despite the mayhem,
-> > > it was good that I took this to the end up to this point. I would never
-> > > have been able to understand Cells as well as I do now, and get is
-> > > value, if I had not gone through the rabbit hole. I'll just leave it
-> > > there.
-> > > 
-> > > Hope this provides some insight, regardless of standing point on this
-> > > matter. The definition of Cells can be freely corrected as I just wrote
-> > > down my informal understanding of it.
-> > > 
-> > > Thank you.
-> > 
-> > I can promise to provide 8 month window for as critical issues as this.
-> > This was the max wait-window.
-> > 
-> > To have longer windows I would have to stop thinking or reading about
-> > anything. For me this was more like a frustrating itch than anything
-> > else.
-> > 
-> > I would assume that it is very common sense to think kernel having two
-> > tracks for process containment:
-> > 
-> > 1. A faster track to provide tools that are considered but do not
-> >    require anything massive for kernel that it already dos not have.
-> > 2. A slower track focused on making the management of containers better
-> >    and more secure. The faster track should aim not to cause any
-> >    bottelenecks over here.
-> > 
-> > Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> > time I've looked Chromium's source code was 2011. Trace derived
-> > sequence diagrams for anything I put this on hard to not get in
-> > balance. They look boringly same.
-> > 
-> > This tells me that give it to bot and they can mass patch like hell.
-> 
-> Try it with an agent harness. If you do use my tree over patch set for
-> up to date version, which is just bug fixes because uAPI is good.
+On Mon, Dec 07, 2026 at 03:53:11PM +0100, Roberto Sassu wrote:
+> +/**
+> + * load_parser - Load kernel module containing a parser
+> + * @name: Name of the parser to load
+> + * @name_len: Length of @name
+> + *
+> + * This function opens a kernel module file in
+> + * /lib/modules/<kernel release>/kernel/fs/digest_cache/parsers (tries both
+> + * with the compress suffix and without), and executes ksys_finit_module() to
+> + * load the kernel module. After kernel module initialization, the parser
+> + * should be found in the linked list of parsers.
+> + *
+> + * Return: Zero if kernel module is loaded, a negative value otherwise.
+> + */
+> +static int load_parser(const char *name, size_t name_len)
 
-Cells is neither enforced to use this. My Cells example was to
-only so what is imaginable rather than what I think it should
-be.
+Why does the kernel have any business loading a module this way?
 
-There are two possible futures here:
-
-A. Cells would use runs.
-B. Calls would not use runs.
-
-In the future B, it would be quite likely that Cells ought to be
-for more data center centric use cases and fbrun() at the other
-end. Nothing wrong in that.
-
-Cells is not designed for what fbrun() is good at, and that goes
-in the both ways.
-
-Br, Jarkko
+- Eric
