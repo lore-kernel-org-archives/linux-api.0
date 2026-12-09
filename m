@@ -1,74 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810020;
-	b=PPPMMbtq4Fw7mnSAjE33dL47dQ1PEbDshBZtjIuhgOeVqF9D921dOuSSrp7t9XT3whss
-	 y6cOBja2Dm1KTcVfI9rjL1r+YGoGiD/ZthgAUM85PbpTNMS5ZovR5+9wdGH9+dyE+7Uh2
-	 q21cwonseAwYZnOhKY43fztgAzJA/NdSfwuyJxswPh1erHhwUlLSiJ1kA2Efx8Gr8yxNW
-	 SpQZVghHqe3i8m6A9VKaEm+EcEZlE520hNViRve7nHTfZN0CZxeJfuWYdTFkP3HZ1d6u6
-	 yXVcS3lfMBPlL5At4Zr/6gwbRgaUt2QuyEDFCDmB6n6GNTG/7YM+nXvLff7sA8SdmHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sNhbCkOxMhXH2VG0JSKwR94T8YPHSy3GFAa/MPepI3I=;
-	b=1vxD08O+ZCbVENwjLPUqYNeFVlQQBcw9Q6r97YiFTXNVxTueUegEyxg9Xpzs8DQ80vXf
-	 0k9AmasdejaDzg8tB4MdatcdfkT7caJO1MY1YnaqfEDJJJ7Jb+hEFojAvPjp0rXGrgIJv
-	 dkGlDHEcJ+vBAilgTnfkXOTM979EAyVuXXMeOIiPbS5kV2XQZWOt9I0XaGV2PedzJOKlR
-	 x+UTQCRi80StVg1fz52FzRW7Vnde+bTjm0rqY0QGqgd352V7hUG0UFl4HzaHtF5BRuiJb
-	 ENz1hdp2NI33aWacQYO3ZUFcvgyARyrqLcnIOi3z78QoBad5whI7o8GGIPMTschDxGQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EAqwKyXg;
-	arc=none smtp.remote-ip=209.85.221.71
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796823229;
+	b=u3vfQwgzF750KoHcOaXmNMGBdrtU8n3Dwop1oSTyWmfRfWz8OUEMFEg6pq5C9lxfA2Db
+	 8Id0EK/F8VZCPKyGEPoCc6t7+KSLP3K7Nt/3TSReO/e9F8oWhMBCtfcFgkHujP6wVLG15
+	 Ytoq5Exggm1a3m8ojQuo3H1n6JB+Iv4wB24P+9/9u9U+ao9c96N409784lIfRl8lArDY7
+	 +ELE5xT89ZKscF+DvhUgyNjtNTQCxbhUs9Z+OnYtrb6OjaxLLChrCptufsYBZp1QbVwpE
+	 C0bRumm1fODHvqlTwJYXFUnyj/sO8rC3z1/ZPT7sjQD6EvSVijabFw+M5O7HVSMZQqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823229;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2vg1SwLeNTGguj16XGcgMmvhXiLm6jNeB18Z2XKW4wc=;
+	b=u/bHuD3ylWIohcErosJcCITa7/pRtuCfwAqaMhUk8QzfPpldSctGli7uvI/o7XoP2kQr
+	 pRmxHmKEAazYlbzUvOEyz4bGRJHhjTuw2BrO46FCoZmJGezqAXfZXIw5YJrwFHsWtmACq
+	 P13ZP0DCTuOfjpVV8fTlhFjl5SppYy1aV5cgjbYljQYncVHOBY+vBnEbk67NNQBwUQBjA
+	 YFy2533CqBtQe9uTFz1t/X7JOA/6UEP3WeCL0Ar88hbMrvqEeDONB4sIrzvx9EYG2D115
+	 /C6qIt9wUznFTyfbvGihdZYfhMJ8T59w8ltOw4NnFrZodz92+IRsaHRG3+1IcAlDKmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nVkaKD+l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.20
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013020.outbound.protection.outlook.com [40.107.201.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBF1606A32F
-	for <linux-api@vger.kernel.org>; Wed,  9 Dec 2026 09:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBF1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6267C606A32F;
+	Wed,  9 Dec 2026 13:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6267C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EAqwKyXg
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e011829easo358355f8f.3
-        for <linux-api@vger.kernel.org>; Wed, 09 Dec 2026 01:53:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796810018; x=1797414818; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sNhbCkOxMhXH2VG0JSKwR94T8YPHSy3GFAa/MPepI3I=;
-        b=EAqwKyXgRiPJtmog70ZZ8LdggflZFZGmvZL8JkJcn5vlKMfLY3a5UKH0BDIGIXcTgR
-         7siO+xtOAWnqC6/rDaGVI7ue5N3lN+aTIN5GbYsnma3y2Ed4Uwl6PJnwPOnyPJfhMmED
-         F9u3jVqc8tyIOOuVXne/MGTv5L4R1ZW2ifsTb9XwQQ3JbcpMIxppNt1fNXQtt8BOrg9Q
-         U9/mXDHQY9KH/E5Z/EDB8SXxl7rrM5A8yE/U38AWsXYxnLovL4HT3s9VKS7QQwf+7Juf
-         TAiF+6FXHQB8/2ex+o7S7NZ9b0tg0dCFLCQtwh3cXQUXa8enWct44RaPhEHERgD18MGi
-         Ghkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810018; x=1797414818;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sNhbCkOxMhXH2VG0JSKwR94T8YPHSy3GFAa/MPepI3I=;
-        b=Ws+S2x1LF1j40qBTWxJPmxLV7/ylg4TMupja+SUDdkflddTsTeC/o0Ti9UkfMbIYKk
-         lfV/XxmAQ6HEIuXlf0lQ/diUTQwW0SfQbFP1LusP2f50ztn9UD0xX1N4FhulmRnh1tVL
-         K4m4sjM5sxfCSMui9kbJdcNYB9oQnDl7mHkuIs3+rqgPH4B7HXxFYdMt3ol4ePZihXvb
-         RYOHrP0TO4umU1oko3i9hFLNG4D7Xl9pWsBl//1hIwoPzPx9HKWk/2D0X0m9bwJg1VXT
-         TrA3sy3OQRH0JA41JhkHCuit/JdzNCWHRhzEzcjcjW5rfrCe2zsyax/T1FrWIodUZlMK
-         So1w==
-X-Forwarded-Encrypted: i=1; AL+hErG8JXSpPUf3MtDdcJXmrlstODbp4tWj8mCrD0tQcKxO0r46LAKxWerkVKy74BdJZpkIpVrWY4qjP4c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DDVylndKCZ4ce7ZmkK/O0cDrbsm66cHw80tl2qT5jKV0uw1eA
-	6IFDq3zuHn4SQPoHoQUmBdAMvLn02Rd6wqy11o6wWC3uKgbDEGeD/80a1EJEH2A/tme3GHMokYU
-	IBw3vWVwinJImg9V0hA==
-X-Received: from wmwb7-n1.prod.google.com ([2002:a05:600d:4447:10b0:4a1:d0e3:1e1c])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8b6b:b0:4bc:aa2:3088 with SMTP id 5b1f17b1804b1-4bc0ecc4d49mr44469345e9.3.1796810017736;
- Wed, 09 Dec 2026 01:53:37 -0800 (PST)
-Date: Wed, 9 Dec 2026 09:53:36 +0000
-In-Reply-To: <20261204-rust-binder-thread-spindown-v1-2-8702c42d4437@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nVkaKD+l
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=T1XOsxPgHYyBb+dqYh/sam/7iHxe4gZXHFxu/OzjjPmrfCA1nUB8hVX7oh06Ntq+WqAQDe4nG0llBpKyafW9RV0IWwW9w4A4tkGsua9L0iUAZrSfxIRH9UEIN44kWjT0Q2YGFISQDaF0C9A82sgwGbw6rYuirft5E07NTi9+56MxuSly37H6Zt17IhyZSYLO+n+FzvIKGotMqaJgrnAn+5yyzGE9V0vG8Otyea9Jb7/mxtnmnvLwiAZF7oW9jJBK8FtHwHL5jcs4J+X4IrIVnmypgQZlGa0Loe9U4hm/ctKj/E14JLva2U1DAn18ka8GJ3pC9zuLpT10u9Qrrv5rRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2vg1SwLeNTGguj16XGcgMmvhXiLm6jNeB18Z2XKW4wc=;
+ b=hXDq3siyKsBLdhSnmbVQECcfICUsDuwJATLZ12z7NJX7mBlC4E8SUZuAEx4NLS89GmUZwet2z2SrIC+S5u9P9wLytfYmpsFSlvrF/QbhnVc1u1s/PyeQJystXFaj2pKsSR4+IbZ42+685YprJW55+uYPHJ9AqK6o20nwPb5qylFopYuwDcBjHajm8Nh5pq/WaYLKfkS71N0r4zzTR+GXCLY/hVXyiqhSG/EzCFVXzTDbosxYXArJ+GmT68UAet8eMkZfCtOtDkgmyDdkdgUe9bxmELUM/ql7Ap5YiU2Ks28vYMakbncABTIr/UIWjE3+k3MHuIMtDtDS5JI8uHKkzQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2vg1SwLeNTGguj16XGcgMmvhXiLm6jNeB18Z2XKW4wc=;
+ b=nVkaKD+l1X8AeItMtDGKE17K7WtE5J8dQtbFykxE8NY1PzzFtS4+7BK1Po8nKQGHK2JOfyXVX2wJ4jUlIl859+uqDbHcx1AUzKCTKsxFCZhZJMLpl3kWLaA57SnlWV3B3JDZZV2vnyDB3cvzPsz9UGHt/XuC2BDeXDZsgUoyW1iH4uYAa5HTtud9BraCvEOfFaKCAtS/KardsLrxV9AJIndj2jrq7v6nMG/b74noMJc9Vb8hX0eWBaR/s9WJvyKwodby1IRO/vspI9Lkti5B7FdwgCodydkPwGw3unEM4easFmnHxKopFg6WgDgFcEr6GdaaVUOBoXzTjrOS16uzRQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CY8PR12MB7314.namprd12.prod.outlook.com
+ (2603:10b6:930:52::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
+ 2026 13:33:40 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 13:33:40 +0000
+Date: Wed, 9 Dec 2026 09:33:39 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
+	sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <20261209133339.GL139675@nvidia.com>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261208201716.GA1125654@nvidia.com>
+ <axkkAlhECrhp6HBX@FV6GYCPJ69>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axkkAlhECrhp6HBX@FV6GYCPJ69>
+X-ClientProxiedBy: YT4PR01CA0364.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:fd::28) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -77,84 +110,85 @@ List-Subscribe: <mailto:linux-api+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
- <20261204-rust-binder-thread-spindown-v1-2-8702c42d4437@google.com>
-Message-ID: <axklILy-7-_gYMGc@google.com>
-Subject: Re: [PATCH 2/4] rust_binder: add support for thread timeout
-From: Alice Ryhl <aliceryhl@google.com>
-To: Nicholas Giunta <grahalt@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
-	"Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
-	Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>, Lyude Paul <lyude@redhat.com>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, 
-	"Onur =?utf-8?B?w5Z6a2Fu?=" <work@onurozkan.dev>, 
-	"=?utf-8?B?QmrDtnJu?= Roy Baron" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-api@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CY8PR12MB7314:EE_
+X-MS-Office365-Filtering-Correlation-Id: e2fc408f-d7af-4fbe-c1e0-08df55f9094a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|56012099006|4143699003|11063799006|18002099003|6133799003|22082099003|261026140227099003|261028144727099003|10067099003|261021135927099003|261022113327099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	+APgzmscQWTegCDLE3LfmQKlG/xuJzWMhQhabnT1K1bvH+wYmBxq/NeNkwUQFzuWGr5aBfpXFGtO5CDqBB9oUbypyUBT0TGhVcUvhoiBtXfJaj4etUNXyGoY5TjC9GQky/t85u7uCySLGaTo0sYaSEu8MXlguIgvULErHAbfzYtuawSzLeq3Sm00Rg710ts+tWFlyhNmL6X7Q6yhQ2NNqqTZ/GupaxZlK5yxljCQtodgWjv4rGHyUyLp81xKTbjywahMyqf/vMZRnZdNuv6ptkrKC5bqz9UeQjBVfu8mcZ3tK33EnU86GhRb9y1vKOrZY7OkgfJl6OaoWZmIoUHY5sdxH6VtaEAGLTLXopLFA5mkJvT16Pzx8NNpqm8C7hYnGglPw49TLvC9ZJEg3clJMDr/GNYWaN8lCxnWCS25ic2sjwlqwYzzL/UKC2UQusBszomS8CHljzNqobcXuNtLE1F5t21uyv8zLerMSpIq5C12A1WcFmiUd84qnznYfYz6a2Xvs+e/TMjjMFwfLpYBj3mR0+3Ne0C1M6CbkaztTuTHOcoHQzTo0oXixx4ii4KUpYLPGBZE/tmswbzj1VBuWdFDJoqbXj/jbdxsh0ExF41NxBvy3Vg1gGy1Jn7y1vFrf3mgqkNzUXdP8sDWY+C6OcYISq+Vyv89tz5ox7fXNLI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(56012099006)(4143699003)(11063799006)(18002099003)(6133799003)(22082099003)(261026140227099003)(261028144727099003)(10067099003)(261021135927099003)(261022113327099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?M3AiCoAwc+wKegEMq15CPsWY842VMvLHwYizZUbeUxu8aVVeV3Nt18lA1EEH?=
+ =?us-ascii?Q?QYgQx88KRFcPjDCXVMsz4PK9Min8ulFIkS3k3GnwLJjlSHSlqFOEO9U2UgMp?=
+ =?us-ascii?Q?RFH75qLGWf10gjHuiDxJHEErPPDZ0btN+sdLvsWD2ebGgHPYvN07XvwoceCu?=
+ =?us-ascii?Q?1/IOWe4AjWskQRR5R9WMCD1hxi9TvI5Bmcr7W6BkF1D0iCuIBKkxAYZTXhhh?=
+ =?us-ascii?Q?Whjb4c/YDn5mtxQvxZYeRe75zO0Cc7S3p4g/dd6hDvM3pShXsQF/O6E5Bz8/?=
+ =?us-ascii?Q?DmjZfJKNWadI0OePjFLfp+cBQ3IwtLKgCBgJEQdNeuTkN6xAphINxewt/TCX?=
+ =?us-ascii?Q?aKLWfdhyAkVe9cYFVGYIOAEVN3W8/GQXr5irBwYGrPzh3OwYtApH9m1+Asek?=
+ =?us-ascii?Q?/X2yX8AuHGY4GcY3C8frGPNnP/6UCB98FWGRaxRbd4U5llPC1Qe0gyfIshV+?=
+ =?us-ascii?Q?5fFUoqALcJN61rvJpniyfSPcp29UmsOWDtY52m6thoNy6768fH2AY2e974rR?=
+ =?us-ascii?Q?2yHZmQ3+dtAdCe0UlwlPJrXwcHpT+KrsNg9WRQRrXRQ9xLOSyxkotl2IlbWZ?=
+ =?us-ascii?Q?4cYatGb0sACA3yx/twpgVV1tFd1aUeX+ed4CT0Lm944CP8Y2ZCLVhkeELEO1?=
+ =?us-ascii?Q?T00n7A80yQc7NZWelqmZoQX1eE7uNsSi//e+X/M2SJiuy56lZ4CPEWhxkDmi?=
+ =?us-ascii?Q?bKbB2Zo+m5IJkZEVCAaj5Li6iFfU++bJfRNDpBrFsYXqzJAKgcsaxx9sd3jr?=
+ =?us-ascii?Q?RZPBwyW7brWGoVQpNfcWqcP3fltdXW4s1KZJzMM6itqM8y7YJb0IB5s+xGJL?=
+ =?us-ascii?Q?tz9YWm6S0ZIfJUZjjaVS4+hgcPmtuwjBJXeZ9eMvEpAjZKwNhF8+N0Slab9i?=
+ =?us-ascii?Q?TRzHCE4KpUto/H7pRZoxVrGtKi/wFqSC71VsS+8HhFJ9bW1jDxOy6bEmMCXl?=
+ =?us-ascii?Q?yixHTcFxUngr7dZoVvJIqcw/81fTQz9HvT/Gy1q/iGVdBs3oUfSIBr/20RSP?=
+ =?us-ascii?Q?qOEbI2bte7K286ifFjVzpXxA9VJHlBSoZnBRhrbo+s76fvbpeZ1UNAF05ZC/?=
+ =?us-ascii?Q?+DfEbnYpQAyIFVk/Xja+LvJj9ewNuBaLIKWxHWm7DKBIVIfDrqf4XlXTCNX/?=
+ =?us-ascii?Q?8/+hp6FtWysyLi5tT3tDXJCrD4HmcZUywHl9kgxa0by8ORo1ZYBiSfuIR8xA?=
+ =?us-ascii?Q?P7/iu8LgH8IptaNOja/wlsn+XkdAvWyQ4dTVO4ZVjoCSnlfm81agFtN2Rluf?=
+ =?us-ascii?Q?z1QLamV1bGV5LSdHwsO7GVROq65awLOFGQYbVkro4Akpa36Dtbd3NlTmYRq2?=
+ =?us-ascii?Q?rmuAVR+qM55dJTCLqMC9aK1Q0eps0gE+qRnIi63PsVDbD3jVgqqtFpMWIDDm?=
+ =?us-ascii?Q?T1xEEgghv0daMAhb70Zpg0x0QsuFzLEkyVzyLeJzifW/2AzMmp9v/uz9M9gZ?=
+ =?us-ascii?Q?ecV70KAHsgynPwu3RxbhHDm5NHIpFrBnUPTmw/xyBQ7a7/xyus+aOKMmr82A?=
+ =?us-ascii?Q?P22Ils5JieG9yzsE8m3WXcRroEG4su/Y23Yybt2725Z3D0EESqtHeojeDIHU?=
+ =?us-ascii?Q?ZEeJMn9nm6oJNRW9FZ0uGdIrOd3/qGHINdpvKFlUiDrQ1u00nf+5UqPkH2l3?=
+ =?us-ascii?Q?efhtbg1L+ha9JF4sUnvYsZ4X6dXhaELDlELSv9Tb5K5x7GHXN8qADUiSqoHp?=
+ =?us-ascii?Q?wvqOIGikbfT2wnf1jsLTLNPuAaZxVcKBmEaWGoRUrrCYKop+?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e2fc408f-d7af-4fbe-c1e0-08df55f9094a
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 13:33:40.2131
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: W4+p7+uBbTDRw7qvbywlodoxrrE1s1E1HjtGMVfHTrwzSyknt0T/VB/F4r3O8eTa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7314
 
-On Fri, Dec 04, 2026 at 12:32:47AM +0000, Nicholas Giunta wrote:
-> Allow idle registered binder looper threads to be terminated and have
-> their resources reclaimed using the existing BINDER_SET_IDLE_TIMEOUT
-> ioctl and BR_FINISHED return command, and document their semantics
-> (including runtime reconfiguration) in
-> include/uapi/linux/android/binder.h. Android's libbinder
-> (IPCThreadState::joinThreadPool()) already consumes BR_FINISHED by
-> breaking out of its looper loop and issuing BC_EXIT_LOOPER followed by
-> BINDER_THREAD_EXIT.
+On Wed, Dec 09, 2026 at 10:50:34AM +0100, Jiri Pirko wrote:
+> >In all three cases the values are reported in the signed evidence, not
+> >sure the use case of exposing them separately to userspace..
 > 
-> Per-process idle timeout defaults to disabled (Delta::ZERO) and can be
-> configured in milliseconds via BINDER_SET_IDLE_TIMEOUT (rejecting
-> negative values with EINVAL). Only registered looper threads spawned via
-> BR_SPAWN_LOOPER are eligible to time out; main threads registered with
-> BC_ENTER_LOOPER and polling threads remain exempt.
+> Exactly. What's the reason for exposing them in parallel? If userspace
+> is interestested in them, it can collect the evidence and parse it out,
+> no? Why kernel does need to do this job?
 > 
-> When a thread's idle timeout expires while it is the sole thread in
-> ready_threads, retain it with a deferred timeout flag
-> (InnerThread::deferred_timeout / ProcessInner::has_deferred_timeout) so
-> at least one ready thread remains warm for incoming work; once a peer
-> joins ready_threads, notify the deferred thread to exit with BR_FINISHED
-> (or deliver incoming work if a transaction arrives first). Resetting
-> BINDER_SET_IDLE_TIMEOUT to 0 clears any active deferred timeout and
-> prevents waiting threads from spinning down.
-> 
-> Also suppress BR_SPAWN_LOOPER on timeout returns, guard
-> BC_REGISTER_LOOPER's register_thread() with !inner.is_looper() under
-> Process::inner -> Thread::inner while recording LooperFlag::Started, and
-> decrement started_thread_count in Process::remove_thread() only for
-> started loopers so spun-down threads can be respawned without leaking or
-> double-counting under duplicate or mixed looper commands.
-> 
-> Assisted-by: Gemini
-> Signed-off-by: Nicholas Giunta <grahalt@google.com>
+> I'm inclining into just don't expose this "personalization" evidence
+> part.
 
-Some general feedback on the behavior. First, I'm thinking that we
-should consider prioritization of BC_ENTER_LOOPER threads over
-BC_REGISTER_LOOPER threads. This way, we would always preferentially use
-the threads that can't time out. This should avoid a scenario where a
-BC_REGISTER_LOOPER thread stays alive due to incoming work, while
-another BC_ENTER_LOOPER thread is idle but unable to exit (because it's
-not a BC_REGISTER_LOOPER thread).
+Well, AFAICT the use case of the personalization is to allow the VMM
+to inject configuration into the boot process of the VM.
 
-We could do that by storing two lists of threads instead of just one.
+So, logically we'd want things along the systemd path to inspect the
+value and take different actions. Parsing 3 different incompatible
+token types to extract it is not reasonable. It is why all three
+arches gave a way to retrieve with a direct call.
 
+It should be made easy and uniform so personalization can be useful.
 
-It looks like the current logic always starts out by sleeping with a
-timeout when a thread is a BC_REGISTER_LOOPER thread. When it wakes up
-then it will use an unbounded sleep if it's the only thread. But I
-think we can go into unbounded sleep right away in that scenario,
-instead of having one round of wakeup.
+I just don't know if we need a sysfs file or if a ctlv is good enough
+because I can't guess how people even intend to use this in Linux...
 
+But at a minimum there should be a uniform ctlv, I think.
 
-Also, if a thread in ready_threads has any pending work due to
-TF_DEFER_COMPLETE, then I think we always want to timeout so we avoid
-hanging on to deferred work indefinitely, even if the thread is the only
-registered thread, or if it's a BC_ENTER_LOOPER thread. (Mostly because
-it lets us clean up a bit of memory usage.)
-
-Alice
+Jason
