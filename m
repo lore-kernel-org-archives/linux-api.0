@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939512;
-	b=HfEyl7nyql68/ZiKxRicmbAqgXrUfDPd+DxifVZVkMCIKo19+6cni3XTKVeA41bWIcvq
-	 DVP0Pm1LykByRjUqWxi4LLJX+oDtZo51XmsQ/Oi8Ro+AnInlthX+gKmXNEhhFq1D2vV0v
-	 y1LiIiHa2PyqWT5M+qeB0SgpzyRbHM/HNE8C0QFSz2FSw1jiKooepxNcj1e03oiP3GWhI
-	 Yw/gLgfdp0M0RdYNCEShnEASFeJXsWmVlHxsCR2ZICEfoWat4zhsvtacAlIZLrQN2ZVy6
-	 1w2Xvfj1Uh8+oVFBNswp3+mTnMUp64JAQY48byS2mYBTxz/0UUUt2lnVZw3W7fXmMcg==
+	t=1796943323;
+	b=nYk2q1RNUz+6eCQ7/hxefzcQTpYr3Iuc4MUXPhcF7Pd7fyNVzqj1lIMCjVSF1j6enP3t
+	 q/dXMP+k+ed8R9133erSXWn2UtqNUoSXXe/75chsS8Xnfn31rIzht51jodd7/HRkVtIKx
+	 uw9Q6G/gCKxWTNQbAi6ylRztB5oyqSvh2ykPVQ9HwxBlfLaIykl4JkxSXAV/2Qq8p9ZH8
+	 An7VXhnM0KzGAo8dWPPNcut58Sf9lsAPZmktMV9DwmkQFfY0vHQnWzjqUHP/KA6qEvCD6
+	 qbmrKl+a4ihD/sd2dxKYp0BDw7jIfcedoBbN/7SqzL6wKVrODyaASZdhZhCRfHUvbGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939512;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7BLq+iO+7sGMj6X9rAmAk5S2TmMVY4T6+24dUBHePVw=;
-	b=P8uaoiuQD4075/6d2fTl1TZA0/mhztt/7SQ39gkjS+ommKNgG07J6olaZg+AnTC2rJbo
-	 6IwaEaYZg1Clt7V0lfWCqC5oflt26FLqaMMvZ+ihf9g0awEOk3lV1etdp607cPVyL2A6S
-	 byFfhyTxvbLOUiA4TnHCC7kLfEzDLifrjY+0ubd6eNUO/YfKB+ysYvjUMqkN+J5L8jDhb
-	 c0dvYQG2PGUFBBrgh7pkHX5EpgU8CfAdgMcL9LZxF50llzKj9aUkbmkzs/SQ6UWq0DbMy
-	 BDgE5NnkT6HDBPsKndAQX38eHDlN0fMA/jD0CPqGtXANEe/kVxpHjoYWfhIcWYJ502Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943323;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DvtY2JtLzExXvdm3ajRY67+ngF44odbJI04oqMjV62Y=;
+	b=uhog1ZzjmOEE2nbY1qkzjTc58Eh8g7rnpoxtUhDCLy6Ve5oFdhGyyvyKrucM0XzO/NJP
+	 BjntBc5Ecp6xto0uO2k9BlEnGPl5m83Ge5z2Iqhj8eZHA6SsEheU0pZMurp462Kdq04kW
+	 cCy/KNUsahFk9Dz/znwqwPmDhurncrqByctQUToEzggI8wHZlhq8tmGKXGWzyOXRLxeUo
+	 fEFl+INlFYcPk9iOurLlGogrB8TBtBd9br9EwAPKZYyIvSDZGaFmhV+hSLlOs0EpfLPWs
+	 3tUOeECivTF4ZADv3uyv/hNvcxDXitxSQHANGQbeF3fRqdOAYd1B6gr1Hq+AAOjpTyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AY8k/JX+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5D0606A31A;
-	Thu, 10 Dec 2026 21:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jlmbr1cdhztTn2;
-	Fri, 11 Dec 2026 05:50:48 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 9A7D14055C;
-	Fri, 11 Dec 2026 05:51:47 +0800 (CST)
-Received: from [10.81.204.128] (unknown [10.81.204.128])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0C2U2PaHhtr6EUMAA--.5193S2;
-	Thu, 10 Dec 2026 22:51:46 +0100 (CET)
-Message-ID: <0c2eedd4-3c06-4679-a732-a483514694e6@huaweicloud.com>
-Date: Thu, 10 Dec 2026 22:51:19 +0100
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E4B41606A31D;
+	Thu, 10 Dec 2026 22:55:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AY8k/JX+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 112B21F00936;
+	Thu, 10 Dec 2026 22:55:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796943322;
+	bh=DvtY2JtLzExXvdm3ajRY67+ngF44odbJI04oqMjV62Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AY8k/JX+k6xOuVPz2hNpn9onX0wVY9pT9MZ9jePtMkbZIc6vBU3i7Wd0I+TAlkzJJ
+	 zlyT7xEVvmBY9Num9CQN5MCyc0kl5BWQpes1hmvOCB3trPfBHFtApiZy2ZukZzpEA1
+	 crwGIyaJ/bWmCwNt3Q9syTBZ4rbck66KqXAlSOB19zDOaAVDtGPoc93urdSt+sGjG4
+	 azbZSGKcUfemEpDxsLGyV2kYBVV4wOkPis+H/bxSSVgnJW7T6IJdCsFGLDIMTmChrs
+	 W3oNu8LTDtmHVqgfKdFpzPARrBTi29mTbjhnmtBF/GZoSBi84ApvyquWn/i/oy9SsK
+	 g6518pfyQSWtg==
+Date: Fri, 11 Dec 2026 00:55:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, aik@amd.com,
+	linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
+	sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, jpiotrowski@nvidia.com,
+	qinkun@google.com, pgonda@google.com, jic23@kernel.org,
+	alistair.francis@wdc.com, ankita@nvidia.com, suzuki.poulose@arm.com,
+	kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axst19XbzHQOWrpJ@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <aw16t1hwXcT89wRd@FV6GYCPJ69>
+ <20261130203538.GB114472@nvidia.com>
+ <axAlm15gTqRk45XI@FV6GYCPJ69>
+ <20261202150802.GC868208@nvidia.com>
+ <axErfyEaDkjcK5ri@FV6GYCPJ69>
+ <20261208171629.GC139675@nvidia.com>
+ <axqq-zZT0WAZGpCa@FV6GYCPJ69>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -51,104 +79,270 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 01/20] lib: Add TLV parser
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
- <20261209025829.GB2380@sol>
-Content-Language: en-US
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261209025829.GB2380@sol>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:2hC2B0C2U2PaHhtr6EUMAA--.5193S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ary8Jr1fKFyDKrWDXr1kXwb_yoW8Kr18pa
-	yq9Fs8Kr4vkF1Ivr4xua1xXF4rKrZ8Kr47Xr1rXr90kr98Cr10v3WIkr45uFWj9r4UKFyI
-	qr4aqryakw4DJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
-	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
-	xUVZ2-UUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmt5ZgABsc
+Content-Type: multipart/mixed; boundary="uRZxzx7AXCaYfSvy"
+Content-Disposition: inline
+In-Reply-To: <axqq-zZT0WAZGpCa@FV6GYCPJ69>
 
-On 12/9/2026 3:58 AM, Eric Biggers wrote:
-> On Mon, Dec 07, 2026 at 03:45:41PM +0100, Roberto Sassu wrote:
->> From: Roberto Sassu <roberto.sassu@huawei.com>
->>
->> Add a parser of a generic Type-Length-Value (TLV) format:
+
+--uRZxzx7AXCaYfSvy
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+On Thu, Dec 10, 2026 at 02:38:39PM +0100, Jiri Pirko wrote:
+> Tue, Dec 08, 2026 at 06:16:29PM +0100, jgg@nvidia.com wrote:
+> >On Thu, Dec 03, 2026 at 10:14:32AM +0100, Jiri Pirko wrote:
+> >> >If the tpm-ek isn't signed I wonder why it should come out here?
+> >> 
+> >> It is what the report signs, one step removed. REPORT_DATA of the
+> >> SVSM's report is SHA-512(challenge || manifest), and for the vTPM
+> >> service the manifest is the EK's public area. The verifier cannot
+> >> recompute REPORT_DATA without those bytes, so the report does not
+> >> verify without them. They are also the point of that report: it
+> >> tells the verifier which EK the attested SVSM stands behind.
+> >> configfs-tsm hands them out as manifestblob for the same reason.
+> >
+> >manifestblob is terribly misnamed, manifest should be a *list* of
+> >things.
+> >
+> >Just cramming a raw ek public in TPM format in there is weird.
+> >
+> >We will have to make a yaml schema for AMD to see how all of this
+> >looks..
 > 
-> Will this be another case like lib/digsig.c where something pretends to
-> be generic library code when it's actually specific to IMA / EVM?
+> Any volunteer from AMD perhaps, Alexey?
 
-The TLV parser in lib/ is generic enough to be used by other kernel 
-components, since it is the user of the parser that decides, via a 
-callback, how the parsed fields and data should be handled.
+Off-topic from this particular subtopic, sorry, but I could only found
+this my reflog so consider as a backup to lore.
 
-If the concern is maintenance, I already added myself to the MAINTAINERS 
-file for it, and I will handle any bug report.
+If anything NV index related is ever needed, this might be a useful
+starting point.
 
-Yes, you are right, for now its only user is the Integrity Digest Cache 
-(patch 10). If the recommendation is to move it to fs/digest_cache/, I'm 
-fine doing that.
+Br, Jarkko
 
-> The format also doesn't seem like a good choice for a security critical
-> digest list.  A simple flat format would likely be much better.
+--uRZxzx7AXCaYfSvy
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment;
+	filename="0001-tpm-Deny-access-to-the-hibernate-NV-index.patch"
 
-Could you please explain why the TLV format is not a good choice for a 
-security critical digest list?
+From c9a5b8d99278874bdd79d19bddd1d4a56ad8a38a Mon Sep 17 00:00:00 2001
+From: Jarkko Sakkinen <jarkko@kernel.org>
+Date: Sun, 15 Nov 2026 17:00:47 +0200
+Subject: [PATCH] tpm: Deny access to the hibernate NV index
 
-A flat format is what I implemented first, in the IMA Digest Lists patch 
-set, as the compact digest list [1]. It has a header containing the 
-attributes of the digests (digest type, flags like immutability), and 
-all the digests are concatenated together in the data block. Multiple 
-header+data blocks are possible.
+1. Add the TPM2 command codes mutating the reserved NV index, and describe
+   their target handles.
+2. Replace tpm2_ordinal_duration_map with tpm2_cc_map providing handle
+   indices for the commands mutating NV indices.
+3. Add tpm2_is_user_command() for identifying commands allowed from user
+   space. It will block commands trying to mutate the reserve NV index.
 
-It turned out that while this format is very efficient to store digests, 
-it is much less efficient in carrying other information, such as the 
-file path (used to apply the trusted.digest_cache.list xattr to the 
-files to verify), or file metadata (which will be needed for using the 
-Integrity Digest Cache with EVM).
+NV index should be protected regardless whether hibernate is used or not
+because not doing that introduces unwanted asymmetry.
 
-Actually, I got the opposite recommendation from Jani Nikula in v5 [2]. 
-The strength of TLV is that everything can be arranged in the same fixed 
-structure type/length/value. The parser in lib/ only checks that each 
-entry header and value fit in the remaining buffer, and leaves the 
-interpretation of each field to the caller (the tlv digest list parser 
-in patch 10).
+Co-developed-by: Matthew Garrett <matthewg@nvidia.com>
+Signed-off-by: Matthew Garrett <matthewg@nvidia.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ drivers/char/tpm/tpm-dev-common.c |  4 ++
+ drivers/char/tpm/tpm.h            |  1 +
+ drivers/char/tpm/tpm2-cmd.c       | 96 +++++++++++++++++++++++--------
+ include/linux/tpm.h               |  6 ++
+ include/linux/tpm_command.h       |  9 +++
+ 5 files changed, 91 insertions(+), 25 deletions(-)
 
-Thanks
+diff --git a/drivers/char/tpm/tpm-dev-common.c b/drivers/char/tpm/tpm-dev-common.c
+index ee91f456f975..4394b8f59012 100644
+--- a/drivers/char/tpm/tpm-dev-common.c
++++ b/drivers/char/tpm/tpm-dev-common.c
+@@ -27,6 +27,10 @@ static ssize_t tpm_dev_transmit(struct tpm_chip *chip, struct tpm_space *space,
+ 	struct tpm_header *header = (void *)buf;
+ 	ssize_t ret, len;
+ 
++	if ((chip->flags & TPM_CHIP_FLAG_TPM2) &&
++	    !tpm2_is_user_command(buf, bufsiz))
++		return -EPERM;
++
+ 	if (chip->flags & TPM_CHIP_FLAG_TPM2)
+ 		tpm2_end_auth_session(chip);
+ 
+diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
+index fa554c5ad80b..2b18acaae920 100644
+--- a/drivers/char/tpm/tpm.h
++++ b/drivers/char/tpm/tpm.h
+@@ -107,6 +107,7 @@ static inline void tpm_add_ppi(struct tpm_chip *chip)
+ }
+ #endif
+ 
++bool tpm2_is_user_command(const u8 *buf, size_t bufsiz);
+ int tpm2_get_timeouts(struct tpm_chip *chip);
+ int tpm2_pcr_read(struct tpm_chip *chip, u32 pcr_idx,
+ 		  struct tpm_digest *digest, u16 *digest_size_ptr);
+diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+index 4b2bb2ddc321..50c7ada9a4d6 100644
+--- a/drivers/char/tpm/tpm2-cmd.c
++++ b/drivers/char/tpm/tpm2-cmd.c
+@@ -51,29 +51,43 @@ int tpm2_get_timeouts(struct tpm_chip *chip)
+ 	return 0;
+ }
+ 
+-/*
+- * Contains the maximum durations in milliseconds for TPM2 commands.
+- */
++enum tpm2_cc_nv {
++	TPM2_CC_NV_NA = -1, /* not available */
++	TPM2_CC_NV_H0 = 0,
++	TPM2_CC_NV_H1 = 1,
++};
++
++/* Command durations in milliseconds and NV index handle positions. */
+ static const struct {
+-	unsigned long ordinal;
+-	unsigned long duration;
+-} tpm2_ordinal_duration_map[] = {
+-	{TPM2_CC_STARTUP, 750},
+-	{TPM2_CC_SELF_TEST, 3000},
+-	{TPM2_CC_GET_RANDOM, 2000},
+-	{TPM2_CC_SEQUENCE_UPDATE, 750},
+-	{TPM2_CC_SEQUENCE_COMPLETE, 750},
+-	{TPM2_CC_EVENT_SEQUENCE_COMPLETE, 750},
+-	{TPM2_CC_HASH_SEQUENCE_START, 750},
+-	{TPM2_CC_VERIFY_SIGNATURE, 30000},
+-	{TPM2_CC_PCR_EXTEND, 750},
+-	{TPM2_CC_HIERARCHY_CONTROL, 2000},
+-	{TPM2_CC_HIERARCHY_CHANGE_AUTH, 2000},
+-	{TPM2_CC_GET_CAPABILITY, 750},
+-	{TPM2_CC_NV_READ, 2000},
+-	{TPM2_CC_CREATE_PRIMARY, 300000},
+-	{TPM2_CC_CREATE, 300000},
+-	{TPM2_CC_CREATE_LOADED, 300000},
++	u32 cc;
++	u32 duration;
++	enum tpm2_cc_nv nv;
++} tpm2_cc_map[] = {
++	{TPM2_CC_STARTUP, 750, TPM2_CC_NV_NA},
++	{TPM2_CC_SELF_TEST, 3000, TPM2_CC_NV_NA},
++	{TPM2_CC_GET_RANDOM, 2000, TPM2_CC_NV_NA},
++	{TPM2_CC_SEQUENCE_UPDATE, 750, TPM2_CC_NV_NA},
++	{TPM2_CC_SEQUENCE_COMPLETE, 750, TPM2_CC_NV_NA},
++	{TPM2_CC_EVENT_SEQUENCE_COMPLETE, 750, TPM2_CC_NV_NA},
++	{TPM2_CC_HASH_SEQUENCE_START, 750, TPM2_CC_NV_NA},
++	{TPM2_CC_VERIFY_SIGNATURE, 30000, TPM2_CC_NV_NA},
++	{TPM2_CC_PCR_EXTEND, 750, TPM2_CC_NV_NA},
++	{TPM2_CC_HIERARCHY_CONTROL, 2000, TPM2_CC_NV_NA},
++	{TPM2_CC_HIERARCHY_CHANGE_AUTH, 2000, TPM2_CC_NV_NA},
++	{TPM2_CC_GET_CAPABILITY, 750, TPM2_CC_NV_NA},
++	{TPM2_CC_NV_READ, 2000, TPM2_CC_NV_NA},
++	{TPM2_CC_CREATE_PRIMARY, 300000, TPM2_CC_NV_NA},
++	{TPM2_CC_CREATE, 300000, TPM2_CC_NV_NA},
++	{TPM2_CC_CREATE_LOADED, 300000, TPM2_CC_NV_NA},
++	{TPM2_CC_NV_UNDEFINE_SPACE_SPECIAL, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H0},
++	{TPM2_CC_NV_UNDEFINE_SPACE, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H1},
++	{TPM2_CC_NV_INCREMENT, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H1},
++	{TPM2_CC_NV_SET_BITS, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H1},
++	{TPM2_CC_NV_EXTEND, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H1},
++	{TPM2_CC_NV_WRITE, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H1},
++	{TPM2_CC_NV_WRITE_LOCK, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H1},
++	{TPM2_CC_NV_CHANGE_AUTH, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H0},
++	{TPM2_CC_NV_READ_LOCK, TPM2_DURATION_DEFAULT, TPM2_CC_NV_H1},
+ };
+ 
+ /**
+@@ -87,13 +101,45 @@ unsigned long tpm2_calc_ordinal_duration(u32 ordinal)
+ {
+ 	int i;
+ 
+-	for (i = 0; i < ARRAY_SIZE(tpm2_ordinal_duration_map); i++)
+-		if (ordinal == tpm2_ordinal_duration_map[i].ordinal)
+-			return msecs_to_jiffies(tpm2_ordinal_duration_map[i].duration);
++	for (i = 0; i < ARRAY_SIZE(tpm2_cc_map); i++)
++		if (ordinal == tpm2_cc_map[i].cc)
++			return msecs_to_jiffies(tpm2_cc_map[i].duration);
+ 
+ 	return msecs_to_jiffies(TPM2_DURATION_DEFAULT);
+ }
+ 
++/* Check whether a command is permitted through the userspace interface. */
++bool tpm2_is_user_command(const u8 *buf, size_t bufsiz)
++{
++	const struct tpm_header *header = (const void *)buf;
++	size_t len, offset;
++	u32 cc, index;
++	int i;
++
++	if (bufsiz < TPM_HEADER_SIZE)
++		return true;
++
++	len = min_t(size_t, be32_to_cpu(header->length), bufsiz);
++	if (len < TPM_HEADER_SIZE)
++		return true;
++
++	cc = be32_to_cpu(header->ordinal);
++
++	for (i = 0; i < ARRAY_SIZE(tpm2_cc_map); i++) {
++		if (tpm2_cc_map[i].cc != cc || tpm2_cc_map[i].nv == TPM2_CC_NV_NA)
++			continue;
++
++		offset = TPM_HEADER_SIZE + tpm2_cc_map[i].nv * sizeof(u32);
++		if (len < offset + sizeof(u32))
++			return true;
++
++		index = get_unaligned_be32(&buf[offset]);
++		return index != TPM2_KERNEL_NV_INDEX;
++	}
++
++	return true;
++}
++
+ /**
+  * tpm2_pcr_read() - read a PCR value
+  * @chip:	TPM chip to use.
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index 0db277af45c3..2a114c0ffcf9 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -178,6 +178,12 @@ static inline enum tpm2_mso_type tpm2_handle_mso(u32 handle)
+ 	return handle >> 24;
+ }
+ 
++/*
++ * Provisional kernel-owned NV index. Userspace is not permitted to undefine
++ * or modify it. The allocation has not yet been finalized.
++ */
++#define TPM2_KERNEL_NV_INDEX	0x014c4853
++
+ #define TPM_VID_INTEL    0x8086
+ #define TPM_VID_WINBOND  0x1050
+ #define TPM_VID_STM      0x104A
+diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+index 9ea1ee3cbef1..9224e81cb8f2 100644
+--- a/include/linux/tpm_command.h
++++ b/include/linux/tpm_command.h
+@@ -208,14 +208,23 @@ enum tpm2_return_codes {
+ 
+ enum tpm2_command_codes {
+ 	TPM2_CC_FIRST			= 0x011F,
++	TPM2_CC_NV_UNDEFINE_SPACE_SPECIAL = 0x011F,
+ 	TPM2_CC_HIERARCHY_CONTROL	= 0x0121,
++	TPM2_CC_NV_UNDEFINE_SPACE	= 0x0122,
+ 	TPM2_CC_HIERARCHY_CHANGE_AUTH	= 0x0129,
+ 	TPM2_CC_CREATE_PRIMARY		= 0x0131,
++	TPM2_CC_NV_INCREMENT		= 0x0134,
++	TPM2_CC_NV_SET_BITS		= 0x0135,
++	TPM2_CC_NV_EXTEND		= 0x0136,
++	TPM2_CC_NV_WRITE			= 0x0137,
++	TPM2_CC_NV_WRITE_LOCK		= 0x0138,
++	TPM2_CC_NV_CHANGE_AUTH		= 0x013B,
+ 	TPM2_CC_SEQUENCE_COMPLETE	= 0x013E,
+ 	TPM2_CC_SELF_TEST		= 0x0143,
+ 	TPM2_CC_STARTUP			= 0x0144,
+ 	TPM2_CC_SHUTDOWN		= 0x0145,
+ 	TPM2_CC_NV_READ			= 0x014E,
++	TPM2_CC_NV_READ_LOCK		= 0x014F,
+ 	TPM2_CC_CREATE			= 0x0153,
+ 	TPM2_CC_LOAD			= 0x0157,
+ 	TPM2_CC_SEQUENCE_UPDATE		= 0x015C,
+-- 
+2.47.3
 
-Roberto
 
-[1] 
-https://lore.kernel.org/linux-security-module/20190614175513.27097-7-roberto.sassu@huawei.com/
-[2] https://lore.kernel.org/linux-security-module/87ikvaovnf.fsf@intel.com/
-
+--uRZxzx7AXCaYfSvy--
