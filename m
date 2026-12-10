@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904138;
-	b=xnTwZLCIXQoy1ziRGLgtpjhIKHJFPd22RkWwXAgHnGPSiJEEiO2cOvQLnKenWnpDVwI+
-	 KkZkHKeJo0jY5BHRm8Iacpm3zps1/ug+gKg8oh4kq+7RQiqHQfyT+JKRtflkOsenCfj40
-	 zYxRmwaqtS/1ldrGeI5f7+kY1Qox1zZTWmLhrS5dE9FmeqVap6EzFklaTorx7hGMDc2ZE
-	 fJiSJfl6qgXLe2bVwhmHC7OTreOy7vKdZsLEoppL7ddD7BwFQE6Q0PeLQTWH3oH5BGyKu
-	 AbschoMv6/59W2qtxmGpOO9LuC/sSExw61LeffSeIyW/p6hdmuoBHGPxYp9+ZvotZlQ==
+	t=1796904563;
+	b=h+LKZlNnEYzwBQWzsUQAYPad80DyRczO7glC59jRCJlrWB8uF8f1CL+byi12RECkCy0J
+	 D8v2GS1MBUPCLO91zftl5+XniSi3XPPEQVopl2RlBkoRlBKAcIvPv01QqhDhCbPo7Hphy
+	 Xz1WEJcq8b9W3540UdLJDAsNqZhoUKcBp80Q6pUZRoAXzOyNH7iCuwcpnGAOrceCDTw4Q
+	 eWu5hZTi2bZfgfE4pBjpKZNr4OLlNft8LWJFyxs0kGi6HElXCj4xvvDjDzAIIRq7Msyen
+	 XSK2eRWlkWug2d5lV32PQ7hQqSgQRENEw10Q7ni3UUCWiUbcxi2kz5WRTTxXJoL9f/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904563;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
-	b=yVIu4Hyg13ZTmkHKCGjkSsWK/t5mZkm4xcXpy/U0PRxyWfdbkFPI9PgG+3vJ4Nq+wjay
-	 kfaW9/BmgehkKeSY4Jg1/5+w7P08EPqoZ4tTXkeXqzve3Ud3vJ5XcSFYU+HnTVVKAq17y
-	 Y42J9Zp13LALIkL1e6KTiHxdr5+rRfngySRXLQaLGSnlp5rqZ6PBHx2C6ZJzCH4ua4Knx
-	 yrcK1tn0l0hEtB90HwCRM/H8oJMFGeqoD3l9gIRq5a/eeWncgOqARXOgq7SaHj3VyGMu7
-	 6Fqh+u9YTLafrFCsf89iWgxDKTlJbOHn9MA64OhRTtsRfuyk2hmr0g8VyeNbiM7oqmA==
+	bh=CHJPkaOUqd6MKxC0xLmHyHvV3adk3ALohIrt1Yioyrk=;
+	b=Ho+LcFqcmMOqOL4fiP+G/M2X9MA7gGqv4WBhKV4/c0kkYR7aNmBWasmCFH4zYu3B8aAV
+	 QCujvTtzVhCNK453m4qrI4jTuzwr9T86K8hYEIQ7CmJgpGCgewHfPeBGZKgkOPPktt9Ck
+	 vG5Ckts2dCtWBCZ6VTazvY0Fgfe+4vO2TRBABxJc9EoKyR79iXEL+JCXja4Av4PxUy55L
+	 oDXFHCjsqCfFQ192OoadX/wOvI2h6yd4uyAqel4U5zOJ0uoOdTTUn5wLKlzkrmULF13J1
+	 116HNz/WsCy1kKL7hwACfx5QJJHkEkVTHa5qvJt7xX5dkdSyQsxgHaNuc93rSXwP9ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLqWNZEY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2DC606A325;
-	Thu, 10 Dec 2026 12:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542E4606A329;
+	Thu, 10 Dec 2026 12:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD451F00A06;
-	Thu, 10 Dec 2026 12:02:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLqWNZEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5E491F0092B;
+	Thu, 10 Dec 2026 12:09:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904137;
-	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
+	s=k20260515; t=1796904563;
+	bh=CHJPkaOUqd6MKxC0xLmHyHvV3adk3ALohIrt1Yioyrk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mhrlc5kpBm90Lq76jl4pcxxhzVCVVzbZzJNwRB8S2ORen/tFNEGzx/s7tHF/Akcni
-	 OTW7Pio923ecLSGzxdM5oAfCSRtuO7MQ/Ym4INKoo0EXuoNoTaA1QCELL9q2BqqmwT
-	 w4KmPuAmXiiQbky9vLn5FL5xaaTRGMzdE/GzJn56xdRhzAOC7jVEyymqn0701zAS6A
-	 +/pG69C+gC2C1OfIPIHPBFHSBmgofYKHVu0yrBlCadH7c3FHYZng7k+F77+7Mfht5C
-	 BFO4FQoEAgGyII4Mwb/APQP/z2oMKtf1emqKtUZu9D8eK4O8OZh5Thh9L/yplsBneR
-	 5CvwElKPq+18w==
-Message-ID: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
-Date: Thu, 10 Dec 2026 13:02:08 +0100
+	b=fLqWNZEY2kXctPwxtowWR0ow5lqlICXTQAazEoPCeyr/1n7P3OTaFem4PNRvAq5um
+	 O/H994sJmdCjmlIogs6ReKtejG5zjRtjw3NZRbLefltbBcT1OYV+PqUMngfqOw9Ulm
+	 Q6NF36eLAe1jbgwN4yfGVfUtVOl0dpGA+7IQKaAE8BWtBv4oBNXdCO5VNk8efi3Ovw
+	 tTJj6StvXDC8wTE0PQNTM1Lg7dLchNOJsaRN7Mdg86yx1KPaEjrMGV/JIYXic68PNx
+	 3aWR3jFxOQQSFPb/QwpkbxyDpcyliGtvRwUwHRAM9b32dGGWT+QmySwaBr5LOraCaQ
+	 blJAMb1f0eWtg==
+Message-ID: <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
+Date: Thu, 10 Dec 2026 13:08:59 +0100
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -52,21 +52,58 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-To: "Liam R. Howlett (Google)" <liam@infradead.org>,
- Hirotaka Yamagata <hiro@pisnp.net>
-Cc: ljs@kernel.org, akpm@linux-foundation.org, linux-api@vger.kernel.org,
- chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org,
- mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org,
- roman.gushchin@linux.dev, shakeel.butt@linux.dev,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
- minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+To: Jarkko Sakkinen <jarkko@kernel.org>, fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+ linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+ linux-security-module@vger.kernel.org, Aleksa Sarai <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alex@amutable.com>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Alexei Starovoitov
+ <ast@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Andy Lutomirski <luto@amacapital.net>,
+ Arnd Bergmann <arnd@arndb.de>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Ben Segall <bsegall@google.com>, Christian Brauner <brauner@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, David Howells <dhowells@redhat.com>,
+ David Woodhouse <dwmw2@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Eric Biggers <ebiggers@kernel.org>,
+ Georgia Garcia <georgia.garcia@canonical.com>,
+ Giuseppe Scrivano <giuseppe@scrivano.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack@google.com>, Hugh Dickins <hughd@google.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Ingo Molnar <mingo@redhat.com>,
+ James Morris <jmorris@namei.org>, Jan Kara <jack@suse.cz>,
+ Jason Gunthorpe <jgg@nvidia.com>, Jeff Layton <jlayton@kernel.org>,
+ Jiri Olsa <jolsa@kernel.org>, John Johansen <john.johansen@canonical.com>,
+ Jonathan Corbet <corbet@lwn.net>, Josef Bacik <josef@toxicpanda.com>,
+ Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, KP Singh <kpsingh@kernel.org>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Lennart Poettering <lennart@poettering.net>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Matt Bobrowski
+ <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+ Michal Hocko <mhocko@suse.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
+ <mic@digikod.net>, Mike Rapoport <rppt@kernel.org>,
+ Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+ Paul Moore <paul@paul-moore.com>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Peter Zijlstra <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Serge Hallyn <sergeh@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Valentin Schneider <vschneid@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Yonghong Song <yonghong.song@linux.dev>,
+ Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <axirN3FwHMSZ1AYN@kernel.org> <axit_jH7TaDSkzkE@kernel.org>
+ <axiyJGxQSObSNuj7@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -113,32 +150,61 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
+In-Reply-To: <axiyJGxQSObSNuj7@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
->  		return -EINVAL;
->  }
->  
-> +/*
-> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
-> + * @folio: The folio
-> + *
-> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
-> + * marked even if it is not lazyfree yet.
-> + */
-> +static void madvise_unfree_folio(struct folio *folio)
-> +{
-> +	if (!folio_test_anon(folio))
-> +		return;
-> +
-> +	if (!folio_test_dirty(folio))
-> +		folio_mark_dirty(folio);
+On 12/9/26 02:43, Jarkko Sakkinen wrote:
+> On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
+>> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
+>>>
+>>> I can promise to provide 8 month window for as critical issues as this.
+>>> This was the max wait-window.
+>>>
+>>> To have longer windows I would have to stop thinking or reading about
+>>> anything. For me this was more like a frustrating itch than anything
+>>> else.
+>>>
+>>> I would assume that it is very common sense to think kernel having two
+>>> tracks for process containment:
+>>>
+>>> 1. A faster track to provide tools that are considered but do not
+>>>    require anything massive for kernel that it already dos not have.
+>>> 2. A slower track focused on making the management of containers better
+>>>    and more secure. The faster track should aim not to cause any
+>>>    bottelenecks over here.
+>>>
+>>> Just with vim, patching Chromium sandbox took me 15 minutes, and last
+>>> time I've looked Chromium's source code was 2011. Trace derived
+>>> sequence diagrams for anything I put this on hard to not get in
+>>> balance. They look boringly same.
+>>>
+>>> This tells me that give it to bot and they can mass patch like hell.
+>>
+>> Try it with an agent harness. If you do use my tree over patch set for
+>> up to date version, which is just bug fixes because uAPI is good.
+> 
+> Cells is neither enforced to use this. My Cells example was to
+> only so what is imaginable rather than what I think it should
+> be.
+> 
+> There are two possible futures here:
+> 
+> A. Cells would use runs.
+> B. Calls would not use runs.
+> 
+> In the future B, it would be quite likely that Cells ought to be
+> for more data center centric use cases and fbrun() at the other
+> end. Nothing wrong in that.
+> 
+> Cells is not designed for what fbrun() is good at, and that goes
+> in the both ways.
 
-Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
+I suggest to stop talking to yourself on the mailing list.
+
+It annoys people.
+
+To the point that I will put you on my spamlist if this continues.
 
 -- 
 Cheers,
