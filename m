@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.76.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897654;
-	b=kl12tuinh8NbZdpOP0yoglNWzzIG37kjNauqBmJ8EPlELptPEQzzAg76TS3NfvltQJ/e
-	 inKhU/mJj0SjsmCmLDG25wAI7ljCFY1iGHSykHMfPZHfniEB+aiaTjhu2U7Qd8VA7J+2+
-	 bJ+ZL6VZpRRBDWBq/LCi/95a1W7YZSGWaPvcpj79/UyaMIN/BXCg2xUpxBzo2nK48bV8G
-	 GyLfDfZ4g2BlAScjUeWw9fMGA6Vqnm/Zyi4qmg79pLirMxEoJcuUBFUku1HQh/cxdUnAJ
-	 fX3lcYPxw0Gp/07b8yVKOrS31D3nHZZOMancWrbxdDpY/KkNVr8B4+qXHb7nELfkp+A==
+	t=1796904138;
+	b=xnTwZLCIXQoy1ziRGLgtpjhIKHJFPd22RkWwXAgHnGPSiJEEiO2cOvQLnKenWnpDVwI+
+	 KkZkHKeJo0jY5BHRm8Iacpm3zps1/ug+gKg8oh4kq+7RQiqHQfyT+JKRtflkOsenCfj40
+	 zYxRmwaqtS/1ldrGeI5f7+kY1Qox1zZTWmLhrS5dE9FmeqVap6EzFklaTorx7hGMDc2ZE
+	 fJiSJfl6qgXLe2bVwhmHC7OTreOy7vKdZsLEoppL7ddD7BwFQE6Q0PeLQTWH3oH5BGyKu
+	 AbschoMv6/59W2qtxmGpOO9LuC/sSExw61LeffSeIyW/p6hdmuoBHGPxYp9+ZvotZlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897654;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=Nxs0N7T+EnfoWHn06F17y0tWKzMjfG8CXNZznV9tcYY=;
-	b=h4oRkuyNkUz67SEPkihrizVS0IFyRlMmfYN2n4m5d9CnOAgZm/KsRC9vnjg2bvwbR/jM
-	 /wBifVdAEgQ4eMe3PLM4dk04RccgXx22vqFlQvf0zXi9962+heH+hxus4FJCnjOrYZHB0
-	 PYeRDKSjq5KuC5TdFA9GLpmS6bQelrkHx8PD6oPYEXr/XXrHM1YCsu3w4+/QZrW5rkGh9
-	 XjUWKp/fdprQ5WTBR6hEJdmXixuHN2fpMgOB63JGg3E7ZQ+7QT6K6v7HEAXid0rniwYsp
-	 vNBJFhlvSmygz86qi6VkJ1B9uwkOOnJ9waPSt0ZlW2/NrsbQLgPw1p3Z1yn97lWqrgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904138;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
+	b=yVIu4Hyg13ZTmkHKCGjkSsWK/t5mZkm4xcXpy/U0PRxyWfdbkFPI9PgG+3vJ4Nq+wjay
+	 kfaW9/BmgehkKeSY4Jg1/5+w7P08EPqoZ4tTXkeXqzve3Ud3vJ5XcSFYU+HnTVVKAq17y
+	 Y42J9Zp13LALIkL1e6KTiHxdr5+rRfngySRXLQaLGSnlp5rqZ6PBHx2C6ZJzCH4ua4Knx
+	 yrcK1tn0l0hEtB90HwCRM/H8oJMFGeqoD3l9gIRq5a/eeWncgOqARXOgq7SaHj3VyGMu7
+	 6Fqh+u9YTLafrFCsf89iWgxDKTlJbOHn9MA64OhRTtsRfuyk2hmr0g8VyeNbiM7oqmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=drivenets.com;
-	spf=pass smtp.mailfrom=notifications.drivenets.com;
-	dkim=pass header.d=drivenets.com header.i=@drivenets.com header.a=rsa-sha256 header.s=2ngj7kjimbgwlaksid3duu3caqiyw6cw header.b=op8VvcxT;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=5OBgJyt5;
-	arc=none smtp.remote-ip=24.110.76.197
-Received: from i76-197.smtp-out.eu-west-1.amazonses.com (i76-197.smtp-out.eu-west-1.amazonses.com [24.110.76.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1A8606A6A6;
-	Thu, 10 Dec 2026 10:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E1A8606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=drivenets.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=notifications.drivenets.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2DC606A325;
+	Thu, 10 Dec 2026 12:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=drivenets.com header.i=@drivenets.com header.a=rsa-sha256 header.s=2ngj7kjimbgwlaksid3duu3caqiyw6cw header.b=op8VvcxT;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=5OBgJyt5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=2ngj7kjimbgwlaksid3duu3caqiyw6cw; d=drivenets.com; t=1796897648;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=Nxs0N7T+EnfoWHn06F17y0tWKzMjfG8CXNZznV9tcYY=;
-	b=op8VvcxT/o6VWmYtdkmWYYsQFLKMexAzAqLPgSmEX9ukMskTx0ZeB3+4Fa/urqZo
-	FbfjSMdpgf8AFyEHIlvE/ksbueXthAGTmiUHfT1jM/bJCNe0vFpPp7PFvFTvU1Xugnp
-	PmU1646m4mP6O2OlHIJr1lkuvEskRZT0WuHNyjlaMOrTU27QkB/x27tNIHUt4H+IDjH
-	1NvMVEmF/Su+SxuEjNre2FZ8fMdf51LynrcuZDprEcQznPAfKBZPgPexX5M2osyvYNh
-	5q7nTlBgjG12v+Yb5ktoVWea9O6JfafiBuE2gTHpGMTUasXylsZiXbsVFUOJ/Y3qvsl
-	sD1NnZcJVA==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1796897648;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=Nxs0N7T+EnfoWHn06F17y0tWKzMjfG8CXNZznV9tcYY=;
-	b=5OBgJyt5HoX5BMgbB/izPJl69mXtZm7yr0jxCb7a45iKQXN8TuqyBTLJtkgJRiOG
-	HEQoy5N79Ibe+Pdg3BK1JvMkgacef1hl0vdRsz9MCHfisZxVxaOd2t793mDAgCPXI8y
-	4og3zKspcvfmECeqGyvn039mETET8lXOuaDDalI0=
-From: Ron Harel <rharel@drivenets.com>
-To: Christian Brauner <brauner@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Serge Hallyn <serge@hallyn.com>, Niv Bromberg <nbromberg@drivenets.com>, 
-	Eyal Kazula <ekazula@drivenets.com>, 
-	Gal Raifen <graifen@drivenets.com>, linux-fsdevel@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org
-Subject: [RFC] Delegating network namespace entry without CAP_SYS_ADMIN
-Date: Thu, 10 Dec 2026 10:14:07 +0000
-Message-ID: <010201a25f722c90-0c396e17-2e43-48ac-b124-6c640f9a71fc-000000@eu-west-1.amazonses.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD451F00A06;
+	Thu, 10 Dec 2026 12:02:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904137;
+	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mhrlc5kpBm90Lq76jl4pcxxhzVCVVzbZzJNwRB8S2ORen/tFNEGzx/s7tHF/Akcni
+	 OTW7Pio923ecLSGzxdM5oAfCSRtuO7MQ/Ym4INKoo0EXuoNoTaA1QCELL9q2BqqmwT
+	 w4KmPuAmXiiQbky9vLn5FL5xaaTRGMzdE/GzJn56xdRhzAOC7jVEyymqn0701zAS6A
+	 +/pG69C+gC2C1OfIPIHPBFHSBmgofYKHVu0yrBlCadH7c3FHYZng7k+F77+7Mfht5C
+	 BFO4FQoEAgGyII4Mwb/APQP/z2oMKtf1emqKtUZu9D8eK4O8OZh5Thh9L/yplsBneR
+	 5CvwElKPq+18w==
+Message-ID: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+Date: Thu, 10 Dec 2026 13:02:08 +0100
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -73,105 +51,96 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.eu-west-1.3U9o3KJ/2kQvj+TvM/rG99/IlgDcztBDpzkiTUryktE=:AmazonSES
-X-SES-Outgoing: 2026.12.10-24.110.76.197
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>,
+ Hirotaka Yamagata <hiro@pisnp.net>
+Cc: ljs@kernel.org, akpm@linux-foundation.org, linux-api@vger.kernel.org,
+ chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org,
+ mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org,
+ roman.gushchin@linux.dev, shakeel.butt@linux.dev,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
+ minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+>  		return -EINVAL;
+>  }
+>  
+> +/*
+> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> + * @folio: The folio
+> + *
+> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> + * marked even if it is not lazyfree yet.
+> + */
+> +static void madvise_unfree_folio(struct folio *folio)
+> +{
+> +	if (!folio_test_anon(folio))
+> +		return;
+> +
+> +	if (!folio_test_dirty(folio))
+> +		folio_mark_dirty(folio);
 
-As part of DriveNets' ongoing security and hardening work, our team has
-been working to reduce the privileges our NOS runs with. One obstacle we
-keep running into is network namespace entry. I'd like to discuss
-allowing an administrator to delegate entry into specific network
-namespaces, without requiring CAP_SYS_ADMIN for it.
+Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
 
-CAP_SYS_ADMIN is a catch-all, and for software that switches between
-administrator-provisioned network namespaces, it grants much broader
-authority than is necessary. CAP_PERFMON, CAP_BPF, and
-CAP_CHECKPOINT_RESTORE were split out of it for similar reasons, and we
-think network namespace entry is another operation worth making
-independently delegable. Concretely, the goal is for an administrator to
-be able to authorize an ordinary process to enter selected network
-namespaces while it remains in its existing user namespace.
+-- 
+Cheers,
 
-We're limiting this proposal to network namespaces because this
-delegation model may be unsuitable for more sensitive namespace types,
-such as mount namespaces. A type-specific rule would be consistent with
-how setns() already authorizes other namespace types (e.g. PID
-namespaces).
-
-The approach we have in mind is to express this delegation through
-ownership and permission bits on the network namespace's nsfs object. An
-administrator would call chown/chgrp and chmod on the namespace handle,
-such as one created by iproute2 under /run/netns, to grant entry to a
-user or group. Either the write bits or the execute bits could authorize
-setns(), whichever is considered more appropriate.
-
-A dedicated capability, like those earlier splits, would be a simpler
-alternative, but it would still be all-or-nothing, allowing entry into
-every network namespace within its scope. Delegating through the nsfs
-object instead lets an administrator granularly choose both which
-namespaces may be entered and by whom.
-
-Delegation would be disabled by default, with network namespace inodes
-retaining today's root:root ownership in the initial user namespace and
-read-only mode 0444. Since nsfs inodes are currently immutable, enabling
-it would require network namespace inodes to accept changes to ownership
-and the selected delegation bits while still rejecting unrelated
-attribute changes; other namespace types would remain immutable.
-Changing the ownership or the delegation bits would require
-CAP_SYS_ADMIN in the network namespace's owning user namespace. Managing
-delegation would therefore require more authority than ordinary file
-metadata changes, so file ownership, CAP_CHOWN, or CAP_FOWNER alone
-would not suffice.
-
-At setns() time, the existing capability-based authorization would
-remain available for backward compatibility, and this delegation would
-provide an additional path. This path's permission check would use the
-caller's kernel-mapped credentials and standard owner/group/other
-selection, including supplementary groups, without allowing
-CAP_DAC_OVERRIDE to bypass it, so file-access privilege cannot
-implicitly grant network namespace entry. It would go through
-inode_permission() to retain VFS and LSM mediation, and would live in
-netns_install(), which covers both namespace-FD and pidfd-based setns().
-
-Permission via this delegation alone would not be sufficient, so a
-caller relying on this mechanism would also need the target's owning
-user namespace to be the same as, or an ancestor of, the caller's
-resulting user namespace. Without this, an unprivileged user could
-create a child user namespace, gain CAP_SYS_ADMIN within it, and then
-create a network namespace owned by that child user namespace, delegate
-entry back to their host UID, and then execute host setuid programs in
-an attacker-controlled network environment. The ancestry restriction
-prevents this on the delegated path, since only parties already
-privileged over the caller's user namespace could configure an eligible
-namespace; the existing CAP_SYS_ADMIN path remains unchanged.
-
-Under this rule, a host administrator could still delegate entry into a
-network namespace owned by the initial user namespace to an ordinary
-host process, and that process could subsequently execute setuid or
-file-capability programs as usual. What this delegation path would not
-permit is a process in the initial user namespace entering a network
-namespace owned by a descendant user namespace, even if the namespace's
-permission bits would otherwise allow it.
-
-The delegation policy would belong to the namespace object, so procfs
-paths, bind-mounted handles, and transferred FDs would all use the same
-policy. That policy should persist for the network namespace's lifetime,
-including across inode-cache eviction and recreation of its nsfs inode.
-Authorization would also be checked at each setns() call, including
-calls using already-open FDs, so administrators could change or revoke
-delegation for subsequent calls.
-
-We would be happy to send patches, but wanted to get feedback on the
-security model and interface first. Does this seem like a reasonable
-model for delegating network namespace entry? In particular, is the
-user-namespace ancestry restriction sufficient to preserve the relevant
-security boundary, including subsequent privileged execution? Are nsfs
-ownership and permission bits an appropriate interface, and if so,
-should the write or the execute bit carry the delegation?
-
-If I missed anyone who should be included, please CC them.
-
-Thanks and happy holidays,
-Ron
+David
