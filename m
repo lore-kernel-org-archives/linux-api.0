@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913504;
-	b=Pz9Ws5B5rDxnWovabYZERORqvWB8TkBrT7vHCkJMGR/pA/Jypm/V/UE2qbTVgkYgXJ+M
-	 nPtC00W9GyHpIOt/i7L3ZChB7Wd5HvXBUEcsrUjsRdFuAJ10q5lUUjXN3JmSeTf/+gV0V
-	 kA+qrjvltfDdCwD516urZV9GuwcD3Z7ls79zZMG8S8SV2+5Jk+b9oE7WNO88/NDMVDIMu
-	 tP7PTOh9yAskywp6m2uME0rRuqZXgIVSxUjSu0GvXnCKJaKMFnChvtCVucvv5uOwXJewr
-	 Af5W94EmUbVgo0QqDMrbOVTUqYU5BaYrxQiAlBfesYE2fRjdxsmlERhBrGzjxVMitXQ==
+	t=1796913942;
+	b=Z+2YSXhoJBObuTdFeKZ3Kkgu6qfW2emIfEsGpytbNcOwF0/jp087RhpzG8llkpIfXKMy
+	 8Iryg0vFAG4SHJVUIABcdt4qybDVeWzkO69P0L5Jf3g4M2rEbNvvUDFDZ+SzzNSxjXTA+
+	 YC/yDh9dv0XoKNItxBuO56nIByMnRj5wY/KV6dTWuSMzkxATESyEZMaKFB1UajVPAWHXB
+	 12/B0vdDGMfnVtGAJiYmLNR09csfCwvRq+sIgCSPd8KuH9eVjtMflHtHFfAOZeNHcQA7I
+	 0AYLL5JwEnzY6WfzLpkEHQ76/94ZgeKxp46N9/3odAwXtSDtTyeiDXGHegdJ+8bZkxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913504;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=;
-	b=NVdlBZQ/eqJQ/Eqb2visU1BOtqaGBkw7AGBUZXkqojTDyVyuJT9fTgPQ0fZd61b0w/GS
-	 2PZGL4Rgd2TWddNrsQZLIEvXr12/5Nom1OKtyq4uN+XSReFHPqtBCRZXuaVZOL8VQ23QD
-	 sK8O0Z5iGGWHVWCEH/sppam+eZzTcL7aRhaRrhbVXqAcsPmfdiLkReGMYtdDO8+eGqZFa
-	 T9nJBv2EX3plTRHWgdhirQcgGYnx90sVCtITMKUdwIehUj0TazsR0BohcLezU+DgW5U+L
-	 4VvXrsjRJYdRjaYBn2XjUD4ye+VIspXRGbUvjbTFyAmoqXySfluQm/k73mXWd8yasGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913942;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=WAmaXBYwk1dWD8VYxJnsTNPocb+9gSX7aEnBamzuti0=;
+	b=FqlF6yKAzXZLWXp+DTa3HtutaUS8LPm8WUzsErWPB5GIyHtrCKYZ0ab7r4DEkW3haliW
+	 DKhchFvDjEJykSPwLbf8RMhu9nJWdao2bFuVUd7DbwiO6I8tMXmCZ29slm7lsNqWXYmKz
+	 QGZ4uCb21RyoVK8rUD7w8JwZlnB0buGWXmMPmgxylcw8y5wq9jszz7941BdnuYyAlsrMP
+	 1hfPSpD6pMTdkgj5c9eseU8cuRmSLCpEd9oyL+HDoda3iCB6W3bkPloUqWNXbijLIwU6/
+	 Aqz+5L5wDpKVR5e7U0WCZgbOWauLnoQYuUTSHhb5GMciKR1geB5cg+mkwz9+YN+W3eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="z12B/pnh";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32419606A31A;
-	Thu, 10 Dec 2026 14:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32419606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z12B/pnh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=; b=z12B/pnhuQ1w8KjE56psJyma32
-	TeTU4lsMCWoqRWkYJyEpOxWIGS8fXhcOvEADp5GtLJ2zn5fI8qsfkcIzJ+DNbBPzhgbLg9ldDAs60
-	mODC+SSZqO9vFC6ECsEh4r74JFyC+GYdMkzA5yKLyj08VeurrwyXg6XuzyOZHaDn6rON14iaRzjm3
-	H23KRm9XJ/CLM+udS+USI515hb8wCo3tm0t0C/bT0wcZ5gdmtD7gt6pbqv/h/c2Dw9WY4bPAeZBMq
-	tRv4p7jNs10DYDFbjIsP0T3z4qitocLATheWZEFo9kMj4f+YB1nVRHLhZ8esMQQxBC0hYaL7YnbrX
-	4HBHhdUg==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfHk-0000000FYEk-2f9I;
-	Thu, 10 Dec 2026 14:38:16 +0000
-Date: Thu, 10 Dec 2026 09:38:10 -0500
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-Message-ID: <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79897606A31A;
+	Thu, 10 Dec 2026 14:45:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79897606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id AC8CA68D0D; Thu, 10 Dec 2026 15:45:35 +0100 (CET)
+Date: Thu, 10 Dec 2026 15:45:35 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261210144535.GA6070@lst.de>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com> <20261209030904.GC2380@sol> <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -75,57 +67,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
-> > index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
-> > +++ b/mm/madvise.c
-> > @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
-> >  		return -EINVAL;
-> >  }
-> >  
-> > +/*
-> > + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
-> > + * @folio: The folio
-> > + *
-> > + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
-> > + * marked even if it is not lazyfree yet.
-> > + */
-> > +static void madvise_unfree_folio(struct folio *folio)
-> > +{
-> > +	if (!folio_test_anon(folio))
-> > +		return;
-> > +
-> > +	if (!folio_test_dirty(folio))
-> > +		folio_mark_dirty(folio);
-> 
-> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
-> 
+On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+> It would have been great to build all the required parsers into the
+> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is 
+> why I left the rpm parser [2] out, and allowed it to be loaded from a 
+> separate kernel module, so that Linux distributions can keep their existing 
+> RPM headers.
 
-It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-will now use one.
+Adding in-tree hooks for out of tree modules is an instant NAK.
+Don't do that.
 
-                               pte dirty   folio dirty   folio dirty
-                                                          + patch 5
-    64K                              922           683           490
-    1M                              2902          6493          4089
-    16M                            38996        102127         62346
-    64K, 3 other threads           10303          1377          1003
-    1M,  3 other threads           12191         11341          7440
-    16M, 3 other threads           65322        139170         87777
-
-
-
-The pte is cheaper for a large buffer in a single threaded task, but it
-costs a TLB flush on the next MADV_FREE.  With other threads running
-that is ~9us per call regardless of size, so 64K goes from 1.0us to
-10.3us.  The use case in the volatile ranges cover letter is many small
-buffers in a threaded process, so folios seemed to fit better.
-
-I don't have a user for this myself.  Hirotaka, John, does this work for
-what you need?
-
-Faster chromium wbn.. less vma code to do it would also be nice.
-
-Thanks,
-Liam
