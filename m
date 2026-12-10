@@ -1,115 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935030;
-	b=DnzNyRA1+Aqtv9gSQ0a8MwJyCJiBX+4mqVn2NW+u+9sGL/pWGDysbeL2nKOt5JZ4vjrw
-	 my5mrGUHx+as61ZzMu/L9YSN0RGjJCgMj4RU9IJNCzD8SBH8ZJtVZxliOkzGqfKJg227x
-	 m755fE1/6cpG56pAkuvLLKdksxk4ff9M0UuwEnnTI5DDTJu1AnypFq9xhMaa8YXZqF9l9
-	 P4fiwYpA/Sdgb6YE0AYh/44qgRyWF435JU3Q/OYFJsBkdcAmYJ3u9vn/o9IG871BYTLEg
-	 Z0abUcbcTUw3AxQ0c3kQLdyp4jJTYNzcxG5hBQFHhAnbbfCAv6lh53xsYSnuZGPLJ/Q==
+	t=1796935534;
+	b=wRE7sKHT902BRNjEH0HjDZ0wmXBLWOyKAxcX8IDfMGdy3JT9qtx6nxvZ3A5H+P3CrMAc
+	 00BeVvOuheNFy/29dExUKFqW/5ftgUcDjTKl2+F4DEILcIt4zqyB3OEKa1SSmOEtqIyT7
+	 OaPw0XjQcwglKjLOTpNgbfJYVtJIhOm049h1ZS7kBP9OR1al2xufZDTgxrdnz7BOBBExY
+	 LLxtT+wGck3ADUEBn2+itMr8/AOxRtvrIPHXw77Tu17uFDvJn2hZ7mLhofkdxHsCsj2B9
+	 QuEXSjgHwxJDjr00Xi4jW1rCFmVNI7r0dn/rInw4u/3cxSkSTjtPj+Aa8gc2p7kvBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
-	b=bGC8W3S6DZQGFoyvDQ8BlkdAjDXlG1XuuDFiWTjfFvWxdTmLQ45z51N6TqInSU4WPIWI
-	 ac1t3e1Vn4CYPxROikDtO+2zHiHBSdu27A2R/iYjMMO1r3a3MyemPzh00rNejDGN30L3d
-	 +kkbKdiVmp6BOQSwa8vXUNyETb+VqvP/hRWyad73fXgyouKraas8Dc/it/LUfOohKtzk/
-	 CW2iszZYSIT4d6Rj02l7CCEmOVoq0TMUPYeqhk855qkVGko5US/J0u2xqXKhEpUGjnp2E
-	 O+edQInxXiEw8mG45eq0N7FH9iC4YZgDwOPJPQ5wnqkbxo8UClQMsC/2xfe8TvCkLXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935534;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Z7OQsP2nTGtPB0YeQuzOvrlu6UvkW+y70JOQyuKBT70=;
+	b=zDnLBoOGuYO/U1mbezWcVDZL3kBoMrqNmrYncvsUaBN2kBktR28BBDXfqCBiOBUUgTKe
+	 qaPurbfc58lOLgtO2Stsy6YT99Ym7gwno/swS16QdoFlzubruZV8W8SP1wEELMaS+8yd6
+	 FHfeWrcFf401dpOey6+dGPyOfZZ02NymjvKTG9KGSAVozmf4YWJnn9QIUNi/qZHuuFwEE
+	 2LHRyDYbTj9vQ4quFgyGMeLzIxCbvcTJPabArwgSF4HhauLgIAvMdNlHo8FkVoGQxL/lj
+	 jiJJM76SwfCeeCUQ8HxG5b3Aq8wvt7nkq5TObj0JDZN7V1C258t+NVTreY1Qoy7GbZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.46
+Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 45C30606A31A;
-	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 087761F00936;
-	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935029;
-	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AL+n+zKiiHOH2RDvhl4yHd1bl7lyqcbM/l2be7Pg2xSQyz2eC+DDp6PmlwTfOkQ3t
-	 1rGeWP/v0VKJcgr2gCnTyeZPN50AJx+qg4CKFAw0uAzJ5E1q292RpvmKkF4gjuMkiE
-	 ke3h9QqozLY1pCA3VpBHEhSD4PZ17UFFaMM0hk+z3vse8A9O0fhiw5w7LWGxfGzm2u
-	 aJTSSnf59sXlj1PVASXd+nn49K239lngyjwAN90lS72xvMFP8W+9ZXq4AQ5eF6uZi4
-	 Gqyh2vTQ+dEVlT12vFZrJJf4axfeW/XkTZKAjOvWeTSDdoNKD0ptiNjpUGcTM6wJkP
-	 aFtI5HdwiZbVQ==
-Date: Thu, 10 Dec 2026 22:37:05 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axsNca3_e5hoHtJq@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <axirN3FwHMSZ1AYN@kernel.org>
- <axit_jH7TaDSkzkE@kernel.org>
- <axiyJGxQSObSNuj7@kernel.org>
- <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7698606A32E;
+	Thu, 10 Dec 2026 20:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7698606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.196])
+	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jll780C5HzpTr0;
+	Fri, 11 Dec 2026 04:44:20 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id 1ABFB40009;
+	Fri, 11 Dec 2026 04:45:24 +0800 (CST)
+Received: from [10.81.204.128] (unknown [10.81.204.128])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0D2lGRLDxtrXi4MAA--.5795S2;
+	Thu, 10 Dec 2026 21:45:23 +0100 (CET)
+Message-ID: <7ef62a73-f365-4e8a-a626-54d59dd3f530@huaweicloud.com>
+Date: Thu, 10 Dec 2026 21:44:56 +0100
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -119,94 +51,86 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+To: Christoph Hellwig <hch@lst.de>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, viro@zeniv.linux.org.uk,
+ brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com,
+ da.gomez@kernel.org, samitolvanen@google.com, atomlin@atomlin.com,
+ akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+ jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+ omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+ linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, zohar@linux.ibm.com,
+ dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
+ linux-integrity@vger.kernel.org, pbrobinson@gmail.com, zbyszek@in.waw.pl,
+ mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+ dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+ petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+ linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+ <20261210144535.GA6070@lst.de>
+Content-Language: en-US
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261210144535.GA6070@lst.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:2hC2B0D2lGRLDxtrXi4MAA--.5795S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw43Kw4DXw1UAw1xCrykZrb_yoW8XrWDpF
+	WfKr1rJw4Dtr40yan7Aa18ta1YgwsayrWaqF95JrySywn8urn2yr1xZrW29asrCr4kGa1j
+	g3WrXr1UKayqyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xUVZ2-UUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAJDWsaHnx1iQABsr
 
-On Thu, Dec 10, 2026 at 01:08:59PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/9/26 02:43, Jarkko Sakkinen wrote:
-> > On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
-> >> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> >>>
-> >>> I can promise to provide 8 month window for as critical issues as this.
-> >>> This was the max wait-window.
-> >>>
-> >>> To have longer windows I would have to stop thinking or reading about
-> >>> anything. For me this was more like a frustrating itch than anything
-> >>> else.
-> >>>
-> >>> I would assume that it is very common sense to think kernel having two
-> >>> tracks for process containment:
-> >>>
-> >>> 1. A faster track to provide tools that are considered but do not
-> >>>    require anything massive for kernel that it already dos not have.
-> >>> 2. A slower track focused on making the management of containers better
-> >>>    and more secure. The faster track should aim not to cause any
-> >>>    bottelenecks over here.
-> >>>
-> >>> Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> >>> time I've looked Chromium's source code was 2011. Trace derived
-> >>> sequence diagrams for anything I put this on hard to not get in
-> >>> balance. They look boringly same.
-> >>>
-> >>> This tells me that give it to bot and they can mass patch like hell.
-> >>
-> >> Try it with an agent harness. If you do use my tree over patch set for
-> >> up to date version, which is just bug fixes because uAPI is good.
-> > 
-> > Cells is neither enforced to use this. My Cells example was to
-> > only so what is imaginable rather than what I think it should
-> > be.
-> > 
-> > There are two possible futures here:
-> > 
-> > A. Cells would use runs.
-> > B. Calls would not use runs.
-> > 
-> > In the future B, it would be quite likely that Cells ought to be
-> > for more data center centric use cases and fbrun() at the other
-> > end. Nothing wrong in that.
-> > 
-> > Cells is not designed for what fbrun() is good at, and that goes
-> > in the both ways.
+On 12/10/2026 3:45 PM, Christoph Hellwig wrote:
+> On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+>> It would have been great to build all the required parsers into the
+>> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
+>> why I left the rpm parser [2] out, and allowed it to be loaded from a
+>> separate kernel module, so that Linux distributions can keep their existing
+>> RPM headers.
 > 
-> I suggest to stop talking to yourself on the mailing list.
-> 
-> It annoys people.
-> 
-> To the point that I will put you on my spamlist if this continues.
+> Adding in-tree hooks for out of tree modules is an instant NAK.
+> Don't do that.
 
-I answered to Christian what I'll do with this but here's the
-summary because I can give you heads up how this will continue:
+When I introduced the parser framework, I did have the rpm parser in 
+mind, because giving appraisal access to the signed file checksums that 
+Linux distributions already ship, at no cost for the vendors, seems to 
+me a very compelling argument (I know what it takes to inject a digest 
+list with the native kernel format in each RPM, because I did it, and 
+believe me, it is not nice).
 
-1. Improve the test. I'm developing concurrent artificial runs,
-   improving failing case recovery, as I want to simulate also
-   that instead of collapse on assertion.
-   
-   I also want to add Cells into this over time.
-2. I'll fix the bugs that come along. One fix was sent, due
-   investigation of succesful run tho but it's a start.
-3. That will as a side-effect likely mature this feature; or
-   alternatively drive into conclusion that it's a no-go.
-4. The main cornern is not good, enterprise use of namespaces.
-   It's the large mass of myriadic, i.e. not high standards,
-   use of namespaces, which is progressively cheaper to
-   exploit.
+I didn't think of the parser framework as an exception, since 
+filesystems work the same way: parsers call 
+digest_cache_register_parser() from their module init function, as 
+filesystems call register_filesystem().
 
-This is "v13" of the patch set series. which leads to some mainline
-bug fixes at worst at the other end of the spectrum, up to to subset of
-characteristics making sense for the mainline.
+The first user of the framework is the in-tree TLV parser (patch 10). An 
+additional benefit of the framework is that in-tree parsers can be 
+selected individually and built as kernel modules. So, I could submit 
+the rpm parser for inclusion, and whoever does not want it can simply 
+not select it. Or, if the problem really cannot be solved, I'm fine with 
+leaving it aside for now.
 
-It's good to maintain the branch, since feature is not huge, and do
-generally useful QA work around the topic, and also as it is based on
-non-conflicting choices with Cells, and can be compiled into same
-kernel (by tweaking only syscall numbers and cosmetic stuff).
-I.e., four test targets for edge cases.
+Thanks
 
-Just heads up for the spamlist decision but this is how it will
-go in the foreseeable future. In the process I learned a lot abot
-Cell's implementation and I'd hope to see some integrations for
-it but that's not my treat but I'm looking forward to try it
-out.
+Roberto
 
-Br, Jarkko
