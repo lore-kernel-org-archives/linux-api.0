@@ -1,71 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939019;
-	b=5ONGyAab+5wToCvecCsYig+QBAl0eBxqbGIp/jf+3ZctwGKCUsDkk5h25H9K5tqRIDpq
-	 dNOggfrhM2fKTNxpsti2lLnOoIWXqnaJ7D6lBFsAjzfh6Fhl72UQNUQyN02d6/GXcexpY
-	 4yXtH5yarAm7XTkcd9tivipH0l1mO93AG4+zXsBKkg3vghQLCeSd0M47X4h9QBnYsRf0U
-	 AqQh0l5TtzDAFoHRiN36CV9CPl00i0Wzgow7PEq0mYdX4HgBSuFgAT9hx3XQCEU7wcBrV
-	 TLmL24Hp7CMqUyER8Ga/Y5hp8SLJMTSLDYqYCjocLnFxN26CoH48blsCjLu4tVomH+A==
+	t=1796939512;
+	b=HfEyl7nyql68/ZiKxRicmbAqgXrUfDPd+DxifVZVkMCIKo19+6cni3XTKVeA41bWIcvq
+	 DVP0Pm1LykByRjUqWxi4LLJX+oDtZo51XmsQ/Oi8Ro+AnInlthX+gKmXNEhhFq1D2vV0v
+	 y1LiIiHa2PyqWT5M+qeB0SgpzyRbHM/HNE8C0QFSz2FSw1jiKooepxNcj1e03oiP3GWhI
+	 Yw/gLgfdp0M0RdYNCEShnEASFeJXsWmVlHxsCR2ZICEfoWat4zhsvtacAlIZLrQN2ZVy6
+	 1w2Xvfj1Uh8+oVFBNswp3+mTnMUp64JAQY48byS2mYBTxz/0UUUt2lnVZw3W7fXmMcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939019;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
-	b=XYPfUCyHUvNqvO5flCFnqFktLhpwei6jqE2AiF/Xo0MrkUb+uZNHcNWqYTuNk5fCImsc
-	 fYhc9lek9CXKkBn3tCvlZ2D0S3y6+yg/RgOO/5jLNkFsLzSFnCyvMGvXN0m4dCeqdbplI
-	 9mADsA+BSC6GJSCWnGpV/o9cUThKfMt8SBkbAEToRwJz2j6Iqpwh4KMmmeh4/2fYEQXgC
-	 WjQR2N5XOPaFk8h2oPVK4dlLmfQbLvzBkwtrmduvwTL/Zy4Mmz6pxdmRm0QK6R0U0elLq
-	 m0yOzBwxntzjgn/TeToddYkZX6Qu+Gp3R9jkD1QU8PxRQbFlT6htmKq30xf5SJN/ECw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939512;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=7BLq+iO+7sGMj6X9rAmAk5S2TmMVY4T6+24dUBHePVw=;
+	b=P8uaoiuQD4075/6d2fTl1TZA0/mhztt/7SQ39gkjS+ommKNgG07J6olaZg+AnTC2rJbo
+	 6IwaEaYZg1Clt7V0lfWCqC5oflt26FLqaMMvZ+ihf9g0awEOk3lV1etdp607cPVyL2A6S
+	 byFfhyTxvbLOUiA4TnHCC7kLfEzDLifrjY+0ubd6eNUO/YfKB+ysYvjUMqkN+J5L8jDhb
+	 c0dvYQG2PGUFBBrgh7pkHX5EpgU8CfAdgMcL9LZxF50llzKj9aUkbmkzs/SQ6UWq0DbMy
+	 BDgE5NnkT6HDBPsKndAQX38eHDlN0fMA/jD0CPqGtXANEe/kVxpHjoYWfhIcWYJ502Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98FA606A31D;
-	Thu, 10 Dec 2026 21:43:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2141F00A04;
-	Thu, 10 Dec 2026 21:43:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796939019;
-	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S54hHE6mR0iXXsJAmoDQFxj2KdVY8H/MMifSvWEQNjZmtpyq3foNh4jspMEYPy2c7
-	 Kk9Jc6GmohSQOGI+UcSmQpHTcCjRNhIm9sKZjj9W8Cifo9tx5+X+hhBU250ewVOqNC
-	 WZKrMyce219a8A5UsaHd5kflpOyJxf4O7tP+vS/SnEo/JIG5BYoHIknbuFPUmQZzCt
-	 4aecQwXiZnnXGFEGJGeiLidT1UD0fqOkl0KKWtY1+Xt2kCfr0f8uAexSH9W6anKrWo
-	 wxcVkunmbJi8tYOXVrdBALD0ZoYWsawV3dJ1NzTaiyZdY0lcbvGtXnfp7YUA5DvfQr
-	 u5IXByqa2oQ+g==
-Date: Thu, 10 Dec 2026 13:43:30 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261210214330.GA1983@quark>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5D0606A31A;
+	Thu, 10 Dec 2026 21:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jlmbr1cdhztTn2;
+	Fri, 11 Dec 2026 05:50:48 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id 9A7D14055C;
+	Fri, 11 Dec 2026 05:51:47 +0800 (CST)
+Received: from [10.81.204.128] (unknown [10.81.204.128])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0C2U2PaHhtr6EUMAA--.5193S2;
+	Thu, 10 Dec 2026 22:51:46 +0100 (CET)
+Message-ID: <0c2eedd4-3c06-4679-a732-a483514694e6@huaweicloud.com>
+Date: Thu, 10 Dec 2026 22:51:19 +0100
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -75,135 +51,104 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 01/20] lib: Add TLV parser
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
+ wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
+ selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+ eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+ pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
+ pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
+ jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
+ lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
+ Roberto Sassu <roberto.sassu@huawei.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
+ <20261209025829.GB2380@sol>
+Content-Language: en-US
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261209025829.GB2380@sol>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:2hC2B0C2U2PaHhtr6EUMAA--.5193S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ary8Jr1fKFyDKrWDXr1kXwb_yoW8Kr18pa
+	yq9Fs8Kr4vkF1Ivr4xua1xXF4rKrZ8Kr47Xr1rXr90kr98Cr10v3WIkr45uFWj9r4UKFyI
+	qr4aqryakw4DJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xUVZ2-UUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmt5ZgABsc
 
-On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
-> On 12/9/2026 4:09 AM, Eric Biggers wrote:
-> > On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
-> > > Digest lists are retrieved from the default path, a file or a
-> > > directory set at build time and changeable at run time through sysfs.
-> > 
-> >  From what I understand from looking at the actual users of this API in
-> > your git repo (which were not sent out for some reason)
+On 12/9/2026 3:58 AM, Eric Biggers wrote:
+> On Mon, Dec 07, 2026 at 03:45:41PM +0100, Roberto Sassu wrote:
+>> From: Roberto Sassu <roberto.sassu@huawei.com>
+>>
+>> Add a parser of a generic Type-Length-Value (TLV) format:
 > 
-> I haven't sent out the use cases patch set, due to the already high number
-> of patches in this patch set, and so that people focus on the actual
-> mechanism before looking at the rest. I can post them together with the next
-> version, if you prefer.
+> Will this be another case like lib/digsig.c where something pretends to
+> be generic library code when it's actually specific to IMA / EVM?
 
-New kernel infrastructure needs to be submitted alongside its users,
-since otherwise it cannot be evaluated properly.
+The TLV parser in lib/ is generic enough to be used by other kernel 
+components, since it is the user of the parser that decides, via a 
+callback, how the parsed fields and data should be handled.
 
-> > this feature opens the file /etc/digest_lists at runtime through LSM
-> > hooks for file operations (e.g., bprm_check, file_mmap).
->
-> Yes, the Integrity Digest Cache internally reads a file or enumerates the
-> entries of a directory when its users query it from their LSM hooks (e.g.
-> bprm_check_security, mmap_file and file_post_open for IMA).
-> 
-> > This seems like a very bad design choice that will cause a huge number
-> > of problems.
-> 
-> Could you please be more specific?
+If the concern is maintenance, I already added myself to the MAINTAINERS 
+file for it, and I will handle any bug report.
 
-There are a lot of re-entrancy and locking hazards, which your patches
-go through a lot of trouble to try to work around (not very effectively)
-using hacks like the fake digest_cache_cred, mutex_lock_nested(),
-offloading to a workqueue, and disabling the cache in hooks called with
-mmap_lock held.
+Yes, you are right, for now its only user is the Integrity Digest Cache 
+(patch 10). If the recommendation is to move it to fs/digest_cache/, I'm 
+fine doing that.
 
-The fixed path also doesn't work well with namespaces.
+> The format also doesn't seem like a good choice for a security critical
+> digest list.  A simple flat format would likely be much better.
 
-Opening files from the kernel is almost never a good idea.
+Could you please explain why the TLV format is not a good choice for a 
+security critical digest list?
 
-> > If this feature is really needed it should work via a "push" model
-> > instead, where userspace explicitly loads this data ahead of time via a
-> > UAPI for that purpose.  That's how everything else works.
-> 
-> That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
-> the most efficient design, because it forces you to load all the digest
-> lists in memory, since you don't know which ones will be used.
-> 
-> The Integrity Digest Cache solves this problem by loading the digest lists
-> on demand, and by making them evictable at any time together with the
-> inodes.
+A flat format is what I implemented first, in the IMA Digest Lists patch 
+set, as the compact digest list [1]. It has a header containing the 
+attributes of the digests (digest type, flags like immutability), and 
+all the digests are concatenated together in the data block. Multiple 
+header+data blocks are possible.
 
-Mutable files on a live filesystem should not be treated as an in-kernel
-security database.
+It turned out that while this format is very efficient to store digests, 
+it is much less efficient in carrying other information, such as the 
+file path (used to apply the trusted.digest_cache.list xattr to the 
+files to verify), or file metadata (which will be needed for using the 
+Integrity Digest Cache with EVM).
 
-Your Documentation/filesystems/digest_cache/performance.rst cites
-~124000 files across 1883 packages on a Fedora VM.  A flat array of
-SHA-256 digests would be under 4 MiB, which is not prohibitive.
+Actually, I got the opposite recommendation from Jani Nikula in v5 [2]. 
+The strength of TLV is that everything can be arranged in the same fixed 
+structure type/length/value. The parser in lib/ only checks that each 
+entry header and value fit in the remaining buffer, and leaves the 
+interpretation of each field to the caller (the tlv digest list parser 
+in patch 10).
 
-If it seemed like it would take more, that is because the current
-proposal wastes a lot of memory by not just using a flat array.
+Thanks
 
-If it needs to scale to many millions of files on low-RAM systems, then
-technically it could be optimized using Merkle tree proofs.  But really
-it seems there is no need to even go there vs. simply using a flat
-array.
+Roberto
 
-> > The concept of dynamically loading "parsers" via a custom in-kernel
-> > re-implementation of modprobe also seems broken.  If they are so
-> > critical that they are needed for the real modprobe to work, then they
-> > should just be built into the kernel.
-> 
-> It is not a re-implementation of modprobe. It is an alternative way to
-> call the finit_module system call, with arguments allocated by the
-> kernel rather than user space.
+[1] 
+https://lore.kernel.org/linux-security-module/20190614175513.27097-7-roberto.sassu@huawei.com/
+[2] https://lore.kernel.org/linux-security-module/87ikvaovnf.fsf@intel.com/
 
-load_parser() hardcodes
-/lib/modules/<UTS_RELEASE>/kernel/fs/digest_cache/parsers/, manually
-guesses compression suffixes based on Kconfig options, opens the .ko
-file directly from the kernel, and invokes ksys_finit_module().
-
-That is a partial in-kernel re-implementation of modprobe (and one that
-also depends on whether whichever task happened to trigger the LSM hook
-has CAP_SYS_MODULE).
-
-> At the very beginning of the boot, modprobe cannot be used, because
-> there are no digest lists yet to appraise it and its shared libraries.
-> Loading the parser module directly from the kernel solves this, since
-> the parser module is verified with its own module signature and does
-> not need a digest list.
-> 
-> It would have been great to build all the required parsers into the
-> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
-> why I left the rpm parser [2] out, and allowed it to be loaded from a
-> separate kernel module, so that Linux distributions can keep their existing
-> RPM headers.
-> 
-> In case there was a misunderstanding in the discussion, the RPM parser does
-> not unpack packages or verify signatures: it only reads the file digests and
-> their algorithm from the RPM header that user space stores as a digest list.
-> The parser is minimal (about 200 lines) and was formally verified with
-> Frama-C.
-> 
-> Beyond appraising a full Linux distribution with the rpm parser, the
-> Integrity Digest Cache enables a variety of use cases, as I explained in
-> Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope to
-> settle on a good way to support external parsers, so that we can focus more
-> on the Integrity Digest Cache benefits.
-> 
-> [1] https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
-> [2] https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
-
-As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
-module loader) to support an out-of-tree module is a non-starter.
-
-More fundamentally, package-manager formats like RPM headers do not
-belong in the kernel at all, whether in-tree or out-of-tree.  If this
-feature is added, the kernel should accept a single, simple, flat binary
-digest-list format whose parser is tiny and always built in.
-
-Converting distribution metadata into that format belongs in userspace /
-build tooling, not in the kernel.
-
-In any case, the huge positive diffstat for these patches + their users
-(including many thousands of lines of documentation, which apparently it
-needs because it's so complex) strongly indicates that it's
-substantially overengineered.
-
-- Eric
