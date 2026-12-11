@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992109;
-	b=vgHxqlbHx5TE2XJ93R1ED0FFD/SIyFza208Rs5l4yWwA9xG478dAxbn9aP15sUfI7HHQ
-	 3GT7ce0D3jNnchTr3p8axZP28Iv/1r/HNQf0qS5CqSbvBef/jTZ7/Eiu2JQw3zrEISW8P
-	 QxyWDGVhznOziClfhDqDj3rna8q4JgPbJGaHwhLi3zFaoawwHS5LWrhT8ydvZoGVzk/4j
-	 gFWiWhDLTXLpJfPjVGJV2rSSn9XUKamBLGNPCefHupSm7mt0lfm4k+brOrXJJR1ME3Txy
-	 7yhhNINLcm/y9rm5fvKySPrSEwX24te0eHuM4qbXJqecW5HTkukXd7xHhl9b3+GZ2tQ==
+	t=1796992114;
+	b=u7kob5vHcBCN+5LVraGcIRPUJAxdwuu74zTgH9wN0fWJtnhci4gZhU2g/MsRat0bU/4U
+	 l3jO+bym+mCApTGnPhfRBpKl4Noc++D3G1Q5jbnYrJWgWmecunpmLHvohw+/aUFVSXJ4J
+	 JbPjl+SeecgBW/99ksK1m3cwan172GTaZu2pnTlyw8jT0aYOyd6Kp6QSKjtv251v5Rljf
+	 Vh1wm9lt1cReRxXbutMEF7y3FCMgmjb/+XDNFX4S91PGI9uruHLq8rYaG/4kgQm/yamVA
+	 1JG0oD9X3NKxBasmQqfii5LXW0AmhPVwcGs/mX9EisfZ6iTooKsBDjJXfgYIEjqeSrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992114;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=sJYXKIurllCs1EW1AY/KjST8dlGXE0yc09wVaLWKyEY=;
-	b=HIy21ucOy8EpfjPwvyiE7mL3H+waCKGO7+pAVQFo5aP698NfooEIqdUPRMe08CYaHpjc
-	 j+F3NkK1A9H5j7aOaGfLsEvb305lud8AfdUlOApFumc0woN8iSIUCMT1/xofsOYXk1gWV
-	 eTNBEQP8QK9fWWU3ncbHrSXzjqhv4N3lrG0Ppt9RFbnr8QvRpq+TJBKFIUJipuSm5ccf5
-	 lOx0uLmtd+qGv28OX1NSOdvNMct48Ug4kZGmEb7GedVN0w3xK80e9lsigULHhV1nJfNJ4
-	 iqpGSjG/qUE/DKbu2rD/h3ZG7c2kqrrepZlJA8nh41DOMZLNX4okPyPGlCa7OXR1Jlg==
+	bh=yX8lHXP/Y7hqaxmKmY5LAuZZXU6eccwwkqmkiAWhsoQ=;
+	b=WreFZ2aXir9V2G6Dk3D4CFzctX8EbzCQRTaqc9RZYSW98l/jexLSHV/nkHihDzDYR0Nn
+	 LLValVgzEnU/u+YhCBoquUh27ljvobAFX4gOAzrVZPcqbYl1YzYDJ+FBAlb+jyWVH3mQo
+	 /NcPDP3EcMzCpMO/mkaGOjNAeTbXHiym3mwvWMH3dOHQKOlyUlAPEZ+hs97H72COyB75n
+	 zkuLcSDSE4w/QiHeZebNUDL26P5VZ/RdG+OTNzmV2sXjcUs+gIAe7zx/keA5QwDu2LYut
+	 isAkjA9YiEcBxD/dOs94F7aY03GXYsD+Phpo7gR7/gjgHZ4yrCrJ4xdOdDNMZVddzAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Bj+6PHLm;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=VCkJNfq6;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B43E606A325;
-	Fri, 11 Dec 2026 12:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B43E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD724606A325;
+	Fri, 11 Dec 2026 12:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD724606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Bj+6PHLm
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=VCkJNfq6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=sJYXKIurllCs1EW1AY/KjST8dlGXE0yc09wVaLWKyEY=; t=1796992109; x=2112352109; 
-	b=Bj+6PHLmAJDlmwkwHLQh2r0IMMpZ02kGxULk4GpVfBbmcfLI+SYTfbrlf4YpKDoMfEhRr5K8D77
-	l5VWXf79JAT3hol/eXz45cU1gPGI/7Ly3gvi8ZjqEMCRD2Z3rohksOAHaMgaxeBwFhaTmSMBjOhC/
-	u57X/SIRYuBy4ouR7kuneTa8fazWDfxMaUd/+dKyLPx/6wPks+vlweTdjbYxLWOcH23ooV4UcAIs7
-	6c46vV5v8yDAwi42hyJ7Po/A3/YLc+CFwl+Y7Y0GgfxKDlbZjChublbXWF/nyQ2Opznc6kP5N/KKR
-	kZoKXcnd8uWvNSkgKxL1WgI7p5TPB9MmvkRA==;
+	bh=yX8lHXP/Y7hqaxmKmY5LAuZZXU6eccwwkqmkiAWhsoQ=; t=1796992113; x=2112352113; 
+	b=VCkJNfq6JfHG7G+aASt5o00uChuIImLfbOpP+V3Xva8EXuianggxq2jVzRs9NIDe7VG9lUnGiK6
+	hGb/6+Wrxqan3En1iKEJ9sdLakhFtG9OxpqhZrTwVCh4Pyowzz7uVJ1RxhM4/LU2EFXiYq7hb3FPh
+	ld8swjktVX7K016TsofK45ILQwWOSun+MZh45ug3WAu6eSO5/q4YAiznUfnGQBVhMb7O8z/gvRo3+
+	84XpWOYC/wkEcGE4EfZsRNhNnjHQGViFK7qLobUb8KeX4qSM7VyE52kEXsC0RKxAhtfJ+AdDujKMY
+	coXL+1BdafNs9hHNgdzh3p/7vYxo5BA/F1VA==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xbzjf-00000004qwG-1pfv;
-	Fri, 11 Dec 2026 13:28:27 +0100
+	id 1xbzjj-00000004qwG-2khB;
+	Fri, 11 Dec 2026 13:28:31 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Fri, 11 Dec 2026 09:28:00 -0300
-Subject: [PATCH v10 09/14] futex: Make futex_task_robust_list() get list by
- index
+Date: Fri, 11 Dec 2026 09:28:01 -0300
+Subject: [PATCH v10 10/14] futex: Create get_robust_list2() syscall
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -63,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-tonyk-robust_futex-v10-9-b67ace9ff926@igalia.com>
+Message-Id: <20261211-tonyk-robust_futex-v10-10-b67ace9ff926@igalia.com>
 References: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
 In-Reply-To: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
 To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
@@ -79,96 +78,81 @@ Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
 
-Instead of a boolean compat flag, pass the robust list index directly.
-This is in preparation for supporting multiple robust lists per task,
-beyond the native/compat pair.
+As in the original robust list interface, to pair with set_robust_list2(),
+create a get_robust_list2() syscall with the following signature:
 
-As with exit_robust_lists(), the bit mask only applies to indexes for the
-new syscalls. Current syscalls can accept unaligned head addresses so the
-bit flag wouldn't work.
+  get_robust_list2(int pid, void __user **head_ptr, unsigned int index,
+		   unsigned int flags)
 
-No functional changes.
+  - `pid` selects which task's list should be returned. If is 0, it gets
+     the list of the calling task.
+  - `index` is the index of the list to get.
+  - `flags` must be 0, reserved for future extensions.
+
+Return value is 0 when the operations succeeds, returns and error
+otherwise.
 
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- kernel/futex/syscalls.c | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ include/linux/syscalls.h |  2 ++
+ kernel/futex/syscalls.c  | 18 ++++++++++++++++++
+ kernel/sys_ni.c          |  1 +
+ 3 files changed, 21 insertions(+)
 
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 7aaa28a3a51b..cea238dce27d 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -584,6 +584,8 @@ asmlinkage long sys_get_robust_list(int pid,
+ asmlinkage long sys_set_robust_list(struct robust_list_head __user *head,
+ 				    size_t len);
+ 
++asmlinkage long sys_get_robust_list2(int pid, void __user * __user *head_ptr,
++				     unsigned int index, unsigned int flags);
+ asmlinkage long sys_set_robust_list2(struct robust_list_head __user *head,
+ 				     unsigned int index, unsigned int flags);
+ 
 diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
-index 4d1a2448ed72..27b8c8720ae1 100644
+index 27b8c8720ae1..b4a7cda94e84 100644
 --- a/kernel/futex/syscalls.c
 +++ b/kernel/futex/syscalls.c
-@@ -40,15 +40,12 @@ SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t,
- 	return 0;
+@@ -160,6 +160,24 @@ SYSCALL_DEFINE3(set_robust_list2, struct robust_list_head __user *, head,
+ 	return futex_robust_list_install((uintptr_t) head, index, new, compat);
  }
  
--static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
-+static inline void __user *futex_task_robust_list(struct task_struct *p, unsigned int idx)
- {
- 	uintptr_t *rl, head = 0;
--	unsigned int idx = FUTEX_ROBUST_LIST2_NATIVE_IDX;
- 
--#ifdef CONFIG_COMPAT
--	if (compat)
--		idx = FUTEX_ROBUST_LIST2_COMPAT_IDX;
--#endif
-+	if (idx >= FUTEX_ROBUST_LIST2_MAX_IDX)
-+		return NULL;
- 
- 	scoped_guard(rcu) {
- 		rl = rcu_dereference(p->futex.robust_lists);
-@@ -58,10 +55,13 @@ static inline void __user *futex_task_robust_list(struct task_struct *p, bool co
- 		head = READ_ONCE(rl[idx]);
- 	}
- 
-+	if (idx > FUTEX_ROBUST_LIST2_COMPAT_IDX)
-+		return (void __user *)((uintptr_t) head & FUTEX_ROBUST_LIST2_ENTRY_MASK);
-+
- 	return (void __user *)head;
- }
- 
--static void __user *futex_get_robust_list_common(int pid, bool compat)
-+static void __user *futex_get_robust_list_common(int pid, unsigned int idx)
- {
- 	struct task_struct *p = current;
- 	void __user *head;
-@@ -88,12 +88,12 @@ static void __user *futex_get_robust_list_common(int pid, bool compat)
- 	if (!ptrace_may_access(p, PTRACE_MODE_READ_REALCREDS))
- 		goto err_unlock;
- 
--	head = futex_task_robust_list(p, compat);
-+	head = futex_task_robust_list(p, idx);
- 
- 	up_read(&p->signal->exec_update_lock);
- 	put_task_struct(p);
- 
--	return head;
-+	return (void __user *)head;
- 
- err_unlock:
- 	up_read(&p->signal->exec_update_lock);
-@@ -112,7 +112,9 @@ SYSCALL_DEFINE3(get_robust_list, int, pid,
- 		struct robust_list_head __user * __user *, head_ptr,
- 		size_t __user *, len_ptr)
- {
--	struct robust_list_head __user *head = futex_get_robust_list_common(pid, false);
++SYSCALL_DEFINE4(get_robust_list2, int, pid, void __user * __user *, head_ptr,
++		unsigned int, index, unsigned int, flags)
++{
 +	struct robust_list_head __user *head;
 +
-+	head = futex_get_robust_list_common(pid, FUTEX_ROBUST_LIST2_NATIVE_IDX);
- 
- 	if (IS_ERR(head))
- 		return PTR_ERR(head);
-@@ -550,7 +552,9 @@ COMPAT_SYSCALL_DEFINE3(get_robust_list, int, pid,
- 			compat_uptr_t __user *, head_ptr,
- 			compat_size_t __user *, len_ptr)
- {
--	struct robust_list_head32 __user *head = futex_get_robust_list_common(pid, true);
-+	struct robust_list_head32 __user *head;
++	if (flags || index >= FUTEX_ROBUST_LIST2_PER_USER)
++		return -EINVAL;
 +
-+	head = futex_get_robust_list_common(pid, FUTEX_ROBUST_LIST2_COMPAT_IDX);
- 
- 	if (IS_ERR(head))
- 		return PTR_ERR(head);
++	head = futex_get_robust_list_common(pid, index + FUTEX_ROBUST_LIST2_IDX);
++
++	if (IS_ERR(head))
++		return PTR_ERR(head);
++
++	if (in_compat_syscall())
++		return put_user(ptr_to_compat(head), (u32 __user *)head_ptr);
++	return put_user(head, head_ptr);
++}
++
+ long do_futex(u32 __user *uaddr, int op, u32 val, ktime_t *timeout,
+ 		u32 __user *uaddr2, u32 val2, u32 val3)
+ {
+diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
+index fa0b839b1e1c..a93add613cd3 100644
+--- a/kernel/sys_ni.c
++++ b/kernel/sys_ni.c
+@@ -83,6 +83,7 @@ COND_SYSCALL_COMPAT(set_robust_list);
+ COND_SYSCALL(get_robust_list);
+ COND_SYSCALL_COMPAT(get_robust_list);
+ COND_SYSCALL(set_robust_list2);
++COND_SYSCALL(get_robust_list2);
+ COND_SYSCALL(futex_waitv);
+ COND_SYSCALL(futex_wake);
+ COND_SYSCALL(futex_wait);
 
 -- 
 2.56.1
