@@ -1,83 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989640;
-	b=MW1TTecne88ucycZXW4bkJXdyl/tuttjAlnGh/PKAX4oTxeFJs/t4OBFPw9xgsO8UG5m
-	 lj/aegkGh+sciVnXkvdEoIVVIBnIcaLs8+m1nkf+jtOdtSbfGhu/owMMJfiHDk3w7x8sR
-	 rYW+cfxGaijWPGjokw7JRC4oB03mKBDBsRNbMrUN/e+SDRIFTzE5WxpM7lqeUW244b4lo
-	 EZr8Qi0lA1Suzt5cjR/7rmgLoPImaPxB/bb8f982DgbyEy4wkjvuwOE88mc5HGzyaw5Tg
-	 3L/X1K1JRwc+E43oVbSO7/SBITikp/+bf+KL9DXu/oVuCLjujhMrJfbK9rRbT1uu1ww==
+	t=1796991101;
+	b=4K/SFRJVl3YqdgsyyXYO37V3yqN0GYk9VcY5T9+AvYOaFNs0TClW4Nwnbb2FMJ7bcrs8
+	 qWegRM/zoOHTbZfEmKq5tu1TtLg+3GhdgOlBhPvsgOa9efL0HqzaRflNXS/PiK0omF3/2
+	 JPeVTVyOOWpxJgv6WVtSl0PXEreAhoEclB/CgL/WpYcSLoEfOy1viFLCGZNYe/oHbvU6l
+	 uT6lEsVmQCERovZMXlUzhwbkzlMOpWqbpxoOtkl7Aj9wrckjJ26vp2J+OYVhbx2nQNbNy
+	 p9N9zkuUFDvshkToiZHQAFATo1+04JvtmdGzF3gLeA2smAUcZIr3JU4wqbsQgVC5brg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989640;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3wrru3sLUmCeMEmUCrC2sf5dGsssCVqvRug5cctUaIE=;
-	b=4XhYcKWtso7RljpfFu0bkSG6EuJ9X+BDdpU9MfCN3LbLOtG2iyiWH23eZL3z7u6iZ7Vx
-	 dqjpDtArF6woUTw9bGmf43I6qAE54eoVGT2ULgiMeatfj+KusYfKfsI/Q3m631e/Zdbn2
-	 OuOeLPn4B3K48iMqcCviGuxV/A/TJWpwuLHQRCwPOyMGRRzepeW5Mc75Gbj3iFu/ultVn
-	 e8W6E0Psoef+cnJ9MD2ZqZORU4kO0imEiHPGlU8UUkuDidFhDjZtt5EoAZekKBP0KuKT0
-	 0cYSHvmdHyP3vJ9sBQC8hbD2P6SKMJ6fgZ+XGr5+J/aKB2VdOUrFjYZdkQcRjkM887Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991101;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	b=ZAWTVX6CvEO0p7E32hkvDCdYuWUVfLjTR2BsiWOnh3scmNU9JjHefsFEAZI6e52r3I9Q
+	 gLU3I+s9vgN5g6sxgrgCes91b0ZzgyojtqCQzkPURjwkt7thhGjQxtDH1ewlTgDU6Izl+
+	 UKjicNDLGEWFbe+NQnQlehJbjfrz+XJM9NaHPzScERQ5JHPoGysMoIhgNeF0jiX1DEKRN
+	 U9xyQkDJo6rjwF+sJKRi2hy/9CDs5Hv91If2WjRCjgRu0sEKXhBG1gMlLoYBRf4PRZass
+	 pcGVlH5WvizoZPC1PHkgPI25NeRipYkwWuOO38LY1yARL4TcAj5ilGUAlw34gxM2Ilg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cYlzd4QA;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABCE606A330;
-	Fri, 11 Dec 2026 11:47:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EABCE606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 47165606A32F;
+	Fri, 11 Dec 2026 12:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cYlzd4QA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796989640; x=1828525640;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=3wrru3sLUmCeMEmUCrC2sf5dGsssCVqvRug5cctUaIE=;
-  b=cYlzd4QArKbUOFq1gDXOFdjj1dC5uA8WeakJ0W0Dlfyi1n4rMMxFXuti
-   72lNoTrGZ4MyGwy3X2t6ha1I3d166hpduJ+O+AKFzNXjzLqUjIGtiJrk5
-   aLp0DTFa/U7eOYEmZJj4mKuEP2c5K+70l4H+EkIFn2MlDfMMi188f9dTI
-   YUbuIQ3owHiF/cCk8zKj0DaL9Q9sjA/bLCo8yKmxN6N8EMvolKCmcN9uN
-   F/p0ttkZQ1mb1RzhU7JJCNGnPfm/z83o8jLK2/Lpg2TCe8KO1mx6fKowi
-   PDhq/jqSYIwHngqlBNyq8KxbDks04cmfBIxUGZF7dktYUdBEgV+nrDR5t
-   w==;
-X-CSE-ConnectionGUID: UxFUCYovScaYeH/+ij4sYQ==
-X-CSE-MsgGUID: 4Xvrh8JDQR6gZoOlnhEtqg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6080999"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6080999"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:47:19 -0800
-X-CSE-ConnectionGUID: rpZcWd75R0SC+/i/zA5Gow==
-X-CSE-MsgGUID: nNcY+7ldSUOKb4gT8qUEog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17542133"
-Received: from jsowinsk-dev.igk.intel.com ([10.91.49.233])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:47:17 -0800
-From: Oleksandr Shulzhenko <oleksandr.shulzhenko@linux.intel.com>
-To: alexandre.belloni@bootlin.com
-Cc: Frank.Li@nxp.com,
-	linux-i3c@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	dawid.glazik@linux.intel.com,
-	maciej.lawniczak@intel.com,
-	iwona.winiarska@intel.com,
-	Oleksandr Shulzhenko <oleksandr.shulzhenko@linux.intel.com>,
-	Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
-Subject: [PATCH 2/2] i3c: master: Expose GETSTATUS CCC via sysfs
-Date: Fri, 11 Dec 2026 12:56:02 +0100
-Message-Id: <20261211115602.3334952-3-oleksandr.shulzhenko@linux.intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211115602.3334952-1-oleksandr.shulzhenko@linux.intel.com>
-References: <20261211115602.3334952-1-oleksandr.shulzhenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 442A81F0092B;
+	Fri, 11 Dec 2026 12:11:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796991100;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hzDmqSnYmCSIhPafJXnRggmGVUWLoo3FySiGWqB51GZE7+eCbQkgCiVUGOAcn2FJY
+	 AktDZI8bdR5c5PPnA/EDz/qbyqRjlYeVXVWTif3U3V1v3mocpoDg3d3R64pojNaw0M
+	 +MYYa7S/BpqupMn51x8v9WTYRrSFxJcOY8s01/PqIYIl+oM1YbfiJbZbkb+fIK0NSP
+	 rInG3psdIBMYWqEfmVSbVt3+fAxcH1dx+Awi+4wL+7qjOyVGUANwGA59XLHh5bBATs
+	 JVHHtv35oNcZB8kG56+n8Hh/7pp0isELvPNgazPU8TVO5UGcy64LYNQytLJo+rKopq
+	 uopubRiwBBUcQ==
+Date: Fri, 11 Dec 2026 14:11:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axvoeawj1Ct2MGaF@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+ <axr0NyxXtY4UpjH1@kernel.org>
+ <axr1IIQ1PW3blocC@kernel.org>
+ <axr7BcCcQtp38e02@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -87,85 +119,56 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axr7BcCcQtp38e02@kernel.org>
 
-From: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
+On Thu, Dec 10, 2026 at 09:18:29PM +0200, Jarkko Sakkinen wrote:
+> > Or browsing source code while going to through call graph of successful
+> > runs to be exact. Not a merit of the test since I just by chance found
+> > it but good reference point for improving the concurrent version, like
+> > are all the remarks you made.
+> 
+> It would require more time to fully agree or disagree on everything, and
+> when I do that I use testing route rather than this route. The only part
+> that I disagree without proper investigation at first is that no effort
+> was done but it is not relevant and I'm fine for you think to have an
+> opposite opinion on that. However, I don't think this is 100% true
+> fact, that's all.
 
-Userspace may need to know whether a target device is still available
-on the bus. Add a read-only "status" attribute to I3C target devices,
-which sends a GETSTATUS CCC to the device and reports the returned
-Device Status. The read fails if a response to the CCC could not be
-obtained.
+I'll do something harmless to work as progress meter that can be checked
+or ignored that I'll retain in 'runfd' branch and update when there is
+need to add an entry, or fix an existing entry:
 
-Signed-off-by: Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
----
- Documentation/ABI/testing/sysfs-bus-i3c | 18 ++++++++++++++++++
- drivers/i3c/master.c                    | 16 ++++++++++++++++
- 2 files changed, 34 insertions(+)
+1. validate.c: this will have deterministic tests for review comments
+   starting from 2017 up to your response. It exposes couple of aspects:
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-i3c b/Documentation/ABI/testing/sysfs-bus-i3c
-index 19f5cf8b1b11..90ef1fe4a6cf 100644
---- a/Documentation/ABI/testing/sysfs-bus-i3c
-+++ b/Documentation/ABI/testing/sysfs-bus-i3c
-@@ -155,6 +155,24 @@ Description:
- 		See the I3C specification for more details about these HDR
- 		modes.
- 
-+What:		/sys/bus/i3c/devices/i3c-<bus-id>/<bus-id>-<device-pid>/status
-+KernelVersion:  7.4
-+Contact:	linux-i3c@vger.kernel.org
-+Description:
-+		Read-only attribute that exposes the Device Status of device
-+		<bus-id>-<device-pid>. Each read sends a GETSTATUS (Get Device
-+		Status) Common Command Code (CCC) to the device and returns the
-+		16-bit Device Status it replied with, as a hexadecimal value.
-+		The value is not cached, and the read fails if a response to
-+		the CCC could not be obtained.
-+
-+		The Device Status reports the pending interrupt, protocol
-+		error, activity mode and vendor reserved fields. See the I3C
-+		specification for more details.
-+
-+		This is useful for checking whether a device is still present
-+		and responding on the bus.
-+
- What:		/sys/bus/i3c/devices/<bus-id>-<device-pid>
- KernelVersion:  5.0
- Contact:	linux-i3c@vger.kernel.org
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index ec171c41f7f3..6ddbeadd0384 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -304,6 +304,21 @@ static ssize_t modalias_show(struct device *dev,
- }
- static DEVICE_ATTR_RO(modalias);
- 
-+static ssize_t status_show(struct device *dev,
-+			   struct device_attribute *da,
-+			   char *buf)
-+{
-+	u16 status;
-+	int ret;
-+
-+	ret = i3c_device_getstatus(dev_to_i3cdev(dev), &status);
-+	if (ret)
-+		return ret;
-+
-+	return sysfs_emit(buf, "0x%04x\n", status);
-+}
-+static DEVICE_ATTR_RO(status);
-+
- static struct attribute *i3c_device_attrs[] = {
- 	&dev_attr_bcr.attr,
- 	&dev_attr_dcr.attr,
-@@ -311,6 +326,7 @@ static struct attribute *i3c_device_attrs[] = {
- 	&dev_attr_dynamic_address.attr,
- 	&dev_attr_hdrcap.attr,
- 	&dev_attr_modalias.attr,
-+	&dev_attr_status.attr,
- 	NULL,
- };
- ATTRIBUTE_GROUPS(i3c_device);
--- 
-2.34.1
+   1. If the test captures the review issue, then it is evidence
+      (note: not using the word 'proof') that review comment having
+      been addressed.
+   2. If the test does not capture the review issue, then it is
+      evidence that I've failed to capture the gist of an issue.
 
+   This way the effort is exposed and open for critique. It can be
+   always checked from tools/testing/selftests/runfd/validate.c at
+   'runfd' branch.
+2. stress.c: the stress test which I'll. I'm working on improving the
+   state graph model, and making it progressively more concurrent,
+   and doing more dynamic stuff like live mounts etc.
+
+   The approach is to try to do recovery on expected failure like it
+   was real software instead of unit test alike assert style. This
+   provides more interesting data from expected failures.
+
+   I'm right now uppgrading the test to have runfdless containers,
+   so that I can run it with a mainline or distribution kernel.
+
+This way I can occasionally revisit this branch, and if someone wants
+re-use or upgrade  e.g., NS_SET_IDMAP, then validation.c can be
+referenced to check its status.
+
+I'd believe these are for common good and fairplay goals that cannot
+cause any harm whatsoever. This is what I'll do and submit bug fixes
+if found during the process.
+
+Br, Jarkko
