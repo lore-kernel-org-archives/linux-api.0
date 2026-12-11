@@ -1,62 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017690;
-	b=QB29B0LbqOQZIUOMNPG0MGJb40bBJC7rOfyZ1clU2T6RVe0mO1CS0AO76+vWv18Q8Kvj
-	 6iM1qJGVtgaWLjHiyGBZm6u6ADx9O3ORFReu8wiQaWkMR2oxB1PN+6zV8qGfaneDmj3JC
-	 J72xVBoOJ4owKhdLMARg6AQitpAygX4ti42zPKh3BxaWeZALcN+Ud/RGJJlmFUu5PL/vg
-	 Yrt1utqz3S6vJ2+lU5F16/lMyPUHm5wxGl6oE8sRdk0UF9MR/eAGtNowCmlcKZJgMTsMM
-	 lKRdSj8wdXIAk20IjxGGg5wQRiwl4x4avkFlzoE2K+FptH4KuPWwKb1VtMonWjiivOQ==
+	t=1797019824;
+	b=07FPPPORzfIt4G7402/nxl5VndelGcZIB0y6E/fapaykZUqy8/SbFXI+my8B9jK87o1T
+	 C3UvtC+cvNG2ZxTeNA7Aseve4P6+2wLk+bm5JoiF/Hwvx+ZIEFhsG2EfyWQgwVWxrCTjl
+	 olGLcYQtiTHF3Ny4Qm6LtcEu6ho8WVgFkWMm8ncAJvvEuZ4oZvcbePZrHeM0Ssu4VgaGv
+	 6sps5GeowMmS4LIDdKxDRI7URIlqBbi+89cEGfOb4RKemp1b/HHZ565BSLGYEMzIyv6Ne
+	 EFbxudJvgfiqLm3IzbtkixLMscMm4+TNKl5ctmKgxnNTYu2V5tEjtusPI1iH/4/x4jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017690;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+aRUkvOPrE7NYJuirl7vYqgAOaZsXKJFJagRTsMlJJE=;
-	b=CZbK0VQFEgcY7mCMw9ajuG1CtWoUg5nrL1zxgQ82vzSrUCAiSwNBbJdRwfI7wmE4sxU2
-	 e6UR5ytH4rj5F9h9VXa2PhsQJRKdtf6FZttF36P4SRy/pbSWZRInVqmCOWuOtKd+ksZ91
-	 TneGl0+rrCgZxw3uG+XR83fixa+qFbIf5k7ZTp1IGLt/hSN7mlfm/qiw0DBJJwUnPfIxT
-	 ns4GmpTzyX6KqD4dmxFRceD6xZUAeJT4YXlV2zuDVYEZMDAcxFXbbI0cWz5l0lBP9FoCC
-	 gCnIr+b/t4GKcTjX7wHl5kAQg627BzHWl30Bi8txvo8F9b4ALR/XkuUlhS4dblQt1TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019824;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=;
+	b=47iotum4QeVUYIeJAtGIx7kYgoDyAB/TpVmJddyInAUkChcsf1CH/h2m70reQBdeVgeF
+	 NlOCetcwOtAKWu/F46DI3QjwfXTa6LIv1ubD+VVZGJul5P3HJLgl5Oq12rMBZCwaxi9sw
+	 qGHSQVnOgedwJ16wmY6kLILc44X/WsaWog70AyzioXxmL/haRVmvcYqu4RrQDcp5++NIs
+	 NijjkNy/uoZoAWumhgove2w//TP7ul1NTkQOnEqVM/s1oej4tLeZsIgHd4/OTpSJYJs2c
+	 dbB7j+vI1fV4PyFwSdcgquO8Ln5rQ53a2IFqjsSIHv+W94D0iiZ6Sif7AXTKwIzrhFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM;
-	arc=none smtp.remote-ip=95.215.58.215
-Received: from mta1.migadu.com (out-215.mta1.migadu.com [95.215.58.215])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C94606A31D
-	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 19:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C94606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D8B606A31A;
+	Fri, 11 Dec 2026 20:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM
-X-Envelope-To: linux-api@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BelfAfVgOAV9bJqfb9vA1qUAGMsnNLjNbreR5pZcAzw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797017687; v=1; x=1797622487;
- b=weHYYnUM1H6qXGEkusYqgGOiCRnEnOOo/NHU2bPCg2t+3miUPXTChCcAScxDEC/rr/Ntzxde
- raiM2QhH8wVhg7c7H8svT4tLNxBNfdtxDfPa0nvFO25svFrS2llU1ax2cC9T4meOy+PzgBdSAj8
- PJDuDz52/hiWfK56vVF6NinU=
-X-Envelope-To: linux-api@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 51a97ca5bde267f4;
-	Fri, 11 Dec 2026 19:34:47 +0000
-X-Mizu-Trace-ID: 51a97ca5bde267f4
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 19:34:47 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Oleg Nesterov <oleg@redhat.com>, Christian Brauner <brauner@kernel.org>
-CC: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
- =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
-In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
-Message-ID: <4ECD7C59-97FE-44B1-979E-97813249EACA@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=; b=uziN462LwJIPTyZuZcnxF2c2+f
+	d8xBpxsTn2Gb4iM4KCsoDYytmZ/aJiOZmSe/enZs/dJmEhm8C4yR4iLddtEDr+87MCKXxejWL0b+B
+	TAmVjbVskpi7CO6AzxVoqXvggSZOPoS44F9lus6pC8g/nURQVMPnVXFwiGSzb2klJM8CW58TdJSrH
+	yKRliD5DGB4IRf7umSZ8AXQTBeWMMZWjXwZjjY7yzuohUlUmceesRIRWibzqC4gc48YZASMbbmaoG
+	k0N2RWOVO0sFjhEZU8up+pcg4fCwquNl/rHrk3YMoxKGf2vSu1M/zqR0C3DQ0PAlyJZaeflZlO7pd
+	5MqEp2Ow==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc6wc-00000001syk-2koZ;
+	Fri, 11 Dec 2026 20:10:18 +0000
+Date: Fri, 11 Dec 2026 15:10:14 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -66,219 +75,57 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
 
-On 11 December 2026 19:26:13 GMT, Bradley Morgan <bradley.morgan@linux.dev>
-wrote:
->Oleg, Christian,
+On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> > On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+> >>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> >>> +++ b/mm/madvise.c
+> >>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+> >>>  		return -EINVAL;
+> >>>  }
+> >>>  
+> >>> +/*
+> >>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> >>> + * @folio: The folio
+> >>> + *
+> >>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> >>> + * marked even if it is not lazyfree yet.
+> >>> + */
+> >>> +static void madvise_unfree_folio(struct folio *folio)
+> >>> +{
+> >>> +	if (!folio_test_anon(folio))
+> >>> +		return;
+> >>> +
+> >>> +	if (!folio_test_dirty(folio))
+> >>> +		folio_mark_dirty(folio);
+> >>
+> >> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
+> >>
+> > 
+> > It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> > will now use one.
+> > 
+> >                                pte dirty   folio dirty   folio dirty
+> >                                                           + patch 5
+> >     64K                              922           683           490
+> >     1M                              2902          6493          4089
+> >     16M                            38996        102127         62346
+> >     64K, 3 other threads           10303          1377          1003
+> >     1M,  3 other threads           12191         11341          7440
+> >     16M, 3 other threads           65322        139170         87777
+> > 
+> > 
+> > 
+> > The pte is cheaper for a large buffer in a single threaded task, but it
+> > costs a TLB flush on the next MADV_FREE. 
+> 
+> You'd assume that if you unfree that you actually want to use it and write to it? :)
 
-ahh crap I forgot to CC the arch maintainers. Sorry.
+I guess if you want to use it instead of make better numbers for ASCII
+tables.. ;)
 
-
->
->waitid() is one child per call and thats just silly if
->you spawn thousands of the things. Say a build system,
->or an init, or a container runtime, you pay a syscall
->entry, a waitqueue round trip, and a scan of the
->children list from the head, every single child. The
->reaping is cheap, its the round trip that costs you.
->
->So NANA, waitid_batch(), one call, up to 128 children
->back, pid, uid, status, cause, and that childs own
->rusage each. Same which and upid as waitid(), P_ALL,
->P_PID, P_PGID, P_PIDFD, all of it. Same options too,
->WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
->__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
->WNOHANG, it sleeps till at least one matching event
->is there, then drains whats already there. It does
->not wait till the batch is full, e.g. 3 dead children
->and a cap of 128, you would just sit there forever.
->WNOHANG and nothing ready, 0 back at once. Pidfd
->opened O_NONBLOCK and nothing ready, EAGAIN, same as
->waitid(). No children, ECHILD.
->
->Like this, say 10,000 dead children waiting on you:
->
->  today, loop waitid(), one at a time:
->
->    +----------+    call    +----------+
->    |  parent  | ---------> | 1 child  |
->    |          | <--------- |          |
->    +----------+   status   +----------+
->         ^         rusage
->         |
->         +---- ... x 10,000 calls, scan from
->                   the head every single time
->
->  NANA, waitid_batch(), bulk:
->
->    +----------+  waitid_batch()  +-------------------+
->    |  parent  | ----------------> | kernel            |
->    |          |                   |  sleep till first |
->    |          |                   |  event is ready   |
->    |          |                   |  then claim up to |
->    |          |                   |  128 in one scan, |
->    |          |                   |  finish after,    |
->    |          |                   |  release in batch |
->    |          |  up to 128 back   |                   |
->    |          | <---------------- | [child][child]... |
->    +----------+  status, rusage   +-------------------+
->         ^        each, one entry
->         |
->         +---- ... x 79 calls, same 10,000
->
->WNOWAIT was the fiddly bit. It leaves the event where
->it found it, zombie stays, stopped code stays,
->continued flag stays, so a naive drain hands you the
->same child over and over. Batch claims in one scan
->under one tasklist_lock read hold, one entry per child
->per call, then finishes after the lock is dropped.
->Next call you get them again, thats WNOWAIT. Stopped
->and continued both pending on one child, one now,
->other next call.
->
->Claim and finish are shared with the single wait path,
->the zombie, stopped and continued helpers only claim,
->accounting, rusage and release happen in finish. Batch
->accounting goes to the parent under stats_lock once,
->thread group cputime is worked out once and rusage
->reuses it, dead children are released under one
->tasklist_lock write hold, pids freed under one
->pidmap_lock hold. Single path is a batch of one, no
->duplicated accounting logic anywhere.
->
->Compat is in there too, compat entry, compat rusage,
->built in the kernel and copied out once, x32 native
->copy like compat waitid. Series is split so the
->refactor is reviewable on its own, patches 1 to 5
->stand alone, patch 6 is NANA itself, arch tables
->patch 7, selftest patch 8. Mapped off
->fchroot, last syscall in, next number checked free in
->each table:
->
->  arch                    number   compat
->  asm generic             473      riscv, loongarch, rest
->  x86 64 and 32           473      yes
->  powerpc                 473      yes
->  arm64 64 and 32         473      yes
->  arm                     473      native 32
->  alpha                   583      native 64
->  mips n64, n32, o32      473      yes
->  parisc, sparc           473      yes
->  s390                    473      no compat layer
->  m68k, microblaze        473      native 32
->  sh, xtensa              473      native 32
->
->Tell me if I missed one, easy? right?
->
->You would be wondering why not just loop waitid(),
->thats what killed waitfd in 2009, fair. So numbers,
->not a paragraph. KVM guest on a Power10 box, one core
->SMT8, loop against batch on the same patched kernel,
->fork them all first, let them die, time reaping only:
->
->  children   loop       batch      change   calls
->  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
->  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
->
->128x fewer calls, wall time is about 20% or so at
->10,000, not 2x, wont pretend otherwise. Means of 10
->runs at 10,000 and 6 at 100,000, guest is noisy, I
->can share the raw runs. Profiled first btw, function
->profiler on reaping only, release_task was about 60
->percent of wait_consider_task time, thread group
->cputime got worked out twice per child, and every
->child took the tasklist, stats and pidmap locks on
->its own. Thats what the batching above is aimed at.
->Selftest passes 8 of 8 in the guest, twice per boot,
->two boots.
->
->Guest numbers btw, not bare metal, host never got
->rebooted. Stock guest looped about the same, loop
->didnt regress or anything. Numbers are exited
->children, stopped and continued go through the same
->drain, I dont have separate numbers for those.
->
->CLONE_AUTOREAP is not this, that throws the status
->away, fire and forget. This is if you need the status
->and rusage of every child, fast. Liveness only, you
->already have autoreap and PIDFD_GET_INFO.
->
->io_uring then, IORING_OP_WAITID is one wait per
->request, same as waitid just async. Batch op on top
->of that is the other shape, tell me if you would
->rather have that. systemd, crun, build systems, they
->arent setting up a ring just to reap children, so a
->plain syscall has a case. Or something.
->
->Entry is four plain fields, not a siginfo_t, no uapi
->header uses siginfo_t as a field type and those four
->are all waitid() actually reports anyway. Want
->siginfo_t per entry, I will change it.
->
->So.. syscall or io_uring op? Plain fields or
->siginfo_t? 128 the right cap? And holding
->tasklist_lock for writing across releasing up to 128
->dead children, is that too long a hold, or fine
->since each release is the same work the loop did
->under the lock one at a time anyway?
->
->Selftest in patch 8, 8 tests, exited, stopped,
->continued, WNOWAIT, mixed, bad arguments, the lot.
->
->Bradley Morgan (8):
->  pid: add free_pids_batch()
->  sys: add getrusage_cputime()
->  compat: split compat_rusage_convert() out of put_compat_rusage()
->  exit: split release_task() into pre, locked and post
->  exit: split wait helpers into claim and finish
->  exit: Add NANA - Notification Aggregator for Nested Activity
->  exit: implement waitid_batch() on every arch
->  selftests: add a waitid_batch() selftest
->
-> Documentation/userspace-api/index.rst         |   1 +
-> Documentation/userspace-api/waitid_batch.rst  | 112 +++
-> arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
-> arch/arm/tools/syscall.tbl                    |   1 +
-> arch/arm64/tools/syscall_32.tbl               |   1 +
-> arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
-> arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
-> arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
-> arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
-> arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
-> arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
-> arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
-> arch/s390/kernel/syscalls/syscall.tbl         |   1 +
-> arch/sh/kernel/syscalls/syscall.tbl           |   1 +
-> arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
-> arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
-> arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
-> arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
-> include/linux/compat.h                        |  13 +
-> include/linux/pid.h                           |   1 +
-> include/linux/resource.h                      |   2 +
-> include/linux/syscalls.h                      |   3 +
-> include/uapi/asm-generic/unistd.h             |   5 +-
-> include/uapi/linux/wait.h                     |  15 +
-> kernel/compat.c                               |  45 +-
-> kernel/exit.c                                 | 770 +++++++++++++-----
-> kernel/exit.h                                 |   5 +
-> kernel/pid.c                                  |  49 +-
-> kernel/sys.c                                  |  19 +-
-> scripts/syscall.tbl                           |   1 +
-> tools/testing/selftests/Makefile              |   1 +
-> tools/testing/selftests/wait_batch/Makefile   |   6 +
-> .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
-> 33 files changed, 1126 insertions(+), 265 deletions(-)
-> create mode 100644 Documentation/userspace-api/waitid_batch.rst
-> create mode 100644 tools/testing/selftests/wait_batch/Makefile
-> create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
->
->---
->Thanks!
->
->
-
---- Thanks!
+Thanks!
