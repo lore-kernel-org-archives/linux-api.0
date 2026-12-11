@@ -1,65 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017212;
-	b=Lr2zRBwTefsLtZtBxsy0dwXDuh2WfpodvQwOYISA6xAdMxWf47cnfF+xQ0+BrWjALIPv
-	 fBVpo3IkNuwdJSQTSkPcFet+FApquDC1u/3CvWg3D3nx3R0npWpU+mT8pSE+bItJwV9n1
-	 US9uuvdfAMOSOuQvyE+wUXNWX9DxgnMGi9rljSke3hmLpTwuLNQ17KXBXBkuKGjNNZy0B
-	 zj7WxHCsKALMXDV0FaFcr5aG9nPoOarKBYkg0HSbxKvTHZgF5ENYWZQjOwOQWXmuLZZbX
-	 Elehr873ab/YeClUc8J3zIQnH3sB15Zt/1ylfyveiZWitV0nxCcVNZN0JhhN6cVQ0dg==
+	t=1797017690;
+	b=QB29B0LbqOQZIUOMNPG0MGJb40bBJC7rOfyZ1clU2T6RVe0mO1CS0AO76+vWv18Q8Kvj
+	 6iM1qJGVtgaWLjHiyGBZm6u6ADx9O3ORFReu8wiQaWkMR2oxB1PN+6zV8qGfaneDmj3JC
+	 J72xVBoOJ4owKhdLMARg6AQitpAygX4ti42zPKh3BxaWeZALcN+Ud/RGJJlmFUu5PL/vg
+	 Yrt1utqz3S6vJ2+lU5F16/lMyPUHm5wxGl6oE8sRdk0UF9MR/eAGtNowCmlcKZJgMTsMM
+	 lKRdSj8wdXIAk20IjxGGg5wQRiwl4x4avkFlzoE2K+FptH4KuPWwKb1VtMonWjiivOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017690;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=r4imw6RW+CF8hTCE1fU8ixuScS1T3C7PKCJ0HGELES8=;
-	b=0DWvVSQS/WA2whiMfAT6PxfauTZuvJS35Q5QGbLkn5FI8tCSbBUesrlnBZxAlnI9J5bN
-	 GdgY7YDqiE/FTf7AdlczNEIPI4mQemCtjDD7LhOIxkwYghCjd/1QcT2al1JBc90I+k/Fz
-	 s+HujkzGIkywp3XAFhQXJvN2mPhOyX84EgXb3IudTR4HZwrngtrY19YdMceVi/1qzui+H
-	 x7zvtXvVEOMk+dQeYn3ZBryaceypTyPVC6lNdGKuhqDbfQW+mk/Lp1DCvXTOr1h5X7Y/o
-	 Q/dXeSon2GEqIz9qgwSioeA80SnSCEQrcWmO1bWp/j8Rsu9ROGRBMtxbbXXS5cxkm+Q==
+	bh=+aRUkvOPrE7NYJuirl7vYqgAOaZsXKJFJagRTsMlJJE=;
+	b=CZbK0VQFEgcY7mCMw9ajuG1CtWoUg5nrL1zxgQ82vzSrUCAiSwNBbJdRwfI7wmE4sxU2
+	 e6UR5ytH4rj5F9h9VXa2PhsQJRKdtf6FZttF36P4SRy/pbSWZRInVqmCOWuOtKd+ksZ91
+	 TneGl0+rrCgZxw3uG+XR83fixa+qFbIf5k7ZTp1IGLt/hSN7mlfm/qiw0DBJJwUnPfIxT
+	 ns4GmpTzyX6KqD4dmxFRceD6xZUAeJT4YXlV2zuDVYEZMDAcxFXbbI0cWz5l0lBP9FoCC
+	 gCnIr+b/t4GKcTjX7wHl5kAQg627BzHWl30Bi8txvo8F9b4ALR/XkuUlhS4dblQt1TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OEIK0uGg;
-	arc=none smtp.remote-ip=91.218.175.39
-Received: from mta0.migadu.com (out-39.mta0.migadu.com [91.218.175.39])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM;
+	arc=none smtp.remote-ip=95.215.58.215
+Received: from mta1.migadu.com (out-215.mta1.migadu.com [95.215.58.215])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E25606A6A7
-	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 19:26:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E25606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C94606A31D
+	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 19:34:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C94606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OEIK0uGg
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM
 X-Envelope-To: linux-api@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=W7NKiFeYR6Eo1naANL9L9vQSyOQePvbir3RFNj60+os=;
+DKIM-Signature: a=rsa-sha256; bh=BelfAfVgOAV9bJqfb9vA1qUAGMsnNLjNbreR5pZcAzw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797017210; v=1; x=1797622010;
- b=OEIK0uGgVmQHJUH3rlJhtb+tT91jBTTM4nw81m3l4ruqQmcFlWWTAF2Zb/INhEMAAw3ONSfG
- 1hAab5ctWaeP8za8Tk01xSqoRGYk20aZNhEZbuRIgkl4jYxsfxIxWhBPJOvHE72dRZUG4iRHINE
- fPILFfKfbIqb2F0sA18OfWKg=
+ t=1797017687; v=1; x=1797622487;
+ b=weHYYnUM1H6qXGEkusYqgGOiCRnEnOOo/NHU2bPCg2t+3miUPXTChCcAScxDEC/rr/Ntzxde
+ raiM2QhH8wVhg7c7H8svT4tLNxBNfdtxDfPa0nvFO25svFrS2llU1ax2cC9T4meOy+PzgBdSAj8
+ PJDuDz52/hiWfK56vVF6NinU=
 X-Envelope-To: linux-api@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 589b4656915c46d7;
-	Fri, 11 Dec 2026 19:26:50 +0000
-X-Mizu-Trace-ID: 589b4656915c46d7
+Received: by smtp.migadu.com with ESMTPS id 51a97ca5bde267f4;
+	Fri, 11 Dec 2026 19:34:47 +0000
+X-Mizu-Trace-ID: 51a97ca5bde267f4
 X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 19:34:47 +0000
 From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Oleg Nesterov <oleg@redhat.com>,
-	Christian Brauner <brauner@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH 8/8] selftests: add a waitid_batch() selftest
-Date: Fri, 11 Dec 2026 19:26:21 +0000
-Message-ID: <20261211192621.1056520-9-bradley.morgan@linux.dev>
-X-Mailer: git-send-email 2.53.0
+To: Oleg Nesterov <oleg@redhat.com>, Christian Brauner <brauner@kernel.org>
+CC: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
+ =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
 In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
 References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+Message-ID: <4ECD7C59-97FE-44B1-979E-97813249EACA@linux.dev>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -69,386 +66,219 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-8 tests. Empty parent gets ECHILD, WNOHANG with a live
-child returns 0, a batch of 8 reaps all 8 with the right
-status and pids, a partial batch reaps 4 then 2, a
-stopped child then a continued child, WNOWAIT reports
-each zombie once per call and leaves them there to reap
-for real, a mixed batch of 2 exited and 1 stopped, and
-bad arguments are all rejected. Skips with
-ENOSYS on a kernel without the syscall.
+On 11 December 2026 19:26:13 GMT, Bradley Morgan <bradley.morgan@linux.dev>
+wrote:
+>Oleg, Christian,
 
-The test builds against the tree headers, since the
-system headers do not know the new syscall yet.
+ahh crap I forgot to CC the arch maintainers. Sorry.
 
-Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
----
- tools/testing/selftests/Makefile              |   1 +
- tools/testing/selftests/wait_batch/Makefile   |   6 +
- .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++++++++++++
- 3 files changed, 334 insertions(+)
- create mode 100644 tools/testing/selftests/wait_batch/Makefile
- create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
 
-diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
-index 07c3719f8..bdf2e20a3 100644
---- a/tools/testing/selftests/Makefile
-+++ b/tools/testing/selftests/Makefile
-@@ -145,6 +145,7 @@ TARGETS += tty
- TARGETS += ublk
- TARGETS += uevent
- TARGETS += user_events
-+TARGETS += wait_batch
- TARGETS += vDSO
- TARGETS += mm
- TARGETS += vfio
-diff --git a/tools/testing/selftests/wait_batch/Makefile b/tools/testing/selftests/wait_batch/Makefile
-new file mode 100644
-index 000000000..381377eb1
---- /dev/null
-+++ b/tools/testing/selftests/wait_batch/Makefile
-@@ -0,0 +1,6 @@
-+# SPDX-License-Identifier: GPL-2.0
-+CFLAGS += -g -std=gnu99 $(KHDR_INCLUDES)
-+
-+TEST_GEN_PROGS := wait_batch_test
-+
-+include ../lib.mk
-diff --git a/tools/testing/selftests/wait_batch/wait_batch_test.c b/tools/testing/selftests/wait_batch/wait_batch_test.c
-new file mode 100644
-index 000000000..855681d6e
---- /dev/null
-+++ b/tools/testing/selftests/wait_batch/wait_batch_test.c
-@@ -0,0 +1,327 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* waitid_batch() selftest, reap a batch, status and rusage each. */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/syscall.h>
-+#include <sys/types.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+/* sys/wait.h first, its P_ALL enum breaks if linux/wait.h comes first. */
-+#include <linux/wait.h>
-+
-+#include "../kselftest.h"
-+
-+#ifndef __NR_waitid_batch
-+#define __NR_waitid_batch 473
-+#endif
-+
-+static long sys_waitid_batch(int which, pid_t upid,
-+			     struct wait_batch_entry *entries,
-+			     unsigned int max_entries, int options)
-+{
-+	return syscall(__NR_waitid_batch, which, upid, entries,
-+		       max_entries, options);
-+}
-+
-+static int spawn_exiter(int code)
-+{
-+	pid_t pid = fork();
-+
-+	if (pid < 0)
-+		ksft_exit_fail_perror("fork");
-+	if (pid == 0)
-+		_exit(code);
-+	return pid;
-+}
-+
-+static int spawn_sleeper(void)
-+{
-+	pid_t pid = fork();
-+
-+	if (pid < 0)
-+		ksft_exit_fail_perror("fork");
-+	if (pid == 0) {
-+		for (;;)
-+			sleep(5);
-+	}
-+	return pid;
-+}
-+
-+static int cmp_pid(const void *a, const void *b)
-+{
-+	pid_t x = *(const pid_t *)a, y = *(const pid_t *)b;
-+
-+	return (x > y) - (x < y);
-+}
-+
-+static void test_echild_empty(void)
-+{
-+	struct wait_batch_entry entries[4];
-+	long ret;
-+
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
-+	if (ret == -1 && errno == ENOSYS)
-+		ksft_exit_skip("waitid_batch() not in this kernel\n");
-+	if (ret == -1 && errno == ECHILD)
-+		ksft_test_result_pass("empty parent gets ECHILD\n");
-+	else
-+		ksft_test_result_fail("empty parent, ret %ld errno %d\n",
-+				      ret, errno);
-+}
-+
-+static void test_wnohang_not_ready(void)
-+{
-+	struct wait_batch_entry entries[4];
-+	pid_t pid;
-+	long ret;
-+	int status;
-+
-+	pid = fork();
-+	if (pid < 0)
-+		ksft_exit_fail_perror("fork");
-+	if (pid == 0) {
-+		sleep(5);
-+		_exit(0);
-+	}
-+
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
-+	if (ret == 0)
-+		ksft_test_result_pass("WNOHANG with live child returns 0\n");
-+	else
-+		ksft_test_result_fail("WNOHANG with live child, ret %ld errno %d\n",
-+				      ret, errno);
-+
-+	if (waitpid(pid, &status, 0) != pid)
-+		ksft_exit_fail_perror("waitpid cleanup");
-+}
-+
-+static void test_batch_reap(void)
-+{
-+	struct wait_batch_entry entries[8];
-+	pid_t want[8], got[8];
-+	int codes[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
-+	long ret;
-+	int i, seen[9] = { 0 };
-+
-+	for (i = 0; i < 8; i++)
-+		want[i] = spawn_exiter(codes[i]);
-+	/* Let them all turn into zombies first. */
-+	usleep(500000);
-+
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 8, WEXITED);
-+	if (ret != 8) {
-+		ksft_test_result_fail("batch of 8, ret %ld errno %d\n",
-+				      ret, errno);
-+		return;
-+	}
-+	for (i = 0; i < 8; i++) {
-+		if (entries[i].cause != CLD_EXITED ||
-+		    entries[i].status < 1 || entries[i].status > 8 ||
-+		    seen[entries[i].status]) {
-+			ksft_test_result_fail("batch entry %d bad, cause %d status %d\n",
-+					      i, entries[i].cause,
-+					      entries[i].status);
-+			return;
-+		}
-+		seen[entries[i].status] = 1;
-+		got[i] = entries[i].pid;
-+	}
-+	qsort(want, 8, sizeof(pid_t), cmp_pid);
-+	qsort(got, 8, sizeof(pid_t), cmp_pid);
-+	if (memcmp(want, got, sizeof(want))) {
-+		ksft_test_result_fail("batch pids do not match spawned children\n");
-+		return;
-+	}
-+	ksft_test_result_pass("batch of 8 reaped, status and pid all check out\n");
-+}
-+
-+static void test_partial_batch(void)
-+{
-+	struct wait_batch_entry entries[4];
-+	long ret;
-+	int i;
-+
-+	for (i = 0; i < 6; i++)
-+		spawn_exiter(40 + i);
-+	/* Let them all turn into zombies first. */
-+	usleep(500000);
-+
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
-+	if (ret != 4) {
-+		ksft_test_result_fail("partial batch first call, ret %ld errno %d\n",
-+				      ret, errno);
-+		return;
-+	}
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
-+	if (ret != 2) {
-+		ksft_test_result_fail("partial batch second call, ret %ld errno %d\n",
-+				      ret, errno);
-+		return;
-+	}
-+	ksft_test_result_pass("partial batch reaps 4 then 2\n");
-+}
-+
-+static void test_stopped_continued(void)
-+{
-+	struct wait_batch_entry entries[4];
-+	pid_t pid = spawn_sleeper();
-+	long ret;
-+	int status;
-+
-+	if (kill(pid, SIGSTOP))
-+		ksft_exit_fail_perror("kill SIGSTOP");
-+	ret = sys_waitid_batch(P_PID, pid, entries, 4, WSTOPPED);
-+	if (ret != 1 || entries[0].pid != pid ||
-+	    entries[0].cause != CLD_STOPPED ||
-+	    entries[0].status != SIGSTOP) {
-+		ksft_test_result_fail("stopped, ret %ld cause %d status %d\n",
-+				      ret, entries[0].cause,
-+				      entries[0].status);
-+		goto cleanup;
-+	}
-+	if (kill(pid, SIGCONT))
-+		ksft_exit_fail_perror("kill SIGCONT");
-+	ret = sys_waitid_batch(P_PID, pid, entries, 4, WCONTINUED);
-+	if (ret != 1 || entries[0].pid != pid ||
-+	    entries[0].cause != CLD_CONTINUED ||
-+	    entries[0].status != SIGCONT) {
-+		ksft_test_result_fail("continued, ret %ld cause %d status %d\n",
-+				      ret, entries[0].cause,
-+				      entries[0].status);
-+		goto cleanup;
-+	}
-+	ksft_test_result_pass("stopped then continued, one entry each\n");
-+cleanup:
-+	kill(pid, SIGKILL);
-+	if (waitpid(pid, &status, 0) != pid)
-+		ksft_exit_fail_perror("waitpid cleanup");
-+}
-+
-+static void test_wnowait(void)
-+{
-+	struct wait_batch_entry entries[8];
-+	pid_t want[4], got[4];
-+	long ret;
-+	int i, j, dup = 0;
-+
-+	for (i = 0; i < 4; i++)
-+		want[i] = spawn_exiter(50 + i);
-+	/* Let them all turn into zombies first. */
-+	usleep(500000);
-+
-+	for (j = 0; j < 2; j++) {
-+		ret = sys_waitid_batch(P_ALL, 0, entries, 8,
-+				       WEXITED | WNOWAIT | WNOHANG);
-+		if (ret != 4) {
-+			ksft_test_result_fail("WNOWAIT call %d, ret %ld errno %d\n",
-+					      j, ret, errno);
-+			return;
-+		}
-+		for (i = 0; i < 4; i++)
-+			got[i] = entries[i].pid;
-+		qsort(want, 4, sizeof(pid_t), cmp_pid);
-+		qsort(got, 4, sizeof(pid_t), cmp_pid);
-+		if (memcmp(want, got, sizeof(want)))
-+			dup++;
-+	}
-+	if (dup) {
-+		ksft_test_result_fail("WNOWAIT pids wrong or duplicated\n");
-+		return;
-+	}
-+	/* Still there to reap for real, thats the whole point. */
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 8, WEXITED | WNOHANG);
-+	if (ret != 4) {
-+		ksft_test_result_fail("reap after WNOWAIT, ret %ld errno %d\n",
-+				      ret, errno);
-+		return;
-+	}
-+	ksft_test_result_pass("WNOWAIT reports each zombie once, twice over\n");
-+}
-+
-+static void test_mixed(void)
-+{
-+	struct wait_batch_entry entries[8];
-+	pid_t pid = spawn_sleeper();
-+	long ret;
-+	int i, exited = 0, stopped = 0, status;
-+
-+	spawn_exiter(60);
-+	spawn_exiter(61);
-+	if (kill(pid, SIGSTOP))
-+		ksft_exit_fail_perror("kill SIGSTOP");
-+	/* Let the exits and the stop all land first. */
-+	usleep(500000);
-+
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 8,
-+			       WEXITED | WSTOPPED | WNOHANG);
-+	if (ret != 3) {
-+		ksft_test_result_fail("mixed batch, ret %ld errno %d\n",
-+				      ret, errno);
-+		goto cleanup;
-+	}
-+	for (i = 0; i < ret; i++) {
-+		if (entries[i].cause == CLD_EXITED)
-+			exited++;
-+		else if (entries[i].cause == CLD_STOPPED &&
-+			 entries[i].pid == pid)
-+			stopped++;
-+	}
-+	if (exited != 2 || stopped != 1)
-+		ksft_test_result_fail("mixed batch, exited %d stopped %d\n",
-+				      exited, stopped);
-+	else
-+		ksft_test_result_pass("mixed batch, 2 exited and 1 stopped\n");
-+cleanup:
-+	kill(pid, SIGCONT);
-+	kill(pid, SIGKILL);
-+	if (waitpid(pid, &status, 0) != pid)
-+		ksft_exit_fail_perror("waitpid cleanup");
-+}
-+
-+static void test_bad_args(void)
-+{
-+	struct wait_batch_entry entries[4];
-+	long ret;
-+	int bad = 0;
-+
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WNOHANG);
-+	if (!(ret == -1 && errno == EINVAL))
-+		bad++;
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | 0x10000000);
-+	if (!(ret == -1 && errno == EINVAL))
-+		bad++;
-+	ret = sys_waitid_batch(P_ALL, 0, entries, 0, WEXITED);
-+	if (!(ret == -1 && errno == EINVAL))
-+		bad++;
-+	ret = sys_waitid_batch(P_ALL, 0, entries, WAIT_BATCH_MAX + 1, WEXITED);
-+	if (!(ret == -1 && errno == EINVAL))
-+		bad++;
-+	ret = sys_waitid_batch(P_ALL, 0, NULL, 4, WEXITED);
-+	if (!(ret == -1 && errno == EFAULT))
-+		bad++;
-+	if (bad)
-+		ksft_test_result_fail("%d bad argument cases not rejected\n", bad);
-+	else
-+		ksft_test_result_pass("bad arguments all rejected\n");
-+}
-+
-+int main(void)
-+{
-+	ksft_set_plan(8);
-+
-+	test_echild_empty();
-+	test_wnohang_not_ready();
-+	test_batch_reap();
-+	test_partial_batch();
-+	test_stopped_continued();
-+	test_wnowait();
-+	test_mixed();
-+	test_bad_args();
-+
-+	ksft_finished();
-+}
--- 
-2.43.0
+>
+>waitid() is one child per call and thats just silly if
+>you spawn thousands of the things. Say a build system,
+>or an init, or a container runtime, you pay a syscall
+>entry, a waitqueue round trip, and a scan of the
+>children list from the head, every single child. The
+>reaping is cheap, its the round trip that costs you.
+>
+>So NANA, waitid_batch(), one call, up to 128 children
+>back, pid, uid, status, cause, and that childs own
+>rusage each. Same which and upid as waitid(), P_ALL,
+>P_PID, P_PGID, P_PIDFD, all of it. Same options too,
+>WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
+>__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
+>WNOHANG, it sleeps till at least one matching event
+>is there, then drains whats already there. It does
+>not wait till the batch is full, e.g. 3 dead children
+>and a cap of 128, you would just sit there forever.
+>WNOHANG and nothing ready, 0 back at once. Pidfd
+>opened O_NONBLOCK and nothing ready, EAGAIN, same as
+>waitid(). No children, ECHILD.
+>
+>Like this, say 10,000 dead children waiting on you:
+>
+>  today, loop waitid(), one at a time:
+>
+>    +----------+    call    +----------+
+>    |  parent  | ---------> | 1 child  |
+>    |          | <--------- |          |
+>    +----------+   status   +----------+
+>         ^         rusage
+>         |
+>         +---- ... x 10,000 calls, scan from
+>                   the head every single time
+>
+>  NANA, waitid_batch(), bulk:
+>
+>    +----------+  waitid_batch()  +-------------------+
+>    |  parent  | ----------------> | kernel            |
+>    |          |                   |  sleep till first |
+>    |          |                   |  event is ready   |
+>    |          |                   |  then claim up to |
+>    |          |                   |  128 in one scan, |
+>    |          |                   |  finish after,    |
+>    |          |                   |  release in batch |
+>    |          |  up to 128 back   |                   |
+>    |          | <---------------- | [child][child]... |
+>    +----------+  status, rusage   +-------------------+
+>         ^        each, one entry
+>         |
+>         +---- ... x 79 calls, same 10,000
+>
+>WNOWAIT was the fiddly bit. It leaves the event where
+>it found it, zombie stays, stopped code stays,
+>continued flag stays, so a naive drain hands you the
+>same child over and over. Batch claims in one scan
+>under one tasklist_lock read hold, one entry per child
+>per call, then finishes after the lock is dropped.
+>Next call you get them again, thats WNOWAIT. Stopped
+>and continued both pending on one child, one now,
+>other next call.
+>
+>Claim and finish are shared with the single wait path,
+>the zombie, stopped and continued helpers only claim,
+>accounting, rusage and release happen in finish. Batch
+>accounting goes to the parent under stats_lock once,
+>thread group cputime is worked out once and rusage
+>reuses it, dead children are released under one
+>tasklist_lock write hold, pids freed under one
+>pidmap_lock hold. Single path is a batch of one, no
+>duplicated accounting logic anywhere.
+>
+>Compat is in there too, compat entry, compat rusage,
+>built in the kernel and copied out once, x32 native
+>copy like compat waitid. Series is split so the
+>refactor is reviewable on its own, patches 1 to 5
+>stand alone, patch 6 is NANA itself, arch tables
+>patch 7, selftest patch 8. Mapped off
+>fchroot, last syscall in, next number checked free in
+>each table:
+>
+>  arch                    number   compat
+>  asm generic             473      riscv, loongarch, rest
+>  x86 64 and 32           473      yes
+>  powerpc                 473      yes
+>  arm64 64 and 32         473      yes
+>  arm                     473      native 32
+>  alpha                   583      native 64
+>  mips n64, n32, o32      473      yes
+>  parisc, sparc           473      yes
+>  s390                    473      no compat layer
+>  m68k, microblaze        473      native 32
+>  sh, xtensa              473      native 32
+>
+>Tell me if I missed one, easy? right?
+>
+>You would be wondering why not just loop waitid(),
+>thats what killed waitfd in 2009, fair. So numbers,
+>not a paragraph. KVM guest on a Power10 box, one core
+>SMT8, loop against batch on the same patched kernel,
+>fork them all first, let them die, time reaping only:
+>
+>  children   loop       batch      change   calls
+>  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
+>  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
+>
+>128x fewer calls, wall time is about 20% or so at
+>10,000, not 2x, wont pretend otherwise. Means of 10
+>runs at 10,000 and 6 at 100,000, guest is noisy, I
+>can share the raw runs. Profiled first btw, function
+>profiler on reaping only, release_task was about 60
+>percent of wait_consider_task time, thread group
+>cputime got worked out twice per child, and every
+>child took the tasklist, stats and pidmap locks on
+>its own. Thats what the batching above is aimed at.
+>Selftest passes 8 of 8 in the guest, twice per boot,
+>two boots.
+>
+>Guest numbers btw, not bare metal, host never got
+>rebooted. Stock guest looped about the same, loop
+>didnt regress or anything. Numbers are exited
+>children, stopped and continued go through the same
+>drain, I dont have separate numbers for those.
+>
+>CLONE_AUTOREAP is not this, that throws the status
+>away, fire and forget. This is if you need the status
+>and rusage of every child, fast. Liveness only, you
+>already have autoreap and PIDFD_GET_INFO.
+>
+>io_uring then, IORING_OP_WAITID is one wait per
+>request, same as waitid just async. Batch op on top
+>of that is the other shape, tell me if you would
+>rather have that. systemd, crun, build systems, they
+>arent setting up a ring just to reap children, so a
+>plain syscall has a case. Or something.
+>
+>Entry is four plain fields, not a siginfo_t, no uapi
+>header uses siginfo_t as a field type and those four
+>are all waitid() actually reports anyway. Want
+>siginfo_t per entry, I will change it.
+>
+>So.. syscall or io_uring op? Plain fields or
+>siginfo_t? 128 the right cap? And holding
+>tasklist_lock for writing across releasing up to 128
+>dead children, is that too long a hold, or fine
+>since each release is the same work the loop did
+>under the lock one at a time anyway?
+>
+>Selftest in patch 8, 8 tests, exited, stopped,
+>continued, WNOWAIT, mixed, bad arguments, the lot.
+>
+>Bradley Morgan (8):
+>  pid: add free_pids_batch()
+>  sys: add getrusage_cputime()
+>  compat: split compat_rusage_convert() out of put_compat_rusage()
+>  exit: split release_task() into pre, locked and post
+>  exit: split wait helpers into claim and finish
+>  exit: Add NANA - Notification Aggregator for Nested Activity
+>  exit: implement waitid_batch() on every arch
+>  selftests: add a waitid_batch() selftest
+>
+> Documentation/userspace-api/index.rst         |   1 +
+> Documentation/userspace-api/waitid_batch.rst  | 112 +++
+> arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
+> arch/arm/tools/syscall.tbl                    |   1 +
+> arch/arm64/tools/syscall_32.tbl               |   1 +
+> arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
+> arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
+> arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
+> arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
+> arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
+> arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
+> arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
+> arch/s390/kernel/syscalls/syscall.tbl         |   1 +
+> arch/sh/kernel/syscalls/syscall.tbl           |   1 +
+> arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
+> arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
+> arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
+> arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
+> include/linux/compat.h                        |  13 +
+> include/linux/pid.h                           |   1 +
+> include/linux/resource.h                      |   2 +
+> include/linux/syscalls.h                      |   3 +
+> include/uapi/asm-generic/unistd.h             |   5 +-
+> include/uapi/linux/wait.h                     |  15 +
+> kernel/compat.c                               |  45 +-
+> kernel/exit.c                                 | 770 +++++++++++++-----
+> kernel/exit.h                                 |   5 +
+> kernel/pid.c                                  |  49 +-
+> kernel/sys.c                                  |  19 +-
+> scripts/syscall.tbl                           |   1 +
+> tools/testing/selftests/Makefile              |   1 +
+> tools/testing/selftests/wait_batch/Makefile   |   6 +
+> .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
+> 33 files changed, 1126 insertions(+), 265 deletions(-)
+> create mode 100644 Documentation/userspace-api/waitid_batch.rst
+> create mode 100644 tools/testing/selftests/wait_batch/Makefile
+> create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
+>
+>---
+>Thanks!
+>
+>
 
+--- Thanks!
