@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944276;
-	b=xT0Q8zA2y96VCL64gcy8vmrpvXYjvZ0NoohfUy0UwF3We60OcUP6xjpXDKLOxzZiu1Ks
-	 cWT6V6CN+s5JTO0P0MjHuIriv1fyVaGOFryNjX9st80SvHPhhTTMqxEwSVrjZs4zevvrB
-	 Bx/YOkT9jiCJ1rC3s948G9DjnH4PpkCjo3IjmSd/X4Teub0+cI2P2TGZJA5qq0+n2bLBF
-	 H1viJ3CXIb3fBYfim9cUBYN8/afBSgrtRiMSnBf1OMU0OoQnyB3UMYRSH+joXExkD+zPl
-	 wnh10iOGbr1AofhOMSnqYBGb01JhcV20LB+05bxe/DOeN0LNB7tp5NCCBeNeoVnoROg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944276;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=d7ocDpx1TIoqDh9HQ5oO+FsUR6NlvkMsrs68B3/+7bk=;
-	b=c55WsslGO/wwpXsSnK/0Wp0Tyz3p0wx/HO8yL+DMiFb3fgeU7UqoHHO0JwCw67bvXrJV
-	 bn9YcytmkW6r+Y2tfmruZQXP3RLSgjz8+GERhNmbVw2BG9n/xf5CziG0xlUBz3y6V8y4A
-	 6koXLWNrojAE4rzeRMHLV0d25CPpy49U0XHczXoq5FFNq13rLQWJc7s0BWaL6FE06Ik+Y
-	 M6oEK8UuAhiK+Mij3DadBRc9bTyVxNCXxvJ0MxmBsOxjuRWtouFUdng4aHK4Pq7du4+QB
-	 i0ucXLwXQBfVWnYJFgbONZMIyUeQXxv92l4P8wS0cG7hkwu/PvuCmMiyW2RVhGs99pQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=none smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.46
-Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796985393;
+	b=PC8jJ26Q9OWxBgSRfwUqwnUS+jEiivN9QmLFSNgrXNg+QN6hCy82mWBZ5+TVLCU3DBm7
+	 jmmpyf0VOeaXosQ04BSuok2c15vE4f5wHGVn+LYQLF9WDydxNw5CITQzp5vihr82dzpqX
+	 6qSt1vpHNneN8NiDxTOll3VqXoBQCZtoJmVMzOCcFINZumnlJifGVfiU++gpAacUIC3yZ
+	 LTbs0SAiu5PB4uzNmYbxV3mMqmHwEO9O82g5ci4tzukPhoQqODM0xPyxMGUe+lIKuCxqA
+	 EW9S3z/O92l1jkW2cV3CTufn+izCX2adl02rj6vWPRrqEUIkWbCfv1ZVpI1+eIQ5MDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+	b=NkXVO9X2DDBfox557xy6c6Fjd2heaoTE2zw8HCUOqJfMG2xG5iGIKLEvL05BsFahyfBx
+	 x7Xdt1FDL7JJgBVS8YODY+Id+8YriOPptA86k8HiediJ/YU95JYqL52/dV8YMnaKcyNb7
+	 l2nKqg1nmdt9h2nowL5uucJQgsGQbXS7PhRTCoiNjnXrDBan00evCFjUGvfS92v4ANJDM
+	 Fsw+AvSQKdMcbr4Nw+XZw31+gzuqvF204HrjUcDP5t2eO93EKCUAkAVh+Z2t/BQn8TzO0
+	 0Qwlt5udK3Y8YXYmPCJvZpyqHGcIfPG1g6BKG9ik2SmP4Pm9oTRe/Op5Hr2hLPQ5WKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=an89HEV7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FAA606A31A;
-	Thu, 10 Dec 2026 23:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FAA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jlpML4sf6zpVDf;
-	Fri, 11 Dec 2026 07:10:06 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.157])
-	by mail.maildlp.com (Postfix) with ESMTP id D900A4055F;
-	Fri, 11 Dec 2026 07:11:10 +0800 (CST)
-Received: from [10.81.204.128] (unknown [10.81.204.128])
-	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0A2e911MRtrXtMLAA--.5817S2;
-	Fri, 11 Dec 2026 00:11:10 +0100 (CET)
-Message-ID: <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
-Date: Fri, 11 Dec 2026 00:10:42 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF7DF606A325
+	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 10:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF7DF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=an89HEV7
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so480957f8f.0
+        for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 02:36:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796985391; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aktp8sJT/2PZ2ipv5r3Z5R2OnLa9GGGth77+z7OXAas2PGyYVDpKXBNU6wtJuf249D
+         Q9jS/VsIZr6oQRiaGbKG6WKYG/krQN9EnUKEJB9ZYI6w381YWEtMBJWrkUehdjdCYBkl
+         Vs6R8xZPTszCEOsZnHB0W7uhXVLZGEHdmLdM2iNSEi96NjPe40z7/cJhnOL/xO/sDjwT
+         U2QybyM9XV3dLwAMFxmkhWnLzqYcqVKbfq8kkocMNEeWR3+K+YoI9Rq/+5n8lt+2ts97
+         S3cptJ8ERxybcdWrkUc+rF/bsu+7F3oUW2IsxkzoEMkmg55+EpRIE+pu+m6XWiNZqAph
+         RR/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+        fh=actmZrrYLgGJkPttcFhAR6nJ+Itc4PksBpkY60URsY8=;
+        b=ieQDi2XinW9Lh4rFQSh69rB2cXyXqlt+3t8OkzHxGLiT1zRJQGQg+OE9P48CR39+3N
+         +NiDGUUqpaYmAgkA3GitONRmeNpUo4ew2H5VBeaSsxsvEPNXvOLhcztvpo2bhUbjVkwl
+         d032DwZZK4dgZDKB/taXiaBAmvbITcb0qx6KuNlYpv9XLMeZj7QZPVFzJGv3+8J78Oo1
+         kpymV6MRw6J0Yf2fNyefFo4P4+eG+wYiU1D2vd9IsKM0p8qvcSG3hEuPYY3OWlSjuVKa
+         VcenbOrOxgxCGaJoM3Ktn00NdQZRzCCbMrbkqlBPZ9DS7Xwd1ZWjLaH04/CFYHQ3QDnT
+         qHwQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796985391; x=1797590191; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+        b=an89HEV7bO1WpUANLLGQ+my1vPVHiO5MvJJrhZfnN/U8w/9lsLJ/85pBRQxtgXpqWJ
+         D+rejOiolt85i/nleLGWkl+UetUApR0SiXgR1fNRKclncUtQgzUymWwgraeu3UvV/ZKz
+         0NnnuuwjUNSJTSsKUKFbJ24KbVQzhaFuXEdlGmuqvSLyJzF3768WYh6UJ4e2C9zgCRu2
+         9HvpetC+2uBBl013UHpmCeY+/YShH55K4R7BWb9ayGQp84mUIhDLaeiOVGxGyw8BKlUh
+         7JW+LM9QzQ0QrUkmRmSGCfhLdxR2tm2INGf8rLIc2ebZn+m2A/ceHEK3g6a3zq7zKjDd
+         FT2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985391; x=1797590191;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+        b=SvSUlhEhOuK/HpT2HTnFycIV7q15RCt3wM+Pw/dqQf4UILZwopBkl283l38obYm7ii
+         aX1BNhsuKz5cseyhQ+xGvUY3RgZM8Bk5BR7JIG41uihmAZrsnc7Bj0Vx1PuO6u96nan/
+         CztfW75+38C7kzc6sLsFDotrNjiYCfoOZhYO68FLrJG5nsc6b/+uq1RUZ1b5rQQG7uIh
+         43XaXQTYJGdUWo0oDuFAfiTIIRz4O1/iqjTLxuZeR/KAG1zmafLG7/VioxrqcH3/mSN2
+         nosGg9Q26oAddWfa7NrZKFdx8JkmnDN4BwRWl9oUja15cTCPXHFbORO87vahaSmaP9yS
+         wvJA==
+X-Forwarded-Encrypted: i=1; AL+hErEJ3XnNdVUXotQjlfYdiXhRb0lCfoMaUq/BBc8VoT7/owx/vf4v5fE+kAn/zfYEPsRU2rUry5VlLSA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE18ZEUudDdIPpXZlxovFaI2tzQT2t/GgGZ0NFjUFDvwkDK5B6J
+	gQB9TENHKZVGTRgpoxe3NUmCCtOrcaBiXh9AdeD8YAhnQ3BYTgv+EFMHon7xaIlN9ia/Q5KZwCl
+	BJ/tcEeVzmYsSmwBfQ2jIXUl2WRqRx0y/B+TrqzQl
+X-Gm-Gg: AZFdTZdvRHAV3WlX58qXbhXKDsmjNP5hWBYbp3Nh5ea++0dUsFf8UHnPrjjauHHaZRE
+	8vbsEH/iSpj8KHrEofeVJSLeoHrdFlRLepjGwlOJ/ioUxNz34k5uffvWydtSrwtzEu7Xrthx0kN
+	/HpqSXaK+WguSiVXd6xbEQ9cJaPRhKqBScVN+ODPfmHD4CBSz5aDVxrkWN4ocXG+9LLrFxIi3u9
+	XnFphIN91qT7s6a4rv1yruCWvu32o3TuN4g9XlwDMY+cIjYhI+okxh2F6z4X2pDtEo65xYyGZtp
+	ifg00VeQDZ8TbAaTxiZBCKwv+Gj9XBEM7P6HvK3WrKVue9MxVYOvD1ZZYJyyNfd+vhs8pswEQFY
+	sUYUzPJPTfRweH+0tegICr7E2Q0Ek5NnqzgiluusXYoUoAo21rrXhnPC5YLKmgaidmHPkN+phb1
+	VBS0d+fwVA7rvpOLrzjFcouvS9d+1phqtJxZDD78apySV7tlGTYShVCB4RXVvxAQAb3g==
+X-Received: by 2002:a05:6000:2287:b0:4d3:3bd9:9b4c with SMTP id
+ ffacd0b85a97d-4e33fcb958emr3647911f8f.30.1796985390318; Fri, 11 Dec 2026
+ 02:36:30 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -51,237 +105,88 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
- <20261210214330.GA1983@quark>
-Content-Language: en-US
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261210214330.GA1983@quark>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:nRC2B0A2e911MRtrXtMLAA--.5817S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxtF43urWxKF4UGrWUWF1fCrg_yoWfGr47pa
-	yagF1Ykr4ktr1xCwn7Z3W8ur40k3yftay5WFn5JryfZw45uFn2vr1IkF4Y9a4UKr4rGa17
-	trWYqryrKFWDAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_Wrv_ZF1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26rWY6r4U
-	JwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0
-	EksDUUUUU==
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmt9kAABsu
+References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+ <axr8R-G6JCn_eRkg@google.com>
+In-Reply-To: <axr8R-G6JCn_eRkg@google.com>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Fri, 11 Dec 2026 11:36:18 +0100
+X-Gm-Features: Aa3M54o6H_BGQlvMkXpugs2iAQ-0rS-F935GwFUtZK4EdCUsCcdvgFOeSGW5fJs
+Message-ID: <CAH5fLgjkO5s5-zXG-3M5RYg+C8+3ixtsOXno9TFwsZBhx=p4gQ@mail.gmail.com>
+Subject: Re: [PATCH 0/4] rust_binder: add support for idle thread timeout
+To: Carlos Llamas <cmllamas@google.com>
+Cc: Nicholas Giunta <grahalt@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	=?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-api@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/10/2026 10:43 PM, Eric Biggers wrote:
-> On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
->> On 12/9/2026 4:09 AM, Eric Biggers wrote:
->>> On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
->>>> Digest lists are retrieved from the default path, a file or a
->>>> directory set at build time and changeable at run time through sysfs.
->>>
->>>   From what I understand from looking at the actual users of this API in
->>> your git repo (which were not sent out for some reason)
->>
->> I haven't sent out the use cases patch set, due to the already high number
->> of patches in this patch set, and so that people focus on the actual
->> mechanism before looking at the rest. I can post them together with the next
->> version, if you prefer.
-> 
-> New kernel infrastructure needs to be submitted alongside its users,
-> since otherwise it cannot be evaluated properly.
+On Thu, Dec 10, 2026 at 8:23=E2=80=AFPM Carlos Llamas <cmllamas@google.com>=
+ wrote:
+>
+> On Fri, Dec 04, 2026 at 12:32:45AM +0000, Nicholas Giunta wrote:
+> > This series adds opt-in per-process idle thread timeout support to the
+> > Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
+> > BR_FINISHED return command, along with kselftest coverage in
+> > binderfs_test.
+> >
+> > Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
+> > blocked waiting for work indefinitely even after bursts of IPC traffic
+> > subside, preventing userspace from terminating idle threads and
+> > reclaiming their resources. With Android's libbinder default of 15 max
+> > threads, this can leave up to 15 extra threads per process parked in th=
+e
+> > binder driver.
+> >
+> > With this series, a process can opt into idle thread spin-down by
+> > configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulti=
+ng
+> > to disabled, Delta::ZERO). Only registered looper threads spawned via
+> > BR_SPAWN_LOOPER are eligible to time out; main threads registered with
+> > BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
+> > ready thread warm for incoming work, a thread whose timeout expires whi=
+le
+> > it is the sole entry in ready_threads defers its timeout until either a
+> > peer joins ready_threads (waking it via notify_if_deferred_timeout() so
+> > it exits with BR_FINISHED, unless timeout was disabled at runtime) or
+> > incoming work arrives (waking it via push_work_inner() to deliver the
+> > transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed=
+,
+> > and Process::remove_thread() decrements started_thread_count on
+> > BINDER_THREAD_EXIT so threads can be respawned when demand returns.
+> >
+> > Series overview:
+> >   1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
+> >      Adds a freezable interruptible condvar wait with timeout so Rust
+> >      Binder threads can time out while still allowing process freeze.
+> >   2. rust_binder: add support for thread timeout
+> >      Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
+> >      sole-ready-thread timeout deferral, started_thread_count accountin=
+g
+> >      on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
+> >      include/uapi/linux/android/binder.h.
+> >   3. selftests/binderfs: extract shared namespace and mount helpers
+> >      Factors out duplicated userns, binderfs mount/unmount, and
+> >      binder-control device allocation helpers across existing tests.
+> >   4. selftests/binderfs: add idle timeout tests
+> >      Adds FIXTURE(binderfs_idle) tests covering default-disabled
+> >      behavior, ioctl validation and runtime reset, spin-down/respawn
+> >      cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
+> >      (with automatic SKIP on kernels without idle timeout support).
+>
+> BTW, I'm not sure if this has been discussed but do we need an
+> /dev/binderfs/features/idle_timeout entry for userspace to determine if
+> the feature is present on the kernel? Or simply failing
+> BINDER_SET_IDLE_TIMEOUT ioctl would be enough?
 
-Ok.
+I think we should add the file.
 
->>> this feature opens the file /etc/digest_lists at runtime through LSM
->>> hooks for file operations (e.g., bprm_check, file_mmap).
->>
->> Yes, the Integrity Digest Cache internally reads a file or enumerates the
->> entries of a directory when its users query it from their LSM hooks (e.g.
->> bprm_check_security, mmap_file and file_post_open for IMA).
->>
->>> This seems like a very bad design choice that will cause a huge number
->>> of problems.
->>
->> Could you please be more specific?
-> 
-> There are a lot of re-entrancy and locking hazards, which your patches
-> go through a lot of trouble to try to work around (not very effectively)
-> using hacks like the fake digest_cache_cred, mutex_lock_nested(),
-> offloading to a workqueue, and disabling the cache in hooks called with
-> mmap_lock held.
-
-Fair, while I think I solved the re-entrancy problem for the digest 
-lists, I didn't pay enough attention to the parsers. The workqueue is 
-not used to prevent re-entrancy, but only to read the digest lists 
-without being interrupted.
-
-> The fixed path also doesn't work well with namespaces.
-
-Yes, I was not planning to support containers yet.
-
-> Opening files from the kernel is almost never a good idea.
-
-Yet, we do a kernel read in the following cases:
-
-	id(FIRMWARE, firmware)		\
-	id(MODULE, kernel-module)		\
-	id(KEXEC_IMAGE, kexec-image)		\
-	id(KEXEC_INITRAMFS, kexec-initramfs)	\
-	id(POLICY, security-policy)		\
-	id(X509_CERTIFICATE, x509-certificate)	\
-	id(MODULE_COMPRESSED, kernel-module-compressed) \
-
-FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
-
->>> If this feature is really needed it should work via a "push" model
->>> instead, where userspace explicitly loads this data ahead of time via a
->>> UAPI for that purpose.  That's how everything else works.
->>
->> That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
->> the most efficient design, because it forces you to load all the digest
->> lists in memory, since you don't know which ones will be used.
->>
->> The Integrity Digest Cache solves this problem by loading the digest lists
->> on demand, and by making them evictable at any time together with the
->> inodes.
-> 
-> Mutable files on a live filesystem should not be treated as an in-kernel
-> security database.
-
-Sure, digest lists can be protected by fsverity, and this is actually 
-how IPE verifies them. For IMA, fsnotify takes care of invalidating the 
-integrity evaluations done with the modified digest lists.
-
-> Your Documentation/filesystems/digest_cache/performance.rst cites
-> ~124000 files across 1883 packages on a Fedora VM.  A flat array of
-> SHA-256 digests would be under 4 MiB, which is not prohibitive.
-
-It is not the memory that worries me, even if we should always care, it 
-is more the overhead at boot, while all digest lists are sequentially 
-parsed. I already tried that route [1], and from my experience the 
-system gets stuck for a few seconds at boot before it moves forward.
-> If it seemed like it would take more, that is because the current
-> proposal wastes a lot of memory by not just using a flat array.
-
-Yes, the fsnotify mark adds some memory overhead, but only for the files 
-that are queried.
-  > If it needs to scale to many millions of files on low-RAM systems, then
-> technically it could be optimized using Merkle tree proofs.  But really
-> it seems there is no need to even go there vs. simply using a flat
-> array.
-> 
->>> The concept of dynamically loading "parsers" via a custom in-kernel
->>> re-implementation of modprobe also seems broken.  If they are so
->>> critical that they are needed for the real modprobe to work, then they
->>> should just be built into the kernel.
->>
->> It is not a re-implementation of modprobe. It is an alternative way to
->> call the finit_module system call, with arguments allocated by the
->> kernel rather than user space.
-> 
-> load_parser() hardcodes
-> /lib/modules/<UTS_RELEASE>/kernel/fs/digest_cache/parsers/, manually
-> guesses compression suffixes based on Kconfig options, opens the .ko
-> file directly from the kernel, and invokes ksys_finit_module().
-> 
-> That is a partial in-kernel re-implementation of modprobe (and one that
-> also depends on whether whichever task happened to trigger the LSM hook
-> has CAP_SYS_MODULE).
-
-request_module() does not suffer from this problem. I will think of a 
-solution that addresses it.
-
->> At the very beginning of the boot, modprobe cannot be used, because
->> there are no digest lists yet to appraise it and its shared libraries.
->> Loading the parser module directly from the kernel solves this, since
->> the parser module is verified with its own module signature and does
->> not need a digest list.
->>
->> It would have been great to build all the required parsers into the
->> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
->> why I left the rpm parser [2] out, and allowed it to be loaded from a
->> separate kernel module, so that Linux distributions can keep their existing
->> RPM headers.
->>
->> In case there was a misunderstanding in the discussion, the RPM parser does
->> not unpack packages or verify signatures: it only reads the file digests and
->> their algorithm from the RPM header that user space stores as a digest list.
->> The parser is minimal (about 200 lines) and was formally verified with
->> Frama-C.
->>
->> Beyond appraising a full Linux distribution with the rpm parser, the
->> Integrity Digest Cache enables a variety of use cases, as I explained in
->> Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope to
->> settle on a good way to support external parsers, so that we can focus more
->> on the Integrity Digest Cache benefits.
->>
->> [1] https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
->> [2] https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
-> 
-> As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
-> module loader) to support an out-of-tree module is a non-starter.
-> 
-> More fundamentally, package-manager formats like RPM headers do not
-> belong in the kernel at all, whether in-tree or out-of-tree.  If this
-> feature is added, the kernel should accept a single, simple, flat binary
-> digest-list format whose parser is tiny and always built in.
-> 
-> Converting distribution metadata into that format belongs in userspace /
-> build tooling, not in the kernel.
-
-That means that a system administrator is always involved in doing the 
-conversion in user space, signing the converted digest list with their 
-own key and loading that key in the MOK keyring. Would you trust this 
-process in the same way you trust software vendors signing their 
-packages with their HSM? Would RPM maintainers/Linux distribution 
-vendors be willing to generate a custom digest list for every package 
-and inject it into the RPM?
-
-> In any case, the huge positive diffstat for these patches + their users
-> (including many thousands of lines of documentation, which apparently it
-> needs because it's so complex) strongly indicates that it's
-> substantially overengineered.
-
-Complexity was definitely not the reason why the document is long. Sure, 
-there are a few sections about how to address the re-entrancy, but most 
-of it is devoted to fully explaining the design without taking anything 
-for granted. And yes, probably in a kernel mailing list, people would be 
-able to infer the low level design by themselves, it is just that I 
-already wrote the document as part of a delivery, so I thought sharing 
-it would help the review.
-
-Thanks
-
-Roberto
-
-[1] 
-https://lore.kernel.org/linux-security-module/20190614175513.27097-11-roberto.sassu@huawei.com/
-
+Alice
