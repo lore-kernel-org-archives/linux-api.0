@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017192;
-	b=5t+Tkgs9zO9v4PKdRYB+yqzBk+HYOl9KVI7f9nZpwOMMkQKhT17oAXDpPbnMkbLa8Y2i
-	 ocNRuIcJr8+rq0582NyjH1ZA2+cpkblFybPe+to/Hkf2mut2RiKAgX/6KF1r1D9e0jrLp
-	 WEOmzBnFwhfpEqbQE4BSNr8ofE7oW58xKlGQQH8W54RvZ30AIVhJ2IUEb/r+T7RV3QCCT
-	 KbP4KK4vgzz9dP0Hb4eQNQnUWH6vTuFa++J9XNBRXYicfrs2zfohwu3tQlqqdTpk5eGZG
-	 8eWoI0Y6Fko6RtA7TiiNQ9wbo4yHhPW0siwKcWiAn3NXeU4YttS7mB21+Kx/jH016Pg==
+	t=1797017199;
+	b=YlAXludrRiU85eJWrDG30Ncv+dGSWjHuALsfMjb8qbvqG1rztOak7jacQstAc/VeHZOn
+	 mtu1iplhZfP7RZ0uOfDeA5fxn9sU7OX0uByghIyq5OcitliE1pEeGibVXjqxE7WdlrBmc
+	 TiUBjoCQtDkHVtQoIiWMAAv7905DtJpYEdLuPpLpVgt8V8PAskjt0yRfmayA2N+Oo+Czs
+	 mdw/kXYWwsYqRAl1ZnD508m6K/pzASK9GTA50E7ouA41UCY4XN5g3024yMDDAlFigZhYZ
+	 E+fmXDN/50+H/Ub+WWztVkBxVTdbZOxOVbDDm9VBaXApc117iqBGTOiPaDewrV721hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017199;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ILmxLMBHtK0GldGxp1wisDuHwQEH80rIrriWxiXKaxE=;
-	b=LMARQyR2z6a8g0AK+U0Ejz2o7YNM6zbQNdBesUTjkgJokRbOi1bem3MkWLJVMNKTCRHQ
-	 i13YmlN/Fo1fTO32Nnf5fcfX6jIfljaf6Mac9xPKeM2i6yWi3SUSVNmsE8xSqFgpy7xqQ
-	 X2GiZos25W/l3a928TeXt8cnP6Fjxjp09Ju3JGIWSYAY/CiJRHp7cpxQKMg7mt8Nj0Mko
-	 /gMi7VFX+fYMpxIItQcF2DqPHrrjgaZkUZfsbkN5UdDhQjhndCNoCeIhq4Zu+iQafDi0A
-	 pRRW7ptycUc+DMQiTty+6n11dw+n/WoSm3qe8l4btmK3kPyhm6Ii+mEWByzTfqEWjzA==
+	bh=kw60eFcRidkMdh+MtEfpSEXbXvwTtl30NaR9JhZh2eU=;
+	b=WZDYm4ICUf5qj5FFtP/ue1L/6hLP3hIEBEOGwvk607iyubENrlIYiZPXfsUYt3Go/Ujc
+	 m0G/1FE00exSG+ZLXO8yMLiXjwvSavlXHwkRV89+FEirH2eAsumEbBVCv62LLIdYh3rtg
+	 jYyMcE1T+bvQTCRgi4OUpmotsROVaIw86yZXzdtGHpa1mNfyENlH7BPCAD7SQ4AfA6c7K
+	 HjTPhyvPpwlat3ctoTnd60cxLg12K9ssdPBhzjD1k6U4ms42q6BbJtkrnO7R4lXFNeNKA
+	 8q2VkNLextHBptrxR5TofLxZnPaaCksmf0r15YWLRBdPLftYuF5PqiRuWddvAscqLfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IR4A1Qh2;
-	arc=none smtp.remote-ip=95.215.58.140
-Received: from mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EhpEkt+n;
+	arc=none smtp.remote-ip=91.218.175.24
+Received: from mta0.migadu.com (out-24.mta0.migadu.com [91.218.175.24])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272B4606A338
-	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 19:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272B4606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD219606A325
+	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 19:26:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD219606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IR4A1Qh2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EhpEkt+n
 X-Envelope-To: linux-api@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+7rqjp2vzq7axmqgjtr7GpTM/xacHGrOq02W10lQ6O4=;
+DKIM-Signature: a=rsa-sha256; bh=aIzH4S26Er3F7sQCv2Ng3GbugxqssJkpqMs25qVWwac=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797017190; v=1; x=1797621990;
- b=IR4A1Qh2urebwCgHrUcgc6w7JaYWiXaZBO48WVOgj2OvVRjsP5oe1HvTheQZ4ku1ZX3eO0w2
- AO9bhc4+QLIutGSHkOUANmpj5TaDVVyXuUoHx/WKsbRiF4LI6yDyBEqV29lVjsWuh58+SydJgT0
- zlOm8UI6HfuNSSg/vshQdAAQ=
+ t=1797017196; v=1; x=1797621996;
+ b=EhpEkt+noPD4tlp3F62wE7LeLcf/6PW5/2me4hL1X5QUH0DWeBdk8cj0b8OUYBmA90iPnxpq
+ tQgBfgHfhN6lKHmgF41XHM+tcsNZsKqvdAEpYnSkcarWSjS2DKXVvoyrDenNb+zXjHJXExEcotQ
+ XQsx12a+Y4udwyQm8YkYC7Y8=
 X-Envelope-To: linux-api@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id d8962258733607a3;
-	Fri, 11 Dec 2026 19:26:30 +0000
-X-Mizu-Trace-ID: d8962258733607a3
+Received: by mta11.migadu.com with ESMTPS id 2e1633afbb852404;
+	Fri, 11 Dec 2026 19:26:36 +0000
+X-Mizu-Trace-ID: 2e1633afbb852404
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: Oleg Nesterov <oleg@redhat.com>,
@@ -54,9 +54,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH 1/8] pid: add free_pids_batch()
-Date: Fri, 11 Dec 2026 19:26:14 +0000
-Message-ID: <20261211192621.1056520-2-bradley.morgan@linux.dev>
+Subject: [RFC PATCH 2/8] sys: add getrusage_cputime()
+Date: Fri, 11 Dec 2026 19:26:15 +0000
+Message-ID: <20261211192621.1056520-3-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
 References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
@@ -71,115 +71,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-free_pid() took pidmap_lock once per pid, and free_pids()
-just looped over it, the comment in there even said this
-can batch pidmap_lock. So do that, free_pids_batch()
-takes an array and a count, drops the namespace refs,
-frees every pid under one pidmap_lock hold, then does
-the pidfs and RCU bits after.
+getrusage() works out thread group cputime itself,
+every call. A caller that already has those numbers
+pays for them twice, wait_task_zombie() accounting
+then getrusage() again is exactly that case.
 
-free_pid() is a batch of one, free_pids() is a batch of
-PIDTYPE_MAX, same pids freed either way. A later patch
-in this series frees a whole batch of dead children
-through here, this one stands on its own.
+Split the guts into __getrusage() with a have_cputime
+flag, getrusage() passes false and behaves as before,
+getrusage_cputime() takes tgutime and tgstime from
+the caller and reuses them. A later patch in this
+series is the first caller.
 
 Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 ---
- include/linux/pid.h |  1 +
- kernel/pid.c        | 49 ++++++++++++++++++++++++++++-----------------
- 2 files changed, 32 insertions(+), 18 deletions(-)
+ include/linux/resource.h |  2 ++
+ kernel/sys.c             | 19 ++++++++++++++++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/pid.h b/include/linux/pid.h
-index 185bf0cde..e69054495 100644
---- a/include/linux/pid.h
-+++ b/include/linux/pid.h
-@@ -187,6 +187,7 @@ extern struct pid *alloc_pid(struct pid_namespace *ns, pid_t *set_tid,
- 			     size_t set_tid_size);
- extern void free_pid(struct pid *pid);
- void free_pids(struct pid **pids);
-+void free_pids_batch(struct pid **pids, unsigned int nr);
- extern void disable_pid_allocation(struct pid_namespace *ns);
+diff --git a/include/linux/resource.h b/include/linux/resource.h
+index 4fdbc0c3f..47ce12b07 100644
+--- a/include/linux/resource.h
++++ b/include/linux/resource.h
+@@ -8,5 +8,7 @@
+ struct task_struct;
  
- /*
-diff --git a/kernel/pid.c b/kernel/pid.c
-index adf721606..558ca3101 100644
---- a/kernel/pid.c
-+++ b/kernel/pid.c
-@@ -107,20 +107,14 @@ static void delayed_put_pid(struct rcu_head *rhp)
- 	put_pid(pid);
+ void getrusage(struct task_struct *p, int who, struct rusage *ru);
++void getrusage_cputime(struct task_struct *p, int who, struct rusage *ru,
++		       u64 tgutime, u64 tgstime);
+ 
+ #endif
+diff --git a/kernel/sys.c b/kernel/sys.c
+index 755bfa5cc..b0f2c40e4 100644
+--- a/kernel/sys.c
++++ b/kernel/sys.c
+@@ -1846,11 +1846,12 @@ static void accumulate_thread_rusage(struct task_struct *t, struct rusage *r)
+ 	r->ru_oublock += task_io_get_oublock(t);
  }
  
--void free_pid(struct pid *pid)
-+static void free_pid_locked(struct pid *pid)
+-void getrusage(struct task_struct *p, int who, struct rusage *r)
++static void __getrusage(struct task_struct *p, int who, struct rusage *r,
++			u64 tgutime, u64 tgstime, bool have_cputime)
  {
- 	int i;
--	struct pid_namespace *active_ns;
--
--	lockdep_assert_not_held(&tasklist_lock);
+ 	struct task_struct *t;
+ 	unsigned long flags;
+-	u64 tgutime, tgstime, utime, stime;
++	u64 utime, stime;
+ 	unsigned long maxrss;
+ 	struct mm_struct *mm;
+ 	struct signal_struct *sig = p->signal;
+@@ -1917,7 +1918,8 @@ void getrusage(struct task_struct *p, int who, struct rusage *r)
+ 	if (who == RUSAGE_CHILDREN)
+ 		goto out_children;
  
--	active_ns = pid->numbers[pid->level].ns;
--	ns_ref_active_put(active_ns);
--
--	spin_lock(&pidmap_lock);
- 	for (i = 0; i <= pid->level; i++) {
- 		struct upid *upid = pid->numbers + i;
- 		struct pid_namespace *ns = upid->ns;
-+
- 		switch (--ns->pid_allocated) {
- 		case 2:
- 		case 1:
-@@ -138,22 +132,41 @@ void free_pid(struct pid *pid)
+-	thread_group_cputime_adjusted(p, &tgutime, &tgstime);
++	if (!have_cputime)
++		thread_group_cputime_adjusted(p, &tgutime, &tgstime);
+ 	utime += tgutime;
+ 	stime += tgstime;
  
- 		idr_remove(&ns->idr, upid->nr);
- 	}
+@@ -1934,6 +1936,17 @@ void getrusage(struct task_struct *p, int who, struct rusage *r)
+ 	r->ru_stime = ns_to_kernel_old_timeval(stime);
+ }
+ 
++void getrusage(struct task_struct *p, int who, struct rusage *r)
++{
++	__getrusage(p, who, r, 0, 0, false);
 +}
 +
-+void free_pids_batch(struct pid **pids, unsigned int nr)
++void getrusage_cputime(struct task_struct *p, int who, struct rusage *r,
++		       u64 tgutime, u64 tgstime)
 +{
-+	unsigned int i;
-+
-+	lockdep_assert_not_held(&tasklist_lock);
-+
-+	for (i = 0; i < nr; i++)
-+		if (pids[i])
-+			ns_ref_active_put(pids[i]->numbers[pids[i]->level].ns);
-+
-+	/* One pidmap_lock hold for the whole batch. */
-+	spin_lock(&pidmap_lock);
-+	for (i = 0; i < nr; i++)
-+		if (pids[i])
-+			free_pid_locked(pids[i]);
- 	spin_unlock(&pidmap_lock);
- 
--	pidfs_remove_pid(pid);
--	call_rcu(&pid->rcu, delayed_put_pid);
-+	for (i = 0; i < nr; i++) {
-+		if (!pids[i])
-+			continue;
-+		pidfs_remove_pid(pids[i]);
-+		call_rcu(&pids[i]->rcu, delayed_put_pid);
-+	}
- }
- 
--void free_pids(struct pid **pids)
-+void free_pid(struct pid *pid)
- {
--	int tmp;
-+	free_pids_batch(&pid, 1);
++	__getrusage(p, who, r, tgutime, tgstime, true);
 +}
- 
--	/*
--	 * This can batch pidmap_lock.
--	 */
--	for (tmp = PIDTYPE_MAX; --tmp >= 0; )
--		if (pids[tmp])
--			free_pid(pids[tmp]);
-+void free_pids(struct pid **pids)
-+{
-+	free_pids_batch(pids, PIDTYPE_MAX);
- }
- 
- struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid,
++
+ SYSCALL_DEFINE2(getrusage, int, who, struct rusage __user *, ru)
+ {
+ 	struct rusage r;
 -- 
 2.43.0
 
