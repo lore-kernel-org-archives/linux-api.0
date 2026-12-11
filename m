@@ -1,121 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993219;
-	b=qXKtDeb95OEV9fSiBsSHaIog8DBQVcViXwP5aUg1dMePngOmI1G8o8ueoSkwsO4veOfV
-	 km8yqgSzTbCHygC7DezgYWU5inN5aAtiZB/oTuowTQCQX9JLqVoXZCCj374jgyw/HMry2
-	 df8C3kFHZ3501WUQ40fwEQX6zXGLvcHQyAwiQr55mMzG7lI6UxMhOm326QEICsul34PJr
-	 M0bH5sGTFlBZfgZpgcio19lK9xK/5E//gFa2RH5UXO8FnTXQGhUkeCqaTP5WhugI46joq
-	 5bYCZtCbtzYAJB1CHzUN6O6Ri4Nj7YMMgkgJfOQSyyjODUaALCzCUL3A+gQhCkkYZ4Q==
+	t=1797017190;
+	b=ZnJTNptL00vGnyNMJ7MYiqmT1lWcrNXiN8qS/UPNuS4XUjjIo+JP9L7Jc0GrJUqd13Zi
+	 vpIyP28Ub1IJ9xSAd5znHe4//5XVNDY68+3tEfCPMp8RJ4tY1feeKf+S63IRulvDIoyQn
+	 Ol4Hu/1juzhKIHfdagAihJ3/LjdzJ9u6sch78eAPM2HWHuhyqe1LV0vnvb2zqpFzRGd/W
+	 v6SWJlUgADHk/RIb0BGEOKEH/wlz2dst9chXX6YZbYIAZkUh7i30H8kLz/NT6W9CawmG+
+	 hwHXBmabgIiTjyZsKdnXo2gDufkmUnoYkZ+GsDS8KWkhDSyF6saw6D5U1TB34V7fk+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993219;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Iqd4wA5DA2gxy35L+xkJ79Q8SoabhhaYApPe/KVJ+qI=;
-	b=ckbWaZPGD0igVsvsJOdgED0ma3GUPGfQJbPpigtZmNzTDLSfunvDqssiNGNE+hMKJKZz
-	 u2VaIz7D+2HLThf6m3DwZBMI1MnZ1oiJL8RxPEMivBehnH7Pcsg3AeE74AjRYWob5wvVa
-	 vky68A2XUIOyDaCG7ge8wwsEIe2065lKzArJuvFFNucY57QqlomQqKmiRqu+2/c4Nr+gU
-	 M5Mv+MkhfAQBZhNVtk2PXUpQEzv8TysNo2+1Mp+TvB1uWFnVLjBsRgwQF3VoknxZYmqGk
-	 OPFhT3FEQGiR6r/L//hT4wq0C8cNe66mYm4yUpmtyjy2fBJuK/HTdO3AaasGeaNcsHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017190;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nNmZ4GbGF6roJ6dhLJK/8GGU4qG447jzZVHpj/XNeIw=;
+	b=S2JMtxZaCqTWlxNOE2wQxXUok3JsfxR/Bkk3iLadx35hrQQF2ooh6wmB6WvFDiQAWK3f
+	 av/W+f3aYKBQJallAgS1YZ7bkdgYYGlcYBXEnr7lca0coeVbuURaJnfpqJcTkGgYcjqcg
+	 6PcEER0KOi7c6gDjfbB9OLsy7365HI7mDddbOpq47cARVcxwzbEdodG9tsn7WE2nMpVTL
+	 t0HPxv5McPqqLGkGRvu2KsE0xVDePqFYuitWgt+2DMbc3o37ch7bvK1I7rKF2e7tmy7KT
+	 aSeQZCxk2XsAPUGagLbY1kqqjc8HQuFwSTOJU22ZH6gyXtoomVUMqmDPEO3InlBo92g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ljW24SFZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cH0Qcl3I;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PwN6dWy9;
+	arc=none smtp.remote-ip=91.218.175.18
+Received: from mta0.migadu.com (out-18.mta0.migadu.com [91.218.175.18])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE4D606A31A
-	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 12:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE4D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9972606A31A
+	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 19:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9972606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ljW24SFZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cH0Qcl3I
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id C83E91D002DF
-	for <linux-api@vger.kernel.org>; Fri, 11 Dec 2026 07:46:57 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 11 Dec 2026 07:46:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796993216; x=1797079616; bh=Iqd4wA5DA2
-	gxy35L+xkJ79Q8SoabhhaYApPe/KVJ+qI=; b=ljW24SFZIjqxRqRIBMA5bKIIeP
-	rciEXevPAl0v5s/RPBMEpmw4E670yVxCLe+bPqsi3DSlVKNzA1YF3G/8l4lUbrXU
-	MvbWqUwW6odHlmNmbodQsUg9vVf9IzQfdSBYJyUKbBAIBnbwfoBJgH7/ji5Ly5nu
-	DDZfk3RqjMKP42mRF5HaTuiSAXrWyX5nQciy9n6a0xy1u9qQyfWz12g6UmJ6RmFb
-	undqiihefGFMpqd1511Tzz1J76mybp03+10EQD106fs18lDJ0LWqPJZIHS0A/YkZ
-	D/BQ0cJXA9j00ll2nyMl2u4ZePpsIfx3bJp8xsbgKv1Rb+HsXJX4QWwx2rWA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796993216; x=1797079616; bh=Iqd4wA5DA2gxy35L+xkJ79Q8SoabhhaYApP
-	e/KVJ+qI=; b=cH0Qcl3IqqXQJuiyBkFga6CxpT4kYFBGYA1/bPTtGE4Clsbi4SW
-	d+8ByHBE6D1QCNuznyAvAMhzuXludrnZGVwzVUl6v9COKrk3wh0609bRFwd7WKRz
-	fbiN4F7J8QXSFTBANSxfqkiskfMgbDR56ECeM5b9zrbhZw4LrRRqg/HJGkoa1bCc
-	hEYu9YYTucAZrIAAPENAcDf+oltvC6t3PMdQpPwl46dywJN7fkJLkC32mNNavLwN
-	bG+7/HQfHMcBAwce2KHxLmsFmA4wh+84nZtiQqwiftOg2FlqpN+Qz9WC2JEpRq2u
-	ZCAQBQkXitJTA6g1Al4EUPZbAgMxSDYyo2A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796993216; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:g2sheHwCnI2Crdmpyhe8M9ikfQu9fVcQLge10r6ceSJ4Ybm
-	lkzRAgoA2FDGqTmyeCDz+FI/Lh57WtLRkAgurSo5jM3d9AWGnJJjYQ4IIBf7dXCw
-	iH2LhXSWDrAYJJH1b2u9YpqC8eE40MBic7kj2PPCrje7yPlTO0AsH6r1hb6azEtw
-	L2pvIBf2G2+hJRsHY2aWHJbEw/C35wVoeYcVaPaZwosG7jyYXb7eOKzgxXX8ePE/
-	wplQNR/e0ah9E51tA9KiudkuX3dKvkb+mZq7sEtV/2+5r+D1grGnVyyZvvjbM7m8
-	WOj9ehGRR57LxFPxm666pk/iPSRKuQKqiRd/jlA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:EwIZVsJbTJ7blk3mCQusm2rzMKu2xkF2KxK9KqbCbZM=:fpeY/NZr4FydLzJh0i2mxJ5MEPQhcBQDaZEd9k+f5oU=;
-X-ME-Sender: <xms:wPAbayXxSlgVell34TchT4eDd0sFgoU-b20scfonJ36S5evufUfgiA>
-    <xme:wPAba_CxGGyjRHgq3fUUR6vwnuR7p-YXItlEcmZC5DxSumR2nGN7UfPKYt1NCnLfx
-    h9JjCWZcUUZfjUIfLWn-KcQ_toJgqpesf4NjwdQkLox6Yb97oY>
-X-ME-Received: <xmr:wPAba72mXzQpBg7Ca-NW9kEG2GQaOuoKr4oTy-2C165B6ngX4C8kf7fWwR0a3Uc9LvprK0G8Qj7aCB2iuLEiYae8>
-X-ME-Proxy-Cause: dmFkZTGwUJybShemNwQz6yXW4jIjdvbhXV/3m2unifufYh9Kh81hoWqmBDk8owanEZhOYL
-    J5e9cPhcyEJUyA7tKtIGabQJ7/7gh1FfAzVu+LLAaueW46wT/HEMIls72Ajd038JA+8sVx
-    6X352fNe8GqZJ/hSHMCAPm+TH6Y7yeacTErSZT3EbW/hmGzNWhdHp7iOp/X/W9NJUZ1qvo
-    u/3YyeIGzaDQPS9rNf6XvVxTG/6BpvYtq2yswcOGW/kWO2vlno1qLYNdpYkZdpwvy3medz
-    OtA/qmLt9NKktA/HjpNXTAJfOjbOQDIISUwkN5vC3EnCysIBwimVKJwxtlLXbYZjn2Y+G0
-    U7j0WC9PJV+IXBUdJzz595fxlPk4kaZX7z1Uk5akZ7HEMBXqTkWpno7B3zfrjBVdKzMiDG
-    74A6B7aXzSPP+zOFT1osBm4h9z6auaHFepHx9gt4utsjc7IjsCOls0CaHt27+Y0DSv7id7
-    vwRJ22udJKl3vaaU0GVCQCigmMl1aUM/O5m0W3bKrXOok57r7lCvDIwjvNHoHvK7+9Ytt+
-    asTSQmyOL/PYW5aNxK8W53gWfw8tw5wHqKezuw+5n8SkMa8K4/R74dKpJCmtG6X4EBSKAm
-    ANDXgNbiIJdC3HMDD4C5WzsBftqyayHaVvKOMmNavGkU5NukDk9XRNPyjIDg
-X-ME-Proxy: <xmx:wPAba3Qj_O4-7Hb9Fxf2tYULOIy6kMMK_T0IOXLO-tG_HvSXXC-Geg>
-    <xmx:wPAbawbJ3IedRFZ9AwmMLTMdjp5Sxglyh1t_LgXqSfPOV9vouTKHHA>
-    <xmx:wPAba9AC7tDkVzI5luQOHqaSmOF8LX0Oom5rcO2f42K1cNj5OUprRw>
-    <xmx:wPAba_D3XyrNy13ftP5UxHZEV9kAKGrk4Jlsau8pTorvNsZQl7opvQ>
-    <xmx:wPAba4jRRkYQWJyMRpI9X8gUzHiDVUdkD4-hAKAsCHFbAnVUWCX6q_fH>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 07:46:55 -0500 (EST)
-Date: Fri, 11 Dec 2026 13:46:53 +0100
-From: Greg KH <greg@kroah.com>
-To: Oleksandr Shulzhenko <oleksandr.shulzhenko@linux.intel.com>
-Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
-	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, dawid.glazik@linux.intel.com,
-	maciej.lawniczak@intel.com, iwona.winiarska@intel.com,
-	Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
-Subject: Re: [PATCH 2/2] i3c: master: Expose GETSTATUS CCC via sysfs
-Message-ID: <2026121133-dioxide-endocrine-b9b8@gregkh>
-References: <20261211115602.3334952-1-oleksandr.shulzhenko@linux.intel.com>
- <20261211115602.3334952-3-oleksandr.shulzhenko@linux.intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PwN6dWy9
+X-Envelope-To: linux-api@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7bOVhcvdUORzAK8qYl31VcHDl/x56qV/vUlG0emsTPI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797017187; v=1; x=1797621987;
+ b=PwN6dWy9AdNWmi9UPzCptbZcofWzgSkscoWAONd+/eBPeriBwqLHnT2Kwl7ZpaP7SZFncCBX
+ AHaMTcBMYkiq86dPii53K4Dj1NJOqRcW2+HJQDKeGi/0WXa1ZCy8SOBM7PUhoPlEGouhEnEVyBd
+ HfpdgDu0vfGq7Hr0qCNfhnaU=
+X-Envelope-To: linux-api@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id db82484b9e6077f2;
+	Fri, 11 Dec 2026 19:26:27 +0000
+X-Mizu-Trace-ID: db82484b9e6077f2
+X-Migadu-Flow: FLOW_OUT
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Oleg Nesterov <oleg@redhat.com>,
+	Christian Brauner <brauner@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Bradley Morgan <bradley.morgan@linux.dev>
+Subject: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for Nested Activity
+Date: Fri, 11 Dec 2026 19:26:13 +0000
+Message-ID: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -125,62 +66,208 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211115602.3334952-3-oleksandr.shulzhenko@linux.intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 12:56:02PM +0100, Oleksandr Shulzhenko wrote:
-> From: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
-> 
-> Userspace may need to know whether a target device is still available
-> on the bus. Add a read-only "status" attribute to I3C target devices,
-> which sends a GETSTATUS CCC to the device and reports the returned
-> Device Status. The read fails if a response to the CCC could not be
-> obtained.
-> 
-> Signed-off-by: Oleksandr Shulzhenko <oleksandr.shulzhenko@intel.com>
-> ---
->  Documentation/ABI/testing/sysfs-bus-i3c | 18 ++++++++++++++++++
->  drivers/i3c/master.c                    | 16 ++++++++++++++++
->  2 files changed, 34 insertions(+)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-i3c b/Documentation/ABI/testing/sysfs-bus-i3c
-> index 19f5cf8b1b11..90ef1fe4a6cf 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-i3c
-> +++ b/Documentation/ABI/testing/sysfs-bus-i3c
-> @@ -155,6 +155,24 @@ Description:
->  		See the I3C specification for more details about these HDR
->  		modes.
->  
-> +What:		/sys/bus/i3c/devices/i3c-<bus-id>/<bus-id>-<device-pid>/status
-> +KernelVersion:  7.4
+Oleg, Christian,
 
-Obviously this can't go into 7.4.
+waitid() is one child per call and thats just silly if
+you spawn thousands of the things. Say a build system,
+or an init, or a container runtime, you pay a syscall
+entry, a waitqueue round trip, and a scan of the
+children list from the head, every single child. The
+reaping is cheap, its the round trip that costs you.
 
-> +Contact:	linux-i3c@vger.kernel.org
-> +Description:
-> +		Read-only attribute that exposes the Device Status of device
-> +		<bus-id>-<device-pid>. Each read sends a GETSTATUS (Get Device
-> +		Status) Common Command Code (CCC) to the device and returns the
-> +		16-bit Device Status it replied with, as a hexadecimal value.
-> +		The value is not cached, and the read fails if a response to
-> +		the CCC could not be obtained.
-> +
-> +		The Device Status reports the pending interrupt, protocol
-> +		error, activity mode and vendor reserved fields. See the I3C
-> +		specification for more details.
-> +
-> +		This is useful for checking whether a device is still present
-> +		and responding on the bus.
+So NANA, waitid_batch(), one call, up to 128 children
+back, pid, uid, status, cause, and that childs own
+rusage each. Same which and upid as waitid(), P_ALL,
+P_PID, P_PGID, P_PIDFD, all of it. Same options too,
+WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
+__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
+WNOHANG, it sleeps till at least one matching event
+is there, then drains whats already there. It does
+not wait till the batch is full, e.g. 3 dead children
+and a cap of 128, you would just sit there forever.
+WNOHANG and nothing ready, 0 back at once. Pidfd
+opened O_NONBLOCK and nothing ready, EAGAIN, same as
+waitid(). No children, ECHILD.
 
-If a device is not present or responding on the bus, why does it show up
-at all in the system here?  Shouldn't it be marked "gone" and removed
-from the device tree?
+Like this, say 10,000 dead children waiting on you:
 
-And does this have side-affects for when it is run?  Will it disturb
-normal device operation if a driver is trying to use it for something
-else?
+  today, loop waitid(), one at a time:
 
-thanks,
+    +----------+    call    +----------+
+    |  parent  | ---------> | 1 child  |
+    |          | <--------- |          |
+    +----------+   status   +----------+
+         ^         rusage
+         |
+         +---- ... x 10,000 calls, scan from
+                   the head every single time
 
-greg k-h
+  NANA, waitid_batch(), bulk:
+
+    +----------+  waitid_batch()  +-------------------+
+    |  parent  | ----------------> | kernel            |
+    |          |                   |  sleep till first |
+    |          |                   |  event is ready   |
+    |          |                   |  then claim up to |
+    |          |                   |  128 in one scan, |
+    |          |                   |  finish after,    |
+    |          |                   |  release in batch |
+    |          |  up to 128 back   |                   |
+    |          | <---------------- | [child][child]... |
+    +----------+  status, rusage   +-------------------+
+         ^        each, one entry
+         |
+         +---- ... x 79 calls, same 10,000
+
+WNOWAIT was the fiddly bit. It leaves the event where
+it found it, zombie stays, stopped code stays,
+continued flag stays, so a naive drain hands you the
+same child over and over. Batch claims in one scan
+under one tasklist_lock read hold, one entry per child
+per call, then finishes after the lock is dropped.
+Next call you get them again, thats WNOWAIT. Stopped
+and continued both pending on one child, one now,
+other next call.
+
+Claim and finish are shared with the single wait path,
+the zombie, stopped and continued helpers only claim,
+accounting, rusage and release happen in finish. Batch
+accounting goes to the parent under stats_lock once,
+thread group cputime is worked out once and rusage
+reuses it, dead children are released under one
+tasklist_lock write hold, pids freed under one
+pidmap_lock hold. Single path is a batch of one, no
+duplicated accounting logic anywhere.
+
+Compat is in there too, compat entry, compat rusage,
+built in the kernel and copied out once, x32 native
+copy like compat waitid. Series is split so the
+refactor is reviewable on its own, patches 1 to 5
+stand alone, patch 6 is NANA itself, arch tables
+patch 7, selftest patch 8. Mapped off
+fchroot, last syscall in, next number checked free in
+each table:
+
+  arch                    number   compat
+  asm generic             473      riscv, loongarch, rest
+  x86 64 and 32           473      yes
+  powerpc                 473      yes
+  arm64 64 and 32         473      yes
+  arm                     473      native 32
+  alpha                   583      native 64
+  mips n64, n32, o32      473      yes
+  parisc, sparc           473      yes
+  s390                    473      no compat layer
+  m68k, microblaze        473      native 32
+  sh, xtensa              473      native 32
+
+Tell me if I missed one, easy? right?
+
+You would be wondering why not just loop waitid(),
+thats what killed waitfd in 2009, fair. So numbers,
+not a paragraph. KVM guest on a Power10 box, one core
+SMT8, loop against batch on the same patched kernel,
+fork them all first, let them die, time reaping only:
+
+  children   loop       batch      change   calls
+  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
+  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
+
+128x fewer calls, wall time is about 20% or so at
+10,000, not 2x, wont pretend otherwise. Means of 10
+runs at 10,000 and 6 at 100,000, guest is noisy, I
+can share the raw runs. Profiled first btw, function
+profiler on reaping only, release_task was about 60
+percent of wait_consider_task time, thread group
+cputime got worked out twice per child, and every
+child took the tasklist, stats and pidmap locks on
+its own. Thats what the batching above is aimed at.
+Selftest passes 8 of 8 in the guest, twice per boot,
+two boots.
+
+Guest numbers btw, not bare metal, host never got
+rebooted. Stock guest looped about the same, loop
+didnt regress or anything. Numbers are exited
+children, stopped and continued go through the same
+drain, I dont have separate numbers for those.
+
+CLONE_AUTOREAP is not this, that throws the status
+away, fire and forget. This is if you need the status
+and rusage of every child, fast. Liveness only, you
+already have autoreap and PIDFD_GET_INFO.
+
+io_uring then, IORING_OP_WAITID is one wait per
+request, same as waitid just async. Batch op on top
+of that is the other shape, tell me if you would
+rather have that. systemd, crun, build systems, they
+arent setting up a ring just to reap children, so a
+plain syscall has a case. Or something.
+
+Entry is four plain fields, not a siginfo_t, no uapi
+header uses siginfo_t as a field type and those four
+are all waitid() actually reports anyway. Want
+siginfo_t per entry, I will change it.
+
+So.. syscall or io_uring op? Plain fields or
+siginfo_t? 128 the right cap? And holding
+tasklist_lock for writing across releasing up to 128
+dead children, is that too long a hold, or fine
+since each release is the same work the loop did
+under the lock one at a time anyway?
+
+Selftest in patch 8, 8 tests, exited, stopped,
+continued, WNOWAIT, mixed, bad arguments, the lot.
+
+Bradley Morgan (8):
+  pid: add free_pids_batch()
+  sys: add getrusage_cputime()
+  compat: split compat_rusage_convert() out of put_compat_rusage()
+  exit: split release_task() into pre, locked and post
+  exit: split wait helpers into claim and finish
+  exit: Add NANA - Notification Aggregator for Nested Activity
+  exit: implement waitid_batch() on every arch
+  selftests: add a waitid_batch() selftest
+
+ Documentation/userspace-api/index.rst         |   1 +
+ Documentation/userspace-api/waitid_batch.rst  | 112 +++
+ arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
+ arch/arm/tools/syscall.tbl                    |   1 +
+ arch/arm64/tools/syscall_32.tbl               |   1 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
+ arch/s390/kernel/syscalls/syscall.tbl         |   1 +
+ arch/sh/kernel/syscalls/syscall.tbl           |   1 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
+ include/linux/compat.h                        |  13 +
+ include/linux/pid.h                           |   1 +
+ include/linux/resource.h                      |   2 +
+ include/linux/syscalls.h                      |   3 +
+ include/uapi/asm-generic/unistd.h             |   5 +-
+ include/uapi/linux/wait.h                     |  15 +
+ kernel/compat.c                               |  45 +-
+ kernel/exit.c                                 | 770 +++++++++++++-----
+ kernel/exit.h                                 |   5 +
+ kernel/pid.c                                  |  49 +-
+ kernel/sys.c                                  |  19 +-
+ scripts/syscall.tbl                           |   1 +
+ tools/testing/selftests/Makefile              |   1 +
+ tools/testing/selftests/wait_batch/Makefile   |   6 +
+ .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
+ 33 files changed, 1126 insertions(+), 265 deletions(-)
+ create mode 100644 Documentation/userspace-api/waitid_batch.rst
+ create mode 100644 tools/testing/selftests/wait_batch/Makefile
+ create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
+
+---
+Thanks!
+
