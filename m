@@ -1,147 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797024865;
-	b=T/U1Xl7IzfYbJeWCJJDkVg+GelpbOlhcff0HRQcHVjYuMXAr8UTe9a+55JCdS8TTJsAp
-	 kHo0mNG1slXaKzdODCNoY/iAWKGxLSZ7F6u9s8LkywSMCxvF3Jx3SM3rMcldSbbcbe+wU
-	 KOkDUuKkiRAU0SNrqFUBxtTFDwvU5ItQZCUKvkv/aG4giULkr8eKDSk2yiG/Pia6Zq72+
-	 YeD6jBlJNRQBtpNacAY9/epx1QWoAV6vvxvE9A4Ib7nuyfOzbRotqewqGhBZ7i1qIvVyS
-	 0pDeV5JVF2sVnOJCCu1O3TFSNY9TT/BJQ5WOQb+EIcCBojD7M26uszphVNszWNOcWkA==
+	t=1797070520;
+	b=JQ6/5wVUI/rWdSP0dFIxt03tYpnlM07dFvHGZeB0KeXUxg7QeZmViqsaLTE1sTISqJ+W
+	 NcquT2ppXumGcVirGqyLFES1uNnag2mdUeC0zKbo95b80n0BWs2EVbn7phdOTPwkQ2tpM
+	 1Z4z56PTIRV6XVcWmP951ecqrY6Wej52/3HxW12m/v+lUjnecLTgdI5oGycHY9k5L3Mef
+	 DkTLh3Lh1CiEREomUDjG2NgXm00OTBmzVG7ByehECVG9nqQjpFyVTwK9sGgIShBGvtMPa
+	 rAM/A35wmLWtl1K2g9XsKkcaNRew2PjZ+ldinUlhj/F3SajTCDsTWxCYnMBHPyvgSPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024865;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=IQvUiXV1Hq4CezcJdEY54UxkIKLn9f7sWiL23qYsUY0=;
-	b=4ZQdWGI031+ddyEOhxmQvWSMglPjXBXCjB6furCvB1u30xb4CF1eXL/4U1lJiBjc346J
-	 F6bIt48HoE/pCtRQ2OQyaqXzc1p4qRRFK3NYwmPrK120I6sH70zZOkx1wFdTwNJCyW7Kc
-	 bbPmD1JjLv+o2s0hsFp3JMbw+tDtR26zuvCxJg+kMo8v6baf+aTsDlOZ4qbinnsmWllVH
-	 ryvFGp0bYxa5SeqbXZmAn57RZCPZg9UbsrkQBc0WDApVjdHtH1zEwKC66FGExDiHUgI5p
-	 uHxYJ9OtdzMR2TDCbsjDHe17yTD4uaT4OD9EtOY1NslKYOYLLhI+zI1fMMjRS8LP55Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=I4rbRmVZxZuj13E6LJvtqOFHeIiMfmE2TUYLqFEtiCg=;
+	b=sjUC6VwEPBH4sXJL6CSZ8ddeOH7gu92/n9xx7bMWEc20mo2dcFh9mM+SGCUlyV2HwnHr
+	 6r+CMYs/ukE7ce7k0gtEMBwBvvQok4NukriqWLwT5cA6NixWnG70K2feGefeH+KHX5LJh
+	 bxxUIOpbL57EZ4JKAsHEnPl34MdoVQPwliRfZUd9XGloNXEWZd8xuUYUhXDg+HqXuAPwh
+	 2FqromtLO2IxC9rxJvseHyb8xHc8RF0zLN7KNbh6uMaETu95kMGsH8qWGhiCdm9sio8sz
+	 phUjbHGOe330cHMkTY9A5JDhbM5dM7xN+snbT93N6bXguDOFNO1ocIksg/RFIFtBd0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="JzFkDU/E";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewcYUQgU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37CE606A31A;
-	Fri, 11 Dec 2026 21:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D37CE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF31606A32C
+	for <linux-api@vger.kernel.org>; Sat, 12 Dec 2026 10:15:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF31606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JzFkDU/E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797024866; x=1828560866;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=HO7R2p52jXT/0Ec/sVFPKtPxp3lNqTkc9G2dzobRJ+0=;
-  b=JzFkDU/Ei5udq/iKfjBNVcalkoZ0Zs0jen0O5/L0FXj6UXDzFQ4mQhX5
-   v600Aktgy4lRnrwbl3NqnJiOrnuvCAhO17+kjWtYnV5CycZUVhg7em1+6
-   1uuY8GvDuRQ6ML/BnD8V/587h95hDsksHvYVwBEbUCwOeNmg6JxSHJagj
-   2KPAs3lnKED6qURZx8cXWXI9e4664/PBNfXG2cuTcgYSc9VjXe5ecUwOy
-   YQHcRkq/kx3USd5ZBfK0TaNcWBGnp15gSX3uT5zrqlwRmmbYhbXWYKjnT
-   S6T7Tkzkah9DTA3fId9E8raTtkL7WJ0zlWhu4uk9Ps7LPvfTNE3+l2BFp
-   g==;
-X-CSE-ConnectionGUID: aj/0bNslTB6CxHnnGa8olA==
-X-CSE-MsgGUID: RLWq5IKHQL6vBw5nvkOxqQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="461465"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="461465"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:34:25 -0800
-X-CSE-ConnectionGUID: tl5uMXO+TH29Be0rD6OuIQ==
-X-CSE-MsgGUID: 8wi+TnPUToST+3FX31ELOQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16034131"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:34:24 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:34:22 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 13:34:22 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.19) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:34:22 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WGkrchOydkr9ie5RMe3WKbI0jn0QsUdPWfktUg/PDDrEo1k5boHtLRwIZqbnBxFwJWLUzrRa+JAfbsxWGpJJO4dH05v0neNXOWVAMl0UXBmBG+p32Xug1ePdHG05PKwI9d9QKuz0SgD29G0ta5cHBvUnv6k+ATrCn4/whfsVJHKxsCFJYKCd8sYIILZSlViXJ5xZQuLA/n1ww2iwLznjtMwg6bdaRXHy+SNZcxfOHaP4bgxpI9Zce+gOSBdJIYQ2Tm+Qao/r8xoXmurwY0yWSUdWi97lNxkBSmz7XNLZ1pR/8CYTdFt1rj5jel7C9g2XXr8Hss2+rZXlnFrIscpydA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IQvUiXV1Hq4CezcJdEY54UxkIKLn9f7sWiL23qYsUY0=;
- b=TEUlv8vmn8RbFyZFXSYnA+7u3+YGJP3MtlLvELLfe2gPZ8xNy7ScWop0rFlPqE2IPcELCrS34mBZuZ5hHbmydyRZ1hRZCsPVGpbto/8R12FQvnd4VqG3440wv21D61erNX1H/3EWgP0fFvCj84K98MZpE3karZi5VYczFECgky0uj+dxHYDjGimF0/gbWOSyQMqbumjRbmEGwNDrQRu5y7TM9ULJudmfjrdtKPy2bNqoTJkJ6hME/8dx9syhJwv1TlFeHqrjhiHH/IK8daJZYCJbmwrBcaJZsrEDk1kcalFLT+Ic6eK8OFzshcv88J/dJtlJMP+ueVWR9HHCF7XI0A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by LV4PR11MB9514.namprd11.prod.outlook.com
- (2603:10b6:408:2e0::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 21:34:19 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 21:34:19 +0000
-Date: Fri, 11 Dec 2026 13:34:09 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: Jiri Pirko <jiri@resnulli.us>
-CC: Jason Gunthorpe <jgg@nvidia.com>, <linux-coco@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <linux-api@vger.kernel.org>,
-	<x86@kernel.org>, <kvm@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<david.quigley@intel.com>, <lukas@wunner.de>, <ksinyuk@kernel.org>,
-	<rodrigo.vivi@intel.com>, <cedric.xing@intel.com>, <sameo@meta.com>,
-	<drdeeglaze@gmail.com>, <James.Bottomley@hansenpartnership.com>,
-	<aik@amd.com>, <jpiotrowski@nvidia.com>, <qinkun@google.com>,
-	<pgonda@google.com>, <jic23@kernel.org>, <alistair.francis@wdc.com>,
-	<ankita@nvidia.com>, <suzuki.poulose@arm.com>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <elena.reshetova@intel.com>,
-	<dave.hansen@linux.intel.com>, <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	<jarkko@kernel.org>, <zohar@linux.ibm.com>, <yeoreum.yun@arm.com>,
-	<aneesh.kumar@kernel.org>, <dave.jiang@intel.com>, <nik.borisov@suse.com>,
-	<sergii.dmytruk@3mdeb.com>
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <axxsURu5RY-REPQq@intel.com>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261208201716.GA1125654@nvidia.com>
- <axkkAlhECrhp6HBX@FV6GYCPJ69>
- <20261209133339.GL139675@nvidia.com>
- <axlq9OdfXKPDN9LI@FV6GYCPJ69>
- <20261209151122.GS139675@nvidia.com>
- <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
-X-ClientProxiedBy: SJ0PR03CA0088.namprd03.prod.outlook.com
- (2603:10b6:a03:331::33) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewcYUQgU
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55ca0025c1so330520966b.0
+        for <linux-api@vger.kernel.org>; Sat, 12 Dec 2026 02:15:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797070518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sAeujNRMQgy7iv+S58WSRlDcABuzGUQRoORrs1zPckfhoge1HiXiEUwtaY/LSGDY/T
+         w0jtf7WfNo3oRLcTp3lUjEhQtLdOq7vTcajylJHaDECej49OphqzZ6wavo7sJ/EVRXY+
+         nSl+Lq15qftnsCNvA23ilktvPaEGg2bIdXublMI6CiykyG/YS5tLmxUrtlHrF74ddW8Y
+         IqFRe0vkbAjuYdEl5PZOHowGljwkNB5jg5Ky2g2cCZXSifegNYmu6JsZNEb5mV7Pea7X
+         MnsBJhh1XVCcKvcXkqez2UvRQ/lJrM34wueTJX4wYksFLp/rD2Be10RHAGim0OjhNrlg
+         Lqrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=I4rbRmVZxZuj13E6LJvtqOFHeIiMfmE2TUYLqFEtiCg=;
+        fh=wBt+5NYDheRDpPSC1WCY3aedwuWxkNQrILQY9GaJKmM=;
+        b=offuYkMAFUTsgq3Da5dRGC0hSn0R69DoD6T5v5xMAdZn+WWWsx48Ts3w2CFAePS2G2
+         COBCWUP2S1aY0/c8vAd3JkgNEdevS9Hr/h5AT1x0Q1Ti2E98x4oqTJZ8S2izTO9nPoC9
+         i9RmxIlxfe7MxlyG3Rq9VHZSDEmi+wR+4HZ4kynw4U7GDlHrT9xP68wCQLwBhckmWHU0
+         BeRkopE3fEroEzDYFyOJmBZb97t29qDb0W+hgWMVJFeTvjdbMutYeaqqpd7BY/VtVHvn
+         ykCul67cHfFXXzckT8eONZ8HGTfcwxL/W1PNH278X//HdLaOg5/F46D5lBUryOi7BLeb
+         ZnYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797070518; x=1797675318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I4rbRmVZxZuj13E6LJvtqOFHeIiMfmE2TUYLqFEtiCg=;
+        b=ewcYUQgUE5kkbhqVsphYEh7ggbFpMeICgAGH9O2d/eIDkqGVEJGuZ3p4LzqZ061m/K
+         MjO7jnA4Gs9xC95wbYBlMIpr4oNEx9AXkbcAS3QFJRZ7qbJEO3TUpGvhA5XLfKVcgVPx
+         HLMsj/c+EUdyYv/ktLIkXwGNaVN//jwNuXoSHcumj6xL2QDnzTJliGK0dYKLK9EVLptd
+         r6WwDMAmFvpExSnwGmHwhqwxi8BJtXjsiX7nDo3CBlwTwNp1hjIRJWKhLEsoW4Z9FQCg
+         dFetGUwxsgVZFrNO+pELZYbywnltv9NikN9EnAh6vGkIwKnevEDpfcmRTDGCvbu5WHaL
+         EzMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797070518; x=1797675318;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I4rbRmVZxZuj13E6LJvtqOFHeIiMfmE2TUYLqFEtiCg=;
+        b=wT2NnT3XQFqSilkTG3wIW+b3RHEmjH5mY7Fd9TRsPsHWz9P/HsVhmL0ORFVo6WjIL9
+         5klUsR0/C2ukuPQcYPX04olRZa62mNvtZRpR/YEbqgAj4J6x7XTtoSLh2yetAGViU50z
+         ZEXKN+Oa+oOhzUmgeStvGeHQvSm7zi6h4EqBYwiY/8fMpNkYuC0FMRVfebtaJ1cR1vqz
+         Zg/v12ucPbChf7wD8p+O8rSM1+kSDCS8JnX4oooiHoU3OwYOQ8yg9VOpFSjHEaCIT8oa
+         ZIW5YyTSZ/aGCEPX/VLze0PR63FMn44egfKVwd4WGmhZbw2IMIBw/jTG++Z+d90LooRw
+         xxCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXWsBqnAvuDfhQy5JPFc/swqlUiKbl9RTlS4lpxIadldAQHpBcS7733nDbWQ8Q83Hnkue3Z1EGJFE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGumQR3EGrHscKNzvuiLGAGx5uT14Um3MGhH8qAvQYPWGeQLHe2
+	b1ZQaCMwdb1PDipafQ5+WlBwwzzyyoNhljOOPJ2kW0bLVfXizeQ3t9tsXxQ4dO7rUCqipzESiat
+	0CyUzVA2GmwdcdNJK76BPJLTYc1bW2xA=
+X-Gm-Gg: AZFdTZfRkA6DWVd/U9lbmb8a0L64ItcFcSSWwoU/4vmW69Mf0Ffyuz2ibxjDaRSHpXf
+	j/wTSuOdOerJfs7yieq27raC4csYUvWvQCIiZNVCv4ici1juTAwtiF4VOey6X5lx55IRXfiljCR
+	DUmhnJlndheT0B9CnOFc0JNIi3Y7cD/zq2l3ilSCRYvJZlbemIH2ekKeWzfUbROcgH+i5/lQNCj
+	cditHrqtPQV3+n1N/T7paB9LYX7tz5xbVnE4UWiFnP7rpMRe8+wHXes1N6Vubvy0jy3bfycceE6
+	dhXvTYyq/DC0DCfXv4geWpDjGMs4mq51C+rpVeK6MsY3KcwBBq9LQr53+2GvCJgahLI+oibByb3
+	1rX/kO4v9UcVkdLYjechBjmswtI3/FtjOaFGmg7I+sXg4uLkLqPid0SLbeeTI5w97szu2ygZN6X
+	XjeEsq/VYOWvB/8AMCtYMpT5U=
+X-Received: by 2002:a17:907:c1e:b0:c52:5dca:6417 with SMTP id
+ a640c23a62f3a-c55f397ef5cmr35550966b.23.1797070517763; Sat, 12 Dec 2026
+ 02:15:17 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -151,127 +105,279 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|LV4PR11MB9514:EE_
-X-MS-Office365-Filtering-Correlation-Id: c4cc3124-5b1a-4f2d-af05-08df57ce8373
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|366016|1800799024|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261021121427099003|10067099003|261026121527099003|261021135927099003|261028144727099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: EsivxMY97ycDimLoTuZwGlxBe9zFncDnyNJ2m7Qu2MwjrFglSgfGHmLzgGF7qddvSfX897PH/3735xiDO8tLrpyx8oDJ9ET37CYLZ7fKwMi0D1tgc64cnJF5rutNAk0xR+vZaElOqzw9Q6m1OylwmhWR+aN+bK3NMcGHyd4ZAaZ77LJgl4CD6ERgx32N8LCCnxH4j4OlshPGisffetkyEfmBfy3NwwUwdEzP0qLqLiRW5sEjQka4UrCY2uxxwkl+XBHD55tqwTwwTH7HiHKA6ZXEazcjdAwOL9+SWasNHtX+dTNFADh/CiK1PC84CtdwcRRW5Oq99cdBOcc2DL9BndkITLLTKwn56m7SEZ3qS/GV87VekOSk58Il4qMhBfF1jMa/LCmaaOrl1VoPMP16djgyEgWZbLHqnpRZF/BAd2O7KseEHG0hj8Kh13jqyjqMwMNRlmx1jJaqguT56GYig67bc8G1GjAyD+9dsCOkZupkdc5nEzjhPmPSe9UzNPTVa8pRjJFj80gci4ysqpTiEEizF7nOrdc5XLWJXuFdNTNMzDmELI2fvBXwf6n+Pfog3Lp8NbG5M0PmwqPI1awlP+KQrRw95PpT8xFkdF/kVCOQxFghFbUPAZJ6T4MAKQ87
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261021121427099003)(10067099003)(261026121527099003)(261021135927099003)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fU0MNopybo3xKIVobT0TmkjOHRTP1yF/9iOtcvjftUT9SLUCQfZl4Mi9Ldxv?=
- =?us-ascii?Q?/bfhv1qyArikQ+0lfKn82CleGTwPmvlltI78C3hd07APtfUM0HbyqdjxbsA9?=
- =?us-ascii?Q?vXBfECfHjd9fGL2KXxu8F3YCA8EttjtRmGy6O2VyIKejk2RN4BZZKBoZHJNx?=
- =?us-ascii?Q?0l3jCR9sX26ZhKjssFJRQV7NAjDIVH8QdiefCFnFUr935OvRJAs3jHMSk/uv?=
- =?us-ascii?Q?NmmEat8vlP6CAy93DDRVhFCinsuo6qP55Px4fXtRfFOs7pBKxC54TC50Zzp2?=
- =?us-ascii?Q?uji7YErmd0S2WHZtApvFgdaJomhBhcQQrqo37imMdH6JM14iGrMivDahQUtA?=
- =?us-ascii?Q?bXTK3yXKiR1A61OBvhQI2By0BgMVHCBnU07ATfw9WPiSU48RFXqJCw6rRFhH?=
- =?us-ascii?Q?9D08sNbysVaa2VKM1vqSpdyCaOmMUeB8/OvrhR2AlJ57dxp7WDlgT/EPQX+7?=
- =?us-ascii?Q?TO7uDmiIkQgKAgI6OuC+STNdrGCpiCsB6TzdzVMY3xoAmfcUi4Bue+JrYIT9?=
- =?us-ascii?Q?YZoQPLRR0CO7tltBeoRkcZHSM3sMJPV8FzfCRit4C78Du/N51EGZhvd1K6eN?=
- =?us-ascii?Q?kWYKn0pwB4SIVokhITNu3lbdZSOJ2ttHJeRHo+Cd0Xjc8WIJWNphoTu/qxug?=
- =?us-ascii?Q?jdIAOnJE1lNjGm5KUIMNKCm+UuwEy2LwH2uBdw/6+OX2+mpOXeYDrM7VKWA0?=
- =?us-ascii?Q?PKJT8ByMaaoFcs8pi5SfF4ysQTERZeUX+wsVL4Av4vPsq9QjvSsYdBXlGiYC?=
- =?us-ascii?Q?OifVdwAh8Yv2BxqGl9+T89V7j8/05rS4BTqiMDijLItGftAarLWetWu/n6nS?=
- =?us-ascii?Q?Lbyosw3op0EVqcu3l4gCvb/ADhPqrfF61B0MimjmUUZ5N6+H2h9ey6fX7Y6S?=
- =?us-ascii?Q?2fPPcZRdNSfUQK/g7MXSICKEg9BHnXb2PGMlHMm2fUBma3+q1YTLdQJiwXc4?=
- =?us-ascii?Q?E+Tk3l0ZpzKpYT3BCdKrcwF3NNpy37Dbfnbl4hjPc8UGUwug+gJNSJYbND76?=
- =?us-ascii?Q?Wm8pNVY5jviLToU9WglXEC7/K0ksnEz4SybViozSr04SOrS54Wo4wVO5IwDS?=
- =?us-ascii?Q?HvOmrrS8Jr/pSIcTP9+Bu79MetHSvge5+CRx+kbv16s4fQiDcNupouIEe599?=
- =?us-ascii?Q?0DvJDudC/nHEyYxhgEPx6J5Dr8ZGe+VVjF3FN5g0YoDP3QhtVwj2IV9/er75?=
- =?us-ascii?Q?PisWPjrjwExoAM4mrSmwi9EjBfFp7eVNW8ruS3exp9NSTwl29ncgTdjaQn4R?=
- =?us-ascii?Q?q4PraF3NQ98O1KcYY5/tRabHPKeLNTZ3tmxnKpLG96YEuHrSItS2dng+rNaR?=
- =?us-ascii?Q?0VlanIDaRnc37Lbnp54gM7KjIeKhc5e4D5SBWDWNoCPS1Y9B5XH5GHiTM58o?=
- =?us-ascii?Q?bzVdvMhhjyo58KHS1FEH+lulTU3n6Y82SU1LzyRaG/scBLZpXOvxPk0aejah?=
- =?us-ascii?Q?yvwW43WAD1CIF+xQOHWXieJyosPW3pWxb8p0UnURE053smhpHWJ/DfOG0lff?=
- =?us-ascii?Q?O8/4JlHvBIo8sl9hICsdHKuUxh71CQV9XRMWWCHMlEAbkDrSmFnOQB5CMWyz?=
- =?us-ascii?Q?QlsBl36QeYSvq1+/EiRSdhE5n+0n34eO2ujfudkY0rF0aq7hhInF8hWbCCfp?=
- =?us-ascii?Q?mOyj77VyOIF3cBF+rub9QW0Gt2HvQPXUR/XJsi+imZKxJWaNVBq1jP4gVm56?=
- =?us-ascii?Q?SAIPgvihrkf3bg+/ag8gdNkcxCfz40JO6yFUjKi2DzgluYRylwFpfnpsyEgd?=
- =?us-ascii?Q?F2oeOelsCg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: Wkmd5BvapV2Kxutm8wUuLf3rhIDTMxYcz+tIi/py5mWbxA1GSBGenYssOgsapGGgqBrxTp6n3yCSzwZvQUFB5NUDdxTohz0X/QeXWTHiySox9ljXioTGGfZUhjcmBN0RqwYt3auoWBq/e1jDgKpn+IUwc66xeLZjAo/t++eao7HQP/zKPry1MiBpImugZdySRBXnLqZOCaKop5KnXwuP+NJQr16PqHn1JQ8UFoG9TStzjxav7o2ubwkfVG7PMd7bK/TnH4LKZChvewNFWtUIQZo8WpHwo4U2ECpDtCzgUdeyU1KIGqkTU5LqGbvH98ynTlRDdbjcLEgg0B+alOH0Qg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4cc3124-5b1a-4f2d-af05-08df57ce8373
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:34:19.2220
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: m5kkHX9rScbq/uoy6npKf8BSY9NBv7RUQPyZtQNTOVSOoQn0C4qEwwnlh5td0C/M4eKCQLYWaNZ2l9gntXbyVA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV4PR11MB9514
-X-OriginatorOrg: intel.com
+References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com> <20261210-submit-serial-framed-tx-v1-v2-1-60c1edb6974d@gmail.com>
+In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-1-60c1edb6974d@gmail.com>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Sat, 12 Dec 2026 11:15:06 +0100
+X-Gm-Features: Aa3M54ozgl9CsULpABh_o-zG2sLuxFCjpsdypqSfTOoIl-OsmUMFqT4V3BJLaMc
+Message-ID: <CA+=Fv5R-OmUyHoUZbA9N8qGRTdgGDXr5OoqxPCGp1MR6ktMbMQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/8] uapi: serial: define framed transmit message ioctls
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Richard Henderson <richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, "David S. Miller" <davem@davemloft.net>, 
+	Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, 
+	linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-serial@vger.kernel.org, linux-api@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-alpha@vger.kernel.org, 
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-sh@vger.kernel.org, 
+	sparclinux@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
+Hi James,
 
-[ ... ]
+On Thu, Dec 10, 2026 at 8:28=E2=80=AFPM James Hilliard
+<james.hilliard1@gmail.com> wrote:
+>
+> Some serial protocols treat an idle interval as an in-band frame
+> delimiter. Ordinary writes cannot express an atomic sequence of frames
+> with delays measured from physical transmitter completion.
+>
+> Define ioctls for submitting ordered opaque transmit frames.
+> Each transfer has a post-TEMT guard and an optional minimum duration from
+> frame start to its completed boundary. A capability ioctl reports the
+> supported frame and message limits. SERIAL_MSG_CAP_RS485 indicates that
+> the driver can preserve the framed contract with standard Linux RS-485
+> mode enabled.
+>
+> Use aligned 64-bit fields so native and compat tasks share one layout.
+> Reserve flag and padding fields for compatible extensions.
+>
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> ---
+>  arch/alpha/include/uapi/asm/ioctls.h   |  2 ++
+>  arch/mips/include/uapi/asm/ioctls.h    |  2 ++
+>  arch/parisc/include/uapi/asm/ioctls.h  |  2 ++
+>  arch/powerpc/include/uapi/asm/ioctls.h |  2 ++
+>  arch/sh/include/uapi/asm/ioctls.h      |  2 ++
+>  arch/sparc/include/uapi/asm/ioctls.h   |  2 ++
+>  arch/xtensa/include/uapi/asm/ioctls.h  |  2 ++
+>  include/uapi/asm-generic/ioctls.h      |  2 ++
+>  include/uapi/linux/serial.h            | 42 ++++++++++++++++++++++++++++=
+++++++
+>  9 files changed, 58 insertions(+)
+>
+> diff --git a/arch/alpha/include/uapi/asm/ioctls.h b/arch/alpha/include/ua=
+pi/asm/ioctls.h
+> index a09d04b49cc6..cb2a003ddff0 100644
+> --- a/arch/alpha/include/uapi/asm/ioctls.h
+> +++ b/arch/alpha/include/uapi/asm/ioctls.h
+> @@ -109,6 +109,8 @@
+>  #define TIOCGPTPEER    _IO('T', 0x41) /* Safely open the slave */
+>  #define TIOCGISO7816   _IOR('T', 0x42, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x43, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T', 0x44, struct serial_ioc_message=
+_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x45, struct serial_ioc_messag=
+e)
+>
+>  #define TIOCSERCONFIG  0x5453
+>  #define TIOCSERGWILD   0x5454
+> diff --git a/arch/mips/include/uapi/asm/ioctls.h b/arch/mips/include/uapi=
+/asm/ioctls.h
+> index 16aa8a766aec..9afdc1872f86 100644
+> --- a/arch/mips/include/uapi/asm/ioctls.h
+> +++ b/arch/mips/include/uapi/asm/ioctls.h
+> @@ -95,6 +95,8 @@
+>  #define TIOCGPTPEER    _IO('T', 0x41) /* Safely open the slave */
+>  #define TIOCGISO7816   _IOR('T', 0x42, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x43, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T',Hi James,
 
-> >> 
-> >> Fair. I looked researched who reads these values today::
-> >> 
-> >> - Confidential Containers and Kata put the digest of their "initdata"
-> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
-> >>   the agent in the guest compares what it was handed against it.
-> >> - Azure does the same with the container policy hash in HOST_DATA.
-> >> 
-> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
-> >> practice a digest of a document the host passes in.
-> >> 
-> >> The other two TDX values are different. All three are set by the VMM
-> >> at launch, 48 bytes each, but I found no reader in the guest for
-> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
-> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
-> >> ID block fields.
-> >
-> >Yeah, not sure about SNPs other stuff myself..
-> >
-> >> So I would do this:
-> >> 
-> >> - device-get of the base family gets
-> >> 
-> >>     # What the host set at launch, immutable since.
-> >>     personalization?: binary(1..64)
-> >> 
-> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
-> >>   providers.
-> >
-> >That seems a reasonable place to start.
-> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
-> >>   them in the quote.
-> >
-> >It looks to me like the two owner IDs are also intended as
-> >personalization information as well (and nobody used them). Why they
-> >split them formally is mysterious.
-> >
-> >I think Intel should decide here if we concatinate all their values
-> >into a giant field or we expose owner as say personalization_owner
-> >with the two concatenated?
-> >
-> >Though given there doesn't seem to be use of it already maybe it was
-> >just an idea that didn't work out and we can ignore it.
-> >
-> >We need to document the mappings for some of this stuff so admins can
-> >figure out how to use it..
-> 
-> Peter, could you please provide feedback?
+The full v2 series built with Alpha defconfig and booted under QEMU.
+A userspace test built against the exported headers from 1/8 checked
+both ioctl encodings and the structure layouts. Both ioctls returned
+EOPNOTSUPP on the emulated 16550A, as expected, and ordinary serial
+output still worked afterward.
 
-Hi Jiri & Jason,
+For the Alpha UAPI change,
 
-It took me a minute to poke around and do a bit of archaeology on this.
-These 3 fields came from some learning in the SGX era. Some SGX users
-wanted separate identifiers for their environments. For example, in a
-secure container type of use case, MRCONFIGID could identify the runtime
-layer. MROWNERCONFIG would be for the workload running above the runtime
-layer, and MROWNER for the owner of the environment. This was previously
-discussed in a QEMU thread [1].
+Acked-by: Magnus Lindholm <linmag7@gmail.com>
+Tested-by: Magnus Lindholm <linmag7@gmail.com>
 
-So in today's context, I think MRCONFIGID is a good starting point for
-the common layer. I think not mixing all 3 of them would be better,
-since they are intended to be used separately. Leaving MROWNERCONFIG and
-MROWNER out for now sounds okay to me.
+Regards,
+Magnus 0x44, struct serial_ioc_message_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x45, struct serial_ioc_messag=
+e)
+>
+>  /* I hope the range from 0x5480 on is free ... */
+>  #define TIOCSCTTY      0x5480          /* become controlling tty */
+> diff --git a/arch/parisc/include/uapi/asm/ioctls.h b/arch/parisc/include/=
+uapi/asm/ioctls.h
+> index 74b4027a4e80..7e6ec9049266 100644
+> --- a/arch/parisc/include/uapi/asm/ioctls.h
+> +++ b/arch/parisc/include/uapi/asm/ioctls.h
+> @@ -64,6 +64,8 @@
+>  #define TIOCGPTPEER    _IO('T', 0x41) /* Safely open the slave */
+>  #define TIOCGISO7816   _IOR('T', 0x42, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x43, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T', 0x44, struct serial_ioc_message=
+_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x45, struct serial_ioc_messag=
+e)
+>
+>  #define FIONCLEX       0x5450  /* these numbers need to be adjusted. */
+>  #define FIOCLEX                0x5451
+> diff --git a/arch/powerpc/include/uapi/asm/ioctls.h b/arch/powerpc/includ=
+e/uapi/asm/ioctls.h
+> index b5211e413829..063d65e17bf9 100644
+> --- a/arch/powerpc/include/uapi/asm/ioctls.h
+> +++ b/arch/powerpc/include/uapi/asm/ioctls.h
+> @@ -104,6 +104,8 @@
+>  #define TIOCGPTPEER    _IO('T', 0x41) /* Safely open the slave */
+>  #define TIOCGISO7816   _IOR('T', 0x42, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x43, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T', 0x44, struct serial_ioc_message=
+_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x45, struct serial_ioc_messag=
+e)
+>
+>  #define TIOCSERCONFIG  0x5453
+>  #define TIOCSERGWILD   0x5454
+> diff --git a/arch/sh/include/uapi/asm/ioctls.h b/arch/sh/include/uapi/asm=
+/ioctls.h
+> index 11866d4f60e1..483d634d739a 100644
+> --- a/arch/sh/include/uapi/asm/ioctls.h
+> +++ b/arch/sh/include/uapi/asm/ioctls.h
+> @@ -97,6 +97,8 @@
+>  #define TIOCGPTPEER    _IO('T', 0x41) /* Safely open the slave */
+>  #define TIOCGISO7816   _IOR('T', 0x42, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x43, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T', 0x44, struct serial_ioc_message=
+_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x45, struct serial_ioc_messag=
+e)
+>
+>  #define TIOCSERCONFIG  _IO('T', 83) /* 0x5453 */
+>  #define TIOCSERGWILD   _IOR('T', 84,  int) /* 0x5454 */
+> diff --git a/arch/sparc/include/uapi/asm/ioctls.h b/arch/sparc/include/ua=
+pi/asm/ioctls.h
+> index a8bbdf9877a4..ff84d0091f23 100644
+> --- a/arch/sparc/include/uapi/asm/ioctls.h
+> +++ b/arch/sparc/include/uapi/asm/ioctls.h
+> @@ -29,6 +29,8 @@
+>  #define TIOCSRS485     _IOWR('T', 0x42, struct serial_rs485)
+>  #define TIOCGISO7816   _IOR('T', 0x43, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x44, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T', 0x45, struct serial_ioc_message=
+_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x46, struct serial_ioc_messag=
+e)
+>
+>  /* Note that all the ioctls that are not available in Linux have a
+>   * double underscore on the front to: a) avoid some programs to
+> diff --git a/arch/xtensa/include/uapi/asm/ioctls.h b/arch/xtensa/include/=
+uapi/asm/ioctls.h
+> index 6d4a87296c95..f491ba1907eb 100644
+> --- a/arch/xtensa/include/uapi/asm/ioctls.h
+> +++ b/arch/xtensa/include/uapi/asm/ioctls.h
+> @@ -109,6 +109,8 @@
+>  #define TIOCGPTPEER    _IO('T', 0x41) /* Safely open the slave */
+>  #define TIOCGISO7816   _IOR('T', 0x42, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x43, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T', 0x44, struct serial_ioc_message=
+_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x45, struct serial_ioc_messag=
+e)
+>
+>  #define TIOCSERCONFIG  _IO('T', 83)
+>  #define TIOCSERGWILD   _IOR('T', 84,  int)
+> diff --git a/include/uapi/asm-generic/ioctls.h b/include/uapi/asm-generic=
+/ioctls.h
+> index cdc9f4ca8c27..0e665b5f7ff8 100644
+> --- a/include/uapi/asm-generic/ioctls.h
+> +++ b/include/uapi/asm-generic/ioctls.h
+> @@ -81,6 +81,8 @@
+>  #define TIOCGPTPEER    _IO('T', 0x41) /* Safely open the slave */
+>  #define TIOCGISO7816   _IOR('T', 0x42, struct serial_iso7816)
+>  #define TIOCSISO7816   _IOWR('T', 0x43, struct serial_iso7816)
+> +#define TIOCGSERMSGCAPS        _IOR('T', 0x44, struct serial_ioc_message=
+_caps)
+> +#define TIOCSERWRITEMSG        _IOWR('T', 0x45, struct serial_ioc_messag=
+e)
+>
+>  #define FIONCLEX       0x5450
+>  #define FIOCLEX                0x5451
+> diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
+> index e6f61538fc28..309a91ea73c7 100644
+> --- a/include/uapi/linux/serial.h
+> +++ b/include/uapi/linux/serial.h
+> @@ -187,4 +187,46 @@ struct serial_iso7816 {
+>         __u32   reserved[5];
+>  };
+>
+> +/*
+> + * Serial framed transmit message interface.
+> + *
+> + * A transfer describes one complete, opaque frame.  Drivers advertising=
+ this
+> + * interface guarantee that the frame can be queued to hardware without =
+an
+> + * additional idle gap between its characters.  Timing values are in
+> + * nanoseconds.
+> + */
+> +/* serial_ioc_message_caps.flags */
+> +#define SERIAL_MSG_CAP_RS485   _BITUL(0)
+> +
+> +struct serial_ioc_transfer {
+> +       __aligned_u64   tx_buf;
+> +       __u32           len;
+> +       __u32           flags;
+> +       __aligned_u64   guard_ns;
+> +       __aligned_u64   min_interval_ns;
+> +       __aligned_u64   reserved[2];
+> +};
+> +
+> +struct serial_ioc_message {
+> +       __aligned_u64   flags;
+> +       __aligned_u64   transfers;
+> +       __u32           transfer_count;
+> +       __u32           completed_transfers;
+> +       __aligned_u64   completed_bytes;
+> +       __aligned_u64   initial_guard_ns;
+> +       __aligned_u64   timeout_ns;
+> +       __aligned_u64   reserved[4];
+> +};
+> +
+> +struct serial_ioc_message_caps {
+> +       __aligned_u64   flags;
+> +       __u32           max_transfers;
+> +       __u32           max_frame_bytes;
+> +       __aligned_u64   max_message_bytes;
+> +       __aligned_u64   max_guard_ns;
+> +       __aligned_u64   max_interval_ns;
+> +       __aligned_u64   max_timeout_ns;
+> +       __aligned_u64   reserved[3];
+> +};
+> +
+>  #endif /* _UAPI_LINUX_SERIAL_H */
+>
+> --
+> 2.53.0
+>
 
-Thanks,
-Peter
+The full v2 series built with Alpha defconfig and booted under QEMU.
+A userspace test built against the exported headers from 1/8 checked
+both ioctl encodings and the structure layouts. Both ioctls returned
+EOPNOTSUPP on the emulated 16550A, as expected, and ordinary serial
+output still worked afterward.
 
-[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
+So, for the Alpha UAPI change,
+
+Acked-by: Magnus Lindholm <linmag7@gmail.com>
+Tested-by: Magnus Lindholm <linmag7@gmail.com>
+
+Regards,
+Magnus
