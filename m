@@ -1,99 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797093555;
-	b=K2+nlDi/gzv/Z6+CCTNG1cYHXa2KWnkx2t1VVYBG6/8cAp2Hk44Xtbr+d9GMO5GuSCYz
-	 aGAubhncHQOeyh2iERonqr0bW7s4kipmYMmPgz5d9zbzLqBfJgnPUE2FhTPs1joDZZCos
-	 CjdjcXmw+y6neKH9U/jg9GERJLZs+f1/hhx8JUMR887eTG/fDur/y5t6oJfigDcKQAREr
-	 tSSFLfdd0Gd3FG/3p+OCYAMraDxw8yYFAEFWlrPj/btMqVS+z/I25uuUb7Yiyp3pxvcGR
-	 Gqzh1Ji+jJPA3y35mbBlaJtiLNnWD4yJ5A0+W3ybxn8gftpAOZXOSsBwXlndvKlNlhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-	b=Y+ytVeeoGWCBUhfkHg9dMQW/sskAUOfV8VatswcI+2cewxtVH5a26UwHXY6FdiZOWKa1
-	 tToP+HijvX3OlLkyheeCdYTUxdXkm35CAKLZ4rCr5nj5bAS5i9QgHOd2rXUkVXjPUUkY/
-	 nKNR87wO4cntMbmV7hSM2euJQwftr1p5MBIlCKjVUDz+LTqJJVzKLyMCFbaBv91EXicpd
-	 LGMhhnUJafAKjkQPlIlG6dNtgbMsqrHqRZOUlMg8bV1DOL+BxqknUATVdBcgtmVAQUkfw
-	 NbkYBNzKAfHJlvbHp6PbR/s5/y5fj2juD/8UiriOQrdg+3NQYNBCx0JBBN0AX2Oc/cg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la+ZZYwS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797107095;
+	b=yJ6kHQNTpr98AVMoHK/oZk7ewg1hKWAEny4G8olbJFeGz72lMtuYvZEeXvk940fSnmz0
+	 NMuk6ZTgSxCED5MP45/sYHtIlmNCoVF58miX6weJNCVuMoiPxzKOBE6aod2euslwICe1q
+	 vUl7lmUVVdmnh+zgmvgsVhhInyvFckO1hkdYnOFfXfMNP/A542dxj8PuCtcXEDWR2Ii5e
+	 sJJKhPFuC+SGfhi24qhXk72XJuJ/jCzlMmr9nnJW/wOAWT2VoW1xIk1FSz1Mq98yETXZv
+	 2coqM6B0yELNAesfzdjRc0MQyqYvOND1RLg75ttvKJ0lwOaNJ7H7FIrM8u0oVDVxgHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797107095;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
+	b=UTctBZtNhTVe+gr5FnwTTARy9zXxrEJvnPLlkV2MNBDh+aJxgm3luI3oZp0zvyvk/Cxr
+	 8FZ6tjvm0LcukChuW4YdshpeJzl7vFX7EojO/8MyOKMCCqCqdudczoUqt5hAn0QHz69b1
+	 M+KbRho7uYmSbQmldF4ukabG8Le9W6Rvvd7+ageCZsbsl6s9esiyBgbmWJFJ2M+1GO+wv
+	 bjeByuzj8aPZSWZW72+HfHYoCP6HfjFUuTP0Xue1MhPyZ/FGJ1+Lsce4E8jsmQ60Dkgdg
+	 A7ToR8TzrjuxZRpxu1crxeLhvmRcdaqVK+C4J9Qo6UWzKCtLW1rWvAmu55WfIf87WiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A5B606A32E
-	for <linux-api@vger.kernel.org>; Sat, 12 Dec 2026 16:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A5B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52477606A31A;
+	Sat, 12 Dec 2026 20:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la+ZZYwS
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so1352282a12.1
-        for <linux-api@vger.kernel.org>; Sat, 12 Dec 2026 08:39:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797093553; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LmJTFiNn4le+QLOby7mAlP5lrPCUxJOQ7vaEZoukXHqnqr4PMe7PKnNwsyGtBDQ5HP
-         TRQ88EKRSvgiRYaxkjxcMSLD8b1ZIeVdCrhTITknhHAVag0+vF3AXJ5cNZccCmVXHAXO
-         jJxGLX4WOA5x2AipGeVEFDZ0luc7hLAgTvbKqievVn5zD08RClRbelnJu9vDzUEk/plW
-         iB3p8OzVB+ZSN/Pgw494whcHsYqJucTfyi5kFKb5hj0XVt/4w5SB3VEN2SQsDqiPH8cB
-         FyjnSHvHNscFIruxoTdLa3MArOCWyxv0b+/IA/jgGbf4VCN2Hw019vSacReWvwXT1PrN
-         bhbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        fh=YBXsO9mkngVpQxUoh+hC/8k74O1oStzvTaUF5lbmsSo=;
-        b=Q7ouCmElAWB+UQ/VRTsYSIMusYjoUwKyTxadxeDVALVHdmxzOfVwK2g1sE+F7tdQMA
-         2GX9qnehOmNxVd5OdL+u1oY4Pv2NuIU5c8rTCdUXRGEg/qmwBhM7OTvcucnwABNhkVQF
-         AwMl5qrmHO6FV98H4uRkBEKNXzey+K+UUn53uWFfajRY9a7fRsLs9p/rvr7onj/WubBx
-         iuKFuiHlcEQpdmV0ig7HNIRCS2YKgDt7EmoKU9tW8/a4mhLrItEdUaVglGQ+/rd1qcAG
-         yt78I2MK/TWiGIebyUvEp1gbsf2sHF6xeqYk4qJOiArnFz5I2qUgUcm6SG6/I4HxGa8F
-         fDpQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797093553; x=1797698353; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=la+ZZYwSoNSySr6wWppABvj6LMfu4WWn5NnxKjlRM0xQLL+iVTTSDYKVBcMeDXvWBM
-         bz3f+BctxMLJk1rXiARz0TRSPlHY9O5xXe9d3vuy6Xs4SWFtICPuidowZ0rwnX/J+r/6
-         1TwzykM8osBA9DdDAi6ICUwM9c1rz7P5mTWLe8LSHpt2kPt5FMGaugsO+PrGfoSpX4b0
-         zvYJXOnTg6X9bNnSoZr/D60Q2AxmMTfOuy0SMKbVESPx1ZzI44gDwloGwUn9alDgHnpo
-         fJ5Tp2YNAKOVPPnLUvxkqVC3V2qIL9T5GjgbAbNoPlC64hlsHU4xV0iuKK1Sl2dRnqru
-         ZOMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093553; x=1797698353;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=S1rUQMaIzmFmAkmT95oC9/h3gl4j595OLUxvmpNTg2rD74IvRPlymvVg3WdBHTmNDs
-         N/MC78WWTUHjnJD1Y5osdOCguo2pB6LIdlUBYRcuuiFqS+VFFq4sHY872+Tzl5zGLXmB
-         MqytdAYTOdoPBQsT9a3QsMdDVRbWWVdi59zycnMlsqr1qeVkHFq5LV91pkKIiT4ojw+c
-         TmzjUWizsxlUgLTtYxIunvnomfnHwQcTqzbGF7GL+L6VFcyRB5O0YKoD+EGdu+h61FoX
-         iR4zUap49F+XdAuTyo2lHRcxaK76Ekb9hrte5XiNeFfhYayz9NgOTV7YDI/df9wZpv3M
-         2lug==
-X-Forwarded-Encrypted: i=1; AL+hErHpcIMEkvLAO7RCedbbkPy/H86yMngcC6Exn6+LGq40XW1e15R3T1RHZZbP5Hw8wQLjed3thacD5t0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiHKx1VY+HeDCzNySZcXj5o1QnlnpXRG7PJ3MLizj51ryeiid5
-	+4U4kArZLaAs3cBh9qZuu/AGPTqqav8w1FpAK26G6k5d2fjjGPoo0WVIZVXxpp+4dHC1zVgwKzK
-	i8aMFFiFsn2NP0pCartKRvC98qBGQju8=
-X-Gm-Gg: AZFdTZf3NYB5QA8NX6J0OevFL1PB6j9jkyjQBw1M+vwtSM/GL89H9PgISN9R7s9rLOL
-	DKPdshnIhVV9AdM0reWb+fKVLzgogUH1pSW/aetDqoNWhvqfLCJgWqYcdpWdQr4UW/sNRA/jdQ+
-	jmaggdhj99OWYtCP0NQV4jB2mhtMb97RUZNAKHTLZkWRgLlZ/mDen+ETJ+UcQFH+LxwxwKVxqrj
-	MdCkd/4oBK8F65L6YggrPPh4becrwF+VC9StdCQE/SZVFKbLzVuGjM03FB+WTisUp4h0T4ysnPt
-	UqnJeezWbN3818XyAdX39UNTilUtomMKSQBt4f3saqfvInmE7JtqQ9CLWFuDtGJOrBOnWIoiV52
-	NRFF9JdKXFnCbceLwpVW6yQNc7tWLGWlzXg5He3oJQagNYCKy2WLFtw/whPgzS/euYUXAvg==
-X-Received: by 2002:a05:6402:90b:b0:6b7:b872:27a0 with SMTP id
- 4fb4d7f45d1cf-6c3c58fc3e1mr638174a12.21.1797093552760; Sat, 12 Dec 2026
- 08:39:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163101F00936;
+	Sat, 12 Dec 2026 20:24:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797107094;
+	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Re88Ynm41e9bPbceiOxhKT/nixDs5nzMhkSKyPThiVvwnlUZZ/D7AsI3pnsyMdJZB
+	 +xHjnmkI0b0KEcJlHHrrys8RQiT9arcYLDkCgetZVW+eC/DvLS0q9k7YYCE+4Z/gD6
+	 57vecSOyIjuMoTdsW9GRKePK/PAVhHnwFhN/b8lgNF1jZxA5gaRgT4ko9htoHvhPOM
+	 MMjxFU7LJs5sCE0fk+DgwDK4KMK8tdpdc2YV1iGlnIu6Dnd3V+0udZTaNRWPAwzYma
+	 sX35sXXjXVSfH1B/ePX1jBJ+5oykHJ7baKDujs5g1RpZIDHzFIe1CzwxeapTs1IuVP
+	 36b15GSyoTofQ==
+Date: Sat, 12 Dec 2026 12:24:51 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261212202451.GA8422@quark>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+ <20261210214330.GA1983@quark>
+ <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -103,112 +77,120 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209143951.211723-1-koray.fra@gmail.com> <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-In-Reply-To: <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 12 Dec 2026 17:39:01 +0100
-X-Gm-Features: Aa3M54quFMqeV_uvHpb82bOvzbqTD8kjieoRRmgl3VYHZKxMpwonLI9AT0-cEo8
-Message-ID: <CAOQ4uxi5Y3_jgt35JiVkAFOEmKnL0e7Q4Z68_tTkZRTdRBDoEQ@mail.gmail.com>
-Subject: Re: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
-To: Chuck Lever <cel@kernel.org>
-Cc: koraynilay <koray.fra@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Hyunchul Lee <hyc.lee@gmail.com>, Paulo Alcantara <pc@manguebit.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Eric Biggers <ebiggers@kernel.org>, Theodore Tso <tytso@mit.edu>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
 
-> These posts are getting to be a nuisance.
->
-> The size of the change logs above suggest this series is not
-> ready to be merged, let alone reviewed.
->
->
-> > 2026-12-09 14:39 [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-08 17:45 [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-07 23:51 [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-05 14:23 [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
->
-> We have a standing policy on linux-nfs@ that states new series
-> versions should be posted at least 24 hours after the previous
-> version to avoid overloading our reviewers.
->
-> Each time your series is posted, it triggers a bunch of LLM
-> reviewing agents that consume tokens someone has to pay for.
->
+On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
+> > Opening files from the kernel is almost never a good idea.
+> 
+> Yet, we do a kernel read in the following cases:
+> 
+> 	id(FIRMWARE, firmware)		\
+> 	id(MODULE, kernel-module)		\
+> 	id(KEXEC_IMAGE, kexec-image)		\
+> 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
+> 	id(POLICY, security-policy)		\
+> 	id(X509_CERTIFICATE, x509-certificate)	\
+> 	id(MODULE_COMPRESSED, kernel-module-compressed) \
+> 
+> FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
 
-Hi Chuck,
+Those are loaded at well-defined points (driver init, boot, or an
+explicit administrative request), and some are legacy use cases that
+should have done something else.
 
-For my part, sorry for not noticing the linux-nfs spam, but for the most
-part, I think this is definitely fsdevel material.
+This series opens files, iterates directories, loads kernel modules,
+etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
+mmap_file) triggered by file operations by arbitrary tasks.
 
-I did ask Koray to slow down a bit and do some offline review cycles
-with me on github before getting back with v9 to the list.
+That naturally causes a lot of reentrancy and locking problems, along
+with hacks to try to work around those problems.
 
-I do have a request specifically from you though.
+> > > > If this feature is really needed it should work via a "push" model
+> > > > instead, where userspace explicitly loads this data ahead of time via a
+> > > > UAPI for that purpose.  That's how everything else works.
+> > > 
+> > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
+> > > the most efficient design, because it forces you to load all the digest
+> > > lists in memory, since you don't know which ones will be used.
+> > > 
+> > > The Integrity Digest Cache solves this problem by loading the digest lists
+> > > on demand, and by making them evictable at any time together with the
+> > > inodes.
+> > 
+> > Mutable files on a live filesystem should not be treated as an in-kernel
+> > security database.
+> 
+> Sure, digest lists can be protected by fsverity, and this is actually how
+> IPE verifies them. For IMA, fsnotify takes care of invalidating the
+> integrity evaluations done with the modified digest lists.
 
-I have prepared a cleanup series to sort out some of the mess around
-the semantics of the api and the new CASEFOLD xflags [1].
+I was not suggesting using fsverity for this.  It protects only the
+file's contents, not what file exists at the path -- resulting in this
+series using fsnotify marks, xattr generation counters, etc.
 
-The main point is a change of behavior I wanted to run by you.
-Moving FS_XFLAG_CASEFOLD out of FS_XFLAG_RDONLY_MASK
-so that ext4 etc could set casefold also via the xflags api.
+And even if immutable, it's still a file on a live filesystem that the
+kernel should not be pulling security policy from.
 
-The fs where CASEFOLD cannot be changed already deal with chattr +F/-F,
-and now apply the same rules to the xflags api, so a user trying to set
-it may get an error rather than having the flag silently stripped by
-the vfs.
+> > Your Documentation/filesystems/digest_cache/performance.rst cites
+> > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
+> > SHA-256 digests would be under 4 MiB, which is not prohibitive.
+> 
+> It is not the memory that worries me, even if we should always care, it is
+> more the overhead at boot, while all digest lists are sequentially parsed. I
+> already tried that route [1], and from my experience the system gets stuck
+> for a few seconds at boot before it moves forward.
 
-Below is the full commit message of this change and a link to the cleanup
-series.
+That isn't inherent to a push model.  That 2019 prototype processed
+~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
+hash table for each of ~124000 digests.  That hash table was
+substantially undersized, and the chosen hash function considered only
+the first byte of each digest, so there were at most 256 hash buckets,
+degenerating into linked lists of length ~500.  When measuring, it also
+did a TPM extend per list.  (practical_examples.rst likewise notes that
+measuring all the digest lists causes a noticeable boot delay.)
 
-Do you see any problem with this change?
+As a flat array, loading and sorting 124000 SHA-256 digests would take
+milliseconds, and lookups are just a binary search.
 
-Thanks,
-Amir.
+The per-list costs (signature verification, TPM extend) come from
+splitting the digests across ~1900 separate lists rather than from using
+a push model.
 
+On-demand loading doesn't save much memory either.  Per performance.rst,
+each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
+128-byte mark per accessed inode.
 
+> > As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
+> > module loader) to support an out-of-tree module is a non-starter.
+> > 
+> > More fundamentally, package-manager formats like RPM headers do not
+> > belong in the kernel at all, whether in-tree or out-of-tree.  If this
+> > feature is added, the kernel should accept a single, simple, flat binary
+> > digest-list format whose parser is tiny and always built in.
+> > 
+> > Converting distribution metadata into that format belongs in userspace /
+> > build tooling, not in the kernel.
+> 
+> That means that a system administrator is always involved in doing the
+> conversion in user space, signing the converted digest list with their own
+> key and loading that key in the MOK keyring. Would you trust this process in
+> the same way you trust software vendors signing their packages with their
+> HSM? Would RPM maintainers/Linux distribution vendors be willing to generate
+> a custom digest list for every package and inject it into the RPM?
 
-    fs: make FS_XFLAG_CASEFOLD writable via the xflags APIs
+As your use_cases.rst notes, verifying the vendor's signature on an RPM
+header requires in-kernel PGP key and signature support, which isn't
+upstream.  So practical_examples.rst already does exactly what you
+describe: it generates a TLV digest list locally and relies on a local
+key.
 
-    Commit 3035e4454142 ("fs: Add case sensitivity flags to file_kattr")
-    added FS_XFLAG_CASEFOLD as the counterpart of FS_CASEFOLD_FL, but made
-    it read-only in FS_IOC_FSSETXATTR and file_setattr(), "keeping the new
-    xflags strictly a reporting interface", while FS_CASEFOLD_FL can be
-    changed with FS_IOC_SETFLAGS.
+Reusing vendor RPM signatures would require in-kernel PGP, plus either
+an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
+latter two have already been rejected.
 
-    There is no technical reason for that difference.  FS_XFLAG_RDONLY_MASK
-    is meant for flags that are read-only on every filesystem.  Whether
-    casefold can be changed depends on the filesystem: ext4 and f2fs can
-    change it on empty directories, while on other filesystems it reflects
-    the volume or mount state.  Those filesystems already accept an
-    unchanged FS_CASEFOLD_FL and reject a change, because chattr writes back
-    all the flags that it read, and the same applies to an xflags request,
-    which the VFS translates to ->flags for them.
+Vendors who want to vouch for files can sign a simple digest list, or
+ship per-file signatures, which Fedora/RHEL already do.
 
-    Remove FS_XFLAG_CASEFOLD from FS_XFLAG_RDONLY_MASK and from the flags
-    that are kept from the old attributes on an xflags request, so that
-    FS_IOC_FSSETXATTR and file_setattr() can change casefold wherever
-    FS_IOC_SETFLAGS can, with the same rules.  In the UAPI header, replace
-    the block comments of the case handling flags, which say that
-    FS_XFLAG_CASEFOLD is read-only, with trailing comments like those of
-    the other flags, and mark FS_XFLAG_CASENONPRESERVING as read-only.
-
-    A read-modify-write of the xflags passes the bit back unchanged, so it
-    keeps the casefold state as before.  A request that sets or clears the
-    bit, which was silently ignored until now, now changes casefold or
-    fails with the same error as FS_IOC_SETFLAGS.
-
-Thanks,
-Amir.
-
-[1] https://github.com/amir73il/linux/commits/fileattr-fixes
+- Eric
