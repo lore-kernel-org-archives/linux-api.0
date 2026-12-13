@@ -1,107 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190299;
-	b=UdU8AIflSqgIjIAdf4De6DnO2rHtHhLwdVgigUcTM97FvpzBc0AkPgLyOxarnepJiNKQ
-	 /4hc0404X1PHjLkMrUvh+EmmXhciafw9HHGDRaMqw53ePnXEEWl8VzjK1YICjoWJ7SBUw
-	 YF8ym7QDuU4kCX5a9KhGJqRlWj55+pHkboQAgT8Zm2l+skz7l25QoMf88bmdwcUs92n92
-	 awxrbSNVcU6mX7lqWY78heoxQjDcHIkqGKOE7GCZtPMBQPGcNrDz7l9VU2sG+DCBpPeNG
-	 Tcc9TK2j0PG6Z4JpmISg+RutpSejJtpfr3awF/xEjkez+pnSGp1+UiyoQDzoep37v/Q==
+	t=1797200902;
+	b=3NA0U1PMGH1R+TJWxHhe5WkixUqIY53nBg6Yw/vzEiYweOGQAP+JxiqD1RHKg9nMCHf5
+	 y5keyyBTFBUiCI3t0Jv99P94ctIVTV0w7p/5I0Y/ECjSzqIDp+GOnnF0vYFz7pTvq0Yno
+	 0F8YNyTvIKBFyABDa6Cx55OAIUY08I01J9RwL882tF3pKFKZp/IpQh9TIBdlrFL1Qzqkn
+	 8LmpuVB4qQQJvv3MA3CEWp1Cug4t36S9oGmTCNrWKz87Is84aBCayxjZfYqCz3YuCBugQ
+	 uHeIzW4LTF/pYmIexckzRYJj1QHHO4SH+B/p4YyUh7hSgj8oCXJTHBWEnOEd+XH/aog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2A7iuU2rN00w0jfA9iHae4gupWGRi+5H92Z/BZ481pg=;
-	b=NiMj1a3z/pSAbcRf72dzWtRyTkbJnBYWdHE1bY3k0FVoY/c4s7RS7n4Lnr6ILEv+aX+t
-	 BJMreY4wJHHc2iMyp8NM4NV5C5jojM3fJFT4zYsxGxBWNb1WKFIz4WHJcPB+7RxYWMTpL
-	 wSnAgpMp+xB0lx1Jf8OnlvMyL+Uwl91FP4kyuOO4lYAlpnAfnUsn3egalLhD+Rw2sPz/4
-	 L/cJeJ4D4U8D2VW+FaHrVHpyez17cbj4Hh3ZrGYTdbnXJL0Zij3uZ9vmdpBJGD8p4xmLQ
-	 +pumv6w/KoSHeFMLOfxBRd9PeWEqYPif2k5iWUZQFR1dXcOJaQJJo0ZLU2eE9wYSCYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
+	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+	b=FOFRkH44YyAhcotby0RltnnPV3WJn6eYNviceOvztXWTKGktQyTGBSPYAut24G7lgSBf
+	 SQ1fmQiShdV1jXIOeXL4BXxbOiHrI2WHV1TLB9wLrWZeF2a5ok6XW3ZyJUemaeanwH+z5
+	 snv7GJ98YH/6pfHJjaS4tvdiUidNolwYukFSeTRL2JBZg3sxL42bEcBtlKJ3v2mHlV9IN
+	 UlXSQQEg5EJV3KjD5V5hdbK9fhi2rIXOkd7cEhvildZCIfVUE9RZiHcHblbMVJvwxTLwq
+	 ngmBRKi0Bj4RjNssrd+FTjKMea++ATfV0bsodrzEwvwY0CPip2p3ijilMJXd6IdSLYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A7/bcwAQ";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5C3606A327
-	for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 19:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5C3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537E6606A331
+	for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 22:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537E6606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A7/bcwAQ
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1141664f8f.0
-        for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 11:31:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDDmhTh826109
+	for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=; b=AyailCx8kpsvlMlb
+	TkAIFO50emn2JETPKzhvEqngFllWua8SvK82fkgVI8j+GrYNg0Toc5fHFuugEH6V
+	WbvFo44bcqA2/fNKC0SNBalWZxJL8LN4pj5Sr4Owf4oCoqNa8E5r5jh2mBzhIvKB
+	w7vhfZSFCLBb7j+DedeFT0yNn+4WmSDMTBix4XgLvLvo9KpR0xt3KY/kKNupF/C4
+	MMfXMR3ZpHbPCqevu5cgH0lI9XBBECcZBECEciyLO2URUZUabpqzwZOKykI71okm
+	dyK3OyDa5np95nDtjIRvZ2BACebukCg7KBgIr5h/MDv6C+1eM9PVtS1lHf7RIkRU
+	PuKyAA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfhbp3f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5602169ed7bso6255021cf.0
+        for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 14:28:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797190298; x=1797795098; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2A7iuU2rN00w0jfA9iHae4gupWGRi+5H92Z/BZ481pg=;
-        b=A7/bcwAQcqWVYzX3nUmniWN3G+xelpJpOkh9gcA39I+oxGoV80WLEjN8EtQJhABDo2
-         bXQj4l0cKExZyMCxHc8LMA3erELKr2NflaHv1dyFfmZTFH4PVF6nfPZqS1YaNTI0Dtv9
-         nM2SWIoX/hbi9QHAWx1/IBdeRfbnDfHWmljMMpuXEtn9K7sakmyg416s/wEWEaN421B7
-         ONAambg4GOjK8UUiCcki3i59coly7zdkgmlXYExM5j8bbKTxY4wnsiBFLL50WQsFqwac
-         XzNWhOpIa7txfu3sR5nqGLCi4qotNbqzTrOUS/rdheiYgc4G8ynaWba0C2JGxtfqo+Y6
-         pyoQ==
+        d=oss.qualcomm.com; s=google; t=1797200898; x=1797805698; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+        b=kX3AhNMWUOQgFBkKQ5Sni+0AlkMxj0rM7uwQgTpgVflp/LHXLKtpRaZfqeOWe/sGgp
+         g/u6ScOgpBqfwB670Pp1ko964Vm54/1rfr5Bu6FOUYKDef+iqMUdfftzDDWK9+BAm0vM
+         IMF91ATtiXVTsYdDBzObeIbcc+mRkNOwT8a/PHAZq8XrOh3zOn2PV7q8w1i7ye+Ay9l/
+         oD03FPobUPbNptevr99M4Oo0XAJgEYTKIyVmQtfJoxpLWDpYxSSanxOhYJuwVpshVh07
+         3SW02OYBr2aDXp2QTDuHQ0LR+p/miiuYxFGeEOhPW/m6/ZA6dEMUdj7JZ4GPmkk4Dut0
+         Rf0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797190298; x=1797795098;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2A7iuU2rN00w0jfA9iHae4gupWGRi+5H92Z/BZ481pg=;
-        b=iYk0u5wYiEW9XBaA7qEUnNAMeULaszkHuUkOkO6oeG0M8efqqYUjN5ZReW16S/4af7
-         fkWP+WI/2g6Sc4RHvTqJWN1/QvcjSbVj1SOi5xGdyBh89FTDbirq9lMlB2DQxq+2gocj
-         IVOdsvdTMKja4MAbUwdB+avonOe16KMiuOAHWUjHyojRuQwhULDh9bYg58CFzzPHBj9u
-         w3vMXuGpnqiftZfeWBFIPZBnmCFTCex66JAJCOPJ2pW+c6pOe70s3NcOn3cuuZxCyIKb
-         epY1zhXCWqbFL5r4jjlQTqNj6nBkq7SZzLcYyUkAuSwzgm5gOGJ2dARcXth/ANtkk5/e
-         lI5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFA+HCvN03VgCDfUIPN4ylmWkaR/wK3vngQSPloUUGpy7FGHXZ1OkW7oalhx8I+Nd7GZ14hBRfuJJs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XOi6jd/fzFI2XsHHZ6enRqQIKTCF8SZ5ptcwj/V9cQUhMJmkz
-	IX+1ok86nlf/GPm+49tXgChxsa6LmWhU4Gtbl1npyWLMiguEW0uEnQRiGZvMK+VrHV0=
-X-Gm-Gg: AZFdTZex6kYRAuwa/fETS4TkUfVXKEPCnrBQ9+QbnVZjGwOB+Yl0bhpcyDiIVUgMaRk
-	L99RDvH+ArEaXyhVdJYNMMvu3EE2S32RSliy3QHwHJwDt9Q3gb9sAZXFlnSTfFAX3wg5HOMzivB
-	HpgLdkh/gbYJImS9DKMtG22Zjv7w/tZ/NZY0BQ8VHXU3uaFSY6BOsT0SI91T2gvi/RuRZcQJzqE
-	hpJssMfHe1O5IJDoIF9rd9zft2PnXBvrW8JNW4R6xplyhLe6YlHton3NKNhGPH5G2nY+Jy3F4L4
-	xvcVp7UyDENLAtewKLqlj5uBaExPV9KSjFTTUVwds575YYK3S+35VC+FoFNYVcNAxX8rD33jRmT
-	UJiGDBgYAJRQtEV8MxGEqa9bMYO192Qu9yppWeE5inFRtBGfzexKBZxkMnXzykZqsIoHONqLXew
-	e969f4FQ3v8c1CqcjWSo0FgfFjapnf9osPqaa2ZPoUQf7jhr5unhTqZvoGp/o2XZf4hTY+fgNKl
-	D+0ihGWTVzRIQcGwZ39l0pIcYCKycSsBwovIX8BJPafBmh5Kiz2xcmSJIwfxjOeqmq9fwqFp2SU
-	TFPFr1TxCxeMJdSRBPgGPwBwJt+vKvT7vTyjLrwb7Y411M8ZSsvfJuB4jaEHbEgGkWWwoy7zTBS
-	UOk50zw==
-X-Received: by 2002:a05:600c:638f:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bc3477d97cmr95211775e9.0.1797190297930;
-        Sun, 13 Dec 2026 11:31:37 -0800 (PST)
-Received: from localhost.localdomain (DSL212-235-35-45.bb.netvision.net.il. [212.235.35.45])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aef2adsm133560905e9.4.2026.12.13.11.31.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:31:37 -0800 (PST)
-From: Eli Gavril <eli.gavril@gmail.com>
-To: Dipen Patel <dipenp@nvidia.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Kent Gibson <warthog618@gmail.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Alon Bar-Lev <alon.barlev@gmail.com>,
-	timestamp@lists.linux.dev,
-	linux-gpio@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	Eli Gavril <eli.gavril@gmail.com>
-Subject: [PATCH v2 4/4] gpiolib: cdev: report HTE timestamps in the CLOCK_REALTIME domain
-Date: Sun, 13 Dec 2026 21:31:27 +0200
-Message-ID: <20261213193127.2934478-5-eli.gavril@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261213193127.2934478-1-eli.gavril@gmail.com>
-References: <20261213193127.2934478-1-eli.gavril@gmail.com>
+        d=1e100.net; s=20260707; t=1797200898; x=1797805698;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+        b=CfyngLKfDIE7YJVCYlQ53LLb1LklHez+2Z0DPaThwLVkPNHe62YDjsDpj6Smglq7oB
+         5zsfYldhUUXboErAseBpm0z/JPvriHDtIU+yY+fVc6vSr4UctYO4zLGO333M6KZGxl6n
+         s0jVbm0HdV6Fo7Jj1i/AN1n4pY6Zn5mRQ/VU/YAj5yoDhACS66vEbaE22OzQaaiZNbAo
+         EODw0SF+3xVHXXoT3N0nXg9GM72BDZwa8hhnY583BBRctu3gnWSd4inXGd/wujQbQOmO
+         uo7phbTepsK/s4g28TEofzH9H6ITljLLJbgVX+4KqZMNoZo5jeRi8lgc7gWEVkSP2Si1
+         ux4w==
+X-Forwarded-Encrypted: i=1; AL+hErFRF19Zc0HWzOB1Ioc4LR3pcaflxwB3ugpZMiG6FXdPUJsax/9qsGOeit3vDc8aXBZLAaF/+8m3wwk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/z9RwgwT0XEnM/BgK0QRpDnOOEF6o1QjxK6WSVDKZCab9mu92G
+	ua2pUN8YiicVV6q+olFSNe2gH2rfmoa8xZ/q3GZfsor9xs+9vhmi+0P/Xnzdpxrr1LdL2+q61EC
+	m6x/5thLiFts9NqmK/DtitkJn+6t6tn+iW7IeFmW3gQJLl42HjDrKSRSMUzk9CoE=
+X-Gm-Gg: AZFdTZe6o62+xZJX0KwfRgnX0dQZmmYknL3UCt1XciT2ju6zGHz88KeurEieCxNPI6K
+	FNa1nu0AX0SFi7n1lG+hQwTsKtkJMB2ubz3imnTP0Gxhh1XJtkZzC25DfXIlgjQy/1SX1oWR9k4
+	406/OoKgFAr6GhpGB77rbYmyx1vLU7kAmM8lREN+HybANXacjUuCqlXZkPyD/oOX5DY8ggm0OuU
+	0CMny3+3s7GZqBfnpRGWM7ZOLubJPoSJNRLm/rswYyVkEpl8PYHtsCJdiyUka10lcPIz3Aj3Y2W
+	034kmXq+QlJzOpoIX7pxdOxDw7X4SMF4kOe854wGGkbJ43UWe5bjyQxRO6Iea8m6xWYiKBqJMjl
+	zjvupHWezBLHSGWYWHXsOs5zi2c89XjKol/H7NeyznmQV3tkOa6G1gj+5R55DAqKYNWfeMKSYTR
+	PSuuXY4RnLLK9lsRc53Q==
+X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250631cf.74.1797200898417;
+        Sun, 13 Dec 2026 14:28:18 -0800 (PST)
+X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250241cf.74.1797200897977;
+        Sun, 13 Dec 2026 14:28:17 -0800 (PST)
+Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm6341703f8f.46.2026.12.13.14.28.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 14:28:16 -0800 (PST)
+Message-ID: <94e10187-70b9-4aad-8732-80e3e6458a61@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 23:28:13 +0100
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -111,193 +114,118 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/8] serial: core: add atomic framed transmit execution
+Content-Language: en-US
+To: James Hilliard <james.hilliard1@gmail.com>, Arnd Bergmann
+ <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Richard Henderson <richard.henderson@linaro.org>,
+        Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        Helge Deller <deller@gmx.de>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Yoshinori Sato <ysato@users.sourceforge.jp>,
+        Rich Felker <dalias@libc.org>,
+        John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+        "David S. Miller" <davem@davemloft.net>,
+        Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>,
+        Max Filippov <jcmvbkbc@gmail.com>,
+        Alexander Viro <viro@zeniv.linux.org.uk>,
+        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
+        linux-arch@vger.kernel.org, linux-serial@vger.kernel.org,
+        linux-api@vger.kernel.org, io-uring@vger.kernel.org,
+        linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
+        linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
+        linux-fsdevel@vger.kernel.org
+References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
+ <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfXz7Zx/els35dj
+ 5aBYs4tpTwCLB7EiYoLXTAdVXW5dbiKdc1lXlGj+CBhyl8yy2/VdJzqlbPGOjZ3JSyffwg5e/H8
+ yNcnbB/4T3gwNATL7RX6x3DUY5V6p//R2zj7A27r+yfXW1SOw+o/RL0ca2pzDhdM30NEtPYQOhT
+ Y26/CIXyMvgXX2XSnD8YhASEBcZHGCegyfhIwRy6hIxxpG+icbLJ3QzfT4NXeSAGd6Fb/qfAREJ
+ upvkG/l0IQTZ5eN18T3a1dqcpk9DN+pkc8K5ykbC6DfZKuxxXejJZHQWPVky+i2kKI36k3da4Sg
+ 0mmlArBHzgFGLXUM/EdrKrog9zDesYWhfbHycgE3fAtvIakiiVr7MLOpo0bnAipxcLKPu/9nkv6
+ qyzAr8x0gj+HFMcBMEKvCDz5nbIUjR2n9e5BAKyFQF6vfy6SBXdb+WO17u63/tRu3FuKgBfleuh
+ 99V4Hp9rmkxtexkxj8Q==
+X-Proofpoint-GUID: ArSyBcvF7srYu9jhmpez-SK24SZM0ikz
+X-Proofpoint-ORIG-GUID: ArSyBcvF7srYu9jhmpez-SK24SZM0ikz
+X-Authority-Analysis: v=2.4 cv=M6nYuCws c=1 sm=1 tr=0 ts=6b1f1c04 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=pGLkceISAAAA:8 a=j-Tuh90M1zDYSXcz0NgA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX6xWbqfcf/qb9
+ xBLQ/k1fqZYEZbA6Im8QDPHycf3wBN2f5hG9wJk44xL4Gf1WhOPDn3eJCsq7HYezA2MuopJlX9y
+ BEXi54FQ7NW90zX2jtK2a1ImKOgMjOg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
+ spamscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130088
 
-HTE timestamps are in the provider's counter time, not in
-CLOCK_REALTIME.
+Hi James,
 
-Requesting GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE together with
-GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME is rejected today. Accept it,
-request HTE_TS_REALTIME from the HTE provider and report the timestamp
-correlated to CLOCK_REALTIME. Combining the two existing flags needs no
-new uAPI flag, and an old kernel refuses the combination, so user space
-can tell whether it is supported.
+On 10/12/26 20:28, James Hilliard wrote:
+> Ordinary TTY writes do not reserve a UART through physical transmitter
+> completion. They cannot express a group of indivisible frames separated
+> by wire-idle intervals.
+> 
+> Require a writable file for transmission. Copy and validate the bounded
+> descriptor array and payload before taking the TTY writer lock so a
+> user fault cannot hold off ordinary writers. Serialize the hardware
+> operation with ordinary writes, termios changes and port removal.
+> 
+> Drain earlier output, reserve TX and let the driver release the line
+> before the first guard. Reserve time using the driver's start reference:
+> when the first byte cannot be timestamped, the minimum interval begins
+> at transmitter-empty. Count a frame only after the transmitter is empty
+> and the requested guard has elapsed. Defer priority characters until
+> the message ends. If the hardware cannot reach a safe boundary, report
+> I/O failure and retain TX ownership until shutdown rather than appending
+> ordinary output to an incomplete frame.
+> 
+> Provide driver hooks to commit a complete frame and to bracket RS-485
+> direction changes. Export the TTY write serialization helpers for
+> modular serial core.
+> 
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> ---
+>   drivers/tty/serial/serial_core.c | 629 ++++++++++++++++++++++++++++++++++++++-
 
-The line request fails with -EOPNOTSUPP if the provider cannot
-correlate. If the provider loses the correlation later, the line's
-events carry a zero timestamp.
+Too big to be reviewed (at least by a regular human).
 
-The HTE request now depends on GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME,
-so toggling that flag with GPIO_V2_LINE_SET_CONFIG_IOCTL restarts the
-edge detector of a line using HTE.
+Splitting suggestion (also helping bisectablity):
 
-Signed-off-by: Eli Gavril <eli.gavril@gmail.com>
----
- .../gpio/gpio-v2-get-line-ioctl.rst           |  6 ++-
- drivers/gpio/gpiolib-cdev.c                   | 47 +++++++++++++------
- include/uapi/linux/gpio.h                     |  4 +-
- 3 files changed, 40 insertions(+), 17 deletions(-)
+- export the tty writer lock helpers
+- serial tX reservation (most important change)
+- framed TX caps reported
+- framed msg validation
+- transmit framed msg
+- RS-485 support for framed TX
 
-diff --git a/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst b/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst
-index 6615d6ced755..b40c83670bc4 100644
---- a/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst
-+++ b/Documentation/userspace-api/gpio/gpio-v2-get-line-ioctl.rst
-@@ -77,7 +77,11 @@ The edge flags, ``GPIO_V2_LINE_FLAG_EDGE_xxx``, require
- and falling edges.  Requesting edge detection from a line that does not support
- it is an error (**ENXIO**).
- 
--Only one event clock flag, ``GPIO_V2_LINE_FLAG_EVENT_CLOCK_xxx``, may be set.
-+Only one event clock flag, ``GPIO_V2_LINE_FLAG_EVENT_CLOCK_xxx``, may be set,
-+except HTE with REALTIME, which gives HTE timestamps in ``CLOCK_REALTIME``
-+(**EOPNOTSUPP** if the HTE provider cannot correlate them).  If the provider
-+loses the correlation later, such as when the kernel changes clocksource, the
-+events of the line carry a zero timestamp.
- If none are set then the event clock defaults to ``CLOCK_MONOTONIC``.
- The ``GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE`` flag requires supporting hardware
- and a kernel with ``CONFIG_HTE`` set.  Requesting HTE from a device that
-diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
-index 74be03cc3f01..f90a25a6dcc8 100644
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -553,6 +553,11 @@ struct linereq {
- 	 GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE | \
- 	 GPIO_V2_LINE_EDGE_FLAGS)
- 
-+/* subset of flags relevant for HTE edge detector configuration */
-+#define GPIO_V2_LINE_HTE_EDGE_DETECTOR_FLAGS \
-+	(GPIO_V2_LINE_EDGE_DETECTOR_FLAGS | \
-+	 GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME)
-+
- static void linereq_put_event(struct linereq *lr,
- 			      struct gpio_v2_line_event *le)
- {
-@@ -573,11 +578,11 @@ static void linereq_put_event(struct linereq *lr,
- 
- static u64 line_event_timestamp(struct line *line)
- {
--	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &line->desc->flags))
--		return ktime_get_real_ns();
--	else if (IS_ENABLED(CONFIG_HTE) &&
--		 test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &line->desc->flags))
-+	if (IS_ENABLED(CONFIG_HTE) &&
-+	    test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &line->desc->flags))
- 		return line->timestamp_ns;
-+	else if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &line->desc->flags))
-+		return ktime_get_real_ns();
- 
- 	return ktime_get_ns();
- }
-@@ -688,7 +693,10 @@ static enum hte_return process_hw_ts(struct hte_ts_data *ts, void *p)
- 
- 	line = p;
- 	seqno = line->hte_seqno_base + ts->seq;
--	line->timestamp_ns = ts->tsc;
-+	if (line->hdesc.attr.flags & HTE_TS_REALTIME)
-+		line->timestamp_ns = ts->realtime_ns;
-+	else
-+		line->timestamp_ns = ts->tsc;
- 	line->raw_level = ts->raw_level;
- 	lr = line->req;
- 
-@@ -727,6 +735,8 @@ static int hte_edge_setup(struct line *line, u64 eflags)
- 		flags |= test_bit(GPIOD_FLAG_ACTIVE_LOW, &line->desc->flags) ?
- 				 HTE_RISING_EDGE_TS :
- 				 HTE_FALLING_EDGE_TS;
-+	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &line->desc->flags))
-+		flags |= HTE_TS_REALTIME;
- 
- 	line->total_discard_seq = 0;
- 	line->hte_seqno_base = line->line_seqno;
-@@ -1116,13 +1126,18 @@ static int edge_detector_update(struct line *line,
- 	u64 active_edflags = READ_ONCE(line->edflags);
- 	unsigned int debounce_period_us =
- 			gpio_v2_line_config_debounce_period(lc, line_idx);
-+	/* the HTE request carries the event clock: a change needs a new one */
-+	bool hte_clock_change =
-+		(active_edflags & edflags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE) &&
-+		((active_edflags ^ edflags) & GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME);
- 
- 	if ((active_edflags == edflags) &&
- 	    (READ_ONCE(line->desc->debounce_period_us) == debounce_period_us))
- 		return 0;
- 
- 	/* sw debounced and still will be...*/
--	if (debounce_period_us && READ_ONCE(line->sw_debounced)) {
-+	if (debounce_period_us && READ_ONCE(line->sw_debounced) &&
-+	    !hte_clock_change) {
- 		WRITE_ONCE(line->desc->debounce_period_us, debounce_period_us);
- 		/*
- 		 * ensure event fifo is initialised if edge detection
-@@ -1189,12 +1204,6 @@ static int gpio_v2_line_flags_validate(u64 flags)
- 	    (flags & GPIO_V2_LINE_FLAG_OUTPUT))
- 		return -EINVAL;
- 
--	/* Only allow one event clock source */
--	if (IS_ENABLED(CONFIG_HTE) &&
--	    (flags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME) &&
--	    (flags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE))
--		return -EINVAL;
--
- 	/* Edge detection requires explicit input. */
- 	if ((flags & GPIO_V2_LINE_EDGE_FLAGS) &&
- 	    !(flags & GPIO_V2_LINE_FLAG_INPUT))
-@@ -1230,6 +1239,14 @@ static int gpio_v2_line_flags_validate(u64 flags)
- 	return 0;
- }
- 
-+static u64 gpio_v2_line_flags_to_edflags(u64 flags)
-+{
-+	if (flags & GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE)
-+		return flags & GPIO_V2_LINE_HTE_EDGE_DETECTOR_FLAGS;
-+
-+	return flags & GPIO_V2_LINE_EDGE_DETECTOR_FLAGS;
-+}
-+
- static int gpio_v2_line_config_validate(struct gpio_v2_line_config *lc,
- 					unsigned int num_lines)
- {
-@@ -1457,7 +1474,7 @@ static long linereq_set_config(struct linereq *lr, void __user *ip)
- 		if (!(flags & GPIO_V2_LINE_DIRECTION_FLAGS))
- 			continue;
- 		linereq_update_desc_flags(flags, desc);
--		edflags = flags & GPIO_V2_LINE_EDGE_DETECTOR_FLAGS;
-+		edflags = gpio_v2_line_flags_to_edflags(flags);
- 		if (flags & GPIO_V2_LINE_FLAG_OUTPUT) {
- 			int val = gpio_v2_line_config_output_value(&lc, i);
- 
-@@ -1740,7 +1757,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
- 		if (ret < 0)
- 			return ret;
- 
--		edflags = flags & GPIO_V2_LINE_EDGE_DETECTOR_FLAGS;
-+		edflags = gpio_v2_line_flags_to_edflags(flags);
- 		/*
- 		 * Lines have to be requested explicitly for input
- 		 * or output, else the line will be treated "as is".
-@@ -2332,7 +2349,7 @@ static int gpio_desc_to_lineinfo(struct gpio_desc *desc,
- 
- 	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &dflags))
- 		info->flags |= GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME;
--	else if (test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &dflags))
-+	if (test_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &dflags))
- 		info->flags |= GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE;
- 
- 	debounce_period_us = READ_ONCE(desc->debounce_period_us);
-diff --git a/include/uapi/linux/gpio.h b/include/uapi/linux/gpio.h
-index 5515b718886e..a63a8c6344a9 100644
---- a/include/uapi/linux/gpio.h
-+++ b/include/uapi/linux/gpio.h
-@@ -67,7 +67,9 @@ struct gpiochip_info {
-  * @GPIO_V2_LINE_FLAG_BIAS_DISABLED: line has bias disabled
-  * @GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME: line events contain REALTIME timestamps
-  * @GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE: line events contain timestamps from
-- * the hardware timestamping engine (HTE) subsystem
-+ * the hardware timestamping engine (HTE) subsystem. If combined with
-+ * GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME, the HTE timestamp is correlated
-+ * to CLOCK_REALTIME, or the request fails if the provider cannot.
-  */
- enum gpio_v2_line_flag {
- 	GPIO_V2_LINE_FLAG_USED			= _BITULL(0),
--- 
-2.43.0
+>   drivers/tty/tty.h                |   3 -
+>   drivers/tty/tty_io.c             |   8 +
+>   include/linux/serial_core.h      |  68 +++++
+>   include/linux/tty.h              |   3 +
+>   5 files changed, 694 insertions(+), 17 deletions(-)
 
