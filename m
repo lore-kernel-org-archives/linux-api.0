@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262033;
-	b=4uBijxaFd7tZ2y7sA25k2oXic7pJAADYGGdVDWsZPlugrxaIpaODnJ1ru9dQhoYVjLeV
-	 Dvlh3HZ5pVOJAGeznq/TOKlA13EI7gyZHWRxfMMc58nwWfw3F8pS3N0G8k36kkChN8fdf
-	 TPGBELSm2K7vKZL/R1xFsTtc8DMJYOGna/BhaCXU6JxRN3N6H4pmNMGkQy8kLapqREtob
-	 b0tgswI4hXWJHaBDpOQIZkO4/P3EKeIc6vIRMs1IAqBBS7gcD4vOnZWojnB955Cd7hOxu
-	 2HaHW2Cq6/d71bzH9FMmwC/safiMqhfFWERVgNQvk7C/3ocKJoO5WIX0+KMELtgkiCQ==
+	t=1797262948;
+	b=AoH1WqUgoFZs05MUQ7Jg6ZXFkFrR4ak/pDRPaCNzDb+EJpIbrS3XemNUccEy2kT8+Dcd
+	 c1Ml5LgYXU0j5KcC3O2CRNmnCzSehYz0g+DC/1BghWtTWiug8wCMZMnEtuln9hfg2J6pt
+	 sVBI3TJ57epvsMLw+6le6TRBuJ6CzgegKLzrS5/tTf0gZEky9Ohx2qdTYaD3aAM03oXrB
+	 sl7E2GP2XF6MCfj6ltBakFMz0zsDpGlmP3gk6vNmvFzCTNoj1Pa5gpOpUmUQELel+4yBi
+	 8R7viqM9tnR4i3m52jLfid0WLDikqMiHLyvLoyE2L1Jv6Jjk1vHZA6dztU5QMQUaLfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262948;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
-	b=MTo8/nkcjPpzOjFd1OPL8McurupEUAOIcjStc5f4ATX+9f7lWe6XJU0E5ScyWfjXiiKM
-	 WqFOND3fkxVHWItogjTNH0VjW2hqwDgJ9n3Hqht36nv2axBOJdYR3s055kSaogwRXmjDa
-	 5vlAEETKREOl3NuV4t+63YwTmz2xUb1qECK5Kb3WXqR8j3HCKXopfCwgmTZZnTsKjXSxi
-	 4MXr1JuGpKc6hzJn1desLorAr+il9WiHRfaAUZrPhlaI2PA3+p5EvcViObqYEixxedDJ8
-	 bc8sB1HuP7c5dRSsjH9/oW3/uHTXPhdlNV5/9YX7zMeB0iHF49Mau57irxbA6tLNYIg==
+	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
+	b=aQGlpl8FPWWK1FiWYYuKn7o0fJ42A44LNzq0TO7/s0HD0P//bfiJ/TUasXmIRXYNdCkS
+	 +u2933ghdtp42RejtnWShYuhz/eUZ6wVUN2Dbkhe2P21japWknbSbiob007dwTrMYlFu2
+	 RN+3xEfnLBeQiGRX3TT9g8AEsO2wqJi4rM6VNGUEaqFKROjGLG3nLxYZ+Hj4//D4UiJHV
+	 bA1n0+s9NOZ2xqeb83rP1PRqeUc7oGNegj55Jor8/NfciVIvtApIKyUVAQ0K0LNzKeSso
+	 rbXZjO6+0VANgLfQ6SQgSu9lyWVtV6ZQejXev6faxtEBkLJEcMtYTGW+XEJhMEMFYrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaJBdlki;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C85606A31D;
-	Mon, 14 Dec 2026 15:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4F4606A329;
+	Mon, 14 Dec 2026 15:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaJBdlki
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66481F01564;
-	Mon, 14 Dec 2026 15:27:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1AD01F01564;
+	Mon, 14 Dec 2026 15:42:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262033;
-	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
+	s=k20260515; t=1797262948;
+	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XaJBdlki6QaBcdjF1OG0hCMXEbx/0dA2IpxfxW4th34eDMjS6BzWLDP5HGIfELQiJ
-	 5JWbuTb0ryHnE/fBmwDOU7dDWjd3NrxoU20/tNoKKh9l93e6W68Oix5J1eLxmcHz6g
-	 ItEfyZbhz5FEsIkBYLKHEviLGFmPCj52OrSeGmo5D6w5tAAue0kNNQ7biwLtGOBWHc
-	 Qh93SOldTxw33G9D4TO0mp6EWh4CF+VOfdSBf+ETzSYimPooSwNRbSEwRraRrJMjAM
-	 Dxeu8dKKm90tinOIeSI5KSbwFEpDnXbEoaX4ipgD31Jcpp2IPTmBAVe4X9F9elbhoB
-	 PohDkrBklzvSg==
-Date: Mon, 14 Dec 2026 15:27:06 +0000
+	b=k4dRZuHnlp0HjPu+/u9iCtyxnJSRSSvcNLYdFpt3eKMkoqee977B1f0NOUHB8jvn+
+	 1rgqj/suyN8EvvnluuCzQ1z57MVDTAlCKtD8nYlKorWCHedkg/0g3sDhtiUNAZK4Cb
+	 kFZ/kzkC3nVmMqMFbRHLKppE5iJ127Mfln4wBeJzUhZF5z4pLt9XGzioAyQZwKjay6
+	 Yn/QnHIkSJdbiGtXggaGnSHdMAS9d215x1DsKZ2y5VeURAoCjWFwdonX30HfLL31/0
+	 9GNpZpFi1OOrxMp3FtZR7bx4cjbuL5+zSOQM1TYL582VnGJLTe7tFlX7t8bKq6lkFK
+	 MnDMv0QMEv2PA==
+Date: Mon, 14 Dec 2026 15:42:20 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Liam R. Howlett (Google)" <liam@infradead.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, david@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
-Message-ID: <ayAGSYq74ol43VN9@gremlin>
-References: <20261209183228.1312235-1-liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Liam R. Howlett (Google)" <liam@infradead.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
+	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
+	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
+	ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <ayAK8nY1eVuuVirb@gremlin>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+ <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -63,104 +72,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
+In-Reply-To: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
 
-On Wed, Dec 09, 2026 at 01:32:23PM -0500, Liam R. Howlett (Google) wrote:
-> The volatile ranges RFC [1] wants a cache to be able to give buffers up
-> to reclaim and take them back before use.  The replies pointed to
-> MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
-> MADV_FREE today is to write to every page.
+On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> >>>
+> >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> >>> will now use one.
+> >>>
+> >>>                                pte dirty   folio dirty   folio dirty
+> >>>                                                           + patch 5
+> >>>     64K                              922           683           490
+> >>>     1M                              2902          6493          4089
+> >>>     16M                            38996        102127         62346
+> >>>     64K, 3 other threads           10303          1377          1003
+> >>>     1M,  3 other threads           12191         11341          7440
+> >>>     16M, 3 other threads           65322        139170         87777
+> >>>
+> >>>
+> >>>
+> >>> The pte is cheaper for a large buffer in a single threaded task, but it
+> >>> costs a TLB flush on the next MADV_FREE.
+> >>
+> >> You'd assume that if you unfree that you actually want to use it and write to it? :)
+> >
+> > I guess if you want to use it instead of make better numbers for ASCII
+> > tables.. ;)
 >
-> This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
-> yet.  It marks the folios dirty, which reclaim already checks, so there
-> is no vma flag, no vma split or merge, no TLB flush and no change to
-> reclaim.  Pages that are already gone can be found with userfaultfd
-> missing faults.
+> ;)
 
-Hmm interesting approach.
+Yeah I think this is best overall, both ways get the lazyfree'd range to be
+not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
+range if pte clean), and NUMA balancing will also not skip if pte_dirty().
 
-I do find the whole lazyfree 'mark it once and hey maybe you get to reuse
-it again maybe not who knows bye' thing a bit weird, so having some means
-of undoing it isn't too crazy.
+So get some 'bonus' properties too that way.
 
->
-> Patch 4 keeps the per-vma lock for MADV_FREE and MADV_UNFREE on a
-> userfaultfd range, unless UFFD_FEATURE_EVENT_REMOVE is in use.
->
-> Patch 5 is an optimisation to skip the folio lock in MADV_FREE for
-> exclusive folios.  The race with reclaim needs a close look.
->
-> Without tests, this is 199 lines added across 9 files.  Volatile ranges
-> is 550 lines across 23 files.
+And yeah, the flush might be pricey but obviously as David says you would expect
+somebody to be wanting to write to that range afterwards.
 
-Nice :)
+I guess there's also a bit of a philosophical problem here  - if I may (sorry
+:P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
+failing if it encounters already-freed parts of the range.
 
->
-> Time in ns to give up and take back a buffer, with both in one kernel
-> (v7.3-rc1) on a 4 CPU VM, median of 3 runs:
->
->                                  folios   volatile   MADV_UNFREE
->   64K                                16       1035        481
->   16M                              4096      18288      61266
->   16M on 64K pages                  256          *      17139
->   16M on 2M pages                     8          *        550
->   64K, 3 threads in mmap/munmap      16      11981       1001
->   same, userfaultfd registered       16      13211       1007
->
->   * - not supported, volatile ranges only reclaims order-0 folios
+So what does it mean if a tree fal... err, a range is 'un' freed having been
+freed?
 
-Also nice!
+I guess as long as you manage expectations - if there's stuff still there it
+saves it from lazyfree, if it was already freed tough luck right?
 
->
-> Volatile ranges splits and merges the vma on each call and walks every
-> pte to take the buffer back.  MADV_UNFREE does work on the folios so
-> there is a per-folio cost, which is faster for small buffers, when the
-> mmap lock is contended, and on large folios.  It does not operate as
-> well on many small folios.
->
-> Reclaim and the fault path were not benchmarked.  Tested on x86_64.
->
-> madvise(2) still needs an entry.
+But the invariant being that after you've done it, nothing more in that range
+will be lazyfreed.
 
-Yup, the perennial follow-up... :)
+Actually, how does it work in terms of ranges that are currently non-present,
+e.g. undergoing migration?
 
->
-> [1] https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.net/
->
-> Liam R. Howlett (Google) (5):
->   mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
->   selftests/mm: add a test for MADV_UNFREE
->   docs/proc: say what MADV_UNFREE does to LazyFree in smaps
->   mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under
->     userfaultfd
->   mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
->
->  Documentation/filesystems/proc.rst            |   4 +-
->  arch/alpha/include/uapi/asm/mman.h            |   1 +
->  arch/mips/include/uapi/asm/mman.h             |   1 +
->  arch/parisc/include/uapi/asm/mman.h           |   1 +
->  arch/xtensa/include/uapi/asm/mman.h           |   1 +
->  include/linux/userfaultfd_k.h                 |  18 ++
->  include/uapi/asm-generic/mman-common.h        |   1 +
->  mm/madvise.c                                  | 175 +++++++++-
->  tools/include/uapi/asm-generic/mman-common.h  |   1 +
->  tools/testing/selftests/mm/Makefile           |   2 +
->  .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
->  tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
->  tools/testing/selftests/mm/run_vmtests.sh     |   5 +
->  13 files changed, 513 insertions(+), 4 deletions(-)
->  create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
->  create mode 100644 tools/testing/selftests/mm/madv_unfree.c
->
->
-> base-commit: e685fdf67323bade713c5f81015eda5094b3261b
-> --
-> 2.47.3
->
+Because if it skips those, then that invariant doesn't hold, so I think the
+series really should be clear about establishing that invariant.
 
-(Also I'd be inconsistent if I didn't ask for a new series to be sent as a
-separate mail :P replying in-thread kinda breaks b4 and other tooling +
-makes it easier to miss)
+For me I'd find it very confusing if I marked a range as 'unfreed' only to find
+that some of it got migrated, retaining lazyfree, then got freed later.
+
+I think that would have to definitely be locked down right?
 
 --
 Cheers, Lorenzo
