@@ -1,145 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283296;
-	b=GL6cHNXoWwOgSy6pD8Z1ZhEZ0kCRLXJKn1SNj9oRPIM0PJDswy+P4pt1hhPWbLyI3f8j
-	 TaWJwqhxwr49xkmpEM1wG5m7czMyowqi4Lg0nH3+1yDP3Va6RBpHkHujVj71PFuo+ebbZ
-	 h9FhHtaekT/uy5tnJ6zXVLX/WBclRgrOCbOwjH/mftbJ4rZAk/Pf8GbZjoJWZXkMY5CC6
-	 dFMEAFq0Z/w39xciDhsAyIuszw2QjQMfJEq1Fewpg0GN0zIBw4ornuNhmyhPbR5eO9ADF
-	 yqDYWRCKwj4kRTHb+4RgtdEQxEXsKwso6czYI7sA6UWsb3yCOi+CMXYEZyYV9yXxXkg==
+	t=1797283426;
+	b=QOf++SsXAbD+PN2DM80MAzfEel4mixM3YgoiVhSEpn0nyhdrf25ku+Yzstqkh1sXD8GE
+	 dUO6gGXCAlOS7r60a/fptqsCEivRzEYr+yOet7sjQUfrTuAKGaPg4KkZxJFAuUILcj6T0
+	 9bdMsMnKkE+3rE1c649xSOe79/tXkMf0pQnx2l1Lg5ZMI5RRG0wPA6MYqOnY08/KdOlid
+	 PQzl/WzkqVo/bqpA+y4cfcu30CE2bQsVU2jt03gTHVO164OPHRBWqTeaiM+XcLXmV48A8
+	 vf7RDKRKFWLRKZoi2uTQsqAT2JyWhCXI/FI071W8g8YTT6s02t7m5J/a2pD7rT54HWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283296;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=R8jDBNR0qUPjPO3Ijd2rr/x2z1pQ/lBrd6cyONIQTGI=;
-	b=zPqlIk3klldxINfkMnve570dRvnBHLJzoLuLwlmUu+d91PcdTBRW/o+B2h09AZxz+TMv
-	 1aZD7jUOzl2TCYmo4VraVb8X8slpC8oUM/8m8RJN4HsUoouuKnpcQl0Hlt8gc58knZxC7
-	 pX0URRjcj5XTMxZcUJyGq35q0Styc3feaCtKQqA1RHFUfqyC69jM98KxriUDk8qy491e2
-	 zWfLH4iyKYUx/+VS7GiBZToO4fbIZFvoleMYIi4XyoZyHXRYq1Tb4uZDz2L/RI8e5Epqn
-	 90fqCvaTyXeD5E2XQXzbkYF1hSoBZgAFjuYroPLKB3e61Ko8SrazJ2f+rsJibDW/ppg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283426;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
+	b=XvLk55yoSb0K4/dq0RjM66CVCa7NPP3GXUX37YXui/X1jl5LjeLAznkDtpcVns20BwzA
+	 fCImgU4OvdeanUz2WwVhLnQptDnFefJDvGEpgbrMo/lHqP44BcaP2l6c8NJo5TjnutvtY
+	 dRJnD19feGSmRw2Ym2Fuaj3sYaHLQpg2q5arYZ0TpNuoyD+sSZw5/LUAir29wmcVbT3DA
+	 CJdizcTPuiZg/KnDzESFea3ru0xqg0/Ri6crMj1S3Qf3AbBCnp6ULOWjz8VD+ooaAksK0
+	 BgBiQxXLdjXSckpNQq6Wal+CGq9lcQxUkpYTqlUaI1BOJkb93liaFW5RVEbE+zqLHeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXf8BqHD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="NmeIncX/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tZ492BDx;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02E2606A31D;
-	Mon, 14 Dec 2026 21:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4DC606A31D
+	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 21:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4DC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXf8BqHD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA941F00936;
-	Mon, 14 Dec 2026 21:21:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283295;
-	bh=R8jDBNR0qUPjPO3Ijd2rr/x2z1pQ/lBrd6cyONIQTGI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kXf8BqHDbxwMy0oTm76heAO1vIFSshHdJGyMzNKkoQ+/kYPIItPstmFOdSjUdtZVL
-	 onHjY2xCC2el/eYRgeS2wXPb7f1XzwzgfUEs8JrGJkNHXaxx77co/6G04t8kd1WyeA
-	 50m6+s/11ioIjbmlFDipOsCoFeBgjDdH7Ux2FHsw6+BsNFwZvU142obVfWay5PBGpZ
-	 B32Ifr59tl2VgK1pnTQnKGezSBLiIrmAQFZLHI0gpzPgyFcr1J9BDqvsXvMpAXceDk
-	 5ohmyFoBB9gokDW0htnzqo5uEMs19dFrEvCnh5Y5lvjT39+kYfXKf6INS+G1l9U7uO
-	 6kbHEfoOL2vRQ==
-Message-ID: <c5a7ef133960fc7d47600b4acf82d4b4053a1af6.camel@kernel.org>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-From: Jeff Layton <jlayton@kernel.org>
-To: Josef Bacik <josef@bacik.io>, Christian Brauner <brauner@kernel.org>, 
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>, Chuck Lever <cel@kernel.org>, Amir Goldstein	
- <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai	
- <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, Andy Lutomirski
- <luto@kernel.org>,  =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
- =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Jens Axboe
- <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, Kuniyuki Iwashima
- <kuniyu@google.com>,  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, "David S. Miller"	 <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Simon Horman	 <horms@kernel.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby	
- <jirislaby@kernel.org>, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:21:31 -0500
-In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
- n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
- egyjnSsFt7EGoDjdKqr1TS9syJYFjagYtvWk/UfHlW09X+jOh4vYtfX7iYSx/NfqV3W1D7EDi0PqV
- T2h6v8i8YqsATFPwO4nuiTmL6I40ZofxVd+9wdRI4Db8yUNA4ZSP2nqLcLtFjClYRBoJvRWvsv4lm
- 0OX6MYPtv76hka8lW4mnRmZqqx3UtfHX/hF/zH24Gj7A6sYKYLCU3YrI2Ogiu7/ksKcl7goQjpvtV
- YrOOI5VGLHge0awt7bhMCTM9KAfPc+xL/ZxAMVWd3NCk5SamL2cE99UWgtvNOIYU8m6EjTLhsj8sn
- VluJH0/RcxEeFbnSaswVChNSGa7mXJrTR22lRL6ZPjdMgS2Km90haWPRc8Wolcz07Y2se0xpGVLEQ
- cDEsvv5IMmeMe1/qLZ6NaVkNuL3WOXvxaVT9USW1+/SGipO2IpKJjeDZfehlB/kpfF24+RrK+seQf
- CBYyUE8QJpvTZyfUHNYldXlrjO6n5MdOempLqWpfOmcGkwnyNRBR46g/jf8KnPRwXs509yAqDB6sE
- LZH+yWr9LQZEwARAQABtCVKZWZmIExheXRvbiA8amxheXRvbkBwb29jaGllcmVkcy5uZXQ+iQI7BB
- MBAgAlAhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAUCTpXWPAIZAQAKCRAADmhBGVaCFc65D/4
- gBLNMHopQYgG/9RIM3kgFCCQV0pLv0hcg1cjr+bPI5f1PzJoOVi9s0wBDHwp8+vtHgYhM54yt43uI
- 7Htij0RHFL5eFqoVT4TSfAg2qlvNemJEOY0e4daljjmZM7UtmpGs9NN0r9r50W82eb5Kw5bc/r0km
- R/arUS2st+ecRsCnwAOj6HiURwIgfDMHGPtSkoPpu3DDp/cjcYUg3HaOJuTjtGHFH963B+f+hyQ2B
- rQZBBE76ErgTDJ2Db9Ey0kw7VEZ4I2nnVUY9B5dE2pJFVO5HJBMp30fUGKvwaKqYCU2iAKxdmJXRI
- ONb7dSde8LqZahuunPDMZyMA5+mkQl7kpIpR6kVDIiqmxzRuPeiMP7O2FCUlS2DnJnRVrHmCljLkZ
- Wf7ZUA22wJpepBligemtSRSbqCyZ3B48zJ8g5B8xLEntPo/NknSJaYRvfEQqGxgk5kkNWMIMDkfQO
- lDSXZvoxqU9wFH/9jTv1/6p8dHeGM0BsbBLMqQaqnWiVt5mG92E1zkOW69LnoozE6Le+12DsNW7Rj
- iR5K+27MObjXEYIW7FIvNN/TQ6U1EOsdxwB8o//Yfc3p2QqPr5uS93SDDan5ehH59BnHpguTc27Xi
- QQZ9EGiieCUx6Zh2ze3X2UW9YNzE15uKwkkuEIj60NvQRmEDfweYfOfPVOueC+iFifbQgSmVmZiBM
- YXl0b24gPGpsYXl0b25AcmVkaGF0LmNvbT6JAjgEEwECACIFAk6V0q0CGwMGCwkIBwMCBhUIAgkKC
- wQWAgMBAh4BAheAAAoJEAAOaEEZVoIViKUQALpvsacTMWWOd7SlPFzIYy2/fjvKlfB/Xs4YdNcf9q
- LqF+lk2RBUHdR/dGwZpvw/OLmnZ8TryDo2zXVJNWEEUFNc7wQpl3i78r6UU/GUY/RQmOgPhs3epQC
- 3PMJj4xFx+VuVcf/MXgDDdBUHaCTT793hyBeDbQuciARDJAW24Q1RCmjcwWIV/pgrlFa4lAXsmhoa
- c8UPc82Ijrs6ivlTweFf16VBc4nSLX5FB3ls7S5noRhm5/Zsd4PGPgIHgCZcPgkAnU1S/A/rSqf3F
- LpU+CbVBDvlVAnOq9gfNF+QiTlOHdZVIe4gEYAU3CUjbleywQqV02BKxPVM0C5/oVjMVx3bri75n1
- TkBYGmqAXy9usCkHIsG5CBHmphv9MHmqMZQVsxvCzfnI5IO1+7MoloeeW/lxuyd0pU88dZsV/riHw
- 87i2GJUJtVlMl5IGBNFpqoNUoqmvRfEMeXhy/kUX4Xc03I1coZIgmwLmCSXwx9MaCPFzV/dOOrju2
- xjO+2sYyB5BNtxRqUEyXglpujFZqJxxau7E0eXoYgoY9gtFGsspzFkVNntamVXEWVVgzJJr/EWW0y
- +jNd54MfPRqH+eCGuqlnNLktSAVz1MvVRY1dxUltSlDZT7P2bUoMorIPu8p7ZCg9dyX1+9T6Muc5d
- Hxf/BBP/ir+3e8JTFQBFOiLNdFtB9KZWZmIExheXRvbiA8amxheXRvbkBzYW1iYS5vcmc+iQI4BBM
- BAgAiBQJOldK9AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRAADmhBGVaCFWgWD/0ZRi4h
- N9FK2BdQs9RwNnFZUr7JidAWfCrs37XrA/56olQl3ojn0fQtrP4DbTmCuh0SfMijB24psy1GnkPep
- naQ6VRf7Dxg/Y8muZELSOtsv2CKt3/02J1BBitrkkqmHyni5fLLYYg6fub0T/8Kwo1qGPdu1hx2BQ
- RERYtQ/S5d/T0cACdlzi6w8rs5f09hU9Tu4qV1JLKmBTgUWKN969HPRkxiojLQziHVyM/weR5Reu6
- FZVNuVBGqBD+sfk/c98VJHjsQhYJijcsmgMb1NohAzwrBKcSGKOWJToGEO/1RkIN8tqGnYNp2G+aR
- 685D0chgTl1WzPRM6mFG1+n2b2RR95DxumKVpwBwdLPoCkI24JkeDJ7lXSe3uFWISstFGt0HL8Eew
- P8RuGC8s5h7Ct91HMNQTbjgA+Vi1foWUVXpEintAKgoywaIDlJfTZIl6Ew8ETN/7DLy8bXYgq0Xzh
- aKg3CnOUuGQV5/nl4OAX/3jocT5Cz/OtAiNYj5mLPeL5z2ZszjoCAH6caqsF2oLyAnLqRgDgR+wTQ
- T6gMhr2IRsl+cp8gPHBwQ4uZMb+X00c/Amm9VfviT+BI7B66cnC7Zv6Gvmtu2rEjWDGWPqUgccB7h
- dMKnKDthkA227/82tYoFiFMb/NwtgGrn5n2vwJyKN6SEoygGrNt0SI84y6hEVbQlSmVmZiBMYXl0b
- 24gPGpsYXl0b25AcHJpbWFyeWRhdGEuY29tPokCOQQTAQIAIwUCU4xmKQIbAwcLCQgHAwIBBhUIAg
- kKCwQWAgMBAh4BAheAAAoJEAAOaEEZVoIV1H0P/j4OUTwFd7BBbpoSp695qb6HqCzWMuExsp8nZjr
- uymMaeZbGr3OWMNEXRI1FWNHMtcMHWLP/RaDqCJil28proO+PQ/yPhsr2QqJcW4nr91tBrv/MqItu
- AXLYlsgXqp4BxLP67bzRJ1Bd2x0bWXurpEXY//VBOLnODqThGEcL7jouwjmnRh9FTKZfBDpFRaEfD
- FOXIfAkMKBa/c9TQwRpx2DPsl3eFWVCNuNGKeGsirLqCxUg5kWTxEorROppz9oU4HPicL6rRH22Ce
- 6nOAON2vHvhkUuO3GbffhrcsPD4DaYup4ic+DxWm+DaSSRJ+e1yJvwi6NmQ9P9UAuLG93S2MdNNbo
- sZ9P8k2mTOVKMc+GooI9Ve/vH8unwitwo7ORMVXhJeU6Q0X7zf3SjwDq2lBhn1DSuTsn2DbsNTiDv
- qrAaCvbsTsw+SZRwF85eG67eAwouYk+dnKmp1q57LDKMyzysij2oDKbcBlwB/TeX16p8+LxECv51a
- sjS9TInnipssssUDrHIvoTTXWcz7Y5wIngxDFwT8rPY3EggzLGfK5Zx2Q5S/N0FfmADmKknG/D8qG
- IcJE574D956tiUDKN4I+/g125ORR1v7bP+OIaayAvq17RP+qcAqkxc0x8iCYVCYDouDyNvWPGRhbL
- UO7mlBpjW9jK9e2fvZY9iw3QzIPGKtClKZWZmIExheXRvbiA8amVmZi5sYXl0b25AcHJpbWFyeWRh
- dGEuY29tPokCOQQTAQIAIwUCU4xmUAIbAwcLCQgHAwIBBhUIAgkKCwQWAgMBAh4BAheAAAoJEAAOa
- EEZVoIVzJoQALFCS6n/FHQS+hIzHIb56JbokhK0AFqoLVzLKzrnaeXhE5isWcVg0eoV2oTScIwUSU
- apy94if69tnUo4Q7YNt8/6yFM6hwZAxFjOXR0ciGE3Q+Z1zi49Ox51yjGMQGxlakV9ep4sV/d5a50
- M+LFTmYSAFp6HY23JN9PkjVJC4PUv5DYRbOZ6Y1+TfXKBAewMVqtwT1Y+LPlfmI8dbbbuUX/kKZ5d
- dhV2736fgyfpslvJKYl0YifUOVy4D1G/oSycyHkJG78OvX4JKcf2kKzVvg7/Rnv+AueCfFQ6nGwPn
- 0P91I7TEOC4XfZ6a1K3uTp4fPPs1Wn75X7K8lzJP/p8lme40uqwAyBjk+IA5VGd+CVRiyJTpGZwA0
- jwSYLyXboX+Dqm9pSYzmC9+/AE7lIgpWj+3iNisp1SWtHc4pdtQ5EU2SEz8yKvDbD0lNDbv4ljI7e
- flPsvN6vOrxz24mCliEco5DwhpaaSnzWnbAPXhQDWb/lUgs/JNk8dtwmvWnqCwRqElMLVisAbJmC0
- BhZ/Ab4sph3EaiZfdXKhiQqSGdK4La3OTJOJYZphPdGgnkvDV9Pl1QZ0ijXQrVIy3zd6VCNaKYq7B
- AKidn5g/2Q8oio9Tf4XfdZ9dtwcB+bwDJFgvvDYaZ5bI3ln4V3EyW5i2NfXazz/GA/I/ZtbsigCFc
- 8ftCBKZWZmIExheXRvbiA8amxheXRvbkBrZXJuZWwub3JnPokCOAQTAQIAIgUCWe8u6AIbAwYLCQg
- HAwIGFQgCCQoLBBYCAwECHgECF4AACgkQAA5oQRlWghUuCg/+Lb/xGxZD2Q1oJVAE37uW308UpVSD
- 2tAMJUvFTdDbfe3zKlPDTuVsyNsALBGclPLagJ5ZTP+Vp2irAN9uwBuacBOTtmOdz4ZN2tdvNgozz
- uxp4CHBDVzAslUi2idy+xpsp47DWPxYFIRP3M8QG/aNW052LaPc0cedYxp8+9eiVUNpxF4SiU4i9J
- DfX/sn9XcfoVZIxMpCRE750zvJvcCUz9HojsrMQ1NFc7MFT1z3MOW2/RlzPcog7xvR5ENPH19ojRD
- CHqumUHRry+RF0lH00clzX/W8OrQJZtoBPXv9ahka/Vp7kEulcBJr1cH5Wz/WprhsIM7U9pse1f1g
- Yy9YbXtWctUz8uvDR7shsQxAhX3qO7DilMtuGo1v97I/Kx4gXQ52syh/w6EBny71CZrOgD6kJwPVV
- AaM1LRC28muq91WCFhs/nzHozpbzcheyGtMUI2Ao4K6mnY+3zIuXPygZMFr9KXE6fF7HzKxKuZMJO
- aEZCiDOq0anx6FmOzs5E6Jqdpo/mtI8beK+BE7Va6ni7YrQlnT0i3vaTVMTiCThbqsB20VrbMjlhp
- f8lfK1XVNbRq/R7GZ9zHESlsa35ha60yd/j3pu5hT2xyy8krV8vGhHvnJ1XRMJBAB/UYb6FyC7S+m
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NmeIncX/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tZ492BDx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797283424;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
+	b=NmeIncX/FXCLgBdCubcYLxGBPVH3iRNjvbkeqTKBInEgpN4x26CfEh1eMuJ7yBh6qCPl57
+	Wcyhrj8NE6UNAJg6CM91Nawk31SspI2Nc+mC4jqJaqj71tTi6G/T8Ui+hnjRvXkDiRGYkP
+	n3uKhV48SEb/jIr0mrcZyxB2djNWwzM=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-191-suuEG0SFNMWl5y09g_kwUw-1; Mon, 14 Dec 2026 21:23:42 +0000
+X-MC-Unique: suuEG0SFNMWl5y09g_kwUw-1
+X-Mimecast-MFC-AGG-ID: suuEG0SFNMWl5y09g_kwUw_1797283421
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so25028f8f.1
+        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 13:23:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797283421; x=1797888221; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
+        b=tZ492BDxWkk5AfRVPTTQgSpwXP0CnhXjyyylPX8qFSkup8DgWlS0Head0Js4YyrSc+
+         S3NGHsCBD8j6zJBCSe1RvfKnffXkbMWLsdpgEKfeNn3NG1qr7bBoBwlxggPj3Sn8BlLh
+         4fY8RbKtN598Lvs/AKReF98Zr8QYaDwoqlHARCOcccUKFIrKs4GMWlSbAFneCo8wKM7l
+         8ltbS3kcgInlLjxyv7aMGyFHpmv6IHxt1L+URmiGKcLbOIK4+jZr4V6T7CIkhOXZwY+/
+         Ll94qEy+IBRJI/4k6hsyKt8nXnFr3USBc8l9UgrciiVBff5+j2RGBjSts8I1rEtBBFIe
+         WBfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283421; x=1797888221;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
+        b=Tb0b+SdakgPPECwrvGXFXFOJ1mxvpc/KpOGPhwkIl2QHhQRKVclXbYA6tvovJuEsU0
+         AOHMAgxiw0Xxi5o544vM47nYI8RNRQd6LaRmTDp9snjWauJTixQXSY9ygp3F8FPnVwNq
+         nsKegBTzD4cN7zVHNRHQGAXOA9KN9oxLK1CnIY+sXqEE5Hei1GhsslTJ8GLDi26DGPXl
+         70J4H2/XA2x0KN/P/XeNFMQIGFjZS104KaixEWUvsBdJW73/sn6wF9Uu5BJ/99Z6BWur
+         uAfQMKhrElZF919mvudzk2Zf5fHW+8TjuWjdsDj37QI5/r/4cZ+rdkXIY+l0WlBU2IGw
+         o2Dw==
+X-Forwarded-Encrypted: i=1; AL+hErHCjemwphgLyR84NRPO2JLOdlrTEkBH1QsX2VikE0w/OTOSjfJ9+152P04TtAwZWQbp5a7NcAAvRPw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQIpRJabL4YPKb8hEV//hD94lqW8wDy804GLVySctr6Rwyh0+O
+	tycAFwUCOCqe7V3jt7hDQ66alsI5LGw+NEIN4e8qQ4KqDwGv0V/aP32swuWojmuxzpVsW1dGCfk
+	sPP7dm091rOI1+RQthfdwkjUU2sCVCWnyjUkKbGiHHM0ftupVaQ9dd3M0obDFOw==
+X-Gm-Gg: AZFdTZfm30fx7iTz1CNjg6J1cFdlH8+fEuzEMIWm1VhK1TaElrImvWz3kqDpgqaN/om
+	nOrUPzAyqvdNmMd0LUACrRvON4dBPUVx1FpdhdIExO3t8KEtC7RZSdPi2lGoHehkl/mwq8pMpsj
+	x1p2UqA8p5xrmo4XfddCVY4WmRTplk/vqIB2fFxvxAeZlBRTGfMQfty2O4d6GOp9SfQBB93nR+8
+	CTMB8xvXnt0+SgtQrHRvdLDzqrQ9TGj7WTJdjgH6f6FiYZAZO0B/TzhasAR4WwMXaTnQXF1vlFQ
+	NN3LW8THC8Q9Z013wlRxEMteBVfpo42LBNMAgPVJ+2EwWWaZKco00wDpnEV370XmpdZjpR7T1P6
+	SJabaGFjjm/lu1oHX4LLSpoW8hJjpMjIYX0XhUd2weg==
+X-Received: by 2002:a5d:5f48:0:b0:4e9:1c8b:bcd7 with SMTP id ffacd0b85a97d-4e91dce5eaamr10934f8f.0.1797283420730;
+        Mon, 14 Dec 2026 13:23:40 -0800 (PST)
+X-Received: by 2002:a5d:5f48:0:b0:4e9:1c8b:bcd7 with SMTP id ffacd0b85a97d-4e91dce5eaamr10875f8f.0.1797283420010;
+        Mon, 14 Dec 2026 13:23:40 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90186eba5sm585676f8f.6.2026.12.14.13.23.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:23:39 -0800 (PST)
+Date: Mon, 14 Dec 2026 16:23:35 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Sourav Panda <souravpanda@google.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com,
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk,
+	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz,
+	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org,
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/7] virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+Message-ID: <20261214162237-mutt-send-email-mst@kernel.org>
+References: <20261214030448.2826328-1-souravpanda@google.com>
+ <20261214030448.2826328-5-souravpanda@google.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -149,185 +122,341 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214030448.2826328-5-souravpanda@google.com>
 
-On Mon, 2026-12-14 at 14:37 -0500, Josef Bacik wrote:
-> Hello,
->=20
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is=
- a
-> handle, use it, but don't change what it is".
->=20
-> I want this for cells [1], which get their files from whoever creates the=
-m,
-> but I think it's useful for everybody who passes fds to something that th=
-ey
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file=
-,
-> and nobody can remove it:
->=20
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its inode, like with fchmod()
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
->     F_OFD_SEAL_SEAL      adding more seals
->=20
-> There's also F_OFD_SEAL_ALL, which is all of them, and any that we add
-> later.
->=20
-> Landlock and seccomp are for tasks, so you'd have to set them up in every
-> task that gets the file, and they can't tell it from the other files that
-> the task has.
->=20
-> FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd=
-.
-> The seals are in struct file, so dup(), SCM_RIGHTS and so on don't have t=
-o
-> know about them.  The downside is that they're also for the task that add=
-s
-> them, so if that still wants to do any of this, it has to open the file
-> twice.
->=20
-> struct file grows from 176 to 184 bytes.  That's still three cache lines,
-> but now ioctl(), sendto(), lookups that start at an fd and so on have to
-> read the third one as well.
->=20
-> I'd like to know what you think about the whole idea, and also about:
->=20
-
-I haven't looked in detail yet, but overall this sounds like a
-reasonable thing to add.
-
-> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
-s
->   that for signed error codes, but it's never returned.  F_GET_SEALS has =
-no
->   argument, so adding 0 seals is how you read them.  I can also add new
->   fcntl commands instead.
->=20
-
-I think adding new fcntl commands would be better. The weird "change
-the flag namespace when this bit is set" is too clever. We have plenty
-of space for new command values.
-
-> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
->   uses this may break there.  Without it, you'd have to change all progra=
-ms
->   for each new seal.
->=20
-
-I'd probably leave that out, at least initially. Make userland specify
-them explicitly. Do you envision adding new seals in the future?
-
-> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
-IN
->   in that user's namespace.
->=20
-
-Sounds reasonable.
-
-> - /proc/pid/map_files, which F_OFD_SEAL_REOPEN doesn't cover, because you
->   need CAP_CHECKPOINT_RESTORE for it and tracers use it.
->=20
-> Patch 10 has the details of what each seal covers.  The selftests pass wi=
-th
-> KASAN and lockdep.
->=20
-> [1] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxic=
-panda.com/
->=20
-> This is against vfs.all.  Thanks,
->=20
-> Josef
->=20
+On Mon, Dec 14, 2026 at 03:04:45AM +0000, Sourav Panda wrote:
+> A virtio-pmem guest can ask the host to flush the region, but it cannot
+> tell the host that part of the region is no longer needed.  The host has
+> to preserve every page the guest ever touched for as long as the device
+> exists.
+> 
+> Add a discard request, negotiated with a new feature bit
+> VIRTIO_PMEM_F_DISCARD.  The device advertises two config fields:
+> discard_granularity, the alignment in bytes that offsets and lengths
+> must respect, and max_discard_extents, the number of extents it accepts
+> per request.  A request carries a count followed by {offset, len}
+> extents relative to the start of the region.  The device validates every
+> extent before it releases anything and completes the request once all
+> of them are released, after which the guest reads zeroes from those
+> ranges.  The status word, so far only zero or non-zero, gets named
+> values so the device can tell an invalid request from an I/O error.
+> 
+> The driver does not trust the advertised values.  A granularity that is
+> not a power of two or is smaller than PAGE_SIZE, or an extent count of
+> zero, turns the feature off, both when features are validated and when
+> the config is read again in probe.  A discard status the driver does not
+> know is treated as -EIO.  Flush is unchanged and still turns any non-zero
+> status into -EIO.
+> 
+> Discard requests go through virtio_pmem_submit() like flushes and are
+> serialized with them by flush_lock.  A call with more ranges than the
+> device accepts is split into several requests, so a failure part way
+> through leaves the earlier requests applied.
+> 
+> The request is installed as the discard operation of the nd_region, so
+> device-dax can use it in a later patch without knowing about virtio.
+> 
+> Signed-off-by: Sourav Panda <souravpanda@google.com>
 > ---
-> Josef Bacik (13):
->       fs: let F_ADD_SEALS seal open files
->       fs: add F_OFD_SEAL_REOPEN
->       fs: add F_OFD_SEAL_FLAGS
->       fs: add F_OFD_SEAL_META
->       fs: add F_OFD_SEAL_IOCTL
->       fs: take mount_lock in path_is_under() only if needed
->       fs: add F_OFD_SEAL_BENEATH
->       net: add F_OFD_SEAL_ADDR
->       net: add F_OFD_SEAL_SOCKOPT
->       Documentation: describe the seals of open files
->       selftests: test the seals of open files
->       selftests: test F_OFD_SEAL_BENEATH
->       selftests: test the seals of sockets
->=20
->  Documentation/userspace-api/index.rst              |    1 +
->  Documentation/userspace-api/ofd-seals.rst          |  260 +++++
->  drivers/tty/tty_io.c                               |   12 +
->  fs/Makefile                                        |    2 +-
->  fs/autofs/autofs_i.h                               |    4 +
->  fs/exec.c                                          |   13 +-
->  fs/fcntl.c                                         |   63 +-
->  fs/fhandle.c                                       |    4 +
->  fs/file_attr.c                                     |    7 +
->  fs/file_table.c                                    |    1 +
->  fs/fuse/dev.c                                      |    5 +
->  fs/ioctl.c                                         |   61 +-
->  fs/namei.c                                         |  144 ++-
->  fs/namespace.c                                     |   18 +-
->  fs/ofd_seals.c                                     |  124 ++
->  fs/open.c                                          |   15 +
->  fs/overlayfs/params.c                              |    6 +
->  fs/proc/fd.c                                       |    1 +
->  fs/stat.c                                          |    4 +-
->  fs/utimes.c                                        |    3 +
->  fs/write_streams.c                                 |    3 +
->  fs/xattr.c                                         |   11 +-
->  include/linux/fs.h                                 |    2 +
->  include/linux/namei.h                              |    5 +-
->  include/linux/ofd_seals.h                          |   24 +
->  include/linux/tty.h                                |    3 +
->  include/uapi/linux/ofd_seals.h                     |   36 +
->  io_uring/uring_cmd.c                               |    6 +
->  kernel/sys.c                                       |    5 +
->  net/socket.c                                       |   91 +-
->  tools/testing/selftests/Makefile                   |    1 +
->  tools/testing/selftests/ofd_seals/.gitignore       |    9 +
->  tools/testing/selftests/ofd_seals/Makefile         |    7 +
->  tools/testing/selftests/ofd_seals/addr.c           |  366 ++++++
->  tools/testing/selftests/ofd_seals/beneath.c        | 1201 ++++++++++++++=
-++++++
->  tools/testing/selftests/ofd_seals/config           |   11 +
->  tools/testing/selftests/ofd_seals/flags.c          |  414 +++++++
->  tools/testing/selftests/ofd_seals/ioctl.c          |  446 ++++++++
->  tools/testing/selftests/ofd_seals/meta.c           |  595 ++++++++++
->  tools/testing/selftests/ofd_seals/ofd_seals_test.h |  357 ++++++
->  tools/testing/selftests/ofd_seals/reopen.c         |  608 ++++++++++
->  tools/testing/selftests/ofd_seals/seals.c          |  552 +++++++++
->  tools/testing/selftests/ofd_seals/sock_util.h      |   68 ++
->  tools/testing/selftests/ofd_seals/sockopt.c        |  453 ++++++++
->  44 files changed, 5990 insertions(+), 32 deletions(-)
->  create mode 100644 Documentation/userspace-api/ofd-seals.rst
->  create mode 100644 fs/ofd_seals.c
->  create mode 100644 include/linux/ofd_seals.h
->  create mode 100644 include/uapi/linux/ofd_seals.h
->  create mode 100644 tools/testing/selftests/ofd_seals/.gitignore
->  create mode 100644 tools/testing/selftests/ofd_seals/Makefile
->  create mode 100644 tools/testing/selftests/ofd_seals/addr.c
->  create mode 100644 tools/testing/selftests/ofd_seals/beneath.c
->  create mode 100644 tools/testing/selftests/ofd_seals/config
->  create mode 100644 tools/testing/selftests/ofd_seals/flags.c
->  create mode 100644 tools/testing/selftests/ofd_seals/ioctl.c
->  create mode 100644 tools/testing/selftests/ofd_seals/meta.c
->  create mode 100644 tools/testing/selftests/ofd_seals/ofd_seals_test.h
->  create mode 100644 tools/testing/selftests/ofd_seals/reopen.c
->  create mode 100644 tools/testing/selftests/ofd_seals/seals.c
->  create mode 100644 tools/testing/selftests/ofd_seals/sock_util.h
->  create mode 100644 tools/testing/selftests/ofd_seals/sockopt.c
-> ---
-> base-commit: 4ee2c390d71c910f9d981bd18b895e6b85f572b4
-> change-id: 20261214-b4-ofd-seals-491a8522e764
+>  drivers/nvdimm/nd_virtio.c       | 81 +++++++++++++++++++++++++++++++-
+>  drivers/nvdimm/virtio_pmem.c     | 31 ++++++++++++
+>  drivers/nvdimm/virtio_pmem.h     |  5 ++
+>  include/uapi/linux/virtio_pmem.h | 49 ++++++++++++++++++-
 
---=20
-Jeff Layton <jlayton@kernel.org>
+Please note any changes to this file need to be
+accompanied by a virtio spec patch and sent to
+virtio TC mailing list.
+
+We do not want feature bit conflicts, they are way too painful.
+
+
+>  4 files changed, 163 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/nvdimm/nd_virtio.c b/drivers/nvdimm/nd_virtio.c
+> index b99679611f5c8..1b13d68f2ca0c 100644
+> --- a/drivers/nvdimm/nd_virtio.c
+> +++ b/drivers/nvdimm/nd_virtio.c
+> @@ -38,7 +38,7 @@ static bool virtio_pmem_req_done(struct virtio_pmem_request *req)
+>  
+>  static void virtio_pmem_complete_err(struct virtio_pmem_request *req)
+>  {
+> -	req->resp.ret = cpu_to_le32(1);
+> +	req->resp.ret = cpu_to_le32(VIRTIO_PMEM_RESP_TYPE_EIO);
+>  	virtio_pmem_signal_done(req);
+>  }
+>  
+> @@ -128,7 +128,7 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
+>  	while ((req_data = virtqueue_get_buf(vq, &len)) != NULL) {
+>  		virtio_pmem_clear_inflight(vpmem, req_data);
+>  		virtio_pmem_wake_one_waiter(vpmem);
+> -		if (READ_ONCE(vpmem->broken))
+> +		if (READ_ONCE(vpmem->broken) || len < sizeof(req_data->resp))
+>  			virtio_pmem_complete_err(req_data);
+>  		else
+>  			virtio_pmem_signal_done(req_data);
+> @@ -138,6 +138,22 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
+>  }
+>  EXPORT_SYMBOL_GPL(virtio_pmem_host_ack);
+>  
+> +/* Translate a VIRTIO_PMEM_RESP_TYPE_* wire status into an errno. */
+> +static int virtio_pmem_resp_to_errno(u32 ret)
+> +{
+> +	switch (ret) {
+> +	case VIRTIO_PMEM_RESP_TYPE_OK:
+> +		return 0;
+> +	case VIRTIO_PMEM_RESP_TYPE_EINVAL:
+> +		return -EINVAL;
+> +	case VIRTIO_PMEM_RESP_TYPE_ENOTSUP:
+> +		return -EOPNOTSUPP;
+> +	case VIRTIO_PMEM_RESP_TYPE_EIO:
+> +	default:
+> +		return -EIO;
+> +	}
+> +}
+> +
+>  /*
+>   * Submit one request buffer to the device and wait for the host to complete
+>   * it.  Takes ownership of @req_data and drops the caller's kref before
+> @@ -282,6 +298,67 @@ static int virtio_pmem_flush(struct nd_region *nd_region)
+>  	return status ? -EIO : 0;
+>  }
+>  
+> +struct virtio_pmem_discard_request {
+> +	struct virtio_pmem_request base;
+> +	struct virtio_pmem_discard_req dreq;
+> +};
+> +
+> +/* virtio_pmem_req_release() frees the allocation through &base */
+> +static_assert(offsetof(struct virtio_pmem_discard_request, base) == 0);
+> +
+> +/**
+> + * virtio_pmem_discard - ask the host to release the backing of ranges
+> + * @nd_region: region created by virtio_pmem_probe()
+> + * @ranges: physical address ranges (inclusive end), validated by
+> + *          nvdimm_discard()
+> + * @nr: number of ranges
+> + *
+> + * Sends the ranges in requests of at most vpmem->max_discard_extents
+> + * extents.  The host releases all extents of a request, or none if it
+> + * rejects one, before completing it; the ranges then read back as zeroes.
+> + * A failure leaves the requests sent before it applied.
+> + *
+> + * Return: 0 on success, -ENOMEM, or the error reported by the host.
+> + */
+> +int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
+> +			unsigned int nr)
+> +{
+> +	struct virtio_device *vdev = nd_region->provider_data;
+> +	struct virtio_pmem *vpmem = vdev->priv;
+> +	struct virtio_pmem_discard_request *vreq;
+> +	unsigned int i, chunk;
+> +	u32 status;
+> +	int err;
+> +
+> +	for (; nr; ranges += chunk, nr -= chunk) {
+> +		chunk = min(nr, vpmem->max_discard_extents);
+> +		vreq = kzalloc(struct_size(vreq, dreq.extents, chunk),
+> +			       GFP_NOIO);
+> +		if (!vreq)
+> +			return -ENOMEM;
+> +
+> +		vreq->dreq.type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_DISCARD);
+> +		vreq->dreq.count = cpu_to_le16(chunk);
+> +		for (i = 0; i < chunk; i++) {
+> +			vreq->dreq.extents[i].offset =
+> +				cpu_to_le64(ranges[i].start - vpmem->start);
+> +			vreq->dreq.extents[i].len =
+> +				cpu_to_le64(range_len(&ranges[i]));
+> +		}
+> +
+> +		err = virtio_pmem_submit(vpmem, &vreq->base, &vreq->dreq,
+> +					 struct_size(&vreq->dreq, extents,
+> +						     chunk), &status);
+> +		if (err)
+> +			return err;
+> +		err = virtio_pmem_resp_to_errno(status);
+> +		if (err)
+> +			return err;
+> +	}
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(virtio_pmem_discard);
+> +
+>  static void virtio_pmem_flush_work(struct work_struct *work)
+>  {
+>  	struct virtio_pmem_flush_work *flush;
+> diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.c
+> index 3e06ff34c4afc..f654c4b0af283 100644
+> --- a/drivers/nvdimm/virtio_pmem.c
+> +++ b/drivers/nvdimm/virtio_pmem.c
+> @@ -45,9 +45,22 @@ static void virtio_pmem_del_vqs(struct virtio_pmem *vpmem)
+>  	vpmem->req_vq = NULL;
+>  }
+>  
+> +/* Read the discard parameters; false if the device advertises unusable ones */
+> +static bool virtio_pmem_discard_config(struct virtio_device *vdev,
+> +				       u64 *granularity, u32 *max_extents)
+> +{
+> +	virtio_cread_le(vdev, struct virtio_pmem_config, discard_granularity,
+> +			granularity);
+> +	virtio_cread_le(vdev, struct virtio_pmem_config, max_discard_extents,
+> +			max_extents);
+> +	return nvdimm_discard_granularity_valid(*granularity) && *max_extents;
+> +}
+> +
+>  static int virtio_pmem_validate(struct virtio_device *vdev)
+>  {
+>  	struct virtio_shm_region shm_reg;
+> +	u64 granularity;
+> +	u32 max_extents;
+>  
+>  	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_SHMEM_REGION) &&
+>  		!virtio_get_shm_region(vdev, &shm_reg, (u8)VIRTIO_PMEM_SHMEM_REGION_ID)
+> @@ -56,6 +69,13 @@ static int virtio_pmem_validate(struct virtio_device *vdev)
+>  				VIRTIO_PMEM_SHMEM_REGION_ID);
+>  		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_SHMEM_REGION);
+>  	}
+> +	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
+> +	    (!vdev->config->get ||
+> +	     !virtio_pmem_discard_config(vdev, &granularity, &max_extents))) {
+> +		dev_notice(&vdev->dev,
+> +			   "invalid discard config, disabling discard\n");
+> +		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_DISCARD);
+> +	}
+>  	return 0;
+>  }
+>  
+> @@ -66,6 +86,8 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
+>  	struct virtio_pmem *vpmem;
+>  	struct resource res;
+>  	struct virtio_shm_region shm_reg;
+> +	u64 granularity;
+> +	u32 max_extents;
+>  	int err = 0;
+>  
+>  	if (!vdev->config->get) {
+> @@ -133,6 +155,14 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
+>  	}
+>  
+>  	ndr_desc.flush = async_pmem_flush;
+> +	/* The config is read again here, so it is checked again */
+> +	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
+> +	    virtio_pmem_discard_config(vdev, &granularity, &max_extents)) {
+> +		vpmem->max_discard_extents =
+> +			min_t(u32, max_extents, ND_DISCARD_MAX_RANGES);
+> +		ndr_desc.discard = virtio_pmem_discard;
+> +		ndr_desc.discard_granularity = granularity;
+> +	}
+>  	ndr_desc.provider_data = vdev;
+>  	set_bit(ND_REGION_PAGEMAP, &ndr_desc.flags);
+>  	set_bit(ND_REGION_ASYNC, &ndr_desc.flags);
+> @@ -219,6 +249,7 @@ static int virtio_pmem_restore(struct virtio_device *vdev)
+>  
+>  static unsigned int features[] = {
+>  	VIRTIO_PMEM_F_SHMEM_REGION,
+> +	VIRTIO_PMEM_F_DISCARD,
+>  };
+>  
+>  static struct virtio_driver virtio_pmem_driver = {
+> diff --git a/drivers/nvdimm/virtio_pmem.h b/drivers/nvdimm/virtio_pmem.h
+> index 81082a4a215b3..82377a1ffe902 100644
+> --- a/drivers/nvdimm/virtio_pmem.h
+> +++ b/drivers/nvdimm/virtio_pmem.h
+> @@ -68,10 +68,15 @@ struct virtio_pmem {
+>  	/* Memory region information */
+>  	__u64 start;
+>  	__u64 size;
+> +
+> +	/* Extents per discard request, set if VIRTIO_PMEM_F_DISCARD is used */
+> +	u32 max_discard_extents;
+>  };
+>  
+>  void virtio_pmem_host_ack(struct virtqueue *vq);
+>  void virtio_pmem_mark_broken(struct virtio_pmem *vpmem);
+>  void virtio_pmem_drain(struct virtio_pmem *vpmem);
+>  int async_pmem_flush(struct nd_region *nd_region, struct bio *bio);
+> +int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
+> +			unsigned int nr);
+>  #endif
+> diff --git a/include/uapi/linux/virtio_pmem.h b/include/uapi/linux/virtio_pmem.h
+> index ede4f3564977d..2698f7a7410a2 100644
+> --- a/include/uapi/linux/virtio_pmem.h
+> +++ b/include/uapi/linux/virtio_pmem.h
+> @@ -17,6 +17,11 @@
+>  /* Feature bits */
+>  /* guest physical address range will be indicated as shared memory region 0 */
+>  #define VIRTIO_PMEM_F_SHMEM_REGION 0
+> +/*
+> + * Device supports VIRTIO_PMEM_REQ_TYPE_DISCARD: the guest can ask the host
+> + * to release the backing store of ranges of the pmem region.
+> + */
+> +#define VIRTIO_PMEM_F_DISCARD 1
+>  
+>  /* shmid of the shared memory region corresponding to the pmem */
+>  #define VIRTIO_PMEM_SHMEM_REGION_ID 0
+> @@ -24,12 +29,29 @@
+>  struct virtio_pmem_config {
+>  	__le64 start;
+>  	__le64 size;
+> +	/*
+> +	 * Valid when VIRTIO_PMEM_F_DISCARD is negotiated:
+> +	 * @discard_granularity: power-of-2 byte alignment (>= PAGE_SIZE) for
+> +	 *   discard extent offsets and lengths.
+> +	 * @max_discard_extents: maximum number of extents per discard request,
+> +	 *   1..65535 (virtio_pmem_discard_req.count is 16 bits wide).
+> +	 */
+> +	__le64 discard_granularity;
+> +	__le32 max_discard_extents;
+> +	__le32 reserved;
+>  };
+>  
+>  #define VIRTIO_PMEM_REQ_TYPE_FLUSH      0
+> +#define VIRTIO_PMEM_REQ_TYPE_DISCARD    1
+> +
+> +/* Host return status (struct virtio_pmem_resp.ret) */
+> +#define VIRTIO_PMEM_RESP_TYPE_OK	0
+> +#define VIRTIO_PMEM_RESP_TYPE_EIO	1
+> +#define VIRTIO_PMEM_RESP_TYPE_EINVAL	2
+> +#define VIRTIO_PMEM_RESP_TYPE_ENOTSUP	3
+>  
+>  struct virtio_pmem_resp {
+> -	/* Host return status corresponding to flush request */
+> +	/* Host return status corresponding to the request */
+>  	__le32 ret;
+>  };
+>  
+> @@ -38,4 +60,29 @@ struct virtio_pmem_req {
+>  	__le32 type;
+>  };
+>  
+> +struct virtio_pmem_discard_extent {
+> +	/* byte offset relative to the start of the pmem region */
+> +	__le64 offset;
+> +	/* number of bytes, non-zero */
+> +	__le64 len;
+> +};
+> +
+> +/*
+> + * VIRTIO_PMEM_REQ_TYPE_DISCARD request.  Offsets and lengths must be
+> + * multiples of virtio_pmem_config.discard_granularity, and @count must be
+> + * in 1..virtio_pmem_config.max_discard_extents.  The device validates every
+> + * extent before releasing any backing store (e.g. fallocate(FALLOC_FL_PUNCH_HOLE)
+> + * on the host file) and only completes the request once all extents have
+> + * been released; subsequent guest reads of the ranges return zeroes.
+> + */
+> +struct virtio_pmem_discard_req {
+> +	/* VIRTIO_PMEM_REQ_TYPE_DISCARD */
+> +	__le32 type;
+> +	/* reserved, must be zero */
+> +	__le16 flags;
+> +	/* number of valid entries in @extents */
+> +	__le16 count;
+> +	struct virtio_pmem_discard_extent extents[];
+> +};
+> +
+>  #endif
+> -- 
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+> 
