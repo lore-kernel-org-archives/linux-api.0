@@ -1,110 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237700;
-	b=OELmHyIqtm8cDFhLdL2arPvWc5XLoyYJ0H4dPGZ0qrGrV/cHC/Y6mjRKOO5oLnhWYEhr
-	 b/ghmTtNzW2Q/58BMBdw4blbIiAr3UaXqrDOT1mgGz30I+gE9NLDsYwWNIBl3pJbuEimw
-	 2tCYnXQIeZk/Zyuodk2LvKX4xKjT4H3HjqXGaO4NgvmY9x+I/ORFeiya6NSnoW0ylBYm3
-	 HxgSegHFVK37hWI6uPz+bnxW761rvIJnggdsArbLMtBJZAJpZrZYFReOJ+uA/3qEmykay
-	 XWSx4D+euP9G7uZg9P+vLHmk8IpmNKlSC3rB4rqMBqK4DI7cfEGLpJNlJwQs70lEZxw==
+	t=1797238838;
+	b=PU1h8/LvQpAb3bzRWPZCG3DC7Tz5TU01qtNMx9iIYXgt2vRsGNwH1gGJ8cvW885TjvT5
+	 E4bMQGw/DP6/D5yXe6Cirv42573MNJXauOE8Th5AWEdUaK8PHgfVntgtRCJJnqeKNXi/0
+	 JpU8X9xEwGJ7Jqbfz8qVqpuqYc7facgeXM7aLeTU3cDbbvRapnv4e44OJ7aGkMsrEPP+s
+	 rZRE5d5X51PihLvWP3m2zAzsEMrPaGa0tLDxd5tJRA9zAnX54/RlDvqvd0tvxUtJaaGWz
+	 WmivUMgzbJ01Zrof8yW2JF3glBG3idBedeXiZXe8gdkzUC72C8KRq51tyIhLJR8QIFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-	b=sAn/zvNmDloMHVvgU5kZae+u4D8Ao/9Ur9+n2l+Eku/gzyO9XTPCQcYVfAAs4FmLp7Zb
-	 LtCpv5j2slAeMBcqL2qF2HzM/GBGQKNYs0oNS1oTwfEiVplWC5YtrBF0IRZWbVPSghcBP
-	 pxo1VFCgEBSn7LjDg8eGtSZy+DcXBxzX4UvB7vZOLOCPWmD/gWrvELoA2SkggRVDFieYO
-	 81w5zVLczNk3guOuaVpuw/T79gGEh1E85RY+uOuGj8lzdCdiybJ7epz9sJcXh3F0DDGI7
-	 T4q0LV9yJVrgHYXwKbPevizeKtBc049j4qTR/Xl5Pc5AeSkdnObGRr+GtdfQfNE9QOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238838;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+	b=jR8UPQVmxvCrW41SCImFTBCWiDk8sOXTTKYSDbMyoPxXQ+Iq6WFtf6SCD0q3nUhGTRr+
+	 M3K3SBlEihBtC3tBS+5LefZxIihHua59tM/Sg69l1g7JP6KFJbyBs9QBbLEqTjB21oJbb
+	 xLJo8BfhgQtiMMxrWruERjMncIIdlSOl6t3pO9wkMAzn1uhEokhht854tyAG/reu04iKl
+	 iYiIl9jB+6hdTis8Vp3JEaP/DtUhnlXIjOwKaydFrhrP+C0jJawheWq27TvoftRuL25km
+	 dvXOWGn9yJQjrZFwNxFQFrAfrnIfUqbJh+UP+GjuNB8h5usc6Afju8/L0mYDyvpqm4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HUcRvkYv;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA87606A31D
-	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 08:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FA87606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5220A606A329
+	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 09:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5220A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so5561325e9.1
-        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 00:41:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HUcRvkYv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797238837;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+	b=EbTGcN1S+oWyNWJXL1nXwa5ezBhiO49vfvfBs6HHgQtRGk/N0iYub8dT6c+jn4ZHAdnBLD
+	o+ndsIEL3hQtwvfURL19b3mOHQhPuNFkEW1A7F0sgjGIueYn9YTsH4FwfMulwW+JtD7lCx
+	SWrsDIWzZ0/gna3KI6J2TEZ793wp8zo=
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
+ [209.85.216.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-491-mxKvRtL6ODKRLuRrYuM_Hw-1; Mon, 14 Dec 2026 09:00:34 +0000
+X-MC-Unique: mxKvRtL6ODKRLuRrYuM_Hw-1
+X-Mimecast-MFC-AGG-ID: mxKvRtL6ODKRLuRrYuM_Hw_1797238833
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so1644279a91.2
+        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 01:00:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797237697; x=1797842497; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=Haa7pBAdGGIokYTHNQtAKv8ngTMETGcYt2rIaYK1Cwl8SoY+CosVq6tefKF93nKUds
-         X4PfkRNgh6pXPQDshOp0vqMw6juO6FhqAonLfnUPaYw/vIYTQa+lGh5WEnP+1ryLgVBa
-         iE5TkFbnT3JNfS9vOaPCIuX0dPTtjMveqlYlRycKzE3Fur5SYKU6h4oE4jntGNzdYvsz
-         pUhZFy5FNQljAhi3mqbUzUflJPbNcC9PYeFDId9TxV6AFnMib+Bo6f+SPavksPXa43tv
-         W5jPTBROIVYh9grEGto6if/EuHdQrf9kkvsqIAq8oHlewmB3zoqk2yNZ3lPzPZ05gBrg
-         QlPg==
+        d=redhat.com; s=google; t=1797238833; x=1797843633; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+        b=HUcRvkYvbYJEiivu96fsPX9iO+yI9TYHCTKUVUKwUBX4XLK5VChCPBHbuxLPOD5Fr2
+         KOxfsTC9gMSgMrlOR4hW4kfdSBiGpBYEAP6N5OZYtM2xjWtLA/oukTiTo3SnVe0LsukM
+         A366pl3VTFQhMMLwLwZQDc1LaHDwglGWOl2OYiOJt9slsQPaf8RwH13WPif3s6q8yBER
+         xbuRfVbfm9IQ2rg/O1qqfrvLbcOsoB5nf4/JmMvc5SqJ5f2gWQ3/DvxL/Q1f1vE3Ns5v
+         6Blsl/ejb24JTHVFrYnNbqW+JqobCv6gErDRJBOKyz8z9jGLDrxNyjxCmrNTZS5o7U3n
+         q16w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237697; x=1797842497;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=Y6NLbrOj4s7FwqJr/C89aoUOMDKM3ceUD6flrlV3smTAWlSwA10m9P8GviC6+3QTS+
-         U5c9cF/ocdtFZoAYTLcRxRJYnySdxNosACUShn1V2DHXPQZgmxIF2LdhDYIDT2+PvfNj
-         PGWg26R7OL4OMy50IBRZrf/UjTFB4k2f6cuczhr5A0FQtyRJY7RXkL7PgzF0dHTrP6tN
-         UNqhoP8bqlK0NIZ9o2CDnpHEQantihsdpMck5mNjqBs5pYRJcSb79ne0MPZOAOO8bIdB
-         sjQ1N6kGkpErZ5BEYIVHp4HBLGD7K0SSQ2rSzYmJrUye0F7X695UJYfVXm7xMfUgGxS+
-         /Ccg==
-X-Forwarded-Encrypted: i=1; AL+hErEX/UmAE+ZHJtc2rxi+soTy9eWoH6y/sFx9wGbRDat1XAc8npeuNnpyzRtXnC4Yf/LsqiRN/LenqoE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rMMjfi2vPpGouGmRKazguTkpSwCLJoVIq2fUEO3JkIBRh3Q39
-	uf3yE+LDi5rtcEi15yeCt0iWfzOW/O/q0ZQT8FU2+os4feU3WI0Qu2UnRa7licDyfw4=
-X-Gm-Gg: AZFdTZca53wvJH26J323QRQcHXyEp617/OXjujDpTv+eSB4SxLr2LabvG1stqECrk85
-	MtGIQE0QDUE4/cn4MGCuLz9v/lsgjc90riCyW89afutadFS/Uk5UlBUZeKCtkNbfGLKjpiQEegF
-	1spzckShEy3aJUZmnZqZ8IfhQo5bH+1wd4YWqlmUttlbtinqN9MIxjpMXrhWfBdcgF+D22XDViG
-	GrwWD+PoPNQYpd9IKj63ZqTzQr4FIebIOUuyENgXZMwcp/BGpL/fNGFf5g4VlYsuf/fJziN/fDm
-	2M+BL4Ne+S9stXUYG/a07rdW8xCCmDs6JqlD5k9+290bbr+kMS4fLdROo9lRQcLvp+Su9enQz5i
-	FRTQ21dtG9JZE7pVZiQqxzp60FU7HwUd+LM60nPrzO6Rqf0WFCSrHE1kBmMF+yR6kaK1je3TyUf
-	VUFR4e0InV1BNkP38IYiwxMlBora4yymyP6dIm3ODbD2MCioPV+oriVERW9bxfa6LKSuWEuY8QD
-	WgS5JfaSqq3pPchn4gOo+f7DVIagUJ5Lekvy+/E+ZKCx4UNt0S7lVSZRAKpnuQXeL41+9Zw8Crg
-	klxSVFyVkUEQW02F7cZPhj3sbtwDcBNmIkOXyA==
-X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr59290565e9.26.1797237697366;
-        Mon, 14 Dec 2026 00:41:37 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73adc9sm8527936f8f.58.2026.12.14.00.41.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:41:36 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:41:32 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <ax-rrtzCzMyQw0e7@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261208201716.GA1125654@nvidia.com>
- <axkkAlhECrhp6HBX@FV6GYCPJ69>
- <20261209133339.GL139675@nvidia.com>
- <axlq9OdfXKPDN9LI@FV6GYCPJ69>
- <20261209151122.GS139675@nvidia.com>
- <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
- <axxsURu5RY-REPQq@intel.com>
+        d=1e100.net; s=20260707; t=1797238833; x=1797843633;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+        b=NNXG9D7Rq4IZUBcGyqSxEhxQ0HlZPADpul7RJaNYT1kI+BiUAaHNCdNvVO1a2k0T33
+         acHIBB9AKeBRNdO2CLdXw5WIZ8Hf+MVCyZOSerl7ZqreqCeEvAZJj7YowvB17R8Vc3j6
+         89WIvkh7B8B+RIyZLb7ETJW7xzqU/23JpVmVv/uEkjRfv1iziNeGN/ndqTH6UmMQN+ro
+         3YNVUdPUxv/RUwbdhrpVhGDF6p0EZOi5ebRzbjcSDbAOobbPkJWgpu62hmBsU3A+T+YB
+         d4KNlfFIpy+ZFmt3dKQF5M+WzBH8UJ3mgftfY6iGEf8SYxjf16wyWAIn/DxB2Rax2bqy
+         hRww==
+X-Forwarded-Encrypted: i=1; AL+hErF1tRLB62bmaHAjWGksmBJZ4kEN5Uv9iGyrZHtktdgkbr8uWt95K9HJHAMjP2Z4ePOHlRavymM9L2M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbqscBPXbnRWBUgyNBiSDOs202mv/Hmbgnjp+Z0EOl6Mxmd7Rf
+	Y5dx8Qx0YxtxvH0IZr7mN97+/zbLaih+Fe2qFVyKpNJfrwfUt9MN2wasZOHQpswyhbNO907avRm
+	u/KBf1NfYzK48Vme/UaegvyRErGaLTEOCgg5ipB58Wo9IZU2i6ElCZ6vAAZFC7w==
+X-Gm-Gg: AZFdTZdL99RA4oswilCPcnLT3PkqkpEqytDZXs37VtMCXYbecBVuxfQw48TbtB460VV
+	8Wd5IQ1+lf/6zGG6DXXuN/aIuZEQz0mqiXyMKAJ5ZKNjjCwjSKXSsFGb3455Xm/AeyDOxrA7uhg
+	g+wI8q2glgk5AmuLPjcUTXHDPVbwBIHmq9n37iohqjJqHzWxIseoy+t0ciPLDxbF6qL8G4+Va08
+	AsXUD5AEUy2k7m+84lyrXz8gXZjWQy9Yy+PSNrTbQOwWH+jQpiPqVkjAuSgWJHF242FzROmyaoh
+	0T2L8feZp27p8cVaFjnvA3JMKPtnVU/Ky63lreRmEel0/d98gwdNyUsgOpbBK9yAjmSb6r7dEwQ
+	g2H7OtHmSbAnlY25wjfTawVyM3/hIrFtUVOZ9hW0R42CXHCUlcUFW/h5g97/IJ9LN9gky
+X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948273a91.17.1797238833018;
+        Mon, 14 Dec 2026 01:00:33 -0800 (PST)
+X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948260a91.17.1797238832545;
+        Mon, 14 Dec 2026 01:00:32 -0800 (PST)
+Received: from [10.76.99.122] ([115.110.236.142])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d7b7dsm17128317a91.11.2026.12.14.01.00.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:00:31 -0800 (PST)
+Message-ID: <bae7b87d-5fde-41a6-9958-da166f6110e5@redhat.com>
+Date: Mon, 14 Dec 2026 14:30:26 +0530
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -114,84 +110,93 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axxsURu5RY-REPQq@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] liveupdate: Check the ioctl number before reading the
+ user size
+Content-Language: en-US
+To: Chris Down <chris@chrisdown.name>, Mike Rapoport <rppt@kernel.org>,
+ Pratyush Yadav <pratyush@kernel.org>, pasha.tatashin@soleen.com
+Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Pasha Tatashin <tatashin@kernel.org>, linux-kselftest@vger.kernel.org,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-team@meta.com
+References: <cover.1796710977.git.chris@chrisdown.name>
+ <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Fri, Dec 11, 2026 at 10:34:09PM +0100, peter.fang@intel.com wrote:
->On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
->
->[ ... ]
->
->> >> 
->> >> Fair. I looked researched who reads these values today::
->> >> 
->> >> - Confidential Containers and Kata put the digest of their "initdata"
->> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
->> >>   the agent in the guest compares what it was handed against it.
->> >> - Azure does the same with the container policy hash in HOST_DATA.
->> >> 
->> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
->> >> practice a digest of a document the host passes in.
->> >> 
->> >> The other two TDX values are different. All three are set by the VMM
->> >> at launch, 48 bytes each, but I found no reader in the guest for
->> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
->> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
->> >> ID block fields.
->> >
->> >Yeah, not sure about SNPs other stuff myself..
->> >
->> >> So I would do this:
->> >> 
->> >> - device-get of the base family gets
->> >> 
->> >>     # What the host set at launch, immutable since.
->> >>     personalization?: binary(1..64)
->> >> 
->> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
->> >>   providers.
->> >
->> >That seems a reasonable place to start.
->> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
->> >>   them in the quote.
->> >
->> >It looks to me like the two owner IDs are also intended as
->> >personalization information as well (and nobody used them). Why they
->> >split them formally is mysterious.
->> >
->> >I think Intel should decide here if we concatinate all their values
->> >into a giant field or we expose owner as say personalization_owner
->> >with the two concatenated?
->> >
->> >Though given there doesn't seem to be use of it already maybe it was
->> >just an idea that didn't work out and we can ignore it.
->> >
->> >We need to document the mappings for some of this stuff so admins can
->> >figure out how to use it..
->> 
->> Peter, could you please provide feedback?
->
->Hi Jiri & Jason,
->
->It took me a minute to poke around and do a bit of archaeology on this.
->These 3 fields came from some learning in the SGX era. Some SGX users
->wanted separate identifiers for their environments. For example, in a
->secure container type of use case, MRCONFIGID could identify the runtime
->layer. MROWNERCONFIG would be for the workload running above the runtime
->layer, and MROWNER for the owner of the environment. This was previously
->discussed in a QEMU thread [1].
->
->So in today's context, I think MRCONFIGID is a good starting point for
->the common layer. I think not mixing all 3 of them would be better,
->since they are intended to be used separately. Leaving MROWNERCONFIG and
->MROWNER out for now sounds okay to me.
+On 08/12/26 11:53 am, Chris Down wrote:
+> luo_ioctl() and luo_session_ioctl() read the size from the first u32 of
+> the argument before they check that the command matches the op in its
+> table slot. So a command from another driver whose _IOC_NR() happens to
+> fall inside the table gets EFAULT when its argument is NULL or otherwise
+> unreadable, but according to liveupdate.h, this should be ENOTTY. For
+> example, with a NULL argument, TCGETS on /dev/liveupdate and _IO('T',
+> 0x40) on a session fd both fail with EFAULT.
+> 
+> To fix this, let's look up the op and compare its ioctl_num before
+> calling get_user(), as fwctl_fops_ioctl() already does.
+> 
+> Fixes: 81cd25d263a1 ("liveupdate: luo_core: add user interface")
+> Fixes: 16cec0d26521 ("liveupdate: luo_session: add ioctls for file preservation")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
-Cool. Thanks!
+> ---
+>  kernel/liveupdate/luo_core.c    | 7 ++++---
+>  kernel/liveupdate/luo_session.c | 7 ++++---
+>  2 files changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
+> index 34422b81beaf..0dc6c1c81c10 100644
+> --- a/kernel/liveupdate/luo_core.c
+> +++ b/kernel/liveupdate/luo_core.c
+> @@ -396,14 +396,15 @@ static long luo_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+>  	if (nr - LIVEUPDATE_CMD_BASE >= ARRAY_SIZE(luo_ioctl_ops))
+>  		return -ENOIOCTLCMD;
+>  
+> +	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
+> +	if (op->ioctl_num != cmd)
+> +		return -ENOIOCTLCMD;
+> +
+>  	ucmd.ubuffer = (void __user *)arg;
+>  	err = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
+>  	if (err)
+>  		return err;
+>  
+> -	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
+> -	if (op->ioctl_num != cmd)
+> -		return -ENOIOCTLCMD;
+>  	if (ucmd.user_size < op->min_size)
+>  		return -EINVAL;
+>  
+> diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
+> index 6ea2d3d36f70..42b70953ff92 100644
+> --- a/kernel/liveupdate/luo_session.c
+> +++ b/kernel/liveupdate/luo_session.c
+> @@ -416,14 +416,15 @@ static long luo_session_ioctl(struct file *filep, unsigned int cmd,
+>  	if ((nr - LIVEUPDATE_CMD_SESSION_BASE) >= ARRAY_SIZE(luo_session_ioctl_ops))
+>  		return -ENOIOCTLCMD;
+>  
+> +	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
+> +	if (op->ioctl_num != cmd)
+> +		return -ENOIOCTLCMD;
+> +
+>  	ucmd.ubuffer = (void __user *)arg;
+>  	ret = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
+>  	if (ret)
+>  		return ret;
+>  
+> -	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
+> -	if (op->ioctl_num != cmd)
+> -		return -ENOIOCTLCMD;
+>  	if (!luo_ioctl_type_valid(session, op))
+>  		return -EINVAL;
+>  	if (ucmd.user_size < op->min_size)
 
+-- 
+Regards,
+Mukesh Pilaniya
 
->
->Thanks,
->Peter
->
->[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
