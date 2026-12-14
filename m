@@ -1,110 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200902;
-	b=3NA0U1PMGH1R+TJWxHhe5WkixUqIY53nBg6Yw/vzEiYweOGQAP+JxiqD1RHKg9nMCHf5
-	 y5keyyBTFBUiCI3t0Jv99P94ctIVTV0w7p/5I0Y/ECjSzqIDp+GOnnF0vYFz7pTvq0Yno
-	 0F8YNyTvIKBFyABDa6Cx55OAIUY08I01J9RwL882tF3pKFKZp/IpQh9TIBdlrFL1Qzqkn
-	 8LmpuVB4qQQJvv3MA3CEWp1Cug4t36S9oGmTCNrWKz87Is84aBCayxjZfYqCz3YuCBugQ
-	 uHeIzW4LTF/pYmIexckzRYJj1QHHO4SH+B/p4YyUh7hSgj8oCXJTHBWEnOEd+XH/aog==
+	t=1797217493;
+	b=JAK7e3C7PQNINoG7QLtaiFVK70R2tli6NEJNCu88mVAzU4GHESylZz69GtI6l8a7P6pi
+	 GJJ6L37AeotXcteZTrGQZMYJDnRUdBj6VZcK+cRoEtNKBOsKkmHR40MAua10rLokCdDQi
+	 FNwzypvGfuD4fkzLqe/hxnOKoDjFl08e/FqUxnqazyD5u4PfivXtXywyb+rBtjn1SXktk
+	 EXKeIS5bkb9cUmMRoZf1gu71Ml/A1lSgXIcFbQ0a242xWIyb5eq3g1fIo5CRl2JSxo6br
+	 WQ/uixk09BsUdZcqepjC4x8Gj1dtNuplrKfGz8+ftQznzJ5tMMaYQ51s37amJhDi7nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200902;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-	b=FOFRkH44YyAhcotby0RltnnPV3WJn6eYNviceOvztXWTKGktQyTGBSPYAut24G7lgSBf
-	 SQ1fmQiShdV1jXIOeXL4BXxbOiHrI2WHV1TLB9wLrWZeF2a5ok6XW3ZyJUemaeanwH+z5
-	 snv7GJ98YH/6pfHJjaS4tvdiUidNolwYukFSeTRL2JBZg3sxL42bEcBtlKJ3v2mHlV9IN
-	 UlXSQQEg5EJV3KjD5V5hdbK9fhi2rIXOkd7cEhvildZCIfVUE9RZiHcHblbMVJvwxTLwq
-	 ngmBRKi0Bj4RjNssrd+FTjKMea++ATfV0bsodrzEwvwY0CPip2p3ijilMJXd6IdSLYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217493;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+	b=ryTHVPsaUWYr4JtMyWzYYn5r1d8lVgXm0Wmxizd50mn/TwEUtcqfsw5bs3S2DNNX49wb
+	 1DCgIXxp4bqiAf9s1uipfcSOsIhzrxIhtsWXI+Y0D7SLD7E2E9E0OqQTXPDNw57Bv1oP3
+	 Z+f2QrbWu7M+hHIrUZUjKQxcauowltqtaP4s7SRUTnoYb2oIWiDA/ImuX4r8QiDEcIzht
+	 q8VylUcvMFpXqtaRCC+9VLAw5GedFsn1yQl7pqayEEbOPpGxgh+6d9t/FLhHLkI9+1xXc
+	 lFqKIACvp1jHdSQB8ArYyHca6n8fdAc782fpHzUvAo5/NPXGrZTUUDsaL7FCrO2pZhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UtGWSlpz;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537E6606A331
-	for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 22:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537E6606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7DB606A31D
+	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 03:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDDmhTh826109
-	for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=; b=AyailCx8kpsvlMlb
-	TkAIFO50emn2JETPKzhvEqngFllWua8SvK82fkgVI8j+GrYNg0Toc5fHFuugEH6V
-	WbvFo44bcqA2/fNKC0SNBalWZxJL8LN4pj5Sr4Owf4oCoqNa8E5r5jh2mBzhIvKB
-	w7vhfZSFCLBb7j+DedeFT0yNn+4WmSDMTBix4XgLvLvo9KpR0xt3KY/kKNupF/C4
-	MMfXMR3ZpHbPCqevu5cgH0lI9XBBECcZBECEciyLO2URUZUabpqzwZOKykI71okm
-	dyK3OyDa5np95nDtjIRvZ2BACebukCg7KBgIr5h/MDv6C+1eM9PVtS1lHf7RIkRU
-	PuKyAA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfhbp3f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5602169ed7bso6255021cf.0
-        for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 14:28:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UtGWSlpz
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c3a6df7e9so1852561eaf.0
+        for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 19:04:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797200898; x=1797805698; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=kX3AhNMWUOQgFBkKQ5Sni+0AlkMxj0rM7uwQgTpgVflp/LHXLKtpRaZfqeOWe/sGgp
-         g/u6ScOgpBqfwB670Pp1ko964Vm54/1rfr5Bu6FOUYKDef+iqMUdfftzDDWK9+BAm0vM
-         IMF91ATtiXVTsYdDBzObeIbcc+mRkNOwT8a/PHAZq8XrOh3zOn2PV7q8w1i7ye+Ay9l/
-         oD03FPobUPbNptevr99M4Oo0XAJgEYTKIyVmQtfJoxpLWDpYxSSanxOhYJuwVpshVh07
-         3SW02OYBr2aDXp2QTDuHQ0LR+p/miiuYxFGeEOhPW/m6/ZA6dEMUdj7JZ4GPmkk4Dut0
-         Rf0g==
+        d=google.com; s=20260707; t=1797217491; x=1797822291; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+        b=UtGWSlpzcBCLRYT+yxA2uq0Cduz9VrF8Bu6yaZNFbCxI/F9FMfhLmHfkI2d3bqCNz5
+         YqE03dRA040JVpqzEvBQ5N3cgSp5iDVIkJhHVkml89xh8vC+jm+sjBnjAO3bXqrmZt7L
+         HLHNzrdsSWMWvikdbVo4tEzILRrNzHNo8FVsoeFrfu7WPlHd6qvMhBFdFb2cmnAHXtrO
+         9y5sS3ISyOa/6XMhjnsxqSulSaWw0FNDm/Wu2KUyalYrFYvNsSuDHxyyhQdK5pELdcxB
+         JoPoetc35T3oz+jV0ahlQkqzXt8mfSd+URy3j8MnVOWZ876yPRObLw0NfBmoYkwTClQ/
+         Zobw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797200898; x=1797805698;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=CfyngLKfDIE7YJVCYlQ53LLb1LklHez+2Z0DPaThwLVkPNHe62YDjsDpj6Smglq7oB
-         5zsfYldhUUXboErAseBpm0z/JPvriHDtIU+yY+fVc6vSr4UctYO4zLGO333M6KZGxl6n
-         s0jVbm0HdV6Fo7Jj1i/AN1n4pY6Zn5mRQ/VU/YAj5yoDhACS66vEbaE22OzQaaiZNbAo
-         EODw0SF+3xVHXXoT3N0nXg9GM72BDZwa8hhnY583BBRctu3gnWSd4inXGd/wujQbQOmO
-         uo7phbTepsK/s4g28TEofzH9H6ITljLLJbgVX+4KqZMNoZo5jeRi8lgc7gWEVkSP2Si1
-         ux4w==
-X-Forwarded-Encrypted: i=1; AL+hErFRF19Zc0HWzOB1Ioc4LR3pcaflxwB3ugpZMiG6FXdPUJsax/9qsGOeit3vDc8aXBZLAaF/+8m3wwk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/z9RwgwT0XEnM/BgK0QRpDnOOEF6o1QjxK6WSVDKZCab9mu92G
-	ua2pUN8YiicVV6q+olFSNe2gH2rfmoa8xZ/q3GZfsor9xs+9vhmi+0P/Xnzdpxrr1LdL2+q61EC
-	m6x/5thLiFts9NqmK/DtitkJn+6t6tn+iW7IeFmW3gQJLl42HjDrKSRSMUzk9CoE=
-X-Gm-Gg: AZFdTZe6o62+xZJX0KwfRgnX0dQZmmYknL3UCt1XciT2ju6zGHz88KeurEieCxNPI6K
-	FNa1nu0AX0SFi7n1lG+hQwTsKtkJMB2ubz3imnTP0Gxhh1XJtkZzC25DfXIlgjQy/1SX1oWR9k4
-	406/OoKgFAr6GhpGB77rbYmyx1vLU7kAmM8lREN+HybANXacjUuCqlXZkPyD/oOX5DY8ggm0OuU
-	0CMny3+3s7GZqBfnpRGWM7ZOLubJPoSJNRLm/rswYyVkEpl8PYHtsCJdiyUka10lcPIz3Aj3Y2W
-	034kmXq+QlJzOpoIX7pxdOxDw7X4SMF4kOe854wGGkbJ43UWe5bjyQxRO6Iea8m6xWYiKBqJMjl
-	zjvupHWezBLHSGWYWHXsOs5zi2c89XjKol/H7NeyznmQV3tkOa6G1gj+5R55DAqKYNWfeMKSYTR
-	PSuuXY4RnLLK9lsRc53Q==
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250631cf.74.1797200898417;
-        Sun, 13 Dec 2026 14:28:18 -0800 (PST)
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250241cf.74.1797200897977;
-        Sun, 13 Dec 2026 14:28:17 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm6341703f8f.46.2026.12.13.14.28.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 14:28:16 -0800 (PST)
-Message-ID: <94e10187-70b9-4aad-8732-80e3e6458a61@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 23:28:13 +0100
+        d=1e100.net; s=20260707; t=1797217491; x=1797822291;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+        b=RyRfgRvCS+oiStSHxrCdFG7/UHUFcgnWc1ei0OWUGyVfxGCvZSFi7vIknqKD65gjKs
+         nBos3Oowd4PxU9n0BLdq8gUV6ALbnSR7RIv9sKJkZKLo1/TrixG+FWcCCslGPaun86xg
+         2w6Vtk4cnZpyJwIeW3+k+cYack3uTduUWuyxlbglAz54kp6T/mgEmTeDE0aSxZ9RquX2
+         mxXimTCUN0zR1/+QCc+AyuwyLEf+2NL16NHM79Qi7voTR2miHpzSEIGCNPNC45yqYUqg
+         1fTo9+/VBdENgxxjI7ciULjWXf/quTA8OyQp1mNWskHiLfJKwJFISjSkL0Bw+NFLNZeH
+         TejQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0wTZ9X4+dXPXKdFKCGmXpMHJtmEvsV3iXs2Uv7Y/lr4wKujaBsD4QAtBAl9pofMdmAbzsSSHDY8A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bv9ivqy20BhAthmJwRZkoUjmgLmqV7CC0ct+eFxyMR31tMQs7
+	n1yYmfoECscbDATgVQGU1UejZC7Mb5qTeKyNtW0swTFFvgvje4IHmyoKUHZ3UdbXZ6l5AzDQoDa
+	3SbimUwix5pABXscoFV5TcWsi/A==
+X-Received: from japo26.prod.google.com ([2002:a02:cc3a:0:b0:624:4683:b9])
+ (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:821:b0:71b:7f8a:be6a with SMTP id 006d021491bc7-71c5fbc1f13mr6104488eaf.19.1797217490373;
+ Sun, 13 Dec 2026 19:04:50 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:41 +0000
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -113,119 +75,133 @@ List-Subscribe: <mailto:linux-api+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/8] serial: core: add atomic framed transmit execution
-Content-Language: en-US
-To: James Hilliard <james.hilliard1@gmail.com>, Arnd Bergmann
- <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jiri Slaby <jirislaby@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Richard Henderson <richard.henderson@linaro.org>,
-        Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Helge Deller <deller@gmx.de>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Yoshinori Sato <ysato@users.sourceforge.jp>,
-        Rich Felker <dalias@libc.org>,
-        John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-        "David S. Miller" <davem@davemloft.net>,
-        Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>,
-        Max Filippov <jcmvbkbc@gmail.com>,
-        Alexander Viro <viro@zeniv.linux.org.uk>,
-        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
-        linux-arch@vger.kernel.org, linux-serial@vger.kernel.org,
-        linux-api@vger.kernel.org, io-uring@vger.kernel.org,
-        linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
-        linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
-        linux-fsdevel@vger.kernel.org
-References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
- <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfXz7Zx/els35dj
- 5aBYs4tpTwCLB7EiYoLXTAdVXW5dbiKdc1lXlGj+CBhyl8yy2/VdJzqlbPGOjZ3JSyffwg5e/H8
- yNcnbB/4T3gwNATL7RX6x3DUY5V6p//R2zj7A27r+yfXW1SOw+o/RL0ca2pzDhdM30NEtPYQOhT
- Y26/CIXyMvgXX2XSnD8YhASEBcZHGCegyfhIwRy6hIxxpG+icbLJ3QzfT4NXeSAGd6Fb/qfAREJ
- upvkG/l0IQTZ5eN18T3a1dqcpk9DN+pkc8K5ykbC6DfZKuxxXejJZHQWPVky+i2kKI36k3da4Sg
- 0mmlArBHzgFGLXUM/EdrKrog9zDesYWhfbHycgE3fAtvIakiiVr7MLOpo0bnAipxcLKPu/9nkv6
- qyzAr8x0gj+HFMcBMEKvCDz5nbIUjR2n9e5BAKyFQF6vfy6SBXdb+WO17u63/tRu3FuKgBfleuh
- 99V4Hp9rmkxtexkxj8Q==
-X-Proofpoint-GUID: ArSyBcvF7srYu9jhmpez-SK24SZM0ikz
-X-Proofpoint-ORIG-GUID: ArSyBcvF7srYu9jhmpez-SK24SZM0ikz
-X-Authority-Analysis: v=2.4 cv=M6nYuCws c=1 sm=1 tr=0 ts=6b1f1c04 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=pGLkceISAAAA:8 a=j-Tuh90M1zDYSXcz0NgA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX6xWbqfcf/qb9
- xBLQ/k1fqZYEZbA6Im8QDPHycf3wBN2f5hG9wJk44xL4Gf1WhOPDn3eJCsq7HYezA2MuopJlX9y
- BEXi54FQ7NW90zX2jtK2a1ImKOgMjOg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
- spamscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130088
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261214030448.2826328-1-souravpanda@google.com>
+Subject: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard via
+ fallocate() / MADV_REMOVE
+From: Sourav Panda <souravpanda@google.com>
+To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi James,
+Device-dax on top of virtio-pmem is a cheap way to give an application
+in a guest a large heap.  With 1G alignment the guest spends about 4K
+of struct page per GiB instead of 16M, the mappings are PUD entries, and
+the guest physical layout never changes.  What it cannot do is give
+memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+application has touched a page the host backs it until the device goes
+away.
 
-On 10/12/26 20:28, James Hilliard wrote:
-> Ordinary TTY writes do not reserve a UART through physical transmitter
-> completion. They cannot express a group of indivisible frames separated
-> by wire-idle intervals.
-> 
-> Require a writable file for transmission. Copy and validate the bounded
-> descriptor array and payload before taking the TTY writer lock so a
-> user fault cannot hold off ordinary writers. Serialize the hardware
-> operation with ordinary writes, termios changes and port removal.
-> 
-> Drain earlier output, reserve TX and let the driver release the line
-> before the first guard. Reserve time using the driver's start reference:
-> when the first byte cannot be timestamped, the minimum interval begins
-> at transmitter-empty. Count a frame only after the transmitter is empty
-> and the requested guard has elapsed. Defer priority characters until
-> the message ends. If the hardware cannot reach a safe boundary, report
-> I/O failure and retain TX ownership until shutdown rather than appending
-> ordinary output to an incomplete frame.
-> 
-> Provide driver hooks to commit a complete frame and to bracket RS-485
-> direction changes. Export the TTY write serialization helpers for
-> modular serial core.
-> 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
->   drivers/tty/serial/serial_core.c | 629 ++++++++++++++++++++++++++++++++++++++-
+This series lets userspace punch holes in a device-dax instance, with
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+madvise(MADV_REMOVE), and passes them to the host through a new
+virtio-pmem discard request.  The host frees the backing, for example by
+punching a hole in the backing file, and the range reads back as zeroes.
 
-Too big to be reviewed (at least by a regular human).
+  Guest
+  userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+       |
+       v
+  vfs           vfs_fallocate()                              [patch 5]
+       |
+       v
+  device-dax    dax_fallocate()                              [patch 6]
+       |          1. block page faults on the device
+       |          2. zap the align-sized mappings covering the range
+       |          3. -EBUSY if any page is still referenced
+       v
+  libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+       |
+       v
+  virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+  =====|==============================================================
+       v
+  Host VMM      punch a hole in the backing file
 
-Splitting suggestion (also helping bisectablity):
+The granularity of a discard is whatever the host can free, 2M for a
+hugetlbfs-backed region say, and has nothing to do with the size of the
+guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+discard zaps the entries that cover it and lets them fault back in at
+full size.  Guest mappings are never split:
 
-- export the tty writer lock helpers
-- serial tX reservation (most important change)
-- framed TX caps reported
-- framed msg validation
-- transmit framed msg
-- RS-485 support for framed TX
+  guest mapping   |<------------------ 1 GiB ----------------->|
+  host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+                                        ^^
+                    released to the host; zero-filled on next touch
 
->   drivers/tty/tty.h                |   3 -
->   drivers/tty/tty_io.c             |   8 +
->   include/linux/serial_core.h      |  68 +++++
->   include/linux/tty.h              |   3 +
->   5 files changed, 694 insertions(+), 17 deletions(-)
+Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
+behind it, patch 5 lets a character device implement ->fallocate(),
+patch 6 is the device-dax side and patch 7 a selftest.
+
+Changes since the RFC:
+
+ - Patch 5: let every character device through instead of only those
+   that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+   instead of -ENODEV.  (Jan Kara)
+
+ - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+   overwrites device data, so it now skips unless DAXDEV names the
+   device.  (Sashiko)
+
+ - Patches 2 to 4 were one patch.  It is now split into the nd_region
+   hook, a refactor of the request path and the new feature.  The
+   ranges are checked in one place, nvdimm_discard(), which also
+   refuses a read-only region.
+
+ - Patch 6: reject misaligned requests before taking the per-device
+   lock for write, clear the device_dax binding flag before waiting
+   for readers on unbind, and fail a request that the ranges of the
+   device do not cover contiguously.
+
+ - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+   device that is too small.
+
+ - Rebased on current mainline.
+
+RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
+
+Sourav Panda (7):
+  dax/device: validate mmap offset alignment against dev_dax->align
+  libnvdimm: add a discard operation to nd_region
+  virtio_pmem: factor request submission out of virtio_pmem_flush()
+  virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+  vfs: allow fallocate() on character devices
+  dax/device: add fallocate() discard support
+  selftests/dax: add devdax_discard tests
+
+ Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+ drivers/dax/bus.c                            |  42 +++
+ drivers/dax/bus.h                            |   5 +
+ drivers/dax/dax-private.h                    |  17 ++
+ drivers/dax/device.c                         | 195 +++++++++++++-
+ drivers/dax/pmem.c                           |  15 ++
+ drivers/nvdimm/nd.h                          |   3 +
+ drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+ drivers/nvdimm/region_devs.c                 |  45 ++++
+ drivers/nvdimm/virtio_pmem.c                 |  31 +++
+ drivers/nvdimm/virtio_pmem.h                 |   7 +-
+ fs/open.c                                    |   3 +-
+ include/linux/libnvdimm.h                    |  19 ++
+ include/uapi/linux/virtio_pmem.h             |  49 +++-
+ tools/testing/selftests/dax/.gitignore       |   2 +
+ tools/testing/selftests/dax/Makefile         |   3 +-
+ tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+ 17 files changed, 818 insertions(+), 40 deletions(-)
+ create mode 100644 tools/testing/selftests/dax/.gitignore
+ create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+
+
+base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
