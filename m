@@ -1,106 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238838;
-	b=PU1h8/LvQpAb3bzRWPZCG3DC7Tz5TU01qtNMx9iIYXgt2vRsGNwH1gGJ8cvW885TjvT5
-	 E4bMQGw/DP6/D5yXe6Cirv42573MNJXauOE8Th5AWEdUaK8PHgfVntgtRCJJnqeKNXi/0
-	 JpU8X9xEwGJ7Jqbfz8qVqpuqYc7facgeXM7aLeTU3cDbbvRapnv4e44OJ7aGkMsrEPP+s
-	 rZRE5d5X51PihLvWP3m2zAzsEMrPaGa0tLDxd5tJRA9zAnX54/RlDvqvd0tvxUtJaaGWz
-	 WmivUMgzbJ01Zrof8yW2JF3glBG3idBedeXiZXe8gdkzUC72C8KRq51tyIhLJR8QIFg==
+	t=1797238868;
+	b=U0p+Kruxp3MarRRdPZhktZcLu7RIOmW0PiFtqy4NAZ5/FYTno7WjN2UFjA1OeQdj6yD3
+	 ezY8lG3RVgHxRULUyw0K5d0qVsHUhpG4bn5Hzt5Qm15BhmE1feIWzBMeLSONqEv80ReLa
+	 ebjA40FAqOLpwtL2G8R38Rt1cBbhymxM2nInqq7N3m5dYCdtXXhDMUJMBWFsT0gmFLPBE
+	 lJRYkT2d0kaRJZe8IMgXtFS5I1zEouraiTpKM77zCvRryh9vjZipLSIcbYCMlPAeraN+X
+	 k3uKv2buTe9q5kbQxD0M2ov+w2+FdLeAdSKM8Zu8X46id3R+7NMC3SS1pFYYD85g8SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238868;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 Content-Language:To:Cc:References:From:In-Reply-To:Content-Type:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
-	b=jR8UPQVmxvCrW41SCImFTBCWiDk8sOXTTKYSDbMyoPxXQ+Iq6WFtf6SCD0q3nUhGTRr+
-	 M3K3SBlEihBtC3tBS+5LefZxIihHua59tM/Sg69l1g7JP6KFJbyBs9QBbLEqTjB21oJbb
-	 xLJo8BfhgQtiMMxrWruERjMncIIdlSOl6t3pO9wkMAzn1uhEokhht854tyAG/reu04iKl
-	 iYiIl9jB+6hdTis8Vp3JEaP/DtUhnlXIjOwKaydFrhrP+C0jJawheWq27TvoftRuL25km
-	 dvXOWGn9yJQjrZFwNxFQFrAfrnIfUqbJh+UP+GjuNB8h5usc6Afju8/L0mYDyvpqm4A==
+	bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+	b=VmBMHzACTuOB7tj5gdjkSi9WB+kuUWxnX8nOVrFHPTiGxr73r7OQdy/Oeu4lq9PnWd3P
+	 qiKZeLRGqjGCVSI2BSPZ5VOncnu/gdJYDcuFmiu+MQICH0TugTcdaqEvGhpzyGzoF9Zyk
+	 kZqpyl2LL7XXl4nKYlyiG6M+U+eBPGyH9WIwcNJCkY0ONvzTfrwJbOZFB21v0V4Ua67cr
+	 KNBCHuDSENaz7kLgznST47NihR6lhUJMeYZ23yJ5tRcThg0H/kgFAEe1jTKDrUHD/7vfm
+	 +8mAw4ZfOLeHNEn4i7TyXDcHsuqnRt8UCZCKyXH4NhuO5xcr5aXlkn8mr/uGA4uEBAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HUcRvkYv;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="hB/G1UBE";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XysgLDoW;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5220A606A329
-	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 09:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5220A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E350606A327
+	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 09:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E350606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HUcRvkYv
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hB/G1UBE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XysgLDoW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797238837;
+	s=mimecast20190719; t=1797238866;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
-	b=EbTGcN1S+oWyNWJXL1nXwa5ezBhiO49vfvfBs6HHgQtRGk/N0iYub8dT6c+jn4ZHAdnBLD
-	o+ndsIEL3hQtwvfURL19b3mOHQhPuNFkEW1A7F0sgjGIueYn9YTsH4FwfMulwW+JtD7lCx
-	SWrsDIWzZ0/gna3KI6J2TEZ793wp8zo=
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+	b=hB/G1UBEDX6oTelNJybokeR0pF64XP0euTKaJcywkUjNx8EGmWnP/mkUhnbr2pTZ9bPijq
+	qyJZE5P4vr+ZiUv4gR+Kc6SQgrM7cY991vMl2Sj6E2FhCZq+KhoOQeRjwCrdcX2/Fw2ndU
+	xWe4i6cuYjQjzKGWvf6tXm9zDI9IlBg=
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
+ [209.85.210.197]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-491-mxKvRtL6ODKRLuRrYuM_Hw-1; Mon, 14 Dec 2026 09:00:34 +0000
-X-MC-Unique: mxKvRtL6ODKRLuRrYuM_Hw-1
-X-Mimecast-MFC-AGG-ID: mxKvRtL6ODKRLuRrYuM_Hw_1797238833
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so1644279a91.2
-        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 01:00:33 -0800 (PST)
+ us-mta-584-bsfx86tBOWmfNDlFbpCvsg-1; Mon, 14 Dec 2026 09:01:05 +0000
+X-MC-Unique: bsfx86tBOWmfNDlFbpCvsg-1
+X-Mimecast-MFC-AGG-ID: bsfx86tBOWmfNDlFbpCvsg_1797238864
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e93df2e267so718551b3a.0
+        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 01:01:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797238833; x=1797843633; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
-        b=HUcRvkYvbYJEiivu96fsPX9iO+yI9TYHCTKUVUKwUBX4XLK5VChCPBHbuxLPOD5Fr2
-         KOxfsTC9gMSgMrlOR4hW4kfdSBiGpBYEAP6N5OZYtM2xjWtLA/oukTiTo3SnVe0LsukM
-         A366pl3VTFQhMMLwLwZQDc1LaHDwglGWOl2OYiOJt9slsQPaf8RwH13WPif3s6q8yBER
-         xbuRfVbfm9IQ2rg/O1qqfrvLbcOsoB5nf4/JmMvc5SqJ5f2gWQ3/DvxL/Q1f1vE3Ns5v
-         6Blsl/ejb24JTHVFrYnNbqW+JqobCv6gErDRJBOKyz8z9jGLDrxNyjxCmrNTZS5o7U3n
-         q16w==
+        d=redhat.com; s=google; t=1797238864; x=1797843664; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+        b=XysgLDoWVzxbABnF3BQ2xxK6V0/0m6uKPDwTTjdbF3kt0V0TclKnB/mTUgSjWl+L6Q
+         kCW3VcKD7UpZPclcIhHmQgrwt9GfSFX8VqdZLQ+8M8Z4VSqccmKYcqGpzpXEyd9X1e5S
+         fFQDGOpwMbSb4OPEXJW0HLkqr8OyjJ0XlXKcGCvC3ut3jX0m8rueKOGedhR8Kq9Mqe/Y
+         3u1+RQTeeu4erpQdLqSlc8seHX+ndTTG1BdFym82sjIF+cpRz0nC5NM2wv3yvNW9e0mY
+         XS9DM4wLuU2OKQhPanA5bCyUpDHUp8tibcMqcGSL/Q2ouA4tf5HcVMTPUBMIyTsycChn
+         7OOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797238833; x=1797843633;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797238864; x=1797843664;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
-        b=NNXG9D7Rq4IZUBcGyqSxEhxQ0HlZPADpul7RJaNYT1kI+BiUAaHNCdNvVO1a2k0T33
-         acHIBB9AKeBRNdO2CLdXw5WIZ8Hf+MVCyZOSerl7ZqreqCeEvAZJj7YowvB17R8Vc3j6
-         89WIvkh7B8B+RIyZLb7ETJW7xzqU/23JpVmVv/uEkjRfv1iziNeGN/ndqTH6UmMQN+ro
-         3YNVUdPUxv/RUwbdhrpVhGDF6p0EZOi5ebRzbjcSDbAOobbPkJWgpu62hmBsU3A+T+YB
-         d4KNlfFIpy+ZFmt3dKQF5M+WzBH8UJ3mgftfY6iGEf8SYxjf16wyWAIn/DxB2Rax2bqy
-         hRww==
-X-Forwarded-Encrypted: i=1; AL+hErF1tRLB62bmaHAjWGksmBJZ4kEN5Uv9iGyrZHtktdgkbr8uWt95K9HJHAMjP2Z4ePOHlRavymM9L2M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbqscBPXbnRWBUgyNBiSDOs202mv/Hmbgnjp+Z0EOl6Mxmd7Rf
-	Y5dx8Qx0YxtxvH0IZr7mN97+/zbLaih+Fe2qFVyKpNJfrwfUt9MN2wasZOHQpswyhbNO907avRm
-	u/KBf1NfYzK48Vme/UaegvyRErGaLTEOCgg5ipB58Wo9IZU2i6ElCZ6vAAZFC7w==
-X-Gm-Gg: AZFdTZdL99RA4oswilCPcnLT3PkqkpEqytDZXs37VtMCXYbecBVuxfQw48TbtB460VV
-	8Wd5IQ1+lf/6zGG6DXXuN/aIuZEQz0mqiXyMKAJ5ZKNjjCwjSKXSsFGb3455Xm/AeyDOxrA7uhg
-	g+wI8q2glgk5AmuLPjcUTXHDPVbwBIHmq9n37iohqjJqHzWxIseoy+t0ciPLDxbF6qL8G4+Va08
-	AsXUD5AEUy2k7m+84lyrXz8gXZjWQy9Yy+PSNrTbQOwWH+jQpiPqVkjAuSgWJHF242FzROmyaoh
-	0T2L8feZp27p8cVaFjnvA3JMKPtnVU/Ky63lreRmEel0/d98gwdNyUsgOpbBK9yAjmSb6r7dEwQ
-	g2H7OtHmSbAnlY25wjfTawVyM3/hIrFtUVOZ9hW0R42CXHCUlcUFW/h5g97/IJ9LN9gky
-X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948273a91.17.1797238833018;
-        Mon, 14 Dec 2026 01:00:33 -0800 (PST)
-X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948260a91.17.1797238832545;
-        Mon, 14 Dec 2026 01:00:32 -0800 (PST)
+        bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+        b=ykULuMgcjSa45EwQdV/MxjHxFl6gr7t+cmethD2B9IyrqgCPzFMfEjPFe4jIMUL80C
+         bocoA755b5pRjPBmU+tkec1bz5Ob3dDupDBP9YbafvGVoNU8zvqCn7sOpPDqNwLBKEVJ
+         OQGLdtt/ku6zt3TAAwA0VmLDtIblDPVh0MmuM1H3nfjgy+m7b4jHnkXs/yuEFQVjc7MH
+         nzlIsNPxGsX8l4fR6/B7OZ1bnn5q2kyNU15KwRmiILABt7kyR7eC2weZqrKPeZCSnipc
+         4v6mdLkM87EqfU1VrwlWPc+8Xs/YNGnk9U6ymNNP5e7jlLTRbVbM+VlXdADZx6YHYdJe
+         1F0w==
+X-Forwarded-Encrypted: i=1; AL+hErFRJSYwoC1ZycPyueROAxYDsxIhCRXg+IFujKgxxjY/skoxbJ1uScU3v+qcHmaErWX/KOeZoVuYuhA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH08UvAA4bHJXIoJ2XYXIv88P70zIZu61b5rsAQ1Lgz/wctoI1L
+	xCZ8SithBXx+R6Yf9vqkO2ZdhUkXsR0RoqjPEpcpF/VVxas/q4UkNu0mUbNKHPg89SevjolB+Ry
+	GprX5ThrIRc9++dp37EF+Pt36ya9DYTjkwf96RrwuEacUKwkcJ26za7lto72YB6NxlKrBVg==
+X-Gm-Gg: AZFdTZcw+2DVlykcNjTknwmlIQbOwpbOZECjPOemig35+HRKs4gwA1nW4nxFQuRx4mr
+	4PlkIRF1J2sUrgduPYlXYV54axRsCsDjcNpxEzAMlAy4l8OOpG9oPJq5GkOabXxXwI6+85b+NX7
+	PFSY1ZGxApwNBC5t7pauTwjZxfQ/NpB8TRR0B0kNS+1d44RlRHmQmvjx2uS31y7cB7cCnmp22SF
+	Fff2SypjsmbMuc/pt/4q+lEyuiDoowOk8ZhmrnbwZTpy+fBFeB/F1TPzom76vb1NZDfG6oIP/0N
+	vpOfMu88gViO5pfvF7B6HPd7YMfiC6l1Zlmvd0OAHIX/wuwGP55bO+xFZ1ccuBr5mWNjugD+ywP
+	RRp+O1DSMyMdADdVLOD3ps7y03p9LS1QghGEp1wqjY8OoyMF+u0Je8huFGKPQAz6L4dcp
+X-Received: by 2002:a05:6a00:194b:b0:8b5:9654:d340 with SMTP id d2e1a72fcca58-8e983e3919bmr4818380b3a.33.1797238863718;
+        Mon, 14 Dec 2026 01:01:03 -0800 (PST)
+X-Received: by 2002:a05:6a00:194b:b0:8b5:9654:d340 with SMTP id d2e1a72fcca58-8e983e3919bmr4818343b3a.33.1797238863260;
+        Mon, 14 Dec 2026 01:01:03 -0800 (PST)
 Received: from [10.76.99.122] ([115.110.236.142])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d7b7dsm17128317a91.11.2026.12.14.01.00.28
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44d937bbsm3090430b3a.30.2026.12.14.01.00.58
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:00:31 -0800 (PST)
-Message-ID: <bae7b87d-5fde-41a6-9958-da166f6110e5@redhat.com>
-Date: Mon, 14 Dec 2026 14:30:26 +0530
+        Mon, 14 Dec 2026 01:01:02 -0800 (PST)
+Message-ID: <22329986-0c34-4a90-889b-850e5227fbc9@redhat.com>
+Date: Mon, 14 Dec 2026 14:30:57 +0530
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -111,9 +112,8 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] liveupdate: Check the ioctl number before reading the
- user size
-Content-Language: en-US
+Subject: Re: [PATCH 2/2] selftests/liveupdate: Test ENOTTY for foreign ioctls
+ with a NULL argument
 To: Chris Down <chris@chrisdown.name>, Mike Rapoport <rppt@kernel.org>,
  Pratyush Yadav <pratyush@kernel.org>, pasha.tatashin@soleen.com
 Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
@@ -121,80 +121,66 @@ Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
  kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-api@vger.kernel.org, kernel-team@meta.com
 References: <cover.1796710977.git.chris@chrisdown.name>
- <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+ <0067006dae21492b44e9862a1a4430e933bbcbb4.1796710977.git.chris@chrisdown.name>
+Content-Language: en-US
 From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+In-Reply-To: <0067006dae21492b44e9862a1a4430e933bbcbb4.1796710977.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 08/12/26 11:53 am, Chris Down wrote:
-> luo_ioctl() and luo_session_ioctl() read the size from the first u32 of
-> the argument before they check that the command matches the op in its
-> table slot. So a command from another driver whose _IOC_NR() happens to
-> fall inside the table gets EFAULT when its argument is NULL or otherwise
-> unreadable, but according to liveupdate.h, this should be ENOTTY. For
-> example, with a NULL argument, TCGETS on /dev/liveupdate and _IO('T',
-> 0x40) on a session fd both fail with EFAULT.
+> Check that another driver's command whose number falls inside the ioctl
+> table of /dev/liveupdate or of a session fd fails with ENOTTY when its
+> argument is NULL, and that a known command with a NULL argument still
+> fails with EFAULT.
 > 
-> To fix this, let's look up the op and compare its ioctl_num before
-> calling get_user(), as fwctl_fops_ioctl() already does.
-> 
-> Fixes: 81cd25d263a1 ("liveupdate: luo_core: add user interface")
-> Fixes: 16cec0d26521 ("liveupdate: luo_session: add ioctls for file preservation")
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
 > ---
->  kernel/liveupdate/luo_core.c    | 7 ++++---
->  kernel/liveupdate/luo_session.c | 7 ++++---
->  2 files changed, 8 insertions(+), 6 deletions(-)
+>  tools/testing/selftests/liveupdate/liveupdate.c | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
 > 
-> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
-> index 34422b81beaf..0dc6c1c81c10 100644
-> --- a/kernel/liveupdate/luo_core.c
-> +++ b/kernel/liveupdate/luo_core.c
-> @@ -396,14 +396,15 @@ static long luo_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
->  	if (nr - LIVEUPDATE_CMD_BASE >= ARRAY_SIZE(luo_ioctl_ops))
->  		return -ENOIOCTLCMD;
+> diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
+> index 3e5a29b070f5..f3d4589d3915 100644
+> --- a/tools/testing/selftests/liveupdate/liveupdate.c
+> +++ b/tools/testing/selftests/liveupdate/liveupdate.c
+> @@ -534,12 +534,18 @@ TEST_F(liveupdate_device, preserve_many_files)
+>  #define LUO_NR_BELOW_SESSION_BASE	(LIVEUPDATE_CMD_SESSION_BASE - 1)
+>  #define LUO_NR_MAX			_IOC_NRMASK
 >  
-> +	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
-> +	if (op->ioctl_num != cmd)
-> +		return -ENOIOCTLCMD;
+> +/* Hmm, it's another driver's command, but with a familiar number! */
+> +#define LUO_FOREIGN_CMD(nr)		_IO('T', (nr))
 > +
->  	ucmd.ubuffer = (void __user *)arg;
->  	err = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
->  	if (err)
->  		return err;
+>  /*
+>   * Test Case: Unknown IOCTL Numbers
+>   *
+>   * Verifies that command numbers outside the ioctl tables of /dev/liveupdate
+>   * and of a session fd fail with ENOTTY, not EINVAL, which is reserved for a
+> - * known command with a bad argument.
+> + * known command with a bad argument. Also verifies that a command whose
+> + * number is in the table, but whose type is not LUO's, fails with ENOTTY
+> + * even when its argument cannot be read, while a known command with the
+> + * same argument still fails with EFAULT.
+>   */
+>  TEST_F(liveupdate_device, unknown_ioctl_number)
+>  {
+> @@ -567,6 +573,15 @@ TEST_F(liveupdate_device, unknown_ioctl_number)
+>  			buf), 0);
+>  	EXPECT_EQ(errno, ENOTTY);
 >  
-> -	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
-> -	if (op->ioctl_num != cmd)
-> -		return -ENOIOCTLCMD;
->  	if (ucmd.user_size < op->min_size)
->  		return -EINVAL;
->  
-> diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
-> index 6ea2d3d36f70..42b70953ff92 100644
-> --- a/kernel/liveupdate/luo_session.c
-> +++ b/kernel/liveupdate/luo_session.c
-> @@ -416,14 +416,15 @@ static long luo_session_ioctl(struct file *filep, unsigned int cmd,
->  	if ((nr - LIVEUPDATE_CMD_SESSION_BASE) >= ARRAY_SIZE(luo_session_ioctl_ops))
->  		return -ENOIOCTLCMD;
->  
-> +	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
-> +	if (op->ioctl_num != cmd)
-> +		return -ENOIOCTLCMD;
+> +	EXPECT_LT(ioctl(self->fd1,
+> +			LUO_FOREIGN_CMD(LIVEUPDATE_CMD_CREATE_SESSION), NULL), 0);
+> +	EXPECT_EQ(errno, ENOTTY);
+> +	EXPECT_LT(ioctl(session_fd,
+> +			LUO_FOREIGN_CMD(LIVEUPDATE_CMD_SESSION_PRESERVE_FD), NULL), 0);
+> +	EXPECT_EQ(errno, ENOTTY);
+> +	EXPECT_LT(ioctl(session_fd, LIVEUPDATE_SESSION_GET_NAME, NULL), 0);
+> +	EXPECT_EQ(errno, EFAULT);
 > +
->  	ucmd.ubuffer = (void __user *)arg;
->  	ret = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
->  	if (ret)
->  		return ret;
+>  	ASSERT_EQ(close(session_fd), 0);
+>  }
 >  
-> -	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
-> -	if (op->ioctl_num != cmd)
-> -		return -ENOIOCTLCMD;
->  	if (!luo_ioctl_type_valid(session, op))
->  		return -EINVAL;
->  	if (ucmd.user_size < op->min_size)
 
 -- 
 Regards,
