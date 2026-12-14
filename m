@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797217493;
-	b=JAK7e3C7PQNINoG7QLtaiFVK70R2tli6NEJNCu88mVAzU4GHESylZz69GtI6l8a7P6pi
-	 GJJ6L37AeotXcteZTrGQZMYJDnRUdBj6VZcK+cRoEtNKBOsKkmHR40MAua10rLokCdDQi
-	 FNwzypvGfuD4fkzLqe/hxnOKoDjFl08e/FqUxnqazyD5u4PfivXtXywyb+rBtjn1SXktk
-	 EXKeIS5bkb9cUmMRoZf1gu71Ml/A1lSgXIcFbQ0a242xWIyb5eq3g1fIo5CRl2JSxo6br
-	 WQ/uixk09BsUdZcqepjC4x8Gj1dtNuplrKfGz8+ftQznzJ5tMMaYQ51s37amJhDi7nQ==
+	b=Xec4cmPK4/QrybfrGuIgBW1Tc6LWrsPpUhAW+VvllGe4Yk11hFaAiqmcD3DgY/eM43eu
+	 Cizh8N/nYd90p0+51UzV3asN46ViXHEyAdd23cNIDU6fnJjtvd5Qzs9iz5DyIa4Bqbqnh
+	 a0HF+hFlVzwUY4TsPmP2RY/YQvyGgZPDHWXXwQniBLFdiPKGDsyhCWng7kRxW2t6W19mI
+	 mkobfETE4OjQPxUvP9+w3y8QbVR9ERxGQ/H0pQ9fcLcVTxNi1s+4D/PRSuC5uiUR02I0F
+	 PA+iZvIM1hFEtbibWD4JUw6yjeVhELN01A1Z8GNErtZpdP0PPUgJWsbhW9TohDS+2aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797217493;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
-	b=ryTHVPsaUWYr4JtMyWzYYn5r1d8lVgXm0Wmxizd50mn/TwEUtcqfsw5bs3S2DNNX49wb
-	 1DCgIXxp4bqiAf9s1uipfcSOsIhzrxIhtsWXI+Y0D7SLD7E2E9E0OqQTXPDNw57Bv1oP3
-	 Z+f2QrbWu7M+hHIrUZUjKQxcauowltqtaP4s7SRUTnoYb2oIWiDA/ImuX4r8QiDEcIzht
-	 q8VylUcvMFpXqtaRCC+9VLAw5GedFsn1yQl7pqayEEbOPpGxgh+6d9t/FLhHLkI9+1xXc
-	 lFqKIACvp1jHdSQB8ArYyHca6n8fdAc782fpHzUvAo5/NPXGrZTUUDsaL7FCrO2pZhQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
+	b=m+gXjtxfZ9aP0apDhIzIRPWORxvPRJJspPDlelQpyh1BPUFxgBvzqM7OMohmlRmTKOp+
+	 p5DW+4LetMPdHev3Ro4K9oddqLEauH69zbcnRUSeLzfuugzL5T4aoepVGogdgv/gdUgZq
+	 f9Bhyn9xylZtROm9mHzMJtgzFwwWZb1zDTMfG8EYBpkSYz86tLiO5KWaLZDh7LYzNej47
+	 nasxEI7oE/TvIs4hhfcdfk5LzduSWpVmwpWzag9kiWOWAdFjpoQ5JNWJPI8BHbkzLZYce
+	 sq49ptbxqeW+AY0nuS1hyoftkmQonkoMnfn/ysVnfcMhLQI+a3XeK/dsk3l27PW11lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UtGWSlpz;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="c9Tq/Wmb";
+	arc=none smtp.remote-ip=209.85.160.70
+Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7DB606A31D
-	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 03:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7DB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360C5606A689
+	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 03:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 360C5606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UtGWSlpz
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c3a6df7e9so1852561eaf.0
-        for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 19:04:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c9Tq/Wmb
+Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-492f39f29c4so2781836fac.1
+        for <linux-api@vger.kernel.org>; Sun, 13 Dec 2026 19:04:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217491; x=1797822291; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
-        b=UtGWSlpzcBCLRYT+yxA2uq0Cduz9VrF8Bu6yaZNFbCxI/F9FMfhLmHfkI2d3bqCNz5
-         YqE03dRA040JVpqzEvBQ5N3cgSp5iDVIkJhHVkml89xh8vC+jm+sjBnjAO3bXqrmZt7L
-         HLHNzrdsSWMWvikdbVo4tEzILRrNzHNo8FVsoeFrfu7WPlHd6qvMhBFdFb2cmnAHXtrO
-         9y5sS3ISyOa/6XMhjnsxqSulSaWw0FNDm/Wu2KUyalYrFYvNsSuDHxyyhQdK5pELdcxB
-         JoPoetc35T3oz+jV0ahlQkqzXt8mfSd+URy3j8MnVOWZ876yPRObLw0NfBmoYkwTClQ/
-         Zobw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217491; x=1797822291;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797217492; x=1797822292; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
-        b=RyRfgRvCS+oiStSHxrCdFG7/UHUFcgnWc1ei0OWUGyVfxGCvZSFi7vIknqKD65gjKs
-         nBos3Oowd4PxU9n0BLdq8gUV6ALbnSR7RIv9sKJkZKLo1/TrixG+FWcCCslGPaun86xg
-         2w6Vtk4cnZpyJwIeW3+k+cYack3uTduUWuyxlbglAz54kp6T/mgEmTeDE0aSxZ9RquX2
-         mxXimTCUN0zR1/+QCc+AyuwyLEf+2NL16NHM79Qi7voTR2miHpzSEIGCNPNC45yqYUqg
-         1fTo9+/VBdENgxxjI7ciULjWXf/quTA8OyQp1mNWskHiLfJKwJFISjSkL0Bw+NFLNZeH
-         TejQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0wTZ9X4+dXPXKdFKCGmXpMHJtmEvsV3iXs2Uv7Y/lr4wKujaBsD4QAtBAl9pofMdmAbzsSSHDY8A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bv9ivqy20BhAthmJwRZkoUjmgLmqV7CC0ct+eFxyMR31tMQs7
-	n1yYmfoECscbDATgVQGU1UejZC7Mb5qTeKyNtW0swTFFvgvje4IHmyoKUHZ3UdbXZ6l5AzDQoDa
-	3SbimUwix5pABXscoFV5TcWsi/A==
-X-Received: from japo26.prod.google.com ([2002:a02:cc3a:0:b0:624:4683:b9])
+        bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
+        b=c9Tq/WmbEUG8/3Gt3dJ+7ChP3ve+Rlxsu9Ievoo/I9I6AwBaAdUyFvwGdEnlPlhXz3
+         jptCRgR3R8D8a0Z4++maaGYpKzXsH7XbHCFG4PEz2+2G0QX8+dndb818e8qL3gZ+D8UF
+         wx/JFhJkFkaPVru/eXWIFTjDGqePfeeNvS2TvKZgUtG4iOngCfP83G3humhys2TBD509
+         fiC1vu51X7Wm3kryLb2dvA3qvf5xIQkB2mujG9yOgGLnyaX3U89mf5yEQye2Ufz9Ycs5
+         Jhwc65/YBSFV0KJT52+2Tsa011XxcRlfWceN0TSbPzGFY26csQFqJIjb+gFU9urIbYzm
+         BAxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797217492; x=1797822292;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
+        b=1vcSkSRILv4s6k0yylSkhXBP7HDi6hvxrP98lYr0RbtrJmIR9n5SQa/QjIBZIz39+e
+         NEJqzhow6pB/YZmcAXrJpglXj7jrRrHv6+2Lfv1IfoXSwIbweeEZ3D/sTi5K7uarJgQR
+         rW4527Kyhpl3OE44rNLMphHpaBlNsiZVXHCSM4unAkA1wPWXPFEdCgiOD7zRb/sQwyBq
+         fMRGYcvZdFDjqxugb2gEadZKxNUTaQ+zJKwhp0IIZn2ahvoiGI2QkT28O3KzwK8fMMdw
+         lDgTEVaiF2HVGosZQ6R87Qayj4VCSI9c2o2OhtzP8mn7G4wOOPIlDVg8jA45+CRpwQKd
+         5vpA==
+X-Forwarded-Encrypted: i=1; AL+hErFQ0BzW8bZgokYXOK5oIxPGKTLweId8b6j7eiRYiOsy9GyPNG//IazX0DjcBUE8puermuX4CQKjoRQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YqoThLqmW3o0jWD2ysZ5caAitP+ftsAb0Yg7SPz+oRynhGZdB
+	o4v53eoUTkHZyCCy+QqQ6tFXhdAZQSoah/rOQYsXgzqdUXmRZ+2V7+BHaL9fUaQLzvQRjPJwnG+
+	CncTj71DUNjHiuWraizc/hCpwYw==
+X-Received: from jabgn16.prod.google.com ([2002:a05:6638:2c10:b0:620:1b60:b872])
  (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:821:b0:71b:7f8a:be6a with SMTP id 006d021491bc7-71c5fbc1f13mr6104488eaf.19.1797217490373;
- Sun, 13 Dec 2026 19:04:50 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:41 +0000
+ 2002:a05:6820:1c84:b0:70b:af3d:2b4d with SMTP id 006d021491bc7-71c5fc15ff8mr5665179eaf.22.1797217491846;
+ Sun, 13 Dec 2026 19:04:51 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:42 +0000
+In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-1-souravpanda@google.com>
-Subject: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard via
- fallocate() / MADV_REMOVE
+Message-ID: <20261214030448.2826328-2-souravpanda@google.com>
+Subject: [PATCH 1/7] dax/device: validate mmap offset alignment against dev_dax->align
 From: Sourav Panda <souravpanda@google.com>
 To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
 	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
@@ -93,115 +96,90 @@ Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com,
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Device-dax on top of virtio-pmem is a cheap way to give an application
-in a guest a large heap.  With 1G alignment the guest spends about 4K
-of struct page per GiB instead of 16M, the mappings are PUD entries, and
-the guest physical layout never changes.  What it cannot do is give
-memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
-application has touched a page the host backs it until the device goes
-away.
+__check_vma() requires the start and end of a device-dax mapping to be
+aligned to dev_dax->align, but it never looks at the file offset.  A
+caller that supplies an aligned address, either as a hint that happens
+to be honoured or with MAP_FIXED, together with an offset that is only
+page aligned gets a mapping.  Its PMD and PUD faults then resolve to a
+physical address that is not aligned to the fault size.
 
-This series lets userspace punch holes in a device-dax instance, with
-fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
-madvise(MADV_REMOVE), and passes them to the host through a new
-virtio-pmem discard request.  The host frees the backing, for example by
-punching a hole in the backing file, and the range reads back as zeroes.
+Reject offsets that are not a multiple of dev_dax->align at mmap() time.
+Also make the PMD and PUD fault handlers refuse to install an entry for
+an unaligned physical address, as a backstop in case an aligned offset
+still translates to one.
 
-  Guest
-  userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
-       |
-       v
-  vfs           vfs_fallocate()                              [patch 5]
-       |
-       v
-  device-dax    dax_fallocate()                              [patch 6]
-       |          1. block page faults on the device
-       |          2. zap the align-sized mappings covering the range
-       |          3. -EBUSY if any page is still referenced
-       v
-  libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
-       |
-       v
-  virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
-  =====|==============================================================
-       v
-  Host VMM      punch a hole in the backing file
+Fixes: dee410792419 ("/dev/dax, core: file operations and dax-mmap")
+Signed-off-by: Sourav Panda <souravpanda@google.com>
+---
+ drivers/dax/device.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-The granularity of a discard is whatever the host can free, 2M for a
-hugetlbfs-backed region say, and has nothing to do with the size of the
-guest mappings.  Device-dax only has mappings of dev_dax->align, so a
-discard zaps the entries that cover it and lets them fault back in at
-full size.  Guest mappings are never split:
-
-  guest mapping   |<------------------ 1 GiB ----------------->|
-  host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
-                                        ^^
-                    released to the host; zero-filled on next touch
-
-Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
-to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
-behind it, patch 5 lets a character device implement ->fallocate(),
-patch 6 is the device-dax side and patch 7 a selftest.
-
-Changes since the RFC:
-
- - Patch 5: let every character device through instead of only those
-   that implement ->fallocate().  One without it now gets -EOPNOTSUPP
-   instead of -ENODEV.  (Jan Kara)
-
- - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
-   overwrites device data, so it now skips unless DAXDEV names the
-   device.  (Sashiko)
-
- - Patches 2 to 4 were one patch.  It is now split into the nd_region
-   hook, a refactor of the request path and the new feature.  The
-   ranges are checked in one place, nvdimm_discard(), which also
-   refuses a read-only region.
-
- - Patch 6: reject misaligned requests before taking the per-device
-   lock for write, clear the device_dax binding flag before waiting
-   for readers on unbind, and fail a request that the ranges of the
-   device do not cover contiguously.
-
- - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
-   device that is too small.
-
- - Rebased on current mainline.
-
-RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
-
-Sourav Panda (7):
-  dax/device: validate mmap offset alignment against dev_dax->align
-  libnvdimm: add a discard operation to nd_region
-  virtio_pmem: factor request submission out of virtio_pmem_flush()
-  virtio_pmem: add VIRTIO_PMEM_F_DISCARD
-  vfs: allow fallocate() on character devices
-  dax/device: add fallocate() discard support
-  selftests/dax: add devdax_discard tests
-
- Documentation/ABI/testing/sysfs-bus-dax      |  10 +
- drivers/dax/bus.c                            |  42 +++
- drivers/dax/bus.h                            |   5 +
- drivers/dax/dax-private.h                    |  17 ++
- drivers/dax/device.c                         | 195 +++++++++++++-
- drivers/dax/pmem.c                           |  15 ++
- drivers/nvdimm/nd.h                          |   3 +
- drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
- drivers/nvdimm/region_devs.c                 |  45 ++++
- drivers/nvdimm/virtio_pmem.c                 |  31 +++
- drivers/nvdimm/virtio_pmem.h                 |   7 +-
- fs/open.c                                    |   3 +-
- include/linux/libnvdimm.h                    |  19 ++
- include/uapi/linux/virtio_pmem.h             |  49 +++-
- tools/testing/selftests/dax/.gitignore       |   2 +
- tools/testing/selftests/dax/Makefile         |   3 +-
- tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
- 17 files changed, 818 insertions(+), 40 deletions(-)
- create mode 100644 tools/testing/selftests/dax/.gitignore
- create mode 100644 tools/testing/selftests/dax/devdax_discard.c
-
-
-base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index e52f4886fbaa4..9c956085d9122 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -14,8 +14,8 @@
+ #include "bus.h"
+ 
+ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
+-		       unsigned long start, unsigned long end, struct file *file,
+-		       const char *func)
++		       unsigned long start, unsigned long end, pgoff_t pgoff,
++		       struct file *file, const char *func)
+ {
+ 	struct device *dev = &dev_dax->dev;
+ 	unsigned long mask;
+@@ -39,6 +39,12 @@ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
+ 				mask);
+ 		return -EINVAL;
+ 	}
++	if (pgoff & (mask >> PAGE_SHIFT)) {
++		dev_info_ratelimited(dev,
++				     "%s: %s: fail, unaligned offset (%#lx, %#lx)\n",
++				     current->comm, func, pgoff, mask >> PAGE_SHIFT);
++		return -EINVAL;
++	}
+ 
+ 	if (!file_is_dax(file)) {
+ 		dev_info_ratelimited(dev,
+@@ -54,7 +60,7 @@ static int check_vma(struct dev_dax *dev_dax, struct vm_area_struct *vma,
+ 		     const char *func)
+ {
+ 	return __check_vma(dev_dax, vma->flags, vma->vm_start, vma->vm_end,
+-			   vma->vm_file, func);
++			   vma->vm_pgoff, vma->vm_file, func);
+ }
+ 
+ static void dax_set_mapping(struct vm_fault *vmf, unsigned long pfn,
+@@ -148,7 +154,7 @@ static vm_fault_t __dev_dax_pmd_fault(struct dev_dax *dev_dax,
+ 
+ 	pgoff = linear_page_index(vmf->vma, pmd_addr);
+ 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PMD_SIZE);
+-	if (phys == -1) {
++	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
+ 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
+ 		return VM_FAULT_SIGBUS;
+ 	}
+@@ -194,7 +200,7 @@ static vm_fault_t __dev_dax_pud_fault(struct dev_dax *dev_dax,
+ 
+ 	pgoff = linear_page_index(vmf->vma, pud_addr);
+ 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PUD_SIZE);
+-	if (phys == -1) {
++	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
+ 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
+ 		return VM_FAULT_SIGBUS;
+ 	}
+@@ -283,8 +289,8 @@ static int dax_mmap_prepare(struct vm_area_desc *desc)
+ 	 * fault time.
+ 	 */
+ 	id = dax_read_lock();
+-	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end, filp,
+-			 __func__);
++	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end,
++			 desc->pgoff, filp, __func__);
+ 	dax_read_unlock(id);
+ 	if (rc)
+ 		return rc;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
