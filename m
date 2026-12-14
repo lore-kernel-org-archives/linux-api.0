@@ -1,66 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262948;
-	b=AoH1WqUgoFZs05MUQ7Jg6ZXFkFrR4ak/pDRPaCNzDb+EJpIbrS3XemNUccEy2kT8+Dcd
-	 c1Ml5LgYXU0j5KcC3O2CRNmnCzSehYz0g+DC/1BghWtTWiug8wCMZMnEtuln9hfg2J6pt
-	 sVBI3TJ57epvsMLw+6le6TRBuJ6CzgegKLzrS5/tTf0gZEky9Ohx2qdTYaD3aAM03oXrB
-	 sl7E2GP2XF6MCfj6ltBakFMz0zsDpGlmP3gk6vNmvFzCTNoj1Pa5gpOpUmUQELel+4yBi
-	 8R7viqM9tnR4i3m52jLfid0WLDikqMiHLyvLoyE2L1Jv6Jjk1vHZA6dztU5QMQUaLfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262948;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
-	b=aQGlpl8FPWWK1FiWYYuKn7o0fJ42A44LNzq0TO7/s0HD0P//bfiJ/TUasXmIRXYNdCkS
-	 +u2933ghdtp42RejtnWShYuhz/eUZ6wVUN2Dbkhe2P21japWknbSbiob007dwTrMYlFu2
-	 RN+3xEfnLBeQiGRX3TT9g8AEsO2wqJi4rM6VNGUEaqFKROjGLG3nLxYZ+Hj4//D4UiJHV
-	 bA1n0+s9NOZ2xqeb83rP1PRqeUc7oGNegj55Jor8/NfciVIvtApIKyUVAQ0K0LNzKeSso
-	 rbXZjO6+0VANgLfQ6SQgSu9lyWVtV6ZQejXev6faxtEBkLJEcMtYTGW+XEJhMEMFYrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797273316;
+	b=Ww/B39mb73gJ7erbIQDwMraOLQxU3Tg3Z45XvQ9/dnQcLYaDmlWA8758YgtZDWrmaezA
+	 C5Q+4SNDYNSwBn/rMaVzKawWxrhZiRBP09oYExeKHTwEWFKnegtp9oOYbJmf51c37HAtz
+	 zQam3K9qX1dyhLwULHHJZ8WS4TB1CzFzE4T3ZGLsLgQoQvwz+adAdXaWoJB8MEY+6FLga
+	 QB+gcX7op3P+yaX3JgWfNv5f68fZtMA1z+oNnEg0EqI8rcFOR5jQCkFXJ1tNYm5S25qiV
+	 qssWVqSOcjYOy/zQ1xL4Um1biLvBXPpbjXpmhI0gELZwzStKJmWtsdqQu+ELWwfRJ6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273316;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+	b=zfx7N3G2i4YPsSyu/xqnHo3DiZPsWza6XfsSvFfIZz3nCpHlLRfnfrUIzReH8B5WowpJ
+	 6F6B1AVeBe1cDPgE0Rrk5VhuHUKPuDVeP0P26YO7O5imFQkTu5BT1XhfAtNc89DVtFFdG
+	 nA+ZuujqfNJHcKfYRzuPhaI6Ol6W2/W2cgU1M1XSCgm6aSmLXJFfaIMCpIAnoP8uI59BV
+	 6talYpvEpwunakucvuftIfODlx2W+S5zSMQoN2eQseJLCg2cORBUAAt0BK2lrPyyKPP8p
+	 wxFuVaMTW+WiEqk+l8EemR03dbY0eqecVnIadm20zFp1y3reRBkr09+URkMoQCMPP2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+0030ti;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4F4606A329;
-	Mon, 14 Dec 2026 15:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA95C606A680
+	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 18:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA95C606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1AD01F01564;
-	Mon, 14 Dec 2026 15:42:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262948;
-	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k4dRZuHnlp0HjPu+/u9iCtyxnJSRSSvcNLYdFpt3eKMkoqee977B1f0NOUHB8jvn+
-	 1rgqj/suyN8EvvnluuCzQ1z57MVDTAlCKtD8nYlKorWCHedkg/0g3sDhtiUNAZK4Cb
-	 kFZ/kzkC3nVmMqMFbRHLKppE5iJ127Mfln4wBeJzUhZF5z4pLt9XGzioAyQZwKjay6
-	 Yn/QnHIkSJdbiGtXggaGnSHdMAS9d215x1DsKZ2y5VeURAoCjWFwdonX30HfLL31/0
-	 9GNpZpFi1OOrxMp3FtZR7bx4cjbuL5+zSOQM1TYL582VnGJLTe7tFlX7t8bKq6lkFK
-	 MnDMv0QMEv2PA==
-Date: Mon, 14 Dec 2026 15:42:20 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett (Google)" <liam@infradead.org>, 
-	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
-	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
-	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
-	ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-Message-ID: <ayAK8nY1eVuuVirb@gremlin>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
- <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
- <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
- <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+0030ti
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55df91cf1e0so63521cf.0
+        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 10:35:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797273315; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GJPpm62BfM1uc9khsbWkHSidDEMBQHZ+ovRoW9ED2ENOagL89iFNlJZtmTHkgob8uE
+         pU6B6YW+uKxnLD8IxR2UNKHO+mZSyk3+tHdx7vbQgFc2MSjLDZM1wMGj8m/1EzvXMkN+
+         hVIE4xpErKWVOEVpQNdjd1jR1ZcNKxBXMu4RhQyE/S7z0uXMsmd2rrenW3DWbt/mNvJw
+         UVfTem8B7Ov04BL8c68ZeUbvClA3HbuaIVgNS9cSkJ21imUEMRqE0SGNYjI2VwW/0X6X
+         PoDszPm23a7DGUhfpZ9XcqD9fFzfS6AnpFusV+Zk8kUlYfPeWzbzS4Ht90NwelwxY7hF
+         VZ+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+        fh=71GeabtqVwe5vrY+qlwRpjaOiJIr6zEdV5OBwTq6SfQ=;
+        b=segGxGE0mYpZVpi0p7jo4BA6ZRrulJ4Cz5xZTK59EAOotuaX3hSMIJosJiVJvAdAUv
+         raM9zK68Eq6M+JG8rsu6YFi1gI+LolgOahtsodBDW3hr2qlYMFb47HOR+zSzdS3xJrQ3
+         wJbK5WUAbIf5QvAloV8qfLwo1MHgPz13sOmiZ/DHrRXPmmQaYW0Kx5R20kF2VriMuNFD
+         uI6XBK5FIG5Bw0gqY+0/5W4VLfUrIvgicGKGpzaCImToNpp2k+NvUG5xkHVz15H7DE0R
+         rwUTzlanV8UVbpTmKA1C1a7Dfiu+lyFScNd94ArNDfErfHfhKRmgsyxfUgjFdM3esZw+
+         nl2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797273315; x=1797878115; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+        b=i+0030tiiicVcOa2tfwfKqL5crzcWjwAByG4/HjpYeJbijFNy82t40MnNWajGHv5tA
+         nvtXJdYg6Gc3ta/q2Ru42OVYmlN9q1MWF7zn3ddK31korR1RTv1GDkxohuNaiFpKJqCd
+         6eun9PaZeDz77qAWUgHdfuGpXEoCuCObwiDKRo+oP7RYTpsRKOMp1BbcNAbxyDOG7T06
+         55xRJOIDzAKHIyFy1EsG7as2D3dAciq2DL0JJPZvfr77F0yYpWLA3erSigk4fI+lmc6S
+         C3Ap3OeFNYFtWi+DS3SQ9i2bpLLfUOTASHGdy4i1fgVzpeSsmVgSK0oL4EEGfUcPP8WI
+         GU+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797273315; x=1797878115;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+        b=w5GfYWxYCaCMt4QQTgUZFiu3rIyznT3qMwY3XUf2qn0KvxkkBjhP1dJ1GVzZDgLJxv
+         1SBJTwskdmHfjJI6WRDEeWIb4KHHP1VfIzgiJMN4mj8YUgn5ew/i0REtmdzSIUvlhc8j
+         yYRDOJ1BMOYLnQvuQpau2o5L/4c180J3G5N0AIHfseQbefLA3U6e/kW1Lhv4wlhkdPmt
+         2VH6DqN0YwC2ZS6zLki/y4+iW0j/oEIdKFuGKf9rs8nPVJvV8jq2zDvCbQGc8GlRho33
+         /Dn96t+cKMpJX+g7fBPLSqlGohYsyF1r6AoU594R3mjoCt2utuRqL1unIPTDQsgWp02G
+         qHkA==
+X-Forwarded-Encrypted: i=1; AL+hErEOpaqAxzq9mrsEQgsObjmVvDbYIlL7VNUv0ACnPIPfq0GUQ6eHfOQliFLRH/FuoEd6PTxPxJPqFmw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lhhGpv1Dm9OybdFgGlxEDfiylFvp+G7fhruQGEcCVZJkjJ6Q5
+	INQHavEIFFO7BrUftueLucBP6syrYEmtcpoqOnb37qX9t/g3viptjU7EbA3AVykxmgEdrR4EIJG
+	uWSs/4ZHNCAuKcP3DBITB6b64gnq4+C8R+E0untHQ
+X-Gm-Gg: AZFdTZeGsuA7K/tTRobyHYA0mOUynfQ9un15X5y42cCD9GmVezNipmmpUTrW2ljq/mu
+	9DYKTxe4ZDsvlCpf7NUlzdrj4KsLzj30SAasbaExqMkznYEOmcEEw6NHDPtoplGwbfPmakjfCl+
+	7bvkMA0Pa5R9o2iPpww2BT2VjLf0zoig7796iksIr+cwubejMsBoLVA3/xhhT3k1wr1IECvnYus
+	6hl/aC3LUnjD15697lHUZXG7Lj+MyLV1Mg0xCoVnpHznUcyxUuB1u/qdm9XGFDaaDChvXDlicdL
+	dwN7r98SpAQ9vVktPd9GtOfJ9mHLvJ1FQ9/jBI+1gUmYOhKc2+v/K9dLPmPKOUrHNa+ij5XQHBb
+	+YxWVT55KNvWBWG6/BbFiS/6zUV4EnhKiJsn0hMjtUgl5whf18Nq0YA3p7pWqOzdtm9mQ5gVOJW
+	Wpwc+YG3lzsHbuKtX+UjQXzS99iTAkQ3walOhP5QS3FvAVgH8=
+X-Received: by 2002:ac8:5c94:0:b0:55e:36fd:9305 with SMTP id
+ d75a77b69052e-5602f3d369emr252671cf.26.1797273314162; Mon, 14 Dec 2026
+ 10:35:14 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -70,71 +105,78 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+References: <20261214030448.2826328-1-souravpanda@google.com> <20261214030448.2826328-6-souravpanda@google.com>
+In-Reply-To: <20261214030448.2826328-6-souravpanda@google.com>
+From: Sourav Panda <souravpanda@google.com>
+Date: Mon, 14 Dec 2026 10:35:02 -0800
+X-Gm-Features: Aa3M54qyHQvuSjQBMeDvZzZDLuzjd6ZJ38l7hSxTrekGQe9c91rvkW2wCGRWEh8
+Message-ID: <CANruzcS6y71eY6T9KMXNCe0yEdMzprt+bEb5PxEjoPrD6q43Rg@mail.gmail.com>
+Subject: Re: [PATCH 5/7] vfs: allow fallocate() on character devices
+To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
-> > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
-> >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
-> >>>
-> >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-> >>> will now use one.
-> >>>
-> >>>                                pte dirty   folio dirty   folio dirty
-> >>>                                                           + patch 5
-> >>>     64K                              922           683           490
-> >>>     1M                              2902          6493          4089
-> >>>     16M                            38996        102127         62346
-> >>>     64K, 3 other threads           10303          1377          1003
-> >>>     1M,  3 other threads           12191         11341          7440
-> >>>     16M, 3 other threads           65322        139170         87777
-> >>>
-> >>>
-> >>>
-> >>> The pte is cheaper for a large buffer in a single threaded task, but it
-> >>> costs a TLB flush on the next MADV_FREE.
-> >>
-> >> You'd assume that if you unfree that you actually want to use it and write to it? :)
-> >
-> > I guess if you want to use it instead of make better numbers for ASCII
-> > tables.. ;)
+On Sun, Dec 13, 2026 at 7:04=E2=80=AFPM Sourav Panda <souravpanda@google.co=
+m> wrote:
 >
-> ;)
+> vfs_fallocate() returns -ENODEV for anything that is not a regular file
+> or a block device, before it looks at f_op->fallocate.  Let character
+> devices through as well, so that a driver can implement ->fallocate().
+>
+> No character device in the tree implements ->fallocate() today.  For
+> those the only change is the error.  Instead of -ENODEV they now get
+> what the checks further down return, which for an otherwise valid
+> request is -EOPNOTSUPP from the f_op->fallocate test, as for a regular
+> file on a filesystem without ->fallocate().
+>
+> The first user is device-dax, in a later patch, where punching a hole
+> releases device memory.  An ioctl could do that too, but
+> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
+> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
+> through ->fallocate() lets an allocator release part of a device-dax
+> mapping with the madvise() call it already uses for shmem.
+>
+> The permission and sanity checks in vfs_fallocate() are unchanged and
+> still run before the driver is called.
+>
+> Signed-off-by: Sourav Panda <souravpanda@google.com>
+> ---
+>  fs/open.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/open.c b/fs/open.c
+> index bb484b07390ac..95ae2d2c1f075 100644
+> --- a/fs/open.c
+> +++ b/fs/open.c
+> @@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff_t=
+ offset, loff_t len)
+>         if (S_ISDIR(inode->i_mode))
+>                 return -EISDIR;
+>
+> -       if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> +       if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> +           !S_ISCHR(inode->i_mode))
+>                 return -ENODEV;
+>
+>         /* Check for wraparound */
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
 
-Yeah I think this is best overall, both ways get the lazyfree'd range to be
-not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
-range if pte clean), and NUMA balancing will also not skip if pte_dirty().
+Got feedback from Christian Brauner <brauner@kernel.org> to revert to
+the RFC implementation wherein we do
 
-So get some 'bonus' properties too that way.
++ if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
++    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
 
-And yeah, the flush might be pricey but obviously as David says you would expect
-somebody to be wanting to write to that range afterwards.
-
-I guess there's also a bit of a philosophical problem here  - if I may (sorry
-:P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
-failing if it encounters already-freed parts of the range.
-
-So what does it mean if a tree fal... err, a range is 'un' freed having been
-freed?
-
-I guess as long as you manage expectations - if there's stuff still there it
-saves it from lazyfree, if it was already freed tough luck right?
-
-But the invariant being that after you've done it, nothing more in that range
-will be lazyfreed.
-
-Actually, how does it work in terms of ranges that are currently non-present,
-e.g. undergoing migration?
-
-Because if it skips those, then that invariant doesn't hold, so I think the
-series really should be clear about establishing that invariant.
-
-For me I'd find it very confusing if I marked a range as 'unfreed' only to find
-that some of it got migrated, retaining lazyfree, then got freed later.
-
-I think that would have to definitely be locked down right?
-
---
-Cheers, Lorenzo
+https://lore.kernel.org/linux-mm/20261214-punkrock-befruchten-wahlgang-bd0d=
+71b822a2@brauner/
