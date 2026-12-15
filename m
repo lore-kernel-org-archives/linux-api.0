@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350459;
-	b=LYQAdbzpKLm2ra/mPVboTlrexLJg8uNPtQEGqoEQB64oUWBC0LP4ywrr21897TdBUHB5
-	 Hja9TJKtmyjRqWcz3YBK2ma9yxAu+3BekVPi8L72dxBikKAr94JTD4iZ8UMej1ySgfVm/
-	 5WUI7v7p3HEHxYBVRn66AvMjjBGZuan80gs7WUvmaz6laGxgFbAyx59kAk1VA6+32sgA7
-	 rY6CtQFwTLnP0t9Ht4FRSpI8ZQk93WFYYUaeB1RRrhi32cpyZ/Gb6kuKJ3GLOCJqYxd2R
-	 lqQXP2dNvWqTck0z+hkeGiomAJcyLUcO8K21GliR90EgNyHGJayviyRdnORmcQ3zmgQ==
+	t=1797353032;
+	b=OVGCyUgeNnFXjh8AQunZcyUYkbjzdImAcA/5hBFpuP2vYup3VnTkBDCFYNHMrCwSnMby
+	 ABjaimaZZr/7XlNGMGtkoaiXqa7j8dsBDr6arSqtale5lRN2Op9nmYiltbEzOqEhWG1gd
+	 iLyfs8wTNGOuK5gbyvLY7qpSHG1FB4eNLiX/g7A0ZhfQpKt7zFNbNZ2QCWP08BWSqdcWV
+	 jrOPuI0BL6jOHYHoNUTUkTqaLZV3JuCnJDD8gYCmirhWLbdB6KAFItKAmWTFk1dGLGWpB
+	 z2weBuFndrgUfNB3FZx4NJDkrm6Mxte0PsfUyEmutFdpMtoi775eaYvBXulOKldeIEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353032;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KQ+BU+jSUhWYIRHEw/SSBE+k+vSQEV51YBPJsrlo3fo=;
-	b=mwKOGalxtkU1wNUaHRBoLi2E1LhyB332xYf/cRrMC9k/BsdmdftBPBSpfXVy0EVXYbgx
-	 OwTijx/5G1ncRYuSJUKuSlyGvIr5A50g1F4UiFfDDYTROnwj1etnhycSPYJaHWFdlOys/
-	 TrOvJoiTm5+mBwvShQDapVocbYKKJcD2+6KIAKpcERNheYABKs0qtZRIfiaX83mXe5eKg
-	 2G9FzVvwJqK0AqR+qU6wv7lvwoC7gEHDF18HOWLvbOzgsMFIGOoe7JDHmVxiwpfeOopxH
-	 iAe+QF9ZJdQLNJPwVGuCH7uk+6SzyYKHV09FtsBCh21Mi7bE9A3AifPRLP+tRxkfnPQ==
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=c+9WhKWW1SxwgADpzwsG+wDNlEBxm8hjyg0UJBjDeRI=;
+	b=IslKjHpU4Ex0G3PflYxcY/YxAI2QEstEwQUwj5R92l+/IoolkdOSRnjHRfWQBAVoOFHf
+	 wEkX7MfVQtZl0M7k1FBmgYaLCK4likfTLLiRzcOsENphQtMwLR2d/FB7K7bJutVK9UO+V
+	 Usrhili7x8yolHMNUPz9My1wqy/dsd6hyRnYNRCdbtaY8prmLAkluBUqcWqubbQ1d0/AH
+	 tz6PuHCJxiw7Q9mq9T6dMrKAuHswvFZxFn/oGHK5oh6TEBWbRNvJpn6+o/9x2lBGSMaNF
+	 WglE1eMSWGkRefyT1bsJgLdNR0w2zu+M2mqPITMqcIpwN1UoSehp5OmsK3le/h+UBDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MXzHSnKD;
-	arc=none smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aBeCuKg/";
+	arc=none smtp.remote-ip=209.85.222.49
+Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB52606A31D
-	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 16:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB52606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C10606A321
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 16:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C10606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MXzHSnKD
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-53ec2cc397aso485865b6e.1
-        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 08:00:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBeCuKg/
+Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-9a13fe9a76bso238115241.1
+        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 08:43:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797350457; x=1797955257; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KQ+BU+jSUhWYIRHEw/SSBE+k+vSQEV51YBPJsrlo3fo=;
-        b=MXzHSnKD1WsNWz4/De/MGw47mXk9QkXhrG3k14JfBMv9txea8uuRrtdnpperTKurcR
-         9F/Etiuojpyrw6k+ERWJx7unyYujHOf3aenmbMvbDIFuNhHPhXQAt8WFkQK9vC5NikZo
-         jei7LK080t6dpE0iVEWaNm/YkpUTUUcWAD55e/IF8zSo1sUjKl4uIR5RmACvJXXFy3OY
-         tMfcIL3vXWYQu7dBqBiE70wAbCjHB81Zlc9Dup/+Ia6o0PhplAQ7013WbelEnywmDoUg
-         ylEIIqRWAH2ReUatpI3kSowA8IMbyrby5CHSVEpNHe2EjAIXFKt+LhAmOMlZ1J11z1BT
-         DRlA==
+        d=gmail.com; s=20260707; t=1797353031; x=1797957831; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c+9WhKWW1SxwgADpzwsG+wDNlEBxm8hjyg0UJBjDeRI=;
+        b=aBeCuKg/1Raye8cNhwQHFw9C5YIeX7XUpKl+GNPyt/PYhzaM8y26jM8WXqNf1a4Nlo
+         GWtPS3w/gSQZVNCornWdtZNY/kLLga4EyrqYhlZztOpZtjOgwjObLTf6d+d5QLHKZkBN
+         /VEay4qdPzHWGhsdi8Rqus9qcPePz3SvxcGkQOqsKIpIYQmA1+i3oFRGMuKxFfzSmJi9
+         RlC91HEPLA50AyaXZk65rfBsrE+6ZFPRNMitb7QovRtaARL2wMsPAczRanvK/gUeWthb
+         wdIh63AY90AEVxOpbYQuatOaOJstOX3M92eFWqosnmzxRao9cjaQPOiyEjpkxViXAHTe
+         WfQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350457; x=1797955257;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KQ+BU+jSUhWYIRHEw/SSBE+k+vSQEV51YBPJsrlo3fo=;
-        b=a+N2bXht3MEr4i6josDrQZ8x/303ImJqvKjnELwcxQjSPhNFZMNdszt/UWZF/QKRHW
-         L8DB0AIZMXIDSjtiH3d9cVKXp0PBiB2A7k8+rPQt4PjUaU6EYXINcyAyg5V3xQ+/lsgB
-         Dt+uQCvW+4+KlIgqCpcHve3RgVjCWaMn43dT3eDygHi9+wskSFog6qVF+bD+VbkO0hLA
-         R7BKwmSmnUySBBV9cRfwx1oBgUnlBlWZ3YlfYUDiqBbjStBog/6v+bEVMsWYTFUlpnCy
-         mO9sVLB6G+a5r0cf6nbN5Q8zRIy+r3tczVEUcduFxYd8pt7mBE0ID0j/NQjJDxRi5umO
-         RUiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTklId1g43niaCfjJseWO/PVTod2n/c/ZuPNccqNw7wnWTt6f5yRlWlmAGYOEoQnGvQ8Q7NWRBGMw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fO+mKKDnstYqfaStHbWAzD54Of5HZi/ktP89A69Es7cmuMObg
-	XIQpZEyk0EDoWiVijeM9pnlaPdhK07lyH/r0RE607eCZxQQR5h/3rrWM93BJdyh4BH0=
-X-Gm-Gg: AZFdTZc9fCordA76ESpjDKpcKE9MK3DiNPmSX52o40STqMN4TEAyy8w7PQ7eLKuyNZR
-	dVrYsmyNMIX0EmZbckw4LUsP3/rpqBU4vs99hjfpLnenLtSc+1GlVcRvmZIP4lfvWy+8cYaLpY/
-	wACASqKSiBBU1y1dkHP23nIrxjFGQDaZuxeF7uxaSRNItnl+Cd4xGfSW5EKZhN16vqqevUJynEV
-	Vw2G+5clVksqFRPm8mJ0rTFmVZKujMEaOGwwrSyzKoeZ0ReunmppMOXIlAXKQwXoVstI9IBCqDq
-	t0Yxig9KRmU/kG9HIh6PFOUG7xVs3ByKAI9i63uQXNh9q4yhUcdH5pnf15URZd91xYi1lcHoRxH
-	DPovzwl0lxQ+qxkmaYNc2aWBGyUKt6Ggv8xwAn7sPZWPlR1cC3HlcmGHiPjFJTiXtvQ0JfzSHIY
-	uzrBAKWTeE4GA5zA/MSWtjk206s/5ykitwDWVNZNU0o7FciHUGecHXGB7E8pWERb8RA3nxebyCR
-	SGxMKMgKhmjtOPGEEYy5NgW1ORAL0oUt3JchE70QF13kklOrt/KWfQ9J/55rv98SWGLTqrif3Xs
-	8KAY1fJkYxGbgc4tltKMvOVGFnC9e3m4W+6H4MQYN58xoGAry924fHCh9uPgXkA1ZRmsNBzt2rb
-	FbM30yQUn3jeSr5GDPsEIBG50axJ7v0k/HlvsrrskIl26C84=
-X-Received: by 2002:a05:6808:5395:b0:4d6:90d3:e183 with SMTP id 5614622812f47-57fedd409aamr9774695b6e.44.1797350457084;
-        Tue, 15 Dec 2026 08:00:57 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e90b5dsm1494568b6e.12.2026.12.15.08.00.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:00:55 -0800 (PST)
-Message-ID: <90b914fa-663f-4e37-a318-0e4cb027cd59@kernel.dk>
-Date: Tue, 15 Dec 2026 09:00:54 -0700
+        d=1e100.net; s=20260707; t=1797353031; x=1797957831;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c+9WhKWW1SxwgADpzwsG+wDNlEBxm8hjyg0UJBjDeRI=;
+        b=t6NE7Lfouk64SvRZIRPf0oFBS51oEg5jWk9BTqAvABzdGdkUr9/0k4YglKqvyRirqD
+         TsOoFLQptD5bKV4YpG0YRq/oSVtyctz0hOjVLaTsB3TDDXEs1OZ5FPv9Cv0RiGPAD66/
+         YbMZtvf0jaOYL/CxN6eyxqtlqzdkszbCghzhPsz4xxCThN5pfo4KRwrnhGfp2V6xjwx1
+         ARSpG66wa6/q1fVb5/qJtemxrnAZUv1cwbG0miSB/ox9vn39cAFc3uB281R2RiZFiL6N
+         jjFiVc7SeQ39HxJsD6kNuq4v0IdBQ3B847DbuOAdoTH+CaHN5gfewz31ApZX4QEW5PbK
+         uvsg==
+X-Forwarded-Encrypted: i=1; AL+hErFxYtvkLOeAUG9qpsbWESn9TnZgo/q8wQwsdLj3hOqClCGFHCHq/O8q288HuV7R1jylBZKIFRtiSmY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGxU5VRdgh9f06Ihk9vR9AdLyWgxDciiEJO02qJ93op6uPhCxl
+	P1iyDoqRWgQSriNMW28cGCc6m4bRUfTAYWEky3E7AzzRMOgLNeSvidzy
+X-Gm-Gg: AZFdTZd/kvHmyzjlT/xIi2lx2u+2OnoJUsDPMcpSwRdbbXK9o9gyNZq3S94drZEH38o
+	TWvre7TwKFxXGW0ilxeQxqBTXi5nP/xc1sS8bXpCWM9lRMkjBAjy5RTS1NvuWSLSBExukf0sbmO
+	p3DW5E1wNFQ7HJxPQar+KKYJ2rfZ47yGTsCN0c3wYZMzqmfekME0Xceb+59lc652RbMMcWtVMEr
+	Kt+J8dnjJaT3XPeMT19hKu5CR5ET84mZ4NBbIIPXQp/Q7FCV53usbhBGYlMFM8CpF7km8i4+f+G
+	VOzFetEB09QfFgvsneq76KX73uYLR2KF1jfgcIBpiBfmnfUlJhDO62gBv+bO1Yhh9rlX6FUIvdi
+	nGuws3cAmT3DcQ83pTEchd5REF/ms+/QH9l/7qt3cnPw2EftgN0wBmez3VkUvSZPN9EwSA+J8Mg
+	AMi2qmJj9Ew9eZcQQs0pPSWc2urjcOwE1uLqApToOS9He+hZ6LyunhHzAxJeCKRPtjXMwFcZFsS
+	Rjt9TI5mjomD1RtTtlwS2LZ6B69/Up5aiA5W3UjuXzEPfqKAGDwwvmoeU29ZG1sOhOXC5EYDKtp
+	YW4mY69mf7uaY/ltIdvOAmVjeh5x+UCWfjjb+fxaW5P6FLX2V/+QJM1tLzTdPWoiVC/2T2n8G5+
+	l1WAlwrnUQZFAVvZ70yZafTbkNqdZc6wYwG+/ETluJRE/HCxzczUJQ8o=
+X-Received: by 2002:a05:6102:6c4:b0:7db:2005:4c24 with SMTP id ada2fe7eead31-7dbbf37475cmr1144900137.34.1797353031282;
+        Tue, 15 Dec 2026 08:43:51 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc0790f4asm875832137.6.2026.12.15.08.43.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:43:50 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 08:43:48 -0800
+Message-Id: <DNLGH2EYA9G0.WFF2P9M7T8J6@gmail.com>
+Cc: "Jens Axboe" <axboe@kernel.dk>, "Pavel Begunkov"
+ <asml.silence@gmail.com>, <linux-api@vger.kernel.org>, "Christian Brauner"
+ <brauner@kernel.org>, <bpf@vger.kernel.org>, "Shouvik Kar"
+ <auxcorelabs@gmail.com>
+Subject: Re: [RFC PATCH 0/3] io_uring/net: expose sockaddr filter context
+ for SENDMSG and BIND
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Zixin Wang" <w1355457260@gmail.com>, <io-uring@vger.kernel.org>
+In-Reply-To: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
+References: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -93,32 +103,34 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
- Nested Activity
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: brauner@kernel.org, linux-api@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- oleg@redhat.com
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
- <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
- <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/15/26 3:19 AM, Bradley Morgan wrote:
-> Thank you, so so so sooo much for trying my series and deciding io_uring
-> should be the home, I have one short question tho, what about rusage? Have
-> you tested/accounted for that? Since it seems you've got a better rig(s)
-> then me :)
+On Tue, Dec 15, 2026 at 03:03 AM Zixin Wang <w1355457260@gmail.com> wrote:
+> That means a policy that constrains CONNECT destinations can be bypassed
+> by using SENDMSG on an unconnected socket, and BIND cannot be filtered
+> by local address at all. The RFC patches extend the existing filter
+> context to those opcodes.
 
-It supports rusage, but if you want that with your waitid with
-multishot, you need to use provided buffers for it to have a space to
-attach it. multishot works with a CQE32/CQE_MIXED ring as well, but then
-you don't get rusage. So yes, it's all there.
+I don't think we need this. cgroup-bpf does it today, for both io_uring
+and syscalls:
 
--- 
-Jens Axboe
+  SEC("cgroup/sendmsg4")
+  int sendmsg4(struct bpf_sock_addr *ctx)
+  {
+          return ctx->user_ip4 == allowed_ip;
+  }
+
+Same for cgroup/bind4 and cgroup/connect4.
+
+With this series the task can still bypass the filter:
+
+  request                               filter sees     kernel uses
+  ------------------------------------  --------------  -----------
+  sendmsg(2) to A                       nothing         A
+  SEND or SEND_ZC with A in sqe->addr2  no address      A
+
+> 4. Longer term, is extending per-opcode context the right direction, or
+>    would you prefer a different model for opcodes whose arguments cannot
+>    be safely or sufficiently exposed (e.g., paths, uring_cmd)?
+
+imo it's not the right direction. Use bpf-lsm.
+It has hooks for paths and uring_cmd.
