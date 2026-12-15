@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370476;
-	b=IYYJJwnVzt5m2ZiU8QLLl85XYJq175TJRI2DnEFLcsFULFd26UkZLp2GBHbfHFifRuLy
-	 KONxcJFY24ifBLAH7/cpb6vu8na6z2Aa8g7JwwFa5DSejDveP+4ZLv1iJB90C0t8xJDmO
-	 055DEYCv68AOuH6JNfMW8k/fPSx7w/ORp0cUvn4jnuDyFHRY0CcGdGzC6efsvAFHg/pZZ
-	 7IfH/5NwENXbZY/pkEUE5J1shCcrIMe6NmWZOi+Y5Vtgn5EefZfyHF/kODC1wgcL1JaFF
-	 ZpMBQ85VpqbsGX4kMbnIavB3+QCFaH4Vh+0pXbc2Oh1U7vs+6BMQfuzutyh3/t8xadA==
+	t=1797374361;
+	b=KDS3dshnnvIXmuWg3tGVYKYEMJP/6C0SMmJCLPV+K/azaaYvbAhE+9S9cvpn3f7UywUx
+	 6L/Yf5V3lT94kJm/LEn4BqW+wBdmNyKeAP2pjl4D2EKNqZQF7TYK0feDGZRp4zTvGu6o6
+	 dlSUlL1xCJv/G3/CBqDVl3g/Cfs8sLtlbTmtoo5A8ZVH/E6zl4/AB5GpD9j/F/jhX98Be
+	 HsKy5C5fjXSbZ+vzG8yR0E06Oo7QlJxS52y0FaghIoE93Nfp1F32nGydfo5Hy/HR9GtRW
+	 +5I9iijMZ+oocrF4tXFkipZHw5hI/Q4MWCqT/aa41kqU6g/0ExAt0s6IeN34KFLNWFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PmrDuucF6e3oCv6UVs39ZTaODaKMp60oXG9ZQy81Gd0=;
-	b=pUGt19lWfC1fZwQKkWw5qKazDmi8qEUglU/8NmX7t3VXIqFMLOIW6D1Febb1aaj2n2v3
-	 MwKTseCS7LEJX2S0Tu9O3qJuWYQ5Mv5Svv1dhtvafXD8ls09gpPpi8ZQ6BAuuhSisCpGJ
-	 0z8YyfXgpAeb8gNt1Ui6eHW1RuWGgDmaqKv8grcZmwIhTjabzM0q/h8PNpyTBztNQ8nRm
-	 Re7e3+OUdaaho4wqN2Ypq8nJY1pJEZ4W6/nwbHkzIrCCdw4zKbx4Y28XyYYqO/I44/jE4
-	 MUNBzNG5FViG3ZXWaAFWvsjvOKPpRYSraSATY83RmrBlgytUbYZKv/PmlCLE1oSFbtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374361;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=;
+	b=jBC9G9+TDLAgWJDJUftBNp9gApfTxUTkO5tjz800lefwOrVzS+m0fr8DdwSkKTrdy5nO
+	 5A2kNuCSbSvrqmiEO4j7ejV62y6efO4CBoZZ2GZwNf/nhvbrs0ciC/kMC6vtMbn2OfA/6
+	 LkNxBJgbgntAo3zyLTmml+BXde0TGcfY5sByaNoF5Z75InBupxiIwsmuOLQLzAiEkOhFx
+	 vWmF10h4GRdpf2YSEGveYICSNYw7PLMzvk1ty76IKzY0V+GnyOQplm9aQZdzpNie5nCW+
+	 3nl7cGMZZSLn20XYk4n/R1kLl+fleeU6tQi/3lPG0KpbXvxns2eEFYHZ49TNt77k8cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kr7B6LSR;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=verbum.org;
+	spf=pass smtp.mailfrom=verbum.org;
+	dkim=pass header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=ZRSQRtNF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jr0bWmyG;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAF2606A31D
-	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 21:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABAF2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98F360A260F
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 22:39:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E98F360A260F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verbum.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verbum.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kr7B6LSR
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-89d6bd67045so648958b3a.0
-        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 13:34:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797370475; x=1797975275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PmrDuucF6e3oCv6UVs39ZTaODaKMp60oXG9ZQy81Gd0=;
-        b=kr7B6LSR9v4m0T4yA3q6ZPXVg8yDuL/pUUyckXly0DAhBQ3gU9kjkbLkWgEoYluXl2
-         B3i3dI3JG0jNTdhgKMhPiaWUmlYt0K4Zo8naK37C++ifdNBMoJcZMvY961+uS/gUWLIK
-         5/1Cx7TYWq0iI9Uf2sqz4r6wCrCpb3AonD3sPr6pzMQTdM+CKrmTr4zyB5hhIbfcFJ9E
-         J+EBYkbbyzzlKvIHxnH/d3+45KOhgCGb931kijJkIGXDM+DIKx7+q9ujpb9yHhMiUbhe
-         1MXPXLNHknxpokYj0Pf8tbF7aUh5IJEh01VKsX7ZynNyWuLHLisBS5vFLt2OdwXH65ND
-         GxRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797370475; x=1797975275;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PmrDuucF6e3oCv6UVs39ZTaODaKMp60oXG9ZQy81Gd0=;
-        b=i4oW6351KgWQCoNJDdie/OvyaHD/QmWqxuQ78higYqeJmUzZVu3dRqbOokjMpmXA60
-         TgDtiqwPy6lEODS5YZb0Tj1oiniOLt+mW2Hu036mse49hbnjuZSddqk0bAtqZ9S2yzzV
-         r5ZeC2MKClLKaRUFbYFmvsCQd0vMIxKLjK/JDWtrC6KOTleXbhwFFKOlCVxfAmIjxW4D
-         khDcE4arzv1HE1PnIpsxAmv2OiEk6p1A9d2oL64ZIn7hQoOxooNandLYeeoWFcg3JMoo
-         VL2Iy0KWAWfoK05KnTKp1Tn1lfxCWfOanRWi6y5amxM+0i1ZZo2sCz31tgv4ffjn8vkl
-         s9Zw==
-X-Forwarded-Encrypted: i=1; AL+hErFumctLOA5c5zXXx8vJxFEfigEHyo2VpdluC8qW+QTqXZ1vc4Ccd3+/97w/O+M30mvUleKccvT20y0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFEb8/S1PzFI6aS3Ee+Ew/ykls4VBJ+w1+KNk7lAkXjMo2X54L
-	3W1eZE5PRy//tKbx5tzzNnf3HVWp6B3rMvdLWzFwMAhk9UQURtWQdexMszVDB6+5RDo=
-X-Gm-Gg: AZFdTZdnNR4SCLCaTdOg1T4+7vQuqTNwxJjPumuJeJW976Fbi3m60uvTEkqaCcb5wLf
-	RPeawyWry0nMueOo2yo8Wsnq8QUjOD8q11YTTSpoyMGOgmQnTZblZZveSkMDsWpeq2yHfKNSsEu
-	TJnc2UzHM2H3Rvom8Habz+qGJuw0dd67dCzR5+H2nwgxNSOdctC4wvZNJ55YgJlij/oD6lLmq72
-	Rz5Gteg1tYe+NuCj4NZSmTZpGxwcO2hGgdDk6DbNAkMfwFWeRKUcGRUjovZsO3o8LyBu+kTO0ZZ
-	p05RpAHIsmAgCWOAViKj5o55Nupm+axx1K1dqEBLK0WyEeuueUrEpa64ZqBHcrVdNY6RMC3wvfP
-	+jvO9OOEC5JYT6DN7jv0iswDoSuHD9p9EOGgEdxS/nEkRq/EOq+V/JvgLNfo/gVdnyBkhCLXrzl
-	BRt88v2LvidrpvmQVal03BP++E/8+HcUIg94TfWA5cGTyLbZ/sTRoU3O94zszUBXJePPm4oaOz3
-	jAXFYYCmrGwXwEORhF9zpKpa0JGis41oWpVRgeFqOx4rIechBT+vZJ2Hui3WO6mh91IRHPQFcZe
-	+792x87hoyYCkNvHbnXHPs7EyCOsbXxOPZjSh6jwhAw/puztDNsywqXOcE+/8BSMmB0MWLKLS12
-	JKwZzWSXNvE/MijwFmDAnleN+6X0gLuMacTPOvnOc3W8+Cnki
-X-Received: by 2002:a05:6a00:ac8a:b0:8c6:37f1:16cb with SMTP id d2e1a72fcca58-8f0a3515fc3mr79041b3a.47.1797370474991;
-        Tue, 15 Dec 2026 13:34:34 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm3254896b3a.13.2026.12.15.13.34.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 13:34:34 -0800 (PST)
-Message-ID: <a9f1f15c-adaf-480f-b0ff-a6b90299575d@kernel.dk>
-Date: Tue, 15 Dec 2026 14:34:33 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=ZRSQRtNF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jr0bWmyG
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.stl.internal (Postfix) with ESMTP id 4DC591300621
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 17:39:20 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:39:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verbum.org; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797374356;
+	 x=1797381556; bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=; b=
+	ZRSQRtNFRdJiSTaE+xXYcUZmvlmdUD3a7SpWjOwMUocJktCw40KyqRL1yZtsHtOt
+	FU/w3LrtAR0BZ3g+BcknIzDcFTZl+MKgMXNN24kNUK/kTald3VJdTCW3nwPIyv2M
+	wDWctWOfa9jOCMUjWQ+eQ0w77RplsNMo2+FJk/RoUCJSZwJiyz8/id4CRrIGBLnZ
+	ZTEoY29n1jifV5tFCA6zdne6k2jAwHjHazlaRBtnXIV3XraG7qc8nev3CtstfLc7
+	Iz4Mt9BVXf9nhj272CKkaIcCxzD3gHX5Q00vKTjbK2ES0Z0qGjhVxGD1Ktvr/1T3
+	7pPIiVWO8AbSHMa1/Fazzg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797374356; x=
+	1797381556; bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=; b=J
+	r0bWmyGoUEvQAHo2TOhA2NH055thb2Yu2edQpNgJAj0Uzo2GbAzp+z2JxbwqBuqk
+	zCohf0d+GDol+UDlmeRycmm8YrQCgASUVabrL8Y1c6W9eDKfdcrPuH5x3s7wRgZf
+	9D4gAPwRL5zfwzhseh7CNr6rlyGW+8q3RlcIHCGwEutfHSI/jCZXo7DgjYeaNAJx
+	KsA7E2uGnZH8ad4KnXrJ8iUqDMEUaYYQ/lmM/ndOAGyv8entYWeMuWrMbSLYxuew
+	QcZRzCKEv69YbicGvP9D5HWhlgZUE8Y81ItlZbb+uP9qm4n41cVPK0YsIvA/8I/c
+	YU1Mnew0obe+pJLvXcauw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=verbum.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797374356; d=verbum.org;
+	mf=PHdhbHRlcnNAdmVyYnVtLm9yZz4=;
+	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:RB83qCy4/Zk7GDNKb8yNnGpLAcY64fEbwEB6oxLd7XdXhPB
+	t00Gd+SO17Oz4y+S0KIkSpZeANdkU7jm95kKzJa0bUKDaU5XmjrmUovCQOf8oAJn
+	t3TcFJPT3rgUVFdxd6xXF4bCF8RmqxhA0Kji5HLoQ6esFi/sCuSjf0uN2mMYgRxO
+	qHhMyd3gHGNIkrVI2mFCBxgAVOwMGCOqSSe03JVy5ctxAT1ikaFpo1ceGD9WZjwb
+	EVzVXmXx3ETxA6NFB7eK8VeQpyMzmd7URZjxvkBFXYc5iEZvHYrlQEXfpZyfw+Dw
+	xCAOFeLSNK10PKPkgHfhC4cty5T3+2KNriQEpBQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SzEUFsp3Pf5+Uq8e7coRhaTcUcFTnq0Ee4+X7jao70k=:SqnpQGcZrpINL95WLwNPXFHGnbgwesdz7h617gZPbLE=;
+X-ME-Sender: <xms:k8Eha4_B0GhzuLlapYKlewWwLS7pw7m_YxJeFeqENV7Rv-CauLbs0A>
+    <xme:k8Eha7i3K3zqZBJT0IB5O7Jh-NuVda5GlyhzS87NvaCfPCZwftQmR1hRzRn2K2fCf
+    Uol3RDz8ndfmcdBYC_5_KnnxdOMG3lVXyAn8nDry6nb7m97euGh9Q>
+X-ME-Proxy-Cause: dmFkZTE7aljwx1BjqsAS0liR/OnF+XSlEZAOVeoJ5V4tWfhnj/BWLtQWSBbZogGlKEaY7X
+    zyRU2ahADeMNHCZ4Dy67kr0gcF4DGcyUq8PZ+dvDTim5BmCgzlOJiS1cybyGWVhUow5TxJ
+    wRNc98nj30ub20RSWIgQK47/IUMIjvkEMoKHzWvFuQQyoVSquz/NjktJsdX/hGiKgmDSuF
+    VJcJLch4lSoU7hM2uwSYTx1u95u931gMUq41nyTS4p0P0oqFrmY+6qdssBKG6aRJUc9jRi
+    fVz+Q+zz5Gob+9YFkRuCyRZY0vtzS49OqhRGgvzyo6h17r9PL+SGk+ZnUv+k6u3ZzwaXjr
+    g5/VzAc+17Fh1kMdkR64h8wBtNEYP5t3qW4ILo70aYHGPsBUx3gHWlqJ6BFYW/g/Prtkz+
+    CTDL2yELO3We0uXtoa1Kan+bLZx4t02b2I+3hdNG5ec/dUTtJKh82qYsictFXANnlvayMN
+    QLiJxm3gMhpP76eVLw6Oa+jhJ9tqPYOLQdbOPwFUeUEbR+F7rpSysLj9x4D+2jpMCPXJ6A
+    r8DjjfGwTDwXi2GBDdK8A+wXtdMBlsd5eL8ZPgocOrxYm7t6eN2WUC3BCwCw0fpCH5CLhn
+    vWWZI+5btwj+2WFx1IDLWXlpwyHNv72e/JVkVpBVkyZ7b9KwFER4XdGYowaQ
+X-ME-Proxy: <xmx:k8Eha_Q1y_rppRUK28Eoz74mCwYYF2TgNYfjGYb5WS38vZTr_XHHtg>
+    <xmx:k8EhazHV6EwJQLXCqQDuHSelrrBvlXCI0JjUibg0g5iO1ooUVcPtZg>
+    <xmx:k8EhazgprBLLGrPhIfJVh4R_15oDZgv7NVN2_O2Eqg3kGJaefeA9gQ>
+    <xmx:k8Eha7_yIqliV5RQO8TQgSIydpN3tz-dMbZ0ei66I7eVZla1WbXcOQ>
+    <xmx:lMEha3TAqtk5uxI6NQFRO139gTWogWsV4sTeDX5yCLL91cJOS_kceslp>
+Feedback-ID: ibe7c40e9:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 06EB9780070; Tue, 15 Dec 2026 17:39:15 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -93,50 +115,83 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/3] io_uring/net: expose sockaddr filter context for
- SENDMSG and BIND
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Zixin Wang <w1355457260@gmail.com>, io-uring@vger.kernel.org
-Cc: Pavel Begunkov <asml.silence@gmail.com>, linux-api@vger.kernel.org,
- Christian Brauner <brauner@kernel.org>, bpf@vger.kernel.org,
- Shouvik Kar <auxcorelabs@gmail.com>
-References: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
- <DNLGH2EYA9G0.WFF2P9M7T8J6@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <DNLGH2EYA9G0.WFF2P9M7T8J6@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-ThreadId: A5hSfy1xyA4-
+Date: Tue, 15 Dec 2026 17:38:54 -0500
+From: "Colin Walters" <walters@verbum.org>
+To: "Josef Bacik" <josef@bacik.io>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Al Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
+ "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>, "Greg KH" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>,
+ "linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
+ linux-api@vger.kernel.org,
+ "LSM List" <linux-security-module@vger.kernel.org>, netdev@vger.kernel.org,
+ io-uring@vger.kernel.org,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Message-Id: <71d875d8-029a-4300-901a-3b97e23ef32a@app.fastmail.com>
+In-Reply-To: <1797349608.06d0fd44ccfeebdf@bacik.io>
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+ <ayFabYutgXp3UohF@google.com> <1797349608.06d0fd44ccfeebdf@bacik.io>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 9:43 AM, Alexei Starovoitov wrote:
-> On Tue, Dec 15, 2026 at 03:03 AM Zixin Wang <w1355457260@gmail.com> wrote:
->> That means a policy that constrains CONNECT destinations can be bypassed
->> by using SENDMSG on an unconnected socket, and BIND cannot be filtered
->> by local address at all. The RFC patches extend the existing filter
->> context to those opcodes.
-> 
-> I don't think we need this. cgroup-bpf does it today, for both io_uring
-> and syscalls:
-> 
->   SEC("cgroup/sendmsg4")
->   int sendmsg4(struct bpf_sock_addr *ctx)
->   {
->           return ctx->user_ip4 == allowed_ip;
->   }
-> 
-> Same for cgroup/bind4 and cgroup/connect4.
-> 
-> With this series the task can still bypass the filter:
-> 
->   request                               filter sees     kernel uses
->   ------------------------------------  --------------  -----------
->   sendmsg(2) to A                       nothing         A
->   SEND or SEND_ZC with A in sqe->addr2  no address      A
 
-You're missing that the io_uring filters are explicitly cbpf so they can
-be used in sandboxes, where ebpf is generally not allowed. cgroup-bpf is
-more of an admin filter, ours are more like seccomp filters.
 
--- 
-Jens Axboe
+On Tue, Dec 15, 2026, at 10:56 AM, Josef Bacik wrote:
+> On Tue, Dec 15, 2026 at 04:19:09PM +0100, G=C3=BCnther Noack wrote:
+>> I assume that "mode" is considered part of flags here?  (Might be wor=
+th
+>> mentioning)
+>
+> You can only change that by opening the file again, and that's what
+> F_OFD_SEAL_REOPEN is for.
+>
+>> (a) Aspirationally, I wish it was possible for the child to seal the =
+file even
+>>     further for its own use case, without that affecting the parent's=
+ use.
+>>     (Dropping the things that you can do yourself feels generally lik=
+e a good
+>>     thing for sandboxing.)
+>>
+>> (b) How about programs that already do file descriptor sharing across=
+ processes
+>>     today?  Does that mean that they would now have a spooky sealing =
+interaction
+>>     that they would need to fix by adding SEAL_SEAL?
+>
+> Yeah, good point.  How about only letting the process that opened the =
+file
+> seal it, instead of everybody with the same uid?  Then a child can't b=
+reak its
+> parent's files anymore, and I can drop F_OFD_SEAL_SEAL.  For (a), it c=
+an open
+> the file again and seal that, unless it's a socket.
+>
+> I'd put an id for the process into struct cred, so f_cred says who ope=
+ned the
+> file, and struct file doesn't have to grow again.
+
+How about "transferring ownership" during this operation of the fd to th=
+e Linux kernel instead? The kernel verifies that it has the sole referen=
+ce before applying the seals, returning -EBUSY otherwise. During the ope=
+ration the fd would be temporarily invalid, but the number would remain =
+reserved.
+
+I can't imagine a use case where we need to support concurrent
+operations on the fd while sealing is in progress. This avoids pid/owner=
+ checks entirely right?
+
