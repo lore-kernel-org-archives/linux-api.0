@@ -1,118 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283426;
-	b=QOf++SsXAbD+PN2DM80MAzfEel4mixM3YgoiVhSEpn0nyhdrf25ku+Yzstqkh1sXD8GE
-	 dUO6gGXCAlOS7r60a/fptqsCEivRzEYr+yOet7sjQUfrTuAKGaPg4KkZxJFAuUILcj6T0
-	 9bdMsMnKkE+3rE1c649xSOe79/tXkMf0pQnx2l1Lg5ZMI5RRG0wPA6MYqOnY08/KdOlid
-	 PQzl/WzkqVo/bqpA+y4cfcu30CE2bQsVU2jt03gTHVO164OPHRBWqTeaiM+XcLXmV48A8
-	 vf7RDKRKFWLRKZoi2uTQsqAT2JyWhCXI/FI071W8g8YTT6s02t7m5J/a2pD7rT54HWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283426;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-	b=XvLk55yoSb0K4/dq0RjM66CVCa7NPP3GXUX37YXui/X1jl5LjeLAznkDtpcVns20BwzA
-	 fCImgU4OvdeanUz2WwVhLnQptDnFefJDvGEpgbrMo/lHqP44BcaP2l6c8NJo5TjnutvtY
-	 dRJnD19feGSmRw2Ym2Fuaj3sYaHLQpg2q5arYZ0TpNuoyD+sSZw5/LUAir29wmcVbT3DA
-	 CJdizcTPuiZg/KnDzESFea3ru0xqg0/Ri6crMj1S3Qf3AbBCnp6ULOWjz8VD+ooaAksK0
-	 BgBiQxXLdjXSckpNQq6Wal+CGq9lcQxUkpYTqlUaI1BOJkb93liaFW5RVEbE+zqLHeg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="NmeIncX/";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tZ492BDx;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797292844;
+	b=IcdYT82w4aqNmetuqpi9EyDw88XRMMiznXOkk/yN6ImfVv2a0KFrJj4nbYjCx9SUWBi4
+	 nFgtqWdqNo1/eVNAPyO/L4XtCrEBFcBCY9fuAJSNzDXafO5CXv0rJMVEZYVe6m0pBIkrD
+	 skyhIbD6n4egLTu/Sou0amYT5Y6boGCWc4pvO3t6m9g6TKslnJ/cqENInuSFr8NGwfB6b
+	 aKJThtc19/A/wO/Lz5fBhKoPubVpeCwDUexZFTnmMHxZ7qtff9Zv5L4EMES3NhZx5I6ky
+	 vGh+6WeXg5CfykWEbppPXCzQRcQMZwY2aSvAHhv3QC74HOxf2sauluvAmISf+ZRwafw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=KrdL+c8X2eUeObmoih1SIExvIgRml14SQx5qoxO8BKc=;
+	b=PRQpmZxDP4cOOal/AELcbqmbgLhjabgRAe4GOhha9aeeT8a1nlEjaKJfCeiwx9fJe9Bi
+	 +NJ+a2BZQGoWBSB6gwhxIJ7/gOjibh1Z3yCKiLGVJlkzOomSOv0FnvLVhBfNCrWSRUYWx
+	 ghUXJsTHjMhntzmU9dAN70EoYuY4fU3TlMdC5UUO/y0ejBavwGmWJ2SMDTBGNj3DXvUQ8
+	 zrkm5F9DQtohswDoC7xWZqJf06u29YYEI1VtrUbJn74i/M6WmwhuHWroRoRmHckm89tIz
+	 1y9qsPZtesR4ImI6ngg12WfQQn8JexnvdIpSb3DIeHQvtZzdW7h/TU6EHJtStnRr9eQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Quk4eTok;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4DC606A31D
-	for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 21:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0CB606A682;
+	Tue, 15 Dec 2026 00:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0CB606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NmeIncX/;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tZ492BDx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797283424;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-	b=NmeIncX/FXCLgBdCubcYLxGBPVH3iRNjvbkeqTKBInEgpN4x26CfEh1eMuJ7yBh6qCPl57
-	Wcyhrj8NE6UNAJg6CM91Nawk31SspI2Nc+mC4jqJaqj71tTi6G/T8Ui+hnjRvXkDiRGYkP
-	n3uKhV48SEb/jIr0mrcZyxB2djNWwzM=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-191-suuEG0SFNMWl5y09g_kwUw-1; Mon, 14 Dec 2026 21:23:42 +0000
-X-MC-Unique: suuEG0SFNMWl5y09g_kwUw-1
-X-Mimecast-MFC-AGG-ID: suuEG0SFNMWl5y09g_kwUw_1797283421
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so25028f8f.1
-        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 13:23:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797283421; x=1797888221; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-        b=tZ492BDxWkk5AfRVPTTQgSpwXP0CnhXjyyylPX8qFSkup8DgWlS0Head0Js4YyrSc+
-         S3NGHsCBD8j6zJBCSe1RvfKnffXkbMWLsdpgEKfeNn3NG1qr7bBoBwlxggPj3Sn8BlLh
-         4fY8RbKtN598Lvs/AKReF98Zr8QYaDwoqlHARCOcccUKFIrKs4GMWlSbAFneCo8wKM7l
-         8ltbS3kcgInlLjxyv7aMGyFHpmv6IHxt1L+URmiGKcLbOIK4+jZr4V6T7CIkhOXZwY+/
-         Ll94qEy+IBRJI/4k6hsyKt8nXnFr3USBc8l9UgrciiVBff5+j2RGBjSts8I1rEtBBFIe
-         WBfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283421; x=1797888221;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-        b=Tb0b+SdakgPPECwrvGXFXFOJ1mxvpc/KpOGPhwkIl2QHhQRKVclXbYA6tvovJuEsU0
-         AOHMAgxiw0Xxi5o544vM47nYI8RNRQd6LaRmTDp9snjWauJTixQXSY9ygp3F8FPnVwNq
-         nsKegBTzD4cN7zVHNRHQGAXOA9KN9oxLK1CnIY+sXqEE5Hei1GhsslTJ8GLDi26DGPXl
-         70J4H2/XA2x0KN/P/XeNFMQIGFjZS104KaixEWUvsBdJW73/sn6wF9Uu5BJ/99Z6BWur
-         uAfQMKhrElZF919mvudzk2Zf5fHW+8TjuWjdsDj37QI5/r/4cZ+rdkXIY+l0WlBU2IGw
-         o2Dw==
-X-Forwarded-Encrypted: i=1; AL+hErHCjemwphgLyR84NRPO2JLOdlrTEkBH1QsX2VikE0w/OTOSjfJ9+152P04TtAwZWQbp5a7NcAAvRPw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQIpRJabL4YPKb8hEV//hD94lqW8wDy804GLVySctr6Rwyh0+O
-	tycAFwUCOCqe7V3jt7hDQ66alsI5LGw+NEIN4e8qQ4KqDwGv0V/aP32swuWojmuxzpVsW1dGCfk
-	sPP7dm091rOI1+RQthfdwkjUU2sCVCWnyjUkKbGiHHM0ftupVaQ9dd3M0obDFOw==
-X-Gm-Gg: AZFdTZfm30fx7iTz1CNjg6J1cFdlH8+fEuzEMIWm1VhK1TaElrImvWz3kqDpgqaN/om
-	nOrUPzAyqvdNmMd0LUACrRvON4dBPUVx1FpdhdIExO3t8KEtC7RZSdPi2lGoHehkl/mwq8pMpsj
-	x1p2UqA8p5xrmo4XfddCVY4WmRTplk/vqIB2fFxvxAeZlBRTGfMQfty2O4d6GOp9SfQBB93nR+8
-	CTMB8xvXnt0+SgtQrHRvdLDzqrQ9TGj7WTJdjgH6f6FiYZAZO0B/TzhasAR4WwMXaTnQXF1vlFQ
-	NN3LW8THC8Q9Z013wlRxEMteBVfpo42LBNMAgPVJ+2EwWWaZKco00wDpnEV370XmpdZjpR7T1P6
-	SJabaGFjjm/lu1oHX4LLSpoW8hJjpMjIYX0XhUd2weg==
-X-Received: by 2002:a5d:5f48:0:b0:4e9:1c8b:bcd7 with SMTP id ffacd0b85a97d-4e91dce5eaamr10934f8f.0.1797283420730;
-        Mon, 14 Dec 2026 13:23:40 -0800 (PST)
-X-Received: by 2002:a5d:5f48:0:b0:4e9:1c8b:bcd7 with SMTP id ffacd0b85a97d-4e91dce5eaamr10875f8f.0.1797283420010;
-        Mon, 14 Dec 2026 13:23:40 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90186eba5sm585676f8f.6.2026.12.14.13.23.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:23:39 -0800 (PST)
-Date: Mon, 14 Dec 2026 16:23:35 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com,
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk,
-	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz,
-	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org,
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/7] virtio_pmem: add VIRTIO_PMEM_F_DISCARD
-Message-ID: <20261214162237-mutt-send-email-mst@kernel.org>
-References: <20261214030448.2826328-1-souravpanda@google.com>
- <20261214030448.2826328-5-souravpanda@google.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Quk4eTok
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797292844; x=1828828844;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=IuQfmp+MPR5t2F6ASgwseAV5p5neHieunrQfVIqSp/M=;
+  b=Quk4eTokYts8/wzXsbEnUBASdvLPY45nNWJWJV16AiVR0gH8KugqbBBT
+   E9gi2HlQ3oXPh9SCWBcbdwceKyYKkJ2QKspPdGsT046mptbQxrEioVlF9
+   twT+FlTMkjvZIyNG5kyrKAuQ/5OM7jHIlXQ/YPsDD8jGA3pUHcShEzYTQ
+   VZzvSIxeBc+37wd1ztS4WVNhwV5+mVvi5TELth7gg4B0ys1ZF6RyjqtK7
+   lRR1LcbR3ov2xu4waugaWsneP0H1eNeL1PFadE5G/5tiURT9p38/YESIK
+   RIl6qTE8Y/c+1dLz7Lnme+Oa7ouoQ4HLuXqr1Gq9pJXX1VL6OZDDteETE
+   A==;
+X-CSE-ConnectionGUID: FFLSfyAwSEKtKWc+gArdwA==
+X-CSE-MsgGUID: BU/Lck1lT+epsVtvu4c2cw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1097586"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="1097586"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 16:00:43 -0800
+X-CSE-ConnectionGUID: 7RWWEjiCRM+Qj0VOPSih7g==
+X-CSE-MsgGUID: 2sgabvMCSpKSVnFwcRJQuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16979621"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 16:00:43 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 16:00:42 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 16:00:42 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.2) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 16:00:42 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GtCTsHNcAq8kiQW9cXWqZUU3yV/0SR4mel31EHygZm9kwuqgCgdrbEPSZF8NV6RmfPX+Jda5TuNahjK7B8QW4eBtH05AT9gIh27WR7ube09zoaTEer0YybLf2C3XhUt80Mm4ZT5UhHNa/F1TpAHiYFpU2XygAhkxWT9TY2QHETYwYX8fou5577ozBuOT5yop9K6k4Fuj4c2Ilg/vLH014OKkOKrq8tF1B2f2v4p5R2Mc7GoGeNj74Wj5xEX4O5f5OdOzlByppsZxZMH908FDSUqtNr0aTwPEg/p+jVH6VQL1fnB69kZET8a7YeNBDPczE6nnFu5Tv7ZkLRlRXdgTYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KrdL+c8X2eUeObmoih1SIExvIgRml14SQx5qoxO8BKc=;
+ b=JvOx3fWwCvr1k64Zlr+TCc8Eqe3Cm04Wa51hZZRplC/6PQUDFuru9WfFZTlUykL4mnCxq5kV/lcJIvNa7YzFTqIMRvQAv8vpi9VlRMov+W9IZJFTpn1BfLMbeAqEpQ08eXv3ndf7WOdngiw9gOF4QG/0WIxrqhLNl8Gp7qOLrrT7KSyI6cLjoRTA47svhheyMnTKILkDuM6dZ03YWSQ3+3NUJyPDme8FA2XyFtLdi14CslMGEWMw847tnL0VU1kRIVSyGyMQg/oIe+37ieLmmFc85SROenQHDdBjZPBhYgAXOkhCylsNfLXursko7rr5JMc2vzyV/Hh7KxTbXTOMMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by PH7PR11MB6770.namprd11.prod.outlook.com
+ (2603:10b6:510:1b4::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 00:00:37 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 00:00:37 +0000
+Date: Mon, 14 Dec 2026 16:00:34 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: Jiri Pirko <jiri@resnulli.us>
+CC: Jason Gunthorpe <jgg@ziepe.ca>, "Edgecombe, Rick P"
+	<rick.p.edgecombe@intel.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"drdeeglaze@gmail.com" <drdeeglaze@gmail.com>,
+	"James.Bottomley@hansenpartnership.com"
+	<James.Bottomley@hansenpartnership.com>, "aik@amd.com" <aik@amd.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, "Xing, Cedric"
+	<cedric.xing@intel.com>, "alistair.francis@wdc.com"
+	<alistair.francis@wdc.com>, "linux-api@vger.kernel.org"
+	<linux-api@vger.kernel.org>, "Reshetova, Elena" <elena.reshetova@intel.com>,
+	"kas@kernel.org" <kas@kernel.org>, "ankita@nvidia.com" <ankita@nvidia.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Jiang, Dave"
+	<dave.jiang@intel.com>, "Quigley, David" <david.quigley@intel.com>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, "x86@kernel.org"
+	<x86@kernel.org>, "jpiotrowski@nvidia.com" <jpiotrowski@nvidia.com>,
+	"suzuki.poulose@arm.com" <suzuki.poulose@arm.com>, "lukas@wunner.de"
+	<lukas@wunner.de>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
+	"jic23@kernel.org" <jic23@kernel.org>, "ksinyuk@kernel.org"
+	<ksinyuk@kernel.org>, "sameo@meta.com" <sameo@meta.com>,
+	"sathyanarayanan.kuppuswamy@linux.intel.com"
+	<sathyanarayanan.kuppuswamy@linux.intel.com>, "qinkun@google.com"
+	<qinkun@google.com>, "pgonda@google.com" <pgonda@google.com>
+Subject: Re: [PATCH RFC 20/20] attestation: Add the TDX family implementation
+Message-ID: <ayCDIjHKfWztvA9x@intel.com>
+References: <7843a833723e3aad40f8fc4de3a83f5a5059280f.camel@intel.com>
+ <20261103005851.GH3889730@ziepe.ca>
+ <au5LCE1jau0yDo5S@intel.com>
+ <20261109171236.GP663069@ziepe.ca>
+ <cbef9bda9241ffe98652172edb67fab3eb1c35ee.camel@intel.com>
+ <20261109234252.GR663069@ziepe.ca>
+ <4c75b369b68c98c5c35e296895b6935342dc7dc1.camel@intel.com>
+ <20261110131114.GV663069@ziepe.ca>
+ <avNfZ0lLl-OrkCHs@intel.com>
+ <ax5DREt0LSqhMPp6@FV6GYCPJ69>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax5DREt0LSqhMPp6@FV6GYCPJ69>
+X-ClientProxiedBy: BY1P220CA0043.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:59e::11) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -122,341 +160,112 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214030448.2826328-5-souravpanda@google.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|PH7PR11MB6770:EE_
+X-MS-Office365-Filtering-Correlation-Id: 09a03912-eb85-499f-30f3-08df5a3e72c3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|366016|22082099003|18002099003|261028144727099003|261026140227099003|10067099003|260925021311599003|260925022911599003|261009223027099003|261022115727099003|261021121427099003|261022075727099003|261022105027099003|261022113327099003|261026121527099003|261102123227099003|11063799006|56012099006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: BZIaMTBjhiTT4wK6kqrQNxNPvs0Yu4sQ9wm3r+sGbsMpxJKRh+QMdtuedAqE0XOoS/X1o0WjI93gUZSJ5MCoJA4oyirlavNst6lmcghOhdbFeoU6ROa4ICmzTc+EOrDS3b7fqch/+K4383XlafdV/G2JGQU3NltuQDuqXWc2vXIGyHqNwFedZk7s1ue7lm8yeYFXOACL0MlmoZ+Mb69sW98MxZatiuVyeAm1XBWibILoQfsJkroqHHtyep9GOakNBIRoez5kNOO3q9CIRly1piOpg5F4bM/HnCBGAQl5zyOlJP80Po3fWJZxQMy/u8eVcm0IrIwaxk6wCYC6qCstWclKs9nzNrPwLJV3InrfcXItQNyyk2JIukWznN/YNdWXu0KFu9mWyFFmsJFbzAaTEpD+IHXiWoPBLWvy14N7Xy+Hnr4C01yCF5bcFBIUpLjurJPVIXzqzXLD7XpLTu8gY1EpmNFQLNrZpzka9i54CJajtcqJ94Y78VI5OPxDEun422QKE8Npf7svpzH+CwiLFj/MLOZYm7d0NKNceI1WgqxoM52vCG5G1WlUKwzCkW93lFgATxixdYjjoM+pkXAaqW+DmbV9LDsliIQAtQA3JfBrD+n44DfWI0L483iefRhB
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(10067099003)(260925021311599003)(260925022911599003)(261009223027099003)(261022115727099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022113327099003)(261026121527099003)(261102123227099003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ON5bjiKQlXyoTD1zUn3MzMU/G1eSqICM/ABNcUbZcAWioebpcaJx5iCyZgvI?=
+ =?us-ascii?Q?yXH29DFD749JmZVRXiDzHatLpqBKTEyaqSU+VtfPJBlVKq6dwEjHXlcmZ4fV?=
+ =?us-ascii?Q?oFddQiG/J3/eUIJyU3dJYc277gc7RF9J9iwEc1/XmvfzBEkTAK03/zycakrC?=
+ =?us-ascii?Q?La/QivWSefqcWE8yUaX4drRw6UxTOan5YDPacxyy4GqDsdBAR1imrevTKLZD?=
+ =?us-ascii?Q?jwGi5HSZq+Lw5sjVUnWa3Dg71B9pEv/YeYSfkwgTjv0P5FL1x1ERkYD1BZ5l?=
+ =?us-ascii?Q?IAK5YubVsolv7cMMUdb6NV7TSmyqiMAblQ7WFN8rGAEjlHKfojUiMN0aU6Cs?=
+ =?us-ascii?Q?NMrX7YY2xiC6ZnpzoUq7ZAmt/TWQwFOCMCHQ+cATzrpkuRw1Xe86KKJtf3rJ?=
+ =?us-ascii?Q?ya3Kgtwx4GB4nPIgeiiZ85o/XUu/yXr5mPhV+NduKxJNn9ArbsehT3Kc5OfF?=
+ =?us-ascii?Q?eviaU5C08AfFIOA12XP1Vdm0ALqDAoMX63CnNvhBVPS3sejoAKdsSowEdjUy?=
+ =?us-ascii?Q?fIcuHV9uPUngUBHUQUCu/dxaY0nPljx3hzuNZ4MabF/jal8pwO52iel6ScK3?=
+ =?us-ascii?Q?W7lRB5i0G8Pm9kpJ9IEBgLSW1AOBqGcSsMlIH0Ei/XLVjdljb7HkpNaZZMwX?=
+ =?us-ascii?Q?9V62s87dXw0cDBG6v8keE63GBW4QArwkcfpwAgllR9mtQZC+CIGYzC0LZXCM?=
+ =?us-ascii?Q?oLEdPC5fBuDQataWUVQtL53wkst6/RMvKpu7P7ufs10FzZ2QvzJeCjN5N3Gs?=
+ =?us-ascii?Q?Tm+ZaBr86dcJ9CV+O5t2B/cM7G8lz0duHK30jioC2WvjFhr89DRQUB6YNwXJ?=
+ =?us-ascii?Q?KlL0dmfeL+mMZVG4+wZb7DALKQ1LWiNHksFdVvbqYcBwYP2pk0mL/0k32kgo?=
+ =?us-ascii?Q?OcbC/eqTTJzYbdXokxiXX6s+uwtXFs2Zu4UGlK9sN9EqIagNMnDEhcZAPY2f?=
+ =?us-ascii?Q?XmeFSvKkqXIfbdCsWflq/6uHFgZ4IwvDfn0K7QXBrzdKvaD6wVKT5sAnM0+t?=
+ =?us-ascii?Q?W46QqsWu9saX/Ut8+7mv924dP3DVB1pCZkThdwLn7FN/asRY21hFYTuMrnRD?=
+ =?us-ascii?Q?rxq+5UWb3awySITfHd8gSgYoNB1hkuiWny0XB2gQuo/cI416n+2SNu756Ll/?=
+ =?us-ascii?Q?WRvpqRsXlANpCUaZEZNJM0pCJ4q9C8TBPy/Mj5OIv4rtD5UR7+OcvA62FG7M?=
+ =?us-ascii?Q?ifTZO+mr9gnNcoTvzq/uU9VSthy4AcPbf2KEquVej2hpJwlWsAngoXb0qnUo?=
+ =?us-ascii?Q?TqZXwZmdzwBlXDZjXh4liQ7/rPK1HuH0s1VEX201hdOhIpWn7Z3fqaO0hM4S?=
+ =?us-ascii?Q?jWrIZ49rLZmn6KW2KljaJvLnEVJc4ajTRmE/S8PMTz/Jqu/o+Z7c92M3cSTW?=
+ =?us-ascii?Q?SINS3HLIbJVExO+uZ4j83+TflkHz5H37vb0R+pLDnAmrV6Axbu3pP1ktrIHQ?=
+ =?us-ascii?Q?xEylankk+TuLsjaKPLG/ZuVsEnS8I8v6dIQ8IkpzsWSEojxQYgZGeW0QgWDs?=
+ =?us-ascii?Q?ijZt1Vzv3UC8wYdQx606OvX4al6zK3P0uu9PPRYk4xnBGUrILZfloxEPi67N?=
+ =?us-ascii?Q?fUQgmPa8sHz1cDgG0ooznOAOemoDYTXlK6VsbD2uG2Ud8/8J5v/OBjnUGmgV?=
+ =?us-ascii?Q?8+mDwoJ84A2tNh1nWTN0+fVH7Q3Hul15wu4GW0sKI+TDCibfrRP2GLytzRe9?=
+ =?us-ascii?Q?6lezRDoxGDRwUudrKX+w49gUcl2xxb+2rtM3pqX66cOd4DJqrwOwjV4/MU6F?=
+ =?us-ascii?Q?bXlOqu7lAw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: dtPSAmdHD3x3lSGflE8hwp9S4P2HFepNXum/Kdz4UVIpo2RoltlUDQEkyWfBUhc3XdHzuVhj1EeBUK0UFhH8q8NX7bvJTIEAlwl/sJItWWl9tKqSNMXbJDwkTBtnwJAXuAanu8/Pym0nPlp78+YQsXqMtLHH+XurHXwF2vHq0rnxrU96V1z4tGjMTvEi442Nd5e5JOT3RgIByGXYhEt+lGVY7B5Nd/Fd5Wv2aiDpD3omWxlx7qQ1Rbg/PR7nSfLNs04RCa82oJxQkgaTijzHTNbcYcM6SQ5h40sOSFKGyFIcjOvn/ZEReWTY9HrINmse5tHIBSK0/UJIy9+Ih8Wsxw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 09a03912-eb85-499f-30f3-08df5a3e72c3
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:00:37.1044
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: frgAFFY+IzAy3x6820+OcQFj8kqzZKfL5OLP8Bfz0GUaUhmVXr3N5JwOYvbW6WXuFQvw3JGJrc5meIRcyimEag==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6770
+X-OriginatorOrg: intel.com
 
-On Mon, Dec 14, 2026 at 03:04:45AM +0000, Sourav Panda wrote:
-> A virtio-pmem guest can ask the host to flush the region, but it cannot
-> tell the host that part of the region is no longer needed.  The host has
-> to preserve every page the guest ever touched for as long as the device
-> exists.
+On Sun, Dec 13, 2026 at 08:16:15AM +0100, Jiri Pirko wrote:
+> Tue, Nov 10, 2026 at 07:16:07PM +0100, peter.fang@intel.com wrote:
+> >On Tue, Nov 10, 2026 at 09:11:14AM -0400, Jason Gunthorpe wrote:
+> >> On Tue, Nov 10, 2026 at 01:30:16AM +0000, Edgecombe, Rick P wrote:
+> >> > On Mon, 2026-11-09 at 19:42 -0400, Jason Gunthorpe wrote:
+> >> > > > So we have this SGX based quote format that is fixed because it already
+> >> > > > exists
+> >> > > > in the wild. Going forward we are moving to DICE, but that is a standard
+> >> > > > format.
+> >> > > > So also somewhat fixed. I guess the question is: is there some combo of bits
+> >> > > > in
+> >> > > > each blob we could check that could deterministically distinguish between
+> >> > > > the
+> >> > > > two? To do this we would need to analyze the quote formats.
+> >
+> >Yes the first few bytes of the quote are a tell. The SGX quotes start
+> >with a fixed header (04 00 02 00 or 05 00 02 00). The DICE quotes are
+> >CBOR Web Token based and start with the CBOR magic bytes (d9 d9 f7).
 > 
-> Add a discard request, negotiated with a new feature bit
-> VIRTIO_PMEM_F_DISCARD.  The device advertises two config fields:
-> discard_granularity, the alignment in bytes that offsets and lengths
-> must respect, and max_discard_extents, the number of extents it accepts
-> per request.  A request carries a count followed by {offset, len}
-> extents relative to the start of the region.  The device validates every
-> extent before it releases anything and completes the request once all
-> of them are released, after which the guest reads zeroes from those
-> ranges.  The status word, so far only zero or non-zero, gets named
-> values so the device can tell an invalid request from an I/O error.
+> Getting back to this one. The TDX provider tells a DICE quote by these
+> three bytes, and I can't match them with the only public sample I
+> found [1]. That one is a single CBOR item and starts with:
 > 
-> The driver does not trust the advertised values.  A granularity that is
-> not a power of two or is smaller than PAGE_SIZE, or an extent count of
-> zero, turns the feature off, both when features are validated and when
-> the config is read again in probe.  A discard status the driver does not
-> know is treated as -EIO.  Flush is unchanged and still turns any non-zero
-> status into -EIO.
+>     d8 3d    CBOR tag 61, CWT
+>     d2       CBOR tag 18, COSE_Sign1
+>     84       array of 4: two headers, claims, signature
 > 
-> Discard requests go through virtio_pmem_submit() like flushes and are
-> serialized with them by flush_lock.  A call with more ranges than the
-> device accepts is split into several requests, so a failure part way
-> through leaves the earlier requests applied.
+> d9 d9 f7 is CBOR tag 55799, the optional "self-described CBOR" magic
+> (RFC 8949, section 3.4.6). The sample does not have it, at the start
+> or anywhere else. The parser that comes with the sample [2] detects a
+> DICE quote by "d8 3d" or "d2 84" and refuses any other outer tag, so
+> it would not even take a quote with tag 55799 in front. The quoting
+> extension document [3] only says "EAT encoded as a CWT" in Table 3.8.
 > 
-> The request is installed as the discard operation of the nd_region, so
-> device-dax can use it in a later patch without knowing about virtio.
+> So what does a DICE quote returned by GetQuote start with?
 > 
-> Signed-off-by: Sourav Panda <souravpanda@google.com>
-> ---
->  drivers/nvdimm/nd_virtio.c       | 81 +++++++++++++++++++++++++++++++-
->  drivers/nvdimm/virtio_pmem.c     | 31 ++++++++++++
->  drivers/nvdimm/virtio_pmem.h     |  5 ++
->  include/uapi/linux/virtio_pmem.h | 49 ++++++++++++++++++-
+> 1) tag 55799 and then the CWT, as you wrote
+> 2) tag 61, as in the sample
+> 3) tag 18 directly, without the optional CWT tag
+> 
+> Is the sample perhaps older than what you describe? And is the answer
+> going to stay the same, or does it depend on who produces the quote?
 
-Please note any changes to this file need to be
-accompanied by a virtio spec patch and sent to
-virtio TC mailing list.
+Thanks for letting me know. I wasn't aware of that repo actually.
+Please treat it as a POC thing and not a documentation of the quote
+format. The "d9 d9 f7" (CBOR tag 55799) byte sequence is the current
+plan for Intel's DICE-based quotes. The plan is to publish the official
+format soon. The attestation folks just did a redesign to better align
+with industry standards.
 
-We do not want feature bit conflicts, they are way too painful.
-
-
->  4 files changed, 163 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/nvdimm/nd_virtio.c b/drivers/nvdimm/nd_virtio.c
-> index b99679611f5c8..1b13d68f2ca0c 100644
-> --- a/drivers/nvdimm/nd_virtio.c
-> +++ b/drivers/nvdimm/nd_virtio.c
-> @@ -38,7 +38,7 @@ static bool virtio_pmem_req_done(struct virtio_pmem_request *req)
->  
->  static void virtio_pmem_complete_err(struct virtio_pmem_request *req)
->  {
-> -	req->resp.ret = cpu_to_le32(1);
-> +	req->resp.ret = cpu_to_le32(VIRTIO_PMEM_RESP_TYPE_EIO);
->  	virtio_pmem_signal_done(req);
->  }
->  
-> @@ -128,7 +128,7 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
->  	while ((req_data = virtqueue_get_buf(vq, &len)) != NULL) {
->  		virtio_pmem_clear_inflight(vpmem, req_data);
->  		virtio_pmem_wake_one_waiter(vpmem);
-> -		if (READ_ONCE(vpmem->broken))
-> +		if (READ_ONCE(vpmem->broken) || len < sizeof(req_data->resp))
->  			virtio_pmem_complete_err(req_data);
->  		else
->  			virtio_pmem_signal_done(req_data);
-> @@ -138,6 +138,22 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
->  }
->  EXPORT_SYMBOL_GPL(virtio_pmem_host_ack);
->  
-> +/* Translate a VIRTIO_PMEM_RESP_TYPE_* wire status into an errno. */
-> +static int virtio_pmem_resp_to_errno(u32 ret)
-> +{
-> +	switch (ret) {
-> +	case VIRTIO_PMEM_RESP_TYPE_OK:
-> +		return 0;
-> +	case VIRTIO_PMEM_RESP_TYPE_EINVAL:
-> +		return -EINVAL;
-> +	case VIRTIO_PMEM_RESP_TYPE_ENOTSUP:
-> +		return -EOPNOTSUPP;
-> +	case VIRTIO_PMEM_RESP_TYPE_EIO:
-> +	default:
-> +		return -EIO;
-> +	}
-> +}
-> +
->  /*
->   * Submit one request buffer to the device and wait for the host to complete
->   * it.  Takes ownership of @req_data and drops the caller's kref before
-> @@ -282,6 +298,67 @@ static int virtio_pmem_flush(struct nd_region *nd_region)
->  	return status ? -EIO : 0;
->  }
->  
-> +struct virtio_pmem_discard_request {
-> +	struct virtio_pmem_request base;
-> +	struct virtio_pmem_discard_req dreq;
-> +};
-> +
-> +/* virtio_pmem_req_release() frees the allocation through &base */
-> +static_assert(offsetof(struct virtio_pmem_discard_request, base) == 0);
-> +
-> +/**
-> + * virtio_pmem_discard - ask the host to release the backing of ranges
-> + * @nd_region: region created by virtio_pmem_probe()
-> + * @ranges: physical address ranges (inclusive end), validated by
-> + *          nvdimm_discard()
-> + * @nr: number of ranges
-> + *
-> + * Sends the ranges in requests of at most vpmem->max_discard_extents
-> + * extents.  The host releases all extents of a request, or none if it
-> + * rejects one, before completing it; the ranges then read back as zeroes.
-> + * A failure leaves the requests sent before it applied.
-> + *
-> + * Return: 0 on success, -ENOMEM, or the error reported by the host.
-> + */
-> +int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
-> +			unsigned int nr)
-> +{
-> +	struct virtio_device *vdev = nd_region->provider_data;
-> +	struct virtio_pmem *vpmem = vdev->priv;
-> +	struct virtio_pmem_discard_request *vreq;
-> +	unsigned int i, chunk;
-> +	u32 status;
-> +	int err;
-> +
-> +	for (; nr; ranges += chunk, nr -= chunk) {
-> +		chunk = min(nr, vpmem->max_discard_extents);
-> +		vreq = kzalloc(struct_size(vreq, dreq.extents, chunk),
-> +			       GFP_NOIO);
-> +		if (!vreq)
-> +			return -ENOMEM;
-> +
-> +		vreq->dreq.type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_DISCARD);
-> +		vreq->dreq.count = cpu_to_le16(chunk);
-> +		for (i = 0; i < chunk; i++) {
-> +			vreq->dreq.extents[i].offset =
-> +				cpu_to_le64(ranges[i].start - vpmem->start);
-> +			vreq->dreq.extents[i].len =
-> +				cpu_to_le64(range_len(&ranges[i]));
-> +		}
-> +
-> +		err = virtio_pmem_submit(vpmem, &vreq->base, &vreq->dreq,
-> +					 struct_size(&vreq->dreq, extents,
-> +						     chunk), &status);
-> +		if (err)
-> +			return err;
-> +		err = virtio_pmem_resp_to_errno(status);
-> +		if (err)
-> +			return err;
-> +	}
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(virtio_pmem_discard);
-> +
->  static void virtio_pmem_flush_work(struct work_struct *work)
->  {
->  	struct virtio_pmem_flush_work *flush;
-> diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.c
-> index 3e06ff34c4afc..f654c4b0af283 100644
-> --- a/drivers/nvdimm/virtio_pmem.c
-> +++ b/drivers/nvdimm/virtio_pmem.c
-> @@ -45,9 +45,22 @@ static void virtio_pmem_del_vqs(struct virtio_pmem *vpmem)
->  	vpmem->req_vq = NULL;
->  }
->  
-> +/* Read the discard parameters; false if the device advertises unusable ones */
-> +static bool virtio_pmem_discard_config(struct virtio_device *vdev,
-> +				       u64 *granularity, u32 *max_extents)
-> +{
-> +	virtio_cread_le(vdev, struct virtio_pmem_config, discard_granularity,
-> +			granularity);
-> +	virtio_cread_le(vdev, struct virtio_pmem_config, max_discard_extents,
-> +			max_extents);
-> +	return nvdimm_discard_granularity_valid(*granularity) && *max_extents;
-> +}
-> +
->  static int virtio_pmem_validate(struct virtio_device *vdev)
->  {
->  	struct virtio_shm_region shm_reg;
-> +	u64 granularity;
-> +	u32 max_extents;
->  
->  	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_SHMEM_REGION) &&
->  		!virtio_get_shm_region(vdev, &shm_reg, (u8)VIRTIO_PMEM_SHMEM_REGION_ID)
-> @@ -56,6 +69,13 @@ static int virtio_pmem_validate(struct virtio_device *vdev)
->  				VIRTIO_PMEM_SHMEM_REGION_ID);
->  		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_SHMEM_REGION);
->  	}
-> +	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-> +	    (!vdev->config->get ||
-> +	     !virtio_pmem_discard_config(vdev, &granularity, &max_extents))) {
-> +		dev_notice(&vdev->dev,
-> +			   "invalid discard config, disabling discard\n");
-> +		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_DISCARD);
-> +	}
->  	return 0;
->  }
->  
-> @@ -66,6 +86,8 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
->  	struct virtio_pmem *vpmem;
->  	struct resource res;
->  	struct virtio_shm_region shm_reg;
-> +	u64 granularity;
-> +	u32 max_extents;
->  	int err = 0;
->  
->  	if (!vdev->config->get) {
-> @@ -133,6 +155,14 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
->  	}
->  
->  	ndr_desc.flush = async_pmem_flush;
-> +	/* The config is read again here, so it is checked again */
-> +	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-> +	    virtio_pmem_discard_config(vdev, &granularity, &max_extents)) {
-> +		vpmem->max_discard_extents =
-> +			min_t(u32, max_extents, ND_DISCARD_MAX_RANGES);
-> +		ndr_desc.discard = virtio_pmem_discard;
-> +		ndr_desc.discard_granularity = granularity;
-> +	}
->  	ndr_desc.provider_data = vdev;
->  	set_bit(ND_REGION_PAGEMAP, &ndr_desc.flags);
->  	set_bit(ND_REGION_ASYNC, &ndr_desc.flags);
-> @@ -219,6 +249,7 @@ static int virtio_pmem_restore(struct virtio_device *vdev)
->  
->  static unsigned int features[] = {
->  	VIRTIO_PMEM_F_SHMEM_REGION,
-> +	VIRTIO_PMEM_F_DISCARD,
->  };
->  
->  static struct virtio_driver virtio_pmem_driver = {
-> diff --git a/drivers/nvdimm/virtio_pmem.h b/drivers/nvdimm/virtio_pmem.h
-> index 81082a4a215b3..82377a1ffe902 100644
-> --- a/drivers/nvdimm/virtio_pmem.h
-> +++ b/drivers/nvdimm/virtio_pmem.h
-> @@ -68,10 +68,15 @@ struct virtio_pmem {
->  	/* Memory region information */
->  	__u64 start;
->  	__u64 size;
-> +
-> +	/* Extents per discard request, set if VIRTIO_PMEM_F_DISCARD is used */
-> +	u32 max_discard_extents;
->  };
->  
->  void virtio_pmem_host_ack(struct virtqueue *vq);
->  void virtio_pmem_mark_broken(struct virtio_pmem *vpmem);
->  void virtio_pmem_drain(struct virtio_pmem *vpmem);
->  int async_pmem_flush(struct nd_region *nd_region, struct bio *bio);
-> +int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
-> +			unsigned int nr);
->  #endif
-> diff --git a/include/uapi/linux/virtio_pmem.h b/include/uapi/linux/virtio_pmem.h
-> index ede4f3564977d..2698f7a7410a2 100644
-> --- a/include/uapi/linux/virtio_pmem.h
-> +++ b/include/uapi/linux/virtio_pmem.h
-> @@ -17,6 +17,11 @@
->  /* Feature bits */
->  /* guest physical address range will be indicated as shared memory region 0 */
->  #define VIRTIO_PMEM_F_SHMEM_REGION 0
-> +/*
-> + * Device supports VIRTIO_PMEM_REQ_TYPE_DISCARD: the guest can ask the host
-> + * to release the backing store of ranges of the pmem region.
-> + */
-> +#define VIRTIO_PMEM_F_DISCARD 1
->  
->  /* shmid of the shared memory region corresponding to the pmem */
->  #define VIRTIO_PMEM_SHMEM_REGION_ID 0
-> @@ -24,12 +29,29 @@
->  struct virtio_pmem_config {
->  	__le64 start;
->  	__le64 size;
-> +	/*
-> +	 * Valid when VIRTIO_PMEM_F_DISCARD is negotiated:
-> +	 * @discard_granularity: power-of-2 byte alignment (>= PAGE_SIZE) for
-> +	 *   discard extent offsets and lengths.
-> +	 * @max_discard_extents: maximum number of extents per discard request,
-> +	 *   1..65535 (virtio_pmem_discard_req.count is 16 bits wide).
-> +	 */
-> +	__le64 discard_granularity;
-> +	__le32 max_discard_extents;
-> +	__le32 reserved;
->  };
->  
->  #define VIRTIO_PMEM_REQ_TYPE_FLUSH      0
-> +#define VIRTIO_PMEM_REQ_TYPE_DISCARD    1
-> +
-> +/* Host return status (struct virtio_pmem_resp.ret) */
-> +#define VIRTIO_PMEM_RESP_TYPE_OK	0
-> +#define VIRTIO_PMEM_RESP_TYPE_EIO	1
-> +#define VIRTIO_PMEM_RESP_TYPE_EINVAL	2
-> +#define VIRTIO_PMEM_RESP_TYPE_ENOTSUP	3
->  
->  struct virtio_pmem_resp {
-> -	/* Host return status corresponding to flush request */
-> +	/* Host return status corresponding to the request */
->  	__le32 ret;
->  };
->  
-> @@ -38,4 +60,29 @@ struct virtio_pmem_req {
->  	__le32 type;
->  };
->  
-> +struct virtio_pmem_discard_extent {
-> +	/* byte offset relative to the start of the pmem region */
-> +	__le64 offset;
-> +	/* number of bytes, non-zero */
-> +	__le64 len;
-> +};
-> +
-> +/*
-> + * VIRTIO_PMEM_REQ_TYPE_DISCARD request.  Offsets and lengths must be
-> + * multiples of virtio_pmem_config.discard_granularity, and @count must be
-> + * in 1..virtio_pmem_config.max_discard_extents.  The device validates every
-> + * extent before releasing any backing store (e.g. fallocate(FALLOC_FL_PUNCH_HOLE)
-> + * on the host file) and only completes the request once all extents have
-> + * been released; subsequent guest reads of the ranges return zeroes.
-> + */
-> +struct virtio_pmem_discard_req {
-> +	/* VIRTIO_PMEM_REQ_TYPE_DISCARD */
-> +	__le32 type;
-> +	/* reserved, must be zero */
-> +	__le16 flags;
-> +	/* number of valid entries in @extents */
-> +	__le16 count;
-> +	struct virtio_pmem_discard_extent extents[];
-> +};
-> +
->  #endif
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
+> [1] https://github.com/google/go-tdx-guest/blob/e38a164ba10ea0d4f8ec5411e121fca73c8c47e7/testing/testdata/quote_sample_dice.dat
+> [2] https://github.com/google/go-tdx-guest/blob/e38a164ba10ea0d4f8ec5411e121fca73c8c47e7/abi/dice.go#L175
+> [3] https://cdrdv2-public.intel.com/874303/Intel-TDX-Module-Extension-for-Quoting-Service-874303-0001-26022026.pdf
+> 
+> [..]
 > 
