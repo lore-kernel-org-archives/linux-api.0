@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355619;
-	b=G12cEQYEzj3OGhFREomFyLKMvtm+ADfQP7WNZx6oOIDFqsLv7oXRglmjFr8+40ScMqBG
-	 6lNm0DlBq3HtyC1mxPTGzwoZMeIRsbCX7LkMAlvJA//K+RAHDH4YAItPPMQs/LvV9iHKB
-	 x60N+QhKte/Zfj3vbI8E7FUCWT30vc+KLEsEmkPeG4uvmlZEPmiEHfDpvclz3mT6UzKFS
-	 LrOMIBYKfx9IG8hYruTvr4g/XDbc+yDhHGBbv1NUmPZ049J9c++em3X91G270UZCr3TMs
-	 oeEiFNJhdKkFdvQD7wgCkvTOodh0tdECrVKeeTAQbEwj70l4H/FDWdW2ZHwDMDNrD2Q==
+	t=1797356959;
+	b=bwnQENobHDUZ0dkB7vZn6j5fC6Ujubwzn9beY8UNRrVN8lfr5FEGGnH3sbx+oJ1oX719
+	 ogsrezTH+OoLA8YSGOhdGymZmP2cBxkB0B4WUxACJJ3B7WU9vdHKypyo/gFl+t3xH1/Fb
+	 27JqikAokRa9QrMZXIRMywbZKWMm2JsYP8ytyzdwaHXxYvQ5Txe4+9Fa0zAn4A4ZQSmCd
+	 BeKAG1MD4QVI6cy5dI3me6D+wiWzHIXwfXQK1K55lFUoEJ2QbL5cSiviik/Np+bwidcHs
+	 evo8GMRVeXOO+EOgzSCKSmuo4AQjVcBgmauQoY7gJSPYAisxHAG7HdRNfy9bsP48iNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355619;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
-	b=jAPaOI8MWHaJkzPO7A52FzKTeq4aiiqf3WUTx3xS6s0wv3NrsiFoxQM53vwgzskJTRgu
-	 9J+G880iQXqtDLdsFfz0ruF+5iEyaE4SrQ5lp3s02C6ksPbS4DTumMbu8matI4DpP+gGd
-	 D9+rWVekn/MTdTJvrajImLVW74lsdDCmLwKePv/xVR825O1bC9g/meMba1izMpiSxaSgW
-	 Afj9Du/M19TZXlCNqberbSUltTRF06SUT+tJzXK9WhHmjA5afAsDysHP7tak0D3WmN+xH
-	 W7WvffHIbfJh5/ZX9Wv4ZVUYPK7fccPHi/sNdITutyvnjxDGViw09bDSaO9iCe/CL2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356959;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QC4gQI3QG1amwz//8dhXdjOgz7a5g4LtgfCJfJrETXg=;
+	b=ZXMxeLqYoVP3hDpQ2uArm/tlAqa7gEtzehweNAeSD9O/uYTEYbT1dC7h7CVpAjZstU3v
+	 mhWi+C2M0uC66qAW08HxHp8M9xJpOiMJdaL4T5QQ0DM1D0jvJ086C7zjzmDR4wivgoOIF
+	 duJ/YvOZ3Mqd5kL8hYZLTH95oVqlO/nATVN3zg1OMsOZHWsvC4DQ+9ET7tWpmJmj1gf91
+	 w5sm1u8qVXwr1sd7L6iOtUNiW7oClvYQqLuwPv3xxNqho5VBmeIG04PPh0hFDjn7CCWc2
+	 bXCiznIN17AYb38yoI0+EK/oIyb0FCMhaLMjMYuXAICRzfQ9coERevaUrdpNYw2AeOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=detOo+FY;
+	arc=none smtp.remote-ip=91.218.175.163
+Received: from mta0.migadu.com (out-163.mta0.migadu.com [91.218.175.163])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D90D606A31F
-	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9508606A321
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 17:49:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9508606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AB9E1F00936
-	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355619;
-	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Mf3m3QBpw33T3QRVbml0aHrA7pq99e0QtvcJMzAk+XCNtAKXMJaQplDTNXLpAFzWS
-	 4Qm3VPb9SVyrssMa1FNtH0EefvmXn/9TTOHghAS2SRfL71iLgkLhgJiDntj6j7EfjN
-	 4LI0IOt/tw9jR6OoMzkwNKp4treQsw21mWGxuHC73z4HVi+NI4m3o7qxdH//M/48b5
-	 Xg9qe2v4TbrSIvEv9FNK5PPUK/z1orIMSnCQDrDXvCXMuYO++ua2Aad8LWLVhaWX/0
-	 JlrbE3ZFCdnIyh4n1I1jC/KtF3lIQbbd/RhdULkFWNs/0Lq2JLq8E6hYLMbmQotcK0
-	 S3eX70sGF2LQg==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3974c774fso830980e87.3
-        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 09:26:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErED3QT25KlrOPr6ytMt5vHvj1LshcsuDyCQUGxOA5CdFlipQSos0HORKvsb2q1pdhfFEIF02ARE2O4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmOyx5GGrVk+M6cmckMWuQ0YhHXAfDVYluXWOfj2K1qgbHZhMH
-	RX83Y+xWyeylNv7H/6hm+RdTHqdavSn7ZtXkAMTnDYDFB6wA9cjxwYP1VjJ0LgJyt/eX0cZcr76
-	pfXu0Kof72/clJLGtfxJJzdmp7QTgqJuQOVEJWBhj
-X-Received: by 2002:a05:6512:61a1:b0:5c3:a7c8:7bd2 with SMTP id
- 2adb3069b0e04-5c5189d8e8amr2809715e87.55.1797355617507; Tue, 15 Dec 2026
- 09:26:57 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=detOo+FY
+X-Envelope-To: linux-api@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QC4gQI3QG1amwz//8dhXdjOgz7a5g4LtgfCJfJrETXg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797356956; v=1; x=1797961756;
+ b=detOo+FYcWwKG7yCd9O5i6Smw+XixV03647pjGIaXk5ilS8J/0CX1cp+AhINnsufHVAYmn4U
+ iJut1I/2sm1xpFKRJPYtAhG3wK90aaeb+kwJJcDY+xC6uZcKUTeLH8z0DOH1ddHK6TBUikIAz2N
+ UKDvbfHcFUc50xftK2hdJ588=
+X-Envelope-To: linux-api@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 81a4aaa3a06e136a;
+	Tue, 15 Dec 2026 17:49:16 +0000
+X-Mizu-Trace-ID: 81a4aaa3a06e136a
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 17:49:13 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Jens Axboe <axboe@kernel.dk>
+CC: brauner@kernel.org, linux-api@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, oleg@redhat.com
+Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
+ =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
+In-Reply-To: <90b914fa-663f-4e37-a318-0e4cb027cd59@kernel.dk>
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev> <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk> <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev> <90b914fa-663f-4e37-a318-0e4cb027cd59@kernel.dk>
+Message-ID: <31B04909-7120-4FF9-B791-182E27D1F9C2@linux.dev>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -59,98 +66,27 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 15 Dec 2026 09:26:46 -0800
-X-Gmail-Original-Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
-X-Gm-Features: Aa3M54o-4-SI8klXLpTIqKiHU_N40YwJ1OOJLfq9QtACG-64LktPKLW4GUqRflE
-Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
-:
+On 15 December 2026 16:00:54 GMT, Jens Axboe <axboe@kernel.dk> wrote:
+>On 12/15/26 3:19 AM, Bradley Morgan wrote:
+>> Thank you, so so so sooo much for trying my series and deciding io_uring
+>> should be the home, I have one short question tho, what about rusage?
+>Have
+>> you tested/accounted for that? Since it seems you've got a better rig(s)
+>> then me :)
 >
-> Hello,
->
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is=
- a
-> handle, use it, but don't change what it is".
->
-> I want this for cells [1], which get their files from whoever creates the=
-m,
-> but I think it's useful for everybody who passes fds to something that th=
-ey
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file=
-,
-> and nobody can remove it:
->
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its inode, like with fchmod()
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
->     F_OFD_SEAL_SEAL      adding more seals
->
-> There's also F_OFD_SEAL_ALL, which is all of them, and any that we add
-> later.
->
-> Landlock and seccomp are for tasks, so you'd have to set them up in every
-> task that gets the file, and they can't tell it from the other files that
-> the task has.
->
-> FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd=
-.
+>It supports rusage, but if you want that with your waitid with
+>multishot, you need to use provided buffers for it to have a space to
+>attach it. multishot works with a CQE32/CQE_MIXED ring as well, but then
+>you don't get rusage. So yes, it's all there.
 
-I've actually thought about this quite a lot, and I like the concept.
-Sadly I think the formulation you gave has a big hole in it that will
-either make it have quite limited utility with normal software or will
-make it unsound: non-OFD paths.  The big obvious ones are cwd and
-root.  If you have an F_OFD_SEAL_WRITE OFD to a directory (did you
-really mean to omit that from the list?) and you fchdir to it, then
-you have just exposed the struct path without the associated struct
-file.  Less insurmountably, there are whole lot of code paths that use
-struct path and forget the association with the struct file
-internally.  And there is even code that never has a struct file to
-begin with, including basically every *at API that doesn't actually
-open the result.
+That kills one of my concerns, but what about sync callers with no ring?
+(Edge case, but let's look)
 
-So the way I've imagined doing this is to have a concept of the
-capability set associated with a path, to carry it in struct file, but
-also to have the same capability set as a sibling to struct path in
-all the relevant places.  The latter would specifically mean that
-fs_struct gains two of them, one for cwd and one for root.
+>
+>
 
-I have a big brain dump here:
-https://lore.kernel.org/all/CALCETrXLBw0DxtYa_ipaSQRbkptphEonsq3CojFv7NJk9p=
-FOzA@mail.gmail.com/
-
-If all this works, one should be able to open a read-only, beneath
-only fd to a directory, fchdir to it, and then be able to read but not
-write through relative paths.  And there would be no need to create a
-namespace.
-
---Andy
+--- Thanks!
