@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797306427;
-	b=AW6TAZPbGjD4nJ81Nk3ZuFH0UWo6EybarCSx0YCqHumQZnkkKVUPb1ajXkZeFIViEs50
-	 LpPiivXwDm2J7IV4hhwVur96g4m4DYJMqsUSXYFRoK9UXxMd7mkWhVTJbWdljDWWj25w+
-	 uuvimG+oQdtC/47SM6SOw+h8+pmny+q4XJG0UlFwYRqceoEjtGuokyrsHnYq2puQdVYSi
-	 qAMOjQSZFvCtD0+TwBfeuuk+1ni55LWELmRSUr3wIZfdgZFkbUuZV3QTsoWM12BZtVapG
-	 oCLyMkOiUl/F7OwFHy/J3076GiKNWEISFlCTeTss9YOHo4BfmPhCdf9YuwRD9vGfFvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306427;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797326220;
+	b=JcjdGiJ4cR18Z10MLbWBFV/IzDRa+ObZ9uuRWzTsOpXq8B+Cnqt4tbpJY9rrJHBNQk7x
+	 DlNYJxdgDTW0ZYgmRj0LMGLE9/b/rO76K8av5P77dE0/Ejou0uNusoR10ibWHmiM9cALp
+	 PEZQFzVS7zIbJoKiRA9FBq0uJL4PGgVpmtx14C6CbGbgJIOCZu1t3va9mPOb5blIyd1K7
+	 u2+Zy3ecYVP0nitLeub7ycO/2jU85DrkGt+2zhzPbd9yIrDNJFEuKsSQe36VUUxoA37Yt
+	 9G1nRGRMhraPE/foSCGHBzwNs0qwTUOY0CuEVjxf9G3KN1yyCgzH8/8btxmuZxck3QA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326220;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZGPuFADxQAaa4mn8231KJsLQMEVe85Jtem05vtzywOk=;
-	b=rMPQyI3OqjnZltAbfXgl+RpnRBDR54uAw9VshEfo5qDTDa8uPRqdDLlD0Ch+6K3VtiZZ
-	 dRdA1mm1crOT5lieTwH4y1vg+HI1yIBBDLheth6PAnLlps7uy5X+kcIcBgWe6/25Us7GA
-	 OZrr1N9plmGGyX8GUKtxID4wZzeiSaWhZHLEWRtZiej0wGT1eHdChc0YwRW7Pr5kDDDLf
-	 YlTOcbPST8XgFrgBzJa3avjiIz+sKf8h0gGKzHvUUikn4H8mxqJsx2jTgjyy15OMv+rc7
-	 LswRCcqIwFrKb1hXhbPtb/Pq0mvdi9/bUt4IJ4kiHNxq2DAqN1lNpB/rwNw84dtqevg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VOCtCWWu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
+	b=Os7TBFQ9fDGO1bvEM/L3naF+iaZMXmublqknOfrGvok0G6rj5jjpJohuySOlKm61Km7B
+	 cqYXd7HMGi3sk9LcL7RqeLeCKihqvpN36pDkwP9lFPZF3/MtPS21vhtH+4lKmWyfBnk5C
+	 FpQqnmSeeRtPlWkisSWnaGPxHq1lW95WPed75IC/A0kXVY9WYq/R8TaYgGLXEhIzY8uJx
+	 PFPXhsDxvPOywUdyS76kL4H17kp42P3Bvto9wy0MQY2OoylORfQtKCD5wgOmS7B+rQtmr
+	 Jmcp/oa/5S7aTg90TxIm2WO5xSEHeXYkQvttjb41UThm0GrZ8tKufKbt3twfUjZd44Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=OsvaN4FR;
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74770606A31F
-	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 03:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74770606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D190E606A32E
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 09:16:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D190E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VOCtCWWu
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-54492d8a988so184311cf.0
-        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 19:47:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797306425; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D0+a6zKV4u9Ipgv02ART1PCEPiKS8Qx+d/CO395w4A4IJuyigPRxFQjuBst5gSVCeE
-         cvF0QAXDTUU+uO9giqLAXtnE+uE8yYB2DmNXw2hpVIgTfh4JDlIDVZ1V6q9LK7ckZppJ
-         8Vk70qKhKibSj72O5golHsqdcUhEQHgM6EMS7Gu/7Jyd+NsfZh1wf4MZ0TqMUfjrmOXr
-         ttr9Igi6u+JanKJCORQMDhtsJYmfE53s+pXpHVvMiJo4IKaRE/YG46C79qiK5rlolFEA
-         96i2vxEUWt45g3LPp4E3dQO9LO8FJNh/Pp4xClWwYbAiJry3Ry8boMVutnmetOf6JSHF
-         H6tw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZGPuFADxQAaa4mn8231KJsLQMEVe85Jtem05vtzywOk=;
-        fh=G25Wq4nT38dMAAuXlzAW3NCS69nA13p1F/ZFGCWgJQw=;
-        b=d1vtBLrCGgMe7MlA9XNhkHr+39vEe1SlpnfSLLbMF8JtmjqVNfv9JbDNdReCE/y4Vp
-         Od1np5O5wRvmtTnBBF7hgR3L9zqvzD6AbQfFVWXoXOnazy/mGLYjaIg14PncL5/y0vUJ
-         1/P5u1EzLM2IKPHoNztBxPuUWxkctDF7gMljhtEoE1QlnNSLfKjUKwJCnSlHfr++kcvj
-         g7HQJd3oTkN2e0mtTDnQsmZokyodBc/4X8UBAgVfIeIT42ZdkZobVMv0LU/VseDCMGB4
-         BA537Ylw3B4P3ZqekvU2CHDt7JCdq5T9F+XzQOJUqKap1mdUKxqWxeTnBBtwY8OzVO8v
-         hMTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=OsvaN4FR
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b00573377eso4353091fa.1
+        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 01:16:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797306425; x=1797911225; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=resnulli.us; s=google; t=1797326218; x=1797931018; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ZGPuFADxQAaa4mn8231KJsLQMEVe85Jtem05vtzywOk=;
-        b=VOCtCWWurab2YZWiwhgvpI8I2BFuFqCp/hicqLn1DfTjdyfo7p77iH+nOHrKGA6aH5
-         aUO+EYQZsX8C2MhDyu2Ya2S+pXzOHj2MdZ+1SxgjjpVhXnQf9NT+WJDzkmtSxGdGyxEp
-         dd3liR8a9hndFBjTMGukg0xBWxwREecTbRiHdMUL4c7eFrOgtgYaknrWhTL7OM1uT+hO
-         Tri/TBFzBfsAeghzT8o1bYt1dRXoVI7kv+ZzPXA6J0dkbkNk7UyHVMYaEgeLV1lMmwfa
-         ce0GdLcFWCQpbRh0TNfKNZhDqhudCXi1bGvD/QdzZuXTT8rB5XE9KRS913cyGDERbYlj
-         2fFQ==
+        bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
+        b=OsvaN4FRIOfNIY+6Chxy0cvMnfieNfpQHMipI7sC9Afyxz8ydhOgC613anxROOQkZ2
+         1aJDYeaoZO6FXUzss4dS3+IWU8J2RnCbofLj8QKX5oQL0XUMortd7/Fw9A39aaeHbAZ/
+         Rg7NjrL7ulInyFqKL2HCPs5+cX+oueLqnJMHIQVIQuqyvIVXzhupuKE03MV9/lFpaVGh
+         KbkhmTdfJXgzGN+YqLIJV/B1zyksOYdgJIGs50jyTWQWMlFzU7twt45ByscUXEZJw8fP
+         aXRksNBwSLjSFg3bLD2NP+KC9P8hw8IktjUbmrMFwglHJuDdPPOqeCq/q/BUXjUjTebG
+         9N4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797306425; x=1797911225;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797326218; x=1797931018;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZGPuFADxQAaa4mn8231KJsLQMEVe85Jtem05vtzywOk=;
-        b=IiZ9DHh8pUnUUdVYg46voeB0zTdU+iotAOFPRVXNHx7OOzuSMNHgquhYiL2r2wY6tw
-         C+FAhOhnlUqIAbe9fwYm3thb6dl/m8y3fOSaatI/sVfjM6eFjr3ZeNWhD4vnLfie3LpJ
-         oosK6n9XE2nIwtkVzl8pFatSYRKt78IQySJMxiFZ3JAs/aHpyaJLhfg8RkRZm2+drbjp
-         kE/+ZaeNPfYosYoeZRyY87QcfiKA6MCspnEAZsTh4UDqQcqxIaGtYBp+AGG9zETGY/kH
-         cdR4BPTzMwrsKk39wrQMF+KyxtUuQ/l5HypmB+rbdGq28w3eXdyscxnl0KxR4zVkMK7t
-         pCkw==
-X-Forwarded-Encrypted: i=1; AL+hErGSyyJQpF3E+Vel0zjrh5aktUMAbPRrhN1QpPbt1iAR77g/zTwurukNYGREAcY4936dTYFojSBxLV8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DNIK23lhkAUMaCyW4vqF8lwq+TKBVLWKvQkxO0UASZ03QtP4g
-	N6pBwWFm14nvZLVVPrUTlafRS5tIRHcFR4ypHbeAQRNTNCw/G4GrvGDY//Qhs+nt3/tOUZUkPFC
-	+GbkGrgvkNrMUujNMA0P89/tDTHOJrERbJUmn6RSD
-X-Gm-Gg: AZFdTZfQLSyEdbrl9Ihh/vUrlbDngIY6YY5yo1QRgPJqkJTHBn7YajmSOwjOD+uIh/0
-	QH/pO+GOCmwjhwqG6unIViD2TAUmHBc0gxFnnv9/DvNb8Hx/9Srw48RDtSfMRj8MY7zU8ynTQyu
-	WY71Y2zjUs0Y82MtXtIPKWHfmopF4+81rbPq1E4XSgKBRsOiINfmVZHTLOW7Q3NNWhwfWhE4YXn
-	7J193Y0pv49uQV3dkAlHZN8pDSbvxmmzEZIU13p8CCG8ITkAWbp9TmaF3vAbxkbcNfHWo2gGRQI
-	iFz/GQtNRBUgnKggOUO9lLwYxr4btcc9Wg8Tt1UJ+7FnSUnmdMD8JQWZ9YDwdgE4LKRQAQIzbJs
-	kty8XoUCuWq0XZAxx+gT43OeEnbaIQswL4B7H9CsGoRgsTtzc3qNhk6Z9Ik4GkujnhrZdJ1SvGl
-	bkz23e5QVcYM5A9OEJyUx0XsTfuUH18sANqE3GSwQ+Hd70Mg==
-X-Received: by 2002:a05:622a:992:b0:55e:369e:5cdb with SMTP id
- d75a77b69052e-5602f3acd0cmr6019451cf.16.1797306424799; Mon, 14 Dec 2026
- 19:47:04 -0800 (PST)
+        bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
+        b=ysxeY6wJJnQmmNlBR030qE8ods9tBfdBc6Fj3CZP0zu3hGQqdelsT2CCY/65u80mOp
+         Ie0FclcjjSiwVMmHtERbw2uMktm634SFgKuv7dkFWaI3BkMm5CRa02wOzGkzmLO7YiGd
+         WJiNglFV2d8+WQjcNMS4r2SQHN6Ss4MemEewRb1RmmQpzDv59PBsSu2qysZIJzDBlbdz
+         XHMjP4AbMXhvgeOqkpSz+dADplatY5gHL7/FG02Rhivxlbv4hHHMOSUmotPcNUKBfG98
+         vcJPIxYaEiokKqLXlsxL/JXJW47euntkvmu+WYEQAMOFwUaH8+zF0I2lIic39zKeiJUN
+         E4Qg==
+X-Forwarded-Encrypted: i=1; AL+hErHL0eB9mgfN7GoTdCd35L4xuYrlsbQvgMOcoOLWTUVOLBsV79jUk4W9b8Z4bID90jNVR0EMT1JBKVg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp6bjWzRF7v+5K5BgITUjNd6mw9R2YpdNY+/X1vcm1cf1diKpp
+	VFW8jYwz9fB+h1srv53U0DCDIRPNjN2WPrmacrIno686ZiDdXeL5FywYOXbJVnCgXKs=
+X-Gm-Gg: AZFdTZed9GE62Lg9p9fDfyDq63GDH4semHoj9uJO+beEzrbmGeHmemN1qh9S9zcUncl
+	N5lskNRgBBobRYsugfWTV0WTQj+Rp6OuVJWqBvxkX4lK3OvXsX0SogjCPijnP/xDy9hQfNziDC7
+	E+mzRwh7JyP9y3fzBD/BGMSV/r55+f6yMVK61k/TjO2+hiA+qvFQR8zb+0yUfIAi69lBCKj6xzn
+	ll/Cs9jzPuAPfQDJqfr8PGQznDUOIfVQWJKQiw9gyfx6bnTU80UMbsvIJ/7VzgUAJBv7vkJOHv8
+	B1W080SWW+C1cxLzgoQql3A0pHNiJmMWldDkOvD7Q+NrflyX0X8onmlQZ5iZRcp4exQkUhiRgkc
+	lJkPOxyu42iuA5IuU5KSRgPVMqNBhrSH4F7eDlLQR56xvtICe32Yikzd3gtPnSClGyCM1KOWfse
+	eTCeRk3w/m0wPTTyUqFZB+5Rh6RW120El2BIIB3XCx13GNZYHhHwtavb8TgxI5AblthszcWLoL8
+	Y+cHV/5GdKuwxBB1zwCnRSrWIFAwo1sUaUe5C22U6lvPDWfK36kAaT99p+y9mQ0rW3imgEqIDd7
+	TA0BcqeDtb+8Rm9eOrP07Ulq6A/hJlo/iP0kOn+G
+X-Received: by 2002:a05:6512:1094:b0:5c3:9b93:c264 with SMTP id 2adb3069b0e04-5c53e76978dmr596838e87.21.1797326217225;
+        Tue, 15 Dec 2026 01:16:57 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm298301e87.78.2026.12.15.01.16.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 01:16:56 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:16:50 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <ayEBQFMmMfPi534x@FV6GYCPJ69>
+References: <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axKOsolwxcVp0oxE@FV6GYCPJ69>
+ <axL5AoaIN8KYeaT8@intel.com>
+ <axa5KNdTgiGop9RV@FV6GYCPJ69>
+ <20261207135522.GA4186851@nvidia.com>
+ <axbOhaGYLd6J3q6o@FV6GYCPJ69>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -105,410 +115,164 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
- <20261214030448.2826328-5-souravpanda@google.com> <20261214162237-mutt-send-email-mst@kernel.org>
-In-Reply-To: <20261214162237-mutt-send-email-mst@kernel.org>
-From: Sourav Panda <souravpanda@google.com>
-Date: Mon, 14 Dec 2026 19:46:53 -0800
-X-Gm-Features: Aa3M54o1Vjxn-evnOxdHY9-W5Gwj5_1pSlgIQzXy-9cZA0eQEmOHwN3Tw9G5kEc
-Message-ID: <CANruzcRZB-kmLP=VWMR4cakSXWB8imVquJAcX+OAaxB886PEJw@mail.gmail.com>
-Subject: Re: [PATCH 4/7] virtio_pmem: add VIRTIO_PMEM_F_DISCARD
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz, 
-	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axbOhaGYLd6J3q6o@FV6GYCPJ69>
 
-On Mon, Dec 14, 2026 at 1:23=E2=80=AFPM Michael S. Tsirkin <mst@redhat.com>=
- wrote:
+Mon, Dec 07, 2026 at 04:47:10PM +0100, jiri@resnulli.us wrote:
+>Mon, Dec 07, 2026 at 02:55:22PM +0100, jgg@nvidia.com wrote:
+>>On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
+>>> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
+>>> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
+>>> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>>> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>>> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>>> >> 
+>>> >> [..]
+>>> >> 
+>>> >> >>> >The comment should be improved to define what consitutes a 'format'. I
+>>> >> >>> >was advocating that the format should define enough to check the
+>>> >> >>> >signature and the challenge universally.
+>>> >> >>> >
+>>> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>>> >> >>> >
+>>> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>>> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>>> >> >>> >challenge and uses the CWT packaging which defines how the signature
+>>> >> >>> >is placed.
+>>> >> >>> >
+>>> >> >>> >I think ARM uses this format too, IDK what AMD uses.
+>>> >> >>> >
+>>> >> >>> >The EAT itself should have information inside that describes the
+>>> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>>> >> >>> 
+>>> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
+>>> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
+>>> >> >>
+>>> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
+>>> >> >>supposed to be self describing so userspace should be able to
+>>> >> >>understand what it is after looking inside it.
+>>> >> >
+>>> >> >Okay.
+>>> >> 
+>>> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
+>>> >> find this anywhere. Could someone from Intel jump in and point me to
+>>> >> where this is claimed? Peter?
+>>> >
+>>> >Hi Jiri,
+>>> >
+>>> >The public documentation is not out yet. Intel should publish something
+>>> >in the near future. The DICE-based quotes will be in the CWT EAT format,
+>>> >but I think the exact details are still in the works.
+>>> 
+>>> Okay, thanks for confirmation. I will make this a generic cwt-eat format
+>>> then.
+>>
+>>But just to be really clear, use of the cwt-eat format would require
+>>that the eat be self-describing, ideally in a consistent way.
+>>
+>>IIRC there is a standard locator in the EAT that you should be using.
+>>
+>>I'd really be happy to see drivers come with dumps of what are in
+>>their tokens before we allow them to use these generic
+>>interfaces. Just so we know it is being done properly. Maybe that is
+>>too much of a dream..
 >
-> On Mon, Dec 14, 2026 at 03:04:45AM +0000, Sourav Panda wrote:
-> > A virtio-pmem guest can ask the host to flush the region, but it cannot
-> > tell the host that part of the region is no longer needed.  The host ha=
-s
-> > to preserve every page the guest ever touched for as long as the device
-> > exists.
-> >
-> > Add a discard request, negotiated with a new feature bit
-> > VIRTIO_PMEM_F_DISCARD.  The device advertises two config fields:
-> > discard_granularity, the alignment in bytes that offsets and lengths
-> > must respect, and max_discard_extents, the number of extents it accepts
-> > per request.  A request carries a count followed by {offset, len}
-> > extents relative to the start of the region.  The device validates ever=
-y
-> > extent before it releases anything and completes the request once all
-> > of them are released, after which the guest reads zeroes from those
-> > ranges.  The status word, so far only zero or non-zero, gets named
-> > values so the device can tell an invalid request from an I/O error.
-> >
-> > The driver does not trust the advertised values.  A granularity that is
-> > not a power of two or is smaller than PAGE_SIZE, or an extent count of
-> > zero, turns the feature off, both when features are validated and when
-> > the config is read again in probe.  A discard status the driver does no=
-t
-> > know is treated as -EIO.  Flush is unchanged and still turns any non-ze=
-ro
-> > status into -EIO.
-> >
-> > Discard requests go through virtio_pmem_submit() like flushes and are
-> > serialized with them by flush_lock.  A call with more ranges than the
-> > device accepts is split into several requests, so a failure part way
-> > through leaves the earlier requests applied.
-> >
-> > The request is installed as the discard operation of the nd_region, so
-> > device-dax can use it in a later patch without knowing about virtio.
-> >
-> > Signed-off-by: Sourav Panda <souravpanda@google.com>
-> > ---
-> >  drivers/nvdimm/nd_virtio.c       | 81 +++++++++++++++++++++++++++++++-
-> >  drivers/nvdimm/virtio_pmem.c     | 31 ++++++++++++
-> >  drivers/nvdimm/virtio_pmem.h     |  5 ++
-> >  include/uapi/linux/virtio_pmem.h | 49 ++++++++++++++++++-
+>Okay, I'm starting to be a bit clueless about how exactly to lay this
+>out. I used AI to decode the CCA and TDX DICE samples. Here are the
+>layouts at the same level of detail:
 >
-> Please note any changes to this file need to be
-> accompanied by a virtio spec patch and sent to
-> virtio TC mailing list.
+>Arm CCA, delegated mode [1][2]:
 >
-> We do not want feature bit conflicts, they are way too painful.
+>    CBOR tag 907: CCA evidence collection
+>      map key 44234: Platform evidence
+>        [263, byte string containing CBOR]
+>          CBOR tag 18: COSE_Sign1
+>            headers, Platform claims (including eat_profile), signature
+>      map key 44241: Realm evidence
+>        [263, byte string containing CBOR]
+>          CBOR tag 18: COSE_Sign1
+>            headers, Realm claims (including eat_profile), signature
 >
+>44234 and 44241 are map keys, not CBOR tags. 263 is the content-format
+>number for application/eat+cwt. Both members are CWT EATs, even though
+>neither has the optional CWT tag 61 [3]. The Platform token binds the
+>Realm signing key, so the verifier needs both. In CCA direct mode,
+>the Realm member is a bound claims set, not a second signed token.
+>
+>Intel TDX, DICE [4][5]:
+>
+>    CBOR tag 61: CWT
+>      CBOR tag 18: COSE_Sign1
+>        protected header: signing algorithm
+>        unprotected header: X.509 certificate bag (x5bag, label 32)
+>        signed claims: eat_profile, REPORTDATA, measurements
+>        signature
+>
+>This is one CWT EAT. The nine certificates in the sample are carried
+>in its header; they are not additional EATs. The sample carries the
+>challenge binding in REPORTDATA (claim -212), not eat_nonce (10).
+>
+>Intel TDX, legacy DCAP [6]:
+>
+>    Intel binary Quote (no CBOR tags)
+>      versioned header
+>      TD measurements and REPORTDATA
+>      quote signature and certification data
+>
+>The distinction is at the outermost level: CCA returns a collection
+>containing CWT EATs, TDX DICE returns a single CWT EAT, and legacy
+>TDX returns a binary Quote. So each needs to be treated differently.
+>
+>Any ideas?
 
-Yep, my apologies. Thanks for the guidance. Here you go:
+Getting back to this one. I did not make it "cwt-eat" in the end.
+This is what I have for RFCv3:
 
-https://lore.kernel.org/all/20261215034222.3075178-1-souravpanda@google.com=
-/
+The base family gets one generic format, "cbor": a CBOR data item
+that says what it is, by its outermost tag, which is a registered
+one, and by the eat_profile of every EAT in it. The kernel says no
+more than that. Userspace decodes the item, picks the parser by the
+outer tag and gets to the EATs, which it would do anyway. One value
+covers both tokens:
 
->
-> >  4 files changed, 163 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/drivers/nvdimm/nd_virtio.c b/drivers/nvdimm/nd_virtio.c
-> > index b99679611f5c8..1b13d68f2ca0c 100644
-> > --- a/drivers/nvdimm/nd_virtio.c
-> > +++ b/drivers/nvdimm/nd_virtio.c
-> > @@ -38,7 +38,7 @@ static bool virtio_pmem_req_done(struct virtio_pmem_r=
-equest *req)
-> >
-> >  static void virtio_pmem_complete_err(struct virtio_pmem_request *req)
-> >  {
-> > -     req->resp.ret =3D cpu_to_le32(1);
-> > +     req->resp.ret =3D cpu_to_le32(VIRTIO_PMEM_RESP_TYPE_EIO);
-> >       virtio_pmem_signal_done(req);
-> >  }
-> >
-> > @@ -128,7 +128,7 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
-> >       while ((req_data =3D virtqueue_get_buf(vq, &len)) !=3D NULL) {
-> >               virtio_pmem_clear_inflight(vpmem, req_data);
-> >               virtio_pmem_wake_one_waiter(vpmem);
-> > -             if (READ_ONCE(vpmem->broken))
-> > +             if (READ_ONCE(vpmem->broken) || len < sizeof(req_data->re=
-sp))
-> >                       virtio_pmem_complete_err(req_data);
-> >               else
-> >                       virtio_pmem_signal_done(req_data);
-> > @@ -138,6 +138,22 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
-> >  }
-> >  EXPORT_SYMBOL_GPL(virtio_pmem_host_ack);
-> >
-> > +/* Translate a VIRTIO_PMEM_RESP_TYPE_* wire status into an errno. */
-> > +static int virtio_pmem_resp_to_errno(u32 ret)
-> > +{
-> > +     switch (ret) {
-> > +     case VIRTIO_PMEM_RESP_TYPE_OK:
-> > +             return 0;
-> > +     case VIRTIO_PMEM_RESP_TYPE_EINVAL:
-> > +             return -EINVAL;
-> > +     case VIRTIO_PMEM_RESP_TYPE_ENOTSUP:
-> > +             return -EOPNOTSUPP;
-> > +     case VIRTIO_PMEM_RESP_TYPE_EIO:
-> > +     default:
-> > +             return -EIO;
-> > +     }
-> > +}
-> > +
-> >  /*
-> >   * Submit one request buffer to the device and wait for the host to co=
-mplete
-> >   * it.  Takes ownership of @req_data and drops the caller's kref befor=
-e
-> > @@ -282,6 +298,67 @@ static int virtio_pmem_flush(struct nd_region *nd_=
-region)
-> >       return status ? -EIO : 0;
-> >  }
-> >
-> > +struct virtio_pmem_discard_request {
-> > +     struct virtio_pmem_request base;
-> > +     struct virtio_pmem_discard_req dreq;
-> > +};
-> > +
-> > +/* virtio_pmem_req_release() frees the allocation through &base */
-> > +static_assert(offsetof(struct virtio_pmem_discard_request, base) =3D=
-=3D 0);
-> > +
-> > +/**
-> > + * virtio_pmem_discard - ask the host to release the backing of ranges
-> > + * @nd_region: region created by virtio_pmem_probe()
-> > + * @ranges: physical address ranges (inclusive end), validated by
-> > + *          nvdimm_discard()
-> > + * @nr: number of ranges
-> > + *
-> > + * Sends the ranges in requests of at most vpmem->max_discard_extents
-> > + * extents.  The host releases all extents of a request, or none if it
-> > + * rejects one, before completing it; the ranges then read back as zer=
-oes.
-> > + * A failure leaves the requests sent before it applied.
-> > + *
-> > + * Return: 0 on success, -ENOMEM, or the error reported by the host.
-> > + */
-> > +int virtio_pmem_discard(struct nd_region *nd_region, const struct rang=
-e *ranges,
-> > +                     unsigned int nr)
-> > +{
-> > +     struct virtio_device *vdev =3D nd_region->provider_data;
-> > +     struct virtio_pmem *vpmem =3D vdev->priv;
-> > +     struct virtio_pmem_discard_request *vreq;
-> > +     unsigned int i, chunk;
-> > +     u32 status;
-> > +     int err;
-> > +
-> > +     for (; nr; ranges +=3D chunk, nr -=3D chunk) {
-> > +             chunk =3D min(nr, vpmem->max_discard_extents);
-> > +             vreq =3D kzalloc(struct_size(vreq, dreq.extents, chunk),
-> > +                            GFP_NOIO);
-> > +             if (!vreq)
-> > +                     return -ENOMEM;
-> > +
-> > +             vreq->dreq.type =3D cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_DISC=
-ARD);
-> > +             vreq->dreq.count =3D cpu_to_le16(chunk);
-> > +             for (i =3D 0; i < chunk; i++) {
-> > +                     vreq->dreq.extents[i].offset =3D
-> > +                             cpu_to_le64(ranges[i].start - vpmem->star=
-t);
-> > +                     vreq->dreq.extents[i].len =3D
-> > +                             cpu_to_le64(range_len(&ranges[i]));
-> > +             }
-> > +
-> > +             err =3D virtio_pmem_submit(vpmem, &vreq->base, &vreq->dre=
-q,
-> > +                                      struct_size(&vreq->dreq, extents=
-,
-> > +                                                  chunk), &status);
-> > +             if (err)
-> > +                     return err;
-> > +             err =3D virtio_pmem_resp_to_errno(status);
-> > +             if (err)
-> > +                     return err;
-> > +     }
-> > +     return 0;
-> > +}
-> > +EXPORT_SYMBOL_GPL(virtio_pmem_discard);
-> > +
-> >  static void virtio_pmem_flush_work(struct work_struct *work)
-> >  {
-> >       struct virtio_pmem_flush_work *flush;
-> > diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.=
-c
-> > index 3e06ff34c4afc..f654c4b0af283 100644
-> > --- a/drivers/nvdimm/virtio_pmem.c
-> > +++ b/drivers/nvdimm/virtio_pmem.c
-> > @@ -45,9 +45,22 @@ static void virtio_pmem_del_vqs(struct virtio_pmem *=
-vpmem)
-> >       vpmem->req_vq =3D NULL;
-> >  }
-> >
-> > +/* Read the discard parameters; false if the device advertises unusabl=
-e ones */
-> > +static bool virtio_pmem_discard_config(struct virtio_device *vdev,
-> > +                                    u64 *granularity, u32 *max_extents=
-)
-> > +{
-> > +     virtio_cread_le(vdev, struct virtio_pmem_config, discard_granular=
-ity,
-> > +                     granularity);
-> > +     virtio_cread_le(vdev, struct virtio_pmem_config, max_discard_exte=
-nts,
-> > +                     max_extents);
-> > +     return nvdimm_discard_granularity_valid(*granularity) && *max_ext=
-ents;
-> > +}
-> > +
-> >  static int virtio_pmem_validate(struct virtio_device *vdev)
-> >  {
-> >       struct virtio_shm_region shm_reg;
-> > +     u64 granularity;
-> > +     u32 max_extents;
-> >
-> >       if (virtio_has_feature(vdev, VIRTIO_PMEM_F_SHMEM_REGION) &&
-> >               !virtio_get_shm_region(vdev, &shm_reg, (u8)VIRTIO_PMEM_SH=
-MEM_REGION_ID)
-> > @@ -56,6 +69,13 @@ static int virtio_pmem_validate(struct virtio_device=
- *vdev)
-> >                               VIRTIO_PMEM_SHMEM_REGION_ID);
-> >               __virtio_clear_bit(vdev, VIRTIO_PMEM_F_SHMEM_REGION);
-> >       }
-> > +     if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-> > +         (!vdev->config->get ||
-> > +          !virtio_pmem_discard_config(vdev, &granularity, &max_extents=
-))) {
-> > +             dev_notice(&vdev->dev,
-> > +                        "invalid discard config, disabling discard\n")=
-;
-> > +             __virtio_clear_bit(vdev, VIRTIO_PMEM_F_DISCARD);
-> > +     }
-> >       return 0;
-> >  }
-> >
-> > @@ -66,6 +86,8 @@ static int virtio_pmem_probe(struct virtio_device *vd=
-ev)
-> >       struct virtio_pmem *vpmem;
-> >       struct resource res;
-> >       struct virtio_shm_region shm_reg;
-> > +     u64 granularity;
-> > +     u32 max_extents;
-> >       int err =3D 0;
-> >
-> >       if (!vdev->config->get) {
-> > @@ -133,6 +155,14 @@ static int virtio_pmem_probe(struct virtio_device =
-*vdev)
-> >       }
-> >
-> >       ndr_desc.flush =3D async_pmem_flush;
-> > +     /* The config is read again here, so it is checked again */
-> > +     if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-> > +         virtio_pmem_discard_config(vdev, &granularity, &max_extents))=
- {
-> > +             vpmem->max_discard_extents =3D
-> > +                     min_t(u32, max_extents, ND_DISCARD_MAX_RANGES);
-> > +             ndr_desc.discard =3D virtio_pmem_discard;
-> > +             ndr_desc.discard_granularity =3D granularity;
-> > +     }
-> >       ndr_desc.provider_data =3D vdev;
-> >       set_bit(ND_REGION_PAGEMAP, &ndr_desc.flags);
-> >       set_bit(ND_REGION_ASYNC, &ndr_desc.flags);
-> > @@ -219,6 +249,7 @@ static int virtio_pmem_restore(struct virtio_device=
- *vdev)
-> >
-> >  static unsigned int features[] =3D {
-> >       VIRTIO_PMEM_F_SHMEM_REGION,
-> > +     VIRTIO_PMEM_F_DISCARD,
-> >  };
-> >
-> >  static struct virtio_driver virtio_pmem_driver =3D {
-> > diff --git a/drivers/nvdimm/virtio_pmem.h b/drivers/nvdimm/virtio_pmem.=
-h
-> > index 81082a4a215b3..82377a1ffe902 100644
-> > --- a/drivers/nvdimm/virtio_pmem.h
-> > +++ b/drivers/nvdimm/virtio_pmem.h
-> > @@ -68,10 +68,15 @@ struct virtio_pmem {
-> >       /* Memory region information */
-> >       __u64 start;
-> >       __u64 size;
-> > +
-> > +     /* Extents per discard request, set if VIRTIO_PMEM_F_DISCARD is u=
-sed */
-> > +     u32 max_discard_extents;
-> >  };
-> >
-> >  void virtio_pmem_host_ack(struct virtqueue *vq);
-> >  void virtio_pmem_mark_broken(struct virtio_pmem *vpmem);
-> >  void virtio_pmem_drain(struct virtio_pmem *vpmem);
-> >  int async_pmem_flush(struct nd_region *nd_region, struct bio *bio);
-> > +int virtio_pmem_discard(struct nd_region *nd_region, const struct rang=
-e *ranges,
-> > +                     unsigned int nr);
-> >  #endif
-> > diff --git a/include/uapi/linux/virtio_pmem.h b/include/uapi/linux/virt=
-io_pmem.h
-> > index ede4f3564977d..2698f7a7410a2 100644
-> > --- a/include/uapi/linux/virtio_pmem.h
-> > +++ b/include/uapi/linux/virtio_pmem.h
-> > @@ -17,6 +17,11 @@
-> >  /* Feature bits */
-> >  /* guest physical address range will be indicated as shared memory reg=
-ion 0 */
-> >  #define VIRTIO_PMEM_F_SHMEM_REGION 0
-> > +/*
-> > + * Device supports VIRTIO_PMEM_REQ_TYPE_DISCARD: the guest can ask the=
- host
-> > + * to release the backing store of ranges of the pmem region.
-> > + */
-> > +#define VIRTIO_PMEM_F_DISCARD 1
-> >
-> >  /* shmid of the shared memory region corresponding to the pmem */
-> >  #define VIRTIO_PMEM_SHMEM_REGION_ID 0
-> > @@ -24,12 +29,29 @@
-> >  struct virtio_pmem_config {
-> >       __le64 start;
-> >       __le64 size;
-> > +     /*
-> > +      * Valid when VIRTIO_PMEM_F_DISCARD is negotiated:
-> > +      * @discard_granularity: power-of-2 byte alignment (>=3D PAGE_SIZ=
-E) for
-> > +      *   discard extent offsets and lengths.
-> > +      * @max_discard_extents: maximum number of extents per discard re=
-quest,
-> > +      *   1..65535 (virtio_pmem_discard_req.count is 16 bits wide).
-> > +      */
-> > +     __le64 discard_granularity;
-> > +     __le32 max_discard_extents;
-> > +     __le32 reserved;
-> >  };
-> >
-> >  #define VIRTIO_PMEM_REQ_TYPE_FLUSH      0
-> > +#define VIRTIO_PMEM_REQ_TYPE_DISCARD    1
-> > +
-> > +/* Host return status (struct virtio_pmem_resp.ret) */
-> > +#define VIRTIO_PMEM_RESP_TYPE_OK     0
-> > +#define VIRTIO_PMEM_RESP_TYPE_EIO    1
-> > +#define VIRTIO_PMEM_RESP_TYPE_EINVAL 2
-> > +#define VIRTIO_PMEM_RESP_TYPE_ENOTSUP        3
-> >
-> >  struct virtio_pmem_resp {
-> > -     /* Host return status corresponding to flush request */
-> > +     /* Host return status corresponding to the request */
-> >       __le32 ret;
-> >  };
-> >
-> > @@ -38,4 +60,29 @@ struct virtio_pmem_req {
-> >       __le32 type;
-> >  };
-> >
-> > +struct virtio_pmem_discard_extent {
-> > +     /* byte offset relative to the start of the pmem region */
-> > +     __le64 offset;
-> > +     /* number of bytes, non-zero */
-> > +     __le64 len;
-> > +};
-> > +
-> > +/*
-> > + * VIRTIO_PMEM_REQ_TYPE_DISCARD request.  Offsets and lengths must be
-> > + * multiples of virtio_pmem_config.discard_granularity, and @count mus=
-t be
-> > + * in 1..virtio_pmem_config.max_discard_extents.  The device validates=
- every
-> > + * extent before releasing any backing store (e.g. fallocate(FALLOC_FL=
-_PUNCH_HOLE)
-> > + * on the host file) and only completes the request once all extents h=
-ave
-> > + * been released; subsequent guest reads of the ranges return zeroes.
-> > + */
-> > +struct virtio_pmem_discard_req {
-> > +     /* VIRTIO_PMEM_REQ_TYPE_DISCARD */
-> > +     __le32 type;
-> > +     /* reserved, must be zero */
-> > +     __le16 flags;
-> > +     /* number of valid entries in @extents */
-> > +     __le16 count;
-> > +     struct virtio_pmem_discard_extent extents[];
-> > +};
-> > +
-> >  #endif
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+    Arm CCA token         tag 907 over a CMW collection (RFC 9999),
+                          the Platform and Realm tokens in it
+    TDX DICE-based Quote  tag 61 over tag 18, one CWT EAT
+
+"cwt-eat" would fit the second and not the first, and a value per
+wrapper (CWT, CMW, detached EAT bundle, ...) would only repeat the
+outer tag.
+
+The standard locator you mentioned is eat_profile, claim key 265
+(RFC 9711, section 4.3.2). EAT leaves it optional, "cbor" asks for it
+in every EAT of the object. Both samples have it. The TDX one says
+"2.16.840.1.113741.1.16.1".
+
+A format is now the encoding alone: enough to parse the object
+without knowing which device made it. Where the bytes do not say what
+the content is, the object gets a profile, the third enum from the
+event log discussion [1]:
+
+    Object                Format         Profile
+    Arm CCA token         cbor
+    TDX DICE-based Quote  cbor
+    TDX DCAP Quote        dcap-quote
+    CCEL log              tcg-event-log  uefi-cc
+
+"dcap-quote" is defined by the TDX family and "quote-dice" is gone.
+The CCA row is what its provider would list, it is not in my series.
+CBOR that does not say what it is can't be listed as plain "cbor",
+its family has to add a profile value and list it with that. That
+goes for a CCA token whose Realm token leaves eat_profile out, which
+the CCA draft allows [2].
+
+evidence-get lists the representations an object may come in, each a
+format and, where it has one, a profile. The result of
+evidence-collect names the one it came in.
+
+This is less than what you first asked of a format, to be enough to
+check the signature and the challenge universally. The signature is
+found the same way everywhere, it is COSE. The profile says where the
+challenge is: the TDX sample has it in REPORTDATA (claim -212), not
+in eat_nonce.
