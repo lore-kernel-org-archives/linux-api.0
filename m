@@ -1,156 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797292844;
-	b=IcdYT82w4aqNmetuqpi9EyDw88XRMMiznXOkk/yN6ImfVv2a0KFrJj4nbYjCx9SUWBi4
-	 nFgtqWdqNo1/eVNAPyO/L4XtCrEBFcBCY9fuAJSNzDXafO5CXv0rJMVEZYVe6m0pBIkrD
-	 skyhIbD6n4egLTu/Sou0amYT5Y6boGCWc4pvO3t6m9g6TKslnJ/cqENInuSFr8NGwfB6b
-	 aKJThtc19/A/wO/Lz5fBhKoPubVpeCwDUexZFTnmMHxZ7qtff9Zv5L4EMES3NhZx5I6ky
-	 vGh+6WeXg5CfykWEbppPXCzQRcQMZwY2aSvAHhv3QC74HOxf2sauluvAmISf+ZRwafw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292844;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=KrdL+c8X2eUeObmoih1SIExvIgRml14SQx5qoxO8BKc=;
-	b=PRQpmZxDP4cOOal/AELcbqmbgLhjabgRAe4GOhha9aeeT8a1nlEjaKJfCeiwx9fJe9Bi
-	 +NJ+a2BZQGoWBSB6gwhxIJ7/gOjibh1Z3yCKiLGVJlkzOomSOv0FnvLVhBfNCrWSRUYWx
-	 ghUXJsTHjMhntzmU9dAN70EoYuY4fU3TlMdC5UUO/y0ejBavwGmWJ2SMDTBGNj3DXvUQ8
-	 zrkm5F9DQtohswDoC7xWZqJf06u29YYEI1VtrUbJn74i/M6WmwhuHWroRoRmHckm89tIz
-	 1y9qsPZtesR4ImI6ngg12WfQQn8JexnvdIpSb3DIeHQvtZzdW7h/TU6EHJtStnRr9eQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Quk4eTok;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797299392;
+	b=pIsazD2IX3C8Zok3Cj4IkKC8XkfMyj/+C7KHWw+a4/wnUhzojkWOVfclGcLEfmA1D38x
+	 04AU53Oj8mEyVgSkZQqIgCdzZ2iU4XzZJkOUtmn+jSid3GLSTngXfz7k+KqPUX3M8p0Fp
+	 JnMrqNmwNSoBMy4Vzb1BTWkLBSy6mFGYKYT9fn1e6m1AVja4VWXa/0nuKbUnUWrd30WmI
+	 G7JOP250e+4E7AsySa/PDrhgYnMg1k/zoOa2JJMpTDxAJlxL4dOGF1s+uwdPZ0ralp2me
+	 iZQO8JXkNdAv6M8Jq+3+xVvuxW+Ql7rDIU8lgk14yNeh9+pfYSaVHOH+CFMpev3qNHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797299392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=emqAATzIjXzxYPEvX9X2eTVYbwWbXViDiJLIURy1eI0=;
+	b=M4GXhq5XXYgqIOWlazalga7azw1GzqrOxKaPN5LzAOleV86z+YlrAD4H/FYGtGz5flqm
+	 GbL0HxlcgYC2kg/Jbq7/Q5QD2MWMMzY2fOS65buHS1qL6ZpOgZBJ7lUDj6z0A6VLKjJPk
+	 KY/+Vw884JY9nWugsHJFKLbc6V6nIVC57YR0wgxtedfFr2ShjljPA0DfTfZts9ak6zWcW
+	 veXj630LddFV6I7cBDkKnRxR4YCOovRpsmUr1Bb2u6YBLXnUdo37R/As68bNHHcf9gKDZ
+	 j2oYgbVcH7+QmafzLCuxblOIFM8fIKnn50fyLsyngNDZgzHT4WjRa9KYFfwNKCgnOdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="I9RljJY/";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0CB606A682;
-	Tue, 15 Dec 2026 00:00:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0CB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACF2606A31D
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 01:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ACF2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Quk4eTok
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797292844; x=1828828844;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=IuQfmp+MPR5t2F6ASgwseAV5p5neHieunrQfVIqSp/M=;
-  b=Quk4eTokYts8/wzXsbEnUBASdvLPY45nNWJWJV16AiVR0gH8KugqbBBT
-   E9gi2HlQ3oXPh9SCWBcbdwceKyYKkJ2QKspPdGsT046mptbQxrEioVlF9
-   twT+FlTMkjvZIyNG5kyrKAuQ/5OM7jHIlXQ/YPsDD8jGA3pUHcShEzYTQ
-   VZzvSIxeBc+37wd1ztS4WVNhwV5+mVvi5TELth7gg4B0ys1ZF6RyjqtK7
-   lRR1LcbR3ov2xu4waugaWsneP0H1eNeL1PFadE5G/5tiURT9p38/YESIK
-   RIl6qTE8Y/c+1dLz7Lnme+Oa7ouoQ4HLuXqr1Gq9pJXX1VL6OZDDteETE
-   A==;
-X-CSE-ConnectionGUID: FFLSfyAwSEKtKWc+gArdwA==
-X-CSE-MsgGUID: BU/Lck1lT+epsVtvu4c2cw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1097586"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="1097586"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 16:00:43 -0800
-X-CSE-ConnectionGUID: 7RWWEjiCRM+Qj0VOPSih7g==
-X-CSE-MsgGUID: 2sgabvMCSpKSVnFwcRJQuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16979621"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 16:00:43 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 16:00:42 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 16:00:42 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.2) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 16:00:42 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GtCTsHNcAq8kiQW9cXWqZUU3yV/0SR4mel31EHygZm9kwuqgCgdrbEPSZF8NV6RmfPX+Jda5TuNahjK7B8QW4eBtH05AT9gIh27WR7ube09zoaTEer0YybLf2C3XhUt80Mm4ZT5UhHNa/F1TpAHiYFpU2XygAhkxWT9TY2QHETYwYX8fou5577ozBuOT5yop9K6k4Fuj4c2Ilg/vLH014OKkOKrq8tF1B2f2v4p5R2Mc7GoGeNj74Wj5xEX4O5f5OdOzlByppsZxZMH908FDSUqtNr0aTwPEg/p+jVH6VQL1fnB69kZET8a7YeNBDPczE6nnFu5Tv7ZkLRlRXdgTYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KrdL+c8X2eUeObmoih1SIExvIgRml14SQx5qoxO8BKc=;
- b=JvOx3fWwCvr1k64Zlr+TCc8Eqe3Cm04Wa51hZZRplC/6PQUDFuru9WfFZTlUykL4mnCxq5kV/lcJIvNa7YzFTqIMRvQAv8vpi9VlRMov+W9IZJFTpn1BfLMbeAqEpQ08eXv3ndf7WOdngiw9gOF4QG/0WIxrqhLNl8Gp7qOLrrT7KSyI6cLjoRTA47svhheyMnTKILkDuM6dZ03YWSQ3+3NUJyPDme8FA2XyFtLdi14CslMGEWMw847tnL0VU1kRIVSyGyMQg/oIe+37ieLmmFc85SROenQHDdBjZPBhYgAXOkhCylsNfLXursko7rr5JMc2vzyV/Hh7KxTbXTOMMg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by PH7PR11MB6770.namprd11.prod.outlook.com
- (2603:10b6:510:1b4::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 00:00:37 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 00:00:37 +0000
-Date: Mon, 14 Dec 2026 16:00:34 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: Jiri Pirko <jiri@resnulli.us>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, "Edgecombe, Rick P"
-	<rick.p.edgecombe@intel.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"drdeeglaze@gmail.com" <drdeeglaze@gmail.com>,
-	"James.Bottomley@hansenpartnership.com"
-	<James.Bottomley@hansenpartnership.com>, "aik@amd.com" <aik@amd.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, "Xing, Cedric"
-	<cedric.xing@intel.com>, "alistair.francis@wdc.com"
-	<alistair.francis@wdc.com>, "linux-api@vger.kernel.org"
-	<linux-api@vger.kernel.org>, "Reshetova, Elena" <elena.reshetova@intel.com>,
-	"kas@kernel.org" <kas@kernel.org>, "ankita@nvidia.com" <ankita@nvidia.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Jiang, Dave"
-	<dave.jiang@intel.com>, "Quigley, David" <david.quigley@intel.com>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, "x86@kernel.org"
-	<x86@kernel.org>, "jpiotrowski@nvidia.com" <jpiotrowski@nvidia.com>,
-	"suzuki.poulose@arm.com" <suzuki.poulose@arm.com>, "lukas@wunner.de"
-	<lukas@wunner.de>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
-	"jic23@kernel.org" <jic23@kernel.org>, "ksinyuk@kernel.org"
-	<ksinyuk@kernel.org>, "sameo@meta.com" <sameo@meta.com>,
-	"sathyanarayanan.kuppuswamy@linux.intel.com"
-	<sathyanarayanan.kuppuswamy@linux.intel.com>, "qinkun@google.com"
-	<qinkun@google.com>, "pgonda@google.com" <pgonda@google.com>
-Subject: Re: [PATCH RFC 20/20] attestation: Add the TDX family implementation
-Message-ID: <ayCDIjHKfWztvA9x@intel.com>
-References: <7843a833723e3aad40f8fc4de3a83f5a5059280f.camel@intel.com>
- <20261103005851.GH3889730@ziepe.ca>
- <au5LCE1jau0yDo5S@intel.com>
- <20261109171236.GP663069@ziepe.ca>
- <cbef9bda9241ffe98652172edb67fab3eb1c35ee.camel@intel.com>
- <20261109234252.GR663069@ziepe.ca>
- <4c75b369b68c98c5c35e296895b6935342dc7dc1.camel@intel.com>
- <20261110131114.GV663069@ziepe.ca>
- <avNfZ0lLl-OrkCHs@intel.com>
- <ax5DREt0LSqhMPp6@FV6GYCPJ69>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax5DREt0LSqhMPp6@FV6GYCPJ69>
-X-ClientProxiedBy: BY1P220CA0043.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:59e::11) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=I9RljJY/
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38699cf08dfso280911eec.1
+        for <linux-api@vger.kernel.org>; Mon, 14 Dec 2026 17:49:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797299390; x=1797904190; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=emqAATzIjXzxYPEvX9X2eTVYbwWbXViDiJLIURy1eI0=;
+        b=I9RljJY/KIACCl2No29pYdBKDaoMMbgfpybK4BjztcAGypfQo6r60tjK3n/8hNGttF
+         EZE0Tzwv5KQ2RI+XiBA8ZYKBJjXUT4Ml4htvxSKoXwIimC6vx2/jVGi99hCdCPfChIU9
+         R7Z3w2uIoVPXl3s8NcveM9+MXQp+3GNQ9YMTe1IBWyhxWTfUPEXMERQqwCcW7xDHfbqn
+         RTpuMjRLKlnSTk6KZJK+3LTBz0zuVcB2e2ak0e3QckyhkgI63dWkDl6xOXx58YGePUdb
+         NIAhSrKmlCorL/XhV2XZXLXuj3UZb+4PwBCeVmKibF5GbJWtFV5B4+0giEEBCEC/VqdM
+         3eMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797299390; x=1797904190;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=emqAATzIjXzxYPEvX9X2eTVYbwWbXViDiJLIURy1eI0=;
+        b=SK/y8ZR1q34XfJCaDeTXDdAXu/W2SibsveueTb23kF4c+GXxLLXMyCaPFhtHtPYxtM
+         JYMRgnPG4m2vvUL4aj+7txlmxr+d3PeS+fqBIx5bH6Xvek8laXW3gYRuoj0UVGNx5jkC
+         SkCOIAhueS5Cy9W90C2yrD1hHITpt3y2W23sVuGs37YeeHm8NiOqiOkJRR6sYfI7kfGK
+         SG4oDGn8VqMM7PGJi/KUbDTQXxPo24OUoTF1W4vVeVv4qo67TpL5v4Mf2GcgdUlq1qt6
+         d2xWDgtBjHp7RZvFYalWov5fHX1KzLoRRsDn/X44c7tWnPSINhVEOrc6MEKUq7wlFlmq
+         Xo+Q==
+X-Forwarded-Encrypted: i=1; AL+hErG+HPY79uqvNb+H2rcXQ3cLRRfNuDn4OfXCgNbX8+/hIZgPAwaK6gHU7PTL7h3cx66EYR7YSkpudzA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIj22qU82VZN+Er3S6qGXXh0CmFsQGCnaEpFPz8LbMNACeLArS
+	QUCjGJff8lgoD4hqrac6NC1v96XsuWNHNs/xe0ER0Zz0pCYFDivukB6y64qLLe6D01w=
+X-Gm-Gg: AZFdTZe7T2IZd/UKsw1diliiHPkyT7ZCC0ecLbGX9Hz4TJovZU7mSBe9ZZS2d3zX4D+
+	MHs/y5GhG85vu+okfeXuAGRrBsWp8/z7mHBl6nrKQZCw2dAc1rmpMqlEx2YBOzUSj279tUh1+Di
+	ogAoYosTmNSosNGLAukVFwx6ChNMtNW7Vn5UdJQauFuu1YY9YhHemIPzV1IobrALpsvkS6Zvv+i
+	L/9mGEgnlslNjPf15oCk3vTg+K9GyipaIAL5Ug0H7bmDpFbx09N9PaP1cYxaFsEtzxZxwZQhFUK
+	IHacpr6uiG8oXwb37bRctfku2Q7qYjIuBdnF4I11qhbm/Y2EtkgxYWiW9CArV368KQ7s5tEpmFD
+	RO/nYHZtkm1olVF2mbyCF/SNYL/BCXn4CpY3sM5l+vrIwCizDIE5tFVqmTrdoqPaSOI06wM8mBK
+	AuGN9gixDLo0xZWoUwD/AQn7WYMUzhuW5Pk+gzTVCYLHJvkIa3L7qxhPiHkGdp1BEyKwb3xUHsk
+	4hGncWVfZnP+2sOb2UaysJjxn4e5GtAvnz2TJ6txllGstRvePxuL0jumDzt7nsOnCvvZmbD33Z1
+	54gzveqjChCS5iNVbLCkvHruGZRgBXVctmBm1fHluofr1kRmAshj63CkADTW+8B/+dp+fVOwx5T
+	TpItm0/1GQ8M7GWNYzFT4y/4LF6Dbso9Q6ZaGP8GRoc7dwiJl
+X-Received: by 2002:a05:7300:df08:b0:386:964d:45d2 with SMTP id 5a478bee46e88-389fc90bfffmr8996460eec.11.1797299389757;
+        Mon, 14 Dec 2026 17:49:49 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a30a7csm886449eec.17.2026.12.14.17.49.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 17:49:49 -0800 (PST)
+Message-ID: <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+Date: Mon, 14 Dec 2026 18:49:47 -0700
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -160,112 +93,207 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|PH7PR11MB6770:EE_
-X-MS-Office365-Filtering-Correlation-Id: 09a03912-eb85-499f-30f3-08df5a3e72c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|366016|22082099003|18002099003|261028144727099003|261026140227099003|10067099003|260925021311599003|260925022911599003|261009223027099003|261022115727099003|261021121427099003|261022075727099003|261022105027099003|261022113327099003|261026121527099003|261102123227099003|11063799006|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: BZIaMTBjhiTT4wK6kqrQNxNPvs0Yu4sQ9wm3r+sGbsMpxJKRh+QMdtuedAqE0XOoS/X1o0WjI93gUZSJ5MCoJA4oyirlavNst6lmcghOhdbFeoU6ROa4ICmzTc+EOrDS3b7fqch/+K4383XlafdV/G2JGQU3NltuQDuqXWc2vXIGyHqNwFedZk7s1ue7lm8yeYFXOACL0MlmoZ+Mb69sW98MxZatiuVyeAm1XBWibILoQfsJkroqHHtyep9GOakNBIRoez5kNOO3q9CIRly1piOpg5F4bM/HnCBGAQl5zyOlJP80Po3fWJZxQMy/u8eVcm0IrIwaxk6wCYC6qCstWclKs9nzNrPwLJV3InrfcXItQNyyk2JIukWznN/YNdWXu0KFu9mWyFFmsJFbzAaTEpD+IHXiWoPBLWvy14N7Xy+Hnr4C01yCF5bcFBIUpLjurJPVIXzqzXLD7XpLTu8gY1EpmNFQLNrZpzka9i54CJajtcqJ94Y78VI5OPxDEun422QKE8Npf7svpzH+CwiLFj/MLOZYm7d0NKNceI1WgqxoM52vCG5G1WlUKwzCkW93lFgATxixdYjjoM+pkXAaqW+DmbV9LDsliIQAtQA3JfBrD+n44DfWI0L483iefRhB
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(10067099003)(260925021311599003)(260925022911599003)(261009223027099003)(261022115727099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022113327099003)(261026121527099003)(261102123227099003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ON5bjiKQlXyoTD1zUn3MzMU/G1eSqICM/ABNcUbZcAWioebpcaJx5iCyZgvI?=
- =?us-ascii?Q?yXH29DFD749JmZVRXiDzHatLpqBKTEyaqSU+VtfPJBlVKq6dwEjHXlcmZ4fV?=
- =?us-ascii?Q?oFddQiG/J3/eUIJyU3dJYc277gc7RF9J9iwEc1/XmvfzBEkTAK03/zycakrC?=
- =?us-ascii?Q?La/QivWSefqcWE8yUaX4drRw6UxTOan5YDPacxyy4GqDsdBAR1imrevTKLZD?=
- =?us-ascii?Q?jwGi5HSZq+Lw5sjVUnWa3Dg71B9pEv/YeYSfkwgTjv0P5FL1x1ERkYD1BZ5l?=
- =?us-ascii?Q?IAK5YubVsolv7cMMUdb6NV7TSmyqiMAblQ7WFN8rGAEjlHKfojUiMN0aU6Cs?=
- =?us-ascii?Q?NMrX7YY2xiC6ZnpzoUq7ZAmt/TWQwFOCMCHQ+cATzrpkuRw1Xe86KKJtf3rJ?=
- =?us-ascii?Q?ya3Kgtwx4GB4nPIgeiiZ85o/XUu/yXr5mPhV+NduKxJNn9ArbsehT3Kc5OfF?=
- =?us-ascii?Q?eviaU5C08AfFIOA12XP1Vdm0ALqDAoMX63CnNvhBVPS3sejoAKdsSowEdjUy?=
- =?us-ascii?Q?fIcuHV9uPUngUBHUQUCu/dxaY0nPljx3hzuNZ4MabF/jal8pwO52iel6ScK3?=
- =?us-ascii?Q?W7lRB5i0G8Pm9kpJ9IEBgLSW1AOBqGcSsMlIH0Ei/XLVjdljb7HkpNaZZMwX?=
- =?us-ascii?Q?9V62s87dXw0cDBG6v8keE63GBW4QArwkcfpwAgllR9mtQZC+CIGYzC0LZXCM?=
- =?us-ascii?Q?oLEdPC5fBuDQataWUVQtL53wkst6/RMvKpu7P7ufs10FzZ2QvzJeCjN5N3Gs?=
- =?us-ascii?Q?Tm+ZaBr86dcJ9CV+O5t2B/cM7G8lz0duHK30jioC2WvjFhr89DRQUB6YNwXJ?=
- =?us-ascii?Q?KlL0dmfeL+mMZVG4+wZb7DALKQ1LWiNHksFdVvbqYcBwYP2pk0mL/0k32kgo?=
- =?us-ascii?Q?OcbC/eqTTJzYbdXokxiXX6s+uwtXFs2Zu4UGlK9sN9EqIagNMnDEhcZAPY2f?=
- =?us-ascii?Q?XmeFSvKkqXIfbdCsWflq/6uHFgZ4IwvDfn0K7QXBrzdKvaD6wVKT5sAnM0+t?=
- =?us-ascii?Q?W46QqsWu9saX/Ut8+7mv924dP3DVB1pCZkThdwLn7FN/asRY21hFYTuMrnRD?=
- =?us-ascii?Q?rxq+5UWb3awySITfHd8gSgYoNB1hkuiWny0XB2gQuo/cI416n+2SNu756Ll/?=
- =?us-ascii?Q?WRvpqRsXlANpCUaZEZNJM0pCJ4q9C8TBPy/Mj5OIv4rtD5UR7+OcvA62FG7M?=
- =?us-ascii?Q?ifTZO+mr9gnNcoTvzq/uU9VSthy4AcPbf2KEquVej2hpJwlWsAngoXb0qnUo?=
- =?us-ascii?Q?TqZXwZmdzwBlXDZjXh4liQ7/rPK1HuH0s1VEX201hdOhIpWn7Z3fqaO0hM4S?=
- =?us-ascii?Q?jWrIZ49rLZmn6KW2KljaJvLnEVJc4ajTRmE/S8PMTz/Jqu/o+Z7c92M3cSTW?=
- =?us-ascii?Q?SINS3HLIbJVExO+uZ4j83+TflkHz5H37vb0R+pLDnAmrV6Axbu3pP1ktrIHQ?=
- =?us-ascii?Q?xEylankk+TuLsjaKPLG/ZuVsEnS8I8v6dIQ8IkpzsWSEojxQYgZGeW0QgWDs?=
- =?us-ascii?Q?ijZt1Vzv3UC8wYdQx606OvX4al6zK3P0uu9PPRYk4xnBGUrILZfloxEPi67N?=
- =?us-ascii?Q?fUQgmPa8sHz1cDgG0ooznOAOemoDYTXlK6VsbD2uG2Ud8/8J5v/OBjnUGmgV?=
- =?us-ascii?Q?8+mDwoJ84A2tNh1nWTN0+fVH7Q3Hul15wu4GW0sKI+TDCibfrRP2GLytzRe9?=
- =?us-ascii?Q?6lezRDoxGDRwUudrKX+w49gUcl2xxb+2rtM3pqX66cOd4DJqrwOwjV4/MU6F?=
- =?us-ascii?Q?bXlOqu7lAw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: dtPSAmdHD3x3lSGflE8hwp9S4P2HFepNXum/Kdz4UVIpo2RoltlUDQEkyWfBUhc3XdHzuVhj1EeBUK0UFhH8q8NX7bvJTIEAlwl/sJItWWl9tKqSNMXbJDwkTBtnwJAXuAanu8/Pym0nPlp78+YQsXqMtLHH+XurHXwF2vHq0rnxrU96V1z4tGjMTvEi442Nd5e5JOT3RgIByGXYhEt+lGVY7B5Nd/Fd5Wv2aiDpD3omWxlx7qQ1Rbg/PR7nSfLNs04RCa82oJxQkgaTijzHTNbcYcM6SQ5h40sOSFKGyFIcjOvn/ZEReWTY9HrINmse5tHIBSK0/UJIy9+Ih8Wsxw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09a03912-eb85-499f-30f3-08df5a3e72c3
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:00:37.1044
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: frgAFFY+IzAy3x6820+OcQFj8kqzZKfL5OLP8Bfz0GUaUhmVXr3N5JwOYvbW6WXuFQvw3JGJrc5meIRcyimEag==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6770
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+To: bradley.morgan@linux.dev
+Cc: brauner@kernel.org, linux-api@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oleg@redhat.com
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 08:16:15AM +0100, Jiri Pirko wrote:
-> Tue, Nov 10, 2026 at 07:16:07PM +0100, peter.fang@intel.com wrote:
-> >On Tue, Nov 10, 2026 at 09:11:14AM -0400, Jason Gunthorpe wrote:
-> >> On Tue, Nov 10, 2026 at 01:30:16AM +0000, Edgecombe, Rick P wrote:
-> >> > On Mon, 2026-11-09 at 19:42 -0400, Jason Gunthorpe wrote:
-> >> > > > So we have this SGX based quote format that is fixed because it already
-> >> > > > exists
-> >> > > > in the wild. Going forward we are moving to DICE, but that is a standard
-> >> > > > format.
-> >> > > > So also somewhat fixed. I guess the question is: is there some combo of bits
-> >> > > > in
-> >> > > > each blob we could check that could deterministically distinguish between
-> >> > > > the
-> >> > > > two? To do this we would need to analyze the quote formats.
-> >
-> >Yes the first few bytes of the quote are a tell. The SGX quotes start
-> >with a fixed header (04 00 02 00 or 05 00 02 00). The DICE quotes are
-> >CBOR Web Token based and start with the CBOR magic bytes (d9 d9 f7).
-> 
-> Getting back to this one. The TDX provider tells a DICE quote by these
-> three bytes, and I can't match them with the only public sample I
-> found [1]. That one is a single CBOR item and starts with:
-> 
->     d8 3d    CBOR tag 61, CWT
->     d2       CBOR tag 18, COSE_Sign1
->     84       array of 4: two headers, claims, signature
-> 
-> d9 d9 f7 is CBOR tag 55799, the optional "self-described CBOR" magic
-> (RFC 8949, section 3.4.6). The sample does not have it, at the start
-> or anywhere else. The parser that comes with the sample [2] detects a
-> DICE quote by "d8 3d" or "d2 84" and refuses any other outer tag, so
-> it would not even take a quote with tag 55799 in front. The quoting
-> extension document [3] only says "EAT encoded as a CWT" in Table 3.8.
-> 
-> So what does a DICE quote returned by GetQuote start with?
-> 
-> 1) tag 55799 and then the CWT, as you wrote
-> 2) tag 61, as in the sample
-> 3) tag 18 directly, without the optional CWT tag
-> 
-> Is the sample perhaps older than what you describe? And is the answer
-> going to stay the same, or does it depend on who produces the quote?
+Hi,
 
-Thanks for letting me know. I wasn't aware of that repo actually.
-Please treat it as a POC thing and not a documentation of the quote
-format. The "d9 d9 f7" (CBOR tag 55799) byte sequence is the current
-plan for Intel's DICE-based quotes. The plan is to publish the official
-format soon. The attestation folks just did a redesign to better align
-with industry standards.
+Took a quick look at this, because my initial gut reaction was "this
+should be done via io_uring". So... hacked something up, as multi-shot
+with io_uring is the obvious candidate for this. There's a branch here:
 
-> 
-> [1] https://github.com/google/go-tdx-guest/blob/e38a164ba10ea0d4f8ec5411e121fca73c8c47e7/testing/testdata/quote_sample_dice.dat
-> [2] https://github.com/google/go-tdx-guest/blob/e38a164ba10ea0d4f8ec5411e121fca73c8c47e7/abi/dice.go#L175
-> [3] https://cdrdv2-public.intel.com/874303/Intel-TDX-Module-Extension-for-Quoting-Service-874303-0001-26022026.pdf
-> 
-> [..]
-> 
+https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=io_uring-waitid-ms
+
+which has 2 basic steps:
+
+- 3 patches on top of my current devel branch, adding multishot support
+  for waitid.
+
+- Then on top of that, your 4 refactoring patches, and then a few
+  io_uring patches again on top for taking advantage of that.
+
+That leaves us with 3 different things to test:
+
+stock   master
+1-3     + per-pid hash fix, multishot, rusage
+all     + exit.c claim/finish refactor (Bradley Morgan), batched reaping
+
+and then I tossed in your waitid_batch() as well, so we can compare.
+Those come further down after the initial test.
+
+All was run on my test box, which is a 2x AMD EPYC 9754, 512 CPUs. And
+the tests were run in a VM: 256 vCPUs, 251G, each vCPU
+
+Test case
+---------
+
+A fake job server. Each server is one thread that first starts N long
+running children that never exit, then keeps W short jobs running for
+20 seconds: when a job is reaped, a new one is started. Jobs exit as
+soon as they start, so jobs/sec is how fast a server can start and
+reap. Jobs are started posix_spawn style (shared address space), not
+with fork().
+
+The long running children are what makes reaping expensive: they are
+ahead of the jobs on the children list, and they are what a waiter by
+pid has pending requests for.
+
+Scenarios
+  A  1 server,   16,000 long running, 256 jobs at a time
+  B  1 server,   16,000 long running, 4,096 jobs at a time (bursts)
+  C  32 servers in one process, each 4,000 long running, 256 jobs
+
+Modes
+  sync          blocking waitid(P_ALL), one child per call
+  batch         blocking waitid_batch(P_ALL), up to 128 children per call
+  iou-pall      io_uring, one waitid(P_ALL) request, re-armed each time
+  iou-pid       io_uring, one waitid(P_PID) request per child
+  iou-ms-buf    io_uring, multishot waitid(P_ALL), provided buffers
+  iou-ms-cqe32  io_uring, multishot waitid(P_ALL), state in 32b CQE
+
+With more than one server, each waits for its own children only
+(__WNOTHREAD). iou-ms-* need patches 1-3, batch needs the nana kernel.
+
+One run per cell. Six to seven users were logged in on the host during
+the runs. A second run of all of them were within a few percent. It's a
+stable test.
+
+Throughput, jobs/sec
+--------------------
+A: 1 server, 256 jobs
+                    stock       1-3       all
+  sync              1,940     1,984     2,040
+  iou-pall          1,877         -         -
+  iou-pid           2,003    27,110    26,715
+  iou-ms-buf            -    27,209    27,122
+  iou-ms-cqe32          -    27,426    27,172
+
+B: 1 server, 4,096 jobs
+                    stock       1-3       all
+  sync              1,886     1,795     1,833
+  iou-pall          1,864         -         -
+  iou-pid             N/A    27,625    28,086
+  iou-ms-buf            -    22,457    27,853
+  iou-ms-cqe32          -    22,558    27,805
+
+C: 32 servers
+                    stock       1-3       all
+  sync              6,680     5,965     7,162
+  iou-pall          7,478         -         -
+  iou-pid             N/A    61,609    60,879
+  iou-ms-buf            -   118,784   158,538
+  iou-ms-cqe32          -   124,542   160,597
+
+Stock iou-pid is listed as N/A for B and C. Every child that exits
+walks a waitqueue with a request for each child on it.
+
+The fast modes in A and B are limited by the cost of starting a job
+(~34 usec), not by reaping.
+
+Server CPU time spent reaping, usec/job
+---------------------------------------
+                         stock       1-3       all
+  A  sync                  473       463       448
+  A  iou-pid               5.0       2.2       2.3
+  A  iou-ms-buf              -       2.2       2.1
+  A  iou-ms-cqe32            -       2.0       2.0
+  B  sync                  488       516       504
+  B  iou-pid               N/A       1.9       2.1
+  B  iou-ms-buf              -      10.5       1.7
+  B  iou-ms-cqe32            -      10.3       1.6
+  C  sync                2,398     2,676     2,411
+  C  iou-pid               N/A       233       236
+  C  iou-ms-buf              -       117       6.6
+  C  iou-ms-cqe32            -       112       6.4
+
+Stock iou-pid looks cheap for the server because the cost is paid by
+the exiting children instead: each walks the full waitqueue.
+
+Time from child exit to reaped, p99
+-----------------------------------
+                         stock       1-3       all
+  A  sync               131 ms    129 ms    127 ms
+  A  iou-pid            119 ms    9.5 ms    9.5 ms
+  A  iou-ms-buf              -    9.2 ms    9.5 ms
+  A  iou-ms-cqe32            -    9.2 ms    9.5 ms
+  B  sync                2.2 s     2.3 s     2.3 s
+  B  iou-pid               N/A    143 ms    143 ms
+  B  iou-ms-buf              -     2.0 s    143 ms
+  B  iou-ms-cqe32            -     2.0 s    143 ms
+  C  sync               20.4 s    20.4 s    19.9 s
+  C  iou-pid               N/A    885 ms    287 ms
+  C  iou-ms-buf              -    209 ms    119 ms
+  C  iou-ms-cqe32            -    147 ms     96 ms
+
+waitid_batch()
+--------------
+batch is the median of three runs on the nana kernel. The others are
+repeated from the tables above: sync from stock, iou-* from all.
+
+Throughput, jobs/sec
+                         A         B         C
+  sync               1,940     1,886     6,680
+  batch             23,088    23,809   107,817
+  iou-pid           26,715    28,086    60,879
+  iou-ms-buf        27,122    27,853   158,538
+  iou-ms-cqe32      27,172    27,805   160,597
+
+Server CPU time spent reaping, usec/job
+                         A         B         C
+  sync                 473       488     2,398
+  batch                8.7       7.7      10.8
+  iou-pid              2.3       2.1       236
+  iou-ms-buf           2.1       1.7       6.6
+  iou-ms-cqe32         2.0       1.6       6.4
+
+Time from child exit to reaped, p99
+                         A         B         C
+  sync              131 ms     2.2 s    20.4 s
+  batch              11 ms    172 ms    385 ms
+  iou-pid           9.5 ms    143 ms    287 ms
+  iou-ms-buf        9.5 ms    143 ms    119 ms
+  iou-ms-cqe32      9.5 ms    143 ms     96 ms
+
+batch runs: A 23,593 23,088 23,015, B 24,174 23,765 23,809,
+C 112,768 104,924 107,817.
+
+batch returns the rusage of every child, the iou-* modes here don't
+ask for it.
+
+What each step get us
+---------------------
+
+1-3 vs stock
+  iou-pid goes from no better than sync to 14x in A, and does 27,625
+  jobs/sec in B and 61,609 in C.
+  Multishot matches iou-pid for one server, and is 2x iou-pid in C.
+
+all vs 1-3
+  A: nothing.
+  B: multishot from 18% behind iou-pid to level, p99 from 2.0 s to
+     143 ms.
+  C: multishot about +30%, reaping CPU from 112 to 6.4 usec/job.
+  Too few buffers: iou-ms-buf from slower than sync to 66-87% of
+  full speed.
+
+batch vs iou-ms-cqe32 (all)
+  15% behind in A and B, 33% behind in C.
+
+So yes, I do think io_uring is the right interface for this, and your
+refactoring is certainly useful for the last few io_uring optimizations.
+Not strictly needed, but they do get us further.
+
+-- 
+Jens Axboe
+
