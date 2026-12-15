@@ -1,62 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.186
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329999;
-	b=Z4KkES9q0VjRCELj4OVTkQ1f+y3XlYRU4PGK4ODi1WEKJ3pB58b0qjcVvbFxjhuGmrwE
-	 QFUY00HVOHI9EpHLU8W7Jjh14G6wCOZH4XX/NyuSPjmSXB1/eYNzaJJPMoWc3+toi/lrA
-	 QFMaMDjdXVO//66y4H94Kf/YFGGJgFwji7xwqkbmlSheHOmRxU6pPiHfFIA0fHHwXTXHW
-	 CT2UWOMgS9q1QVlNwcTtmnz7BHktKHPtBNgvTrPGDQnEHCH00VjUDWw6yfHEaZwI5p2v4
-	 dfurQK6rbUfoQKWVb7yxv6dI2z2/iBymlmFBIkllrhYiVCfnZb+Lgzq9XBSoB9he2NA==
+	t=1797331670;
+	b=OKBxCfhBT+bnyeWpjIE35hywMb/LXd3nivkTPUMuxzuxlmiac2waXLS72fNuK1SBeAC0
+	 ch61zrBIF3jpZmyULHwWCfLnwJ2daPlT5zfwQ2jHTm+T17WZs02+ay+9V0ybpWD5Eajni
+	 l36cbkp9mxMlepIdiS9v/vw7rdlillDYWwNkpjkWWA7PWBrMvOtZKmX+rvuE1UET+d4Hp
+	 f5/9owgblg0YduIOavG7QFQNWD+bFxzVMKuGj6T9V7OORF/W+oUm8mYQnLf4CjjRSi87Z
+	 irtuN7i1DXHmo6foaegjMfKbeyRRzHKDxtZU2euU4GvG7zyAxUWosvVsM+LWjz4oGJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329999;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2CJeYdxEZl0tvdRAtqOaz/GVsH7MX5QUTtkSqxRPMYI=;
-	b=CXfQ8BsYU9ZYfOpidkFhfvZE4Znr+atIz5h/ipwhE8kxGn/eOFTBs4ZEgMkZKGXLqDu/
-	 ABJHc5Q+Jx1QcwuYjuoSO/W1JGf3sM0oM8bYLPd+4YzhPyUIORqmM04LW/+EyRoEmtjcS
-	 hXKI0SatsECVHuY/mJn4GllvWVv0s9X6DLI3g7laUhWXB0lVSRg6PNsPaKRqBv0Xi2U0B
-	 6dcXQ8JLP7eRWDxZacSqvk/0mt7ixA22+Gpe4ubBgbEAQcGbEO7rCjN+XVNPnNqE0tv4Y
-	 tLcc0DOLJh4hAFF7Sbt/sfniYp4580d3jPBgXiwQVZ88tXuOl3bRAJFg/ESCdJauCog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
+	b=SGXszFJL5XCdJX70pyt8fKS95o2be4oImyhacayPgBGwdj3VqQYu1tkHAJ7Ns2zJN0f8
+	 /zuT7ee9ITp+XiBqeMJtkgQbHREYNFIbPj4/h32Z/f8BZXZjvhyDqCi6KzGTR43T7Ie6A
+	 YbwAOrrXZGy/KUsRIulnUIz9xJkl0eo7gH0Gtd//hSYGOlezStvuQ+CrN5VkxY6FpEJZm
+	 ZDWCtg2l33RHiX5Hu/O5EGA1nWbZRbOr6PHZc9e1704am0vy4hKspqAikzZPPrunFraLz
+	 C26Hwg67aju8obhlVV2xCXmZohEqC+seeAkQ+1++XNWYE2x9kukcuabR0d5Lc1au3Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qJ19276H;
-	arc=none smtp.remote-ip=95.215.58.186
-Received: from mta1.migadu.com (out-186.mta1.migadu.com [95.215.58.186])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Oy7RQuhB;
+	arc=none smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1C0606A31D
-	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 10:19:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424F2606A324
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 10:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 424F2606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qJ19276H
-X-Envelope-To: linux-api@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=d5Z+knjGWh4AipZhTHL3R37fWsTZDrmY72/E+Mmptu4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797329996; v=1; x=1797934796;
- b=qJ19276HbNJDaXyA53cEKgdOXRpqul/qW0a2CQQ7OgiD+0kO9LG8jBdZopWLMrS3gj61YQes
- NAdFc3ZpAUxymo6ng9Ms61sQE3WN0PmA9VNWehFH691L3N2172hteKaett4VJLlmIGhDVO73Nuo
- DE26CUDoHMUMi3a1v243VnyE=
-X-Envelope-To: linux-api@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 403deceadd42fbb4;
-	Tue, 15 Dec 2026 10:19:55 +0000
-X-Mizu-Trace-ID: 403deceadd42fbb4
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 10:19:52 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Jens Axboe <axboe@kernel.dk>
-CC: brauner@kernel.org, linux-api@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, oleg@redhat.com
-Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
- =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
-In-Reply-To: <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev> <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
-Message-ID: <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Oy7RQuhB
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ace304021eso5538751fa.2
+        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 02:47:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1797331667; x=1797936467; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
+        b=Oy7RQuhBlc9bAzGcw4PJ8LRTzkmbC5yeIP+m5JXjubxw+ySpVxiyf/nscKevnOxBLv
+         E2eMWov6BGE2aO9FTgpgkSUEYbOLXtxhKkNRdPp0JFE6luFw2jJmK4pdL4R42AhAAQ38
+         ReWy8nCR40yIGyYNo5zInhVDhPfjPob0cyVUDO8rJoQDBQCJd2P3s5/BrJxyYt8n1y7w
+         Un8+TCixFtnap/aB/S4zK4pXUNwcgDN0RuKLVrOqM1rqgGY2eVyoIYs/OpLCQagEm/LN
+         fZ2HN/xqi8L2Vq00D196dq8bf0dLOzLfEcO/BEdR6oJgBcM1vASQix0u2F3Qi7HHTZ3u
+         DsWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797331667; x=1797936467;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
+        b=wVeVOtumGGOLNDi5QkRxLptAgZ7sTYCk1ELrRgc/KtzWIu60EaNn2DBDOfZOYomOMM
+         UWGu4HNwCNYCzhtc3U7D5sF7h7tLU/ZSOwpd3x9CGELGOLjYtbmZnEcgCZ3XHCazu8mf
+         U5dQrOGTx55HUja0wunc3qVd35+AuBD2gTQlnx27Np+UejQ2tOqA7UFrOMYNK5qGHeCD
+         5FkMWeEX6uP+OjDLw7YKhiggUUkkyq5/HdN9zuu06gHFsvP38UBHXHLCkcQwvlBE34RD
+         dzkqoLUKLs8JJORBq6lE5kG1llVf2AzLs+Am3F16XOE2DT4JCsfvUODoZNRlbTzUpCmC
+         NdTQ==
+X-Forwarded-Encrypted: i=1; AL+hErE17/x0SihgVsAfNg70bwVWamzpnn7A8O0y3J6JcM/1ITjMn9bsExA49IWWblm37+JEIjqrOuA5QkY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7pPMuaCfB4tHCO5DPihMIuIs5S/s0ApUoSs7DeWF3sl0I3BXD
+	WwDcF1p01ac92qS+Xj/bJ6ByhIecA7vBt5a/eDVGxbcTKR7Z0mD8O6L3JuF2NN8ke2wzB/dNWQc
+	drgB6
+X-Gm-Gg: AZFdTZdNP7up7Jg5aVxFRnGl5kEjzE0+XftMK0U7TXMCYYO9zyThInUZ+CrVJbsKjhe
+	gjF8Pqubey/bzxmTh9KyAD3hNf+4/t6pDlb2H4QsgujR7L7c+XRjr99LTCWIM1oMdV0mmbzH1yJ
+	mnFrPYu2wyaNGAs+AQbavRrlD2kNng5uyikKP8xGG3Ei5r9XL9xGTmh8gnAoAlzv+ujNiCgtP9h
+	nIIybE09K9UopFJFgsjLtBGxKJCH4n2xq1lpP/2ILICfsANLsWGibQGNvhr24dzHXEw16NQzL6F
+	IROO6yRIXxUYyFBq2w2jo6a5rC1qj53K3vkwuTzp3orQ1B8zCFdLPIX0OvGQOMCo6QTIVnWo3ak
+	Q1WQ1ZQOLF9pr1w2c7fYOGaAUMk8EDqgfKoxGRTzu4wrArV3V+akojmsGMa+WdFKP+U6FoLzkaJ
+	9o7MH83mQwCOAJlOuBZ/R+gGPDsM2KmbngtKCBhn0iIraqdbt51wL6KopbE5gaOxBX/EGW4OFyb
+	suf4IgSCmB8OlgSyMaADKOC8bs+kxBUncRySwu/5ZZmqv/MmCej04sM8swEFdxroC5S2Z3MmGzJ
+	LoLWxEHB9t3DQMlFz5R6mnpkPMU9K7gZkh8OFb4=
+X-Received: by 2002:a05:651c:a147:b0:3b0:1749:a49b with SMTP id 38308e7fff4ca-3b87523e587mr6483211fa.8.1797331667196;
+        Tue, 15 Dec 2026 02:47:47 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8da356b9dsm3069641fa.14.2026.12.15.02.47.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:47:46 -0800 (PST)
+Date: Tue, 15 Dec 2026 11:47:42 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, 
+	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>, "drdeeglaze@gmail.com" <drdeeglaze@gmail.com>, 
+	"James.Bottomley@hansenpartnership.com" <James.Bottomley@hansenpartnership.com>, "aik@amd.com" <aik@amd.com>, 
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, "Xing, Cedric" <cedric.xing@intel.com>, 
+	"alistair.francis@wdc.com" <alistair.francis@wdc.com>, "linux-api@vger.kernel.org" <linux-api@vger.kernel.org>, 
+	"Reshetova, Elena" <elena.reshetova@intel.com>, "kas@kernel.org" <kas@kernel.org>, 
+	"ankita@nvidia.com" <ankita@nvidia.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"Jiang, Dave" <dave.jiang@intel.com>, "Quigley, David" <david.quigley@intel.com>, 
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, "x86@kernel.org" <x86@kernel.org>, 
+	"jpiotrowski@nvidia.com" <jpiotrowski@nvidia.com>, "suzuki.poulose@arm.com" <suzuki.poulose@arm.com>, 
+	"lukas@wunner.de" <lukas@wunner.de>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>, 
+	"jic23@kernel.org" <jic23@kernel.org>, "ksinyuk@kernel.org" <ksinyuk@kernel.org>, 
+	"sameo@meta.com" <sameo@meta.com>, 
+	"sathyanarayanan.kuppuswamy@linux.intel.com" <sathyanarayanan.kuppuswamy@linux.intel.com>, "qinkun@google.com" <qinkun@google.com>, 
+	"pgonda@google.com" <pgonda@google.com>
+Subject: Re: [PATCH RFC 20/20] attestation: Add the TDX family implementation
+Message-ID: <ayEawgCqrhJFX_Sr@FV6GYCPJ69>
+References: <20261103005851.GH3889730@ziepe.ca>
+ <au5LCE1jau0yDo5S@intel.com>
+ <20261109171236.GP663069@ziepe.ca>
+ <cbef9bda9241ffe98652172edb67fab3eb1c35ee.camel@intel.com>
+ <20261109234252.GR663069@ziepe.ca>
+ <4c75b369b68c98c5c35e296895b6935342dc7dc1.camel@intel.com>
+ <20261110131114.GV663069@ziepe.ca>
+ <avNfZ0lLl-OrkCHs@intel.com>
+ <ax5DREt0LSqhMPp6@FV6GYCPJ69>
+ <ayCDIjHKfWztvA9x@intel.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -66,204 +120,59 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayCDIjHKfWztvA9x@intel.com>
 
-On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
->Hi,
+Tue, Dec 15, 2026 at 01:00:34AM +0100, peter.fang@intel.com wrote:
+>On Sun, Dec 13, 2026 at 08:16:15AM +0100, Jiri Pirko wrote:
+>> Tue, Nov 10, 2026 at 07:16:07PM +0100, peter.fang@intel.com wrote:
+>> >On Tue, Nov 10, 2026 at 09:11:14AM -0400, Jason Gunthorpe wrote:
+>> >> On Tue, Nov 10, 2026 at 01:30:16AM +0000, Edgecombe, Rick P wrote:
+>> >> > On Mon, 2026-11-09 at 19:42 -0400, Jason Gunthorpe wrote:
+>> >> > > > So we have this SGX based quote format that is fixed because it already
+>> >> > > > exists
+>> >> > > > in the wild. Going forward we are moving to DICE, but that is a standard
+>> >> > > > format.
+>> >> > > > So also somewhat fixed. I guess the question is: is there some combo of bits
+>> >> > > > in
+>> >> > > > each blob we could check that could deterministically distinguish between
+>> >> > > > the
+>> >> > > > two? To do this we would need to analyze the quote formats.
+>> >
+>> >Yes the first few bytes of the quote are a tell. The SGX quotes start
+>> >with a fixed header (04 00 02 00 or 05 00 02 00). The DICE quotes are
+>> >CBOR Web Token based and start with the CBOR magic bytes (d9 d9 f7).
+>> 
+>> Getting back to this one. The TDX provider tells a DICE quote by these
+>> three bytes, and I can't match them with the only public sample I
+>> found [1]. That one is a single CBOR item and starts with:
+>> 
+>>     d8 3d    CBOR tag 61, CWT
+>>     d2       CBOR tag 18, COSE_Sign1
+>>     84       array of 4: two headers, claims, signature
+>> 
+>> d9 d9 f7 is CBOR tag 55799, the optional "self-described CBOR" magic
+>> (RFC 8949, section 3.4.6). The sample does not have it, at the start
+>> or anywhere else. The parser that comes with the sample [2] detects a
+>> DICE quote by "d8 3d" or "d2 84" and refuses any other outer tag, so
+>> it would not even take a quote with tag 55799 in front. The quoting
+>> extension document [3] only says "EAT encoded as a CWT" in Table 3.8.
+>> 
+>> So what does a DICE quote returned by GetQuote start with?
+>> 
+>> 1) tag 55799 and then the CWT, as you wrote
+>> 2) tag 61, as in the sample
+>> 3) tag 18 directly, without the optional CWT tag
+>> 
+>> Is the sample perhaps older than what you describe? And is the answer
+>> going to stay the same, or does it depend on who produces the quote?
 >
->Took a quick look at this, because my initial gut reaction was "this
->should be done via io_uring". So... hacked something up, as multi-shot
->with io_uring is the obvious candidate for this. There's a branch here:
->
->https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=io_uring-waitid-ms
->
->which has 2 basic steps:
->
->- 3 patches on top of my current devel branch, adding multishot support
->  for waitid.
->
->- Then on top of that, your 4 refactoring patches, and then a few
->  io_uring patches again on top for taking advantage of that.
->
->That leaves us with 3 different things to test:
->
->stock   master
->1-3     + per-pid hash fix, multishot, rusage
->all     + exit.c claim/finish refactor (Bradley Morgan), batched reaping
->
->and then I tossed in your waitid_batch() as well, so we can compare.
->Those come further down after the initial test.
->
->All was run on my test box, which is a 2x AMD EPYC 9754, 512 CPUs. And
->the tests were run in a VM: 256 vCPUs, 251G, each vCPU
->
->Test case
->---------
->
->A fake job server. Each server is one thread that first starts N long
->running children that never exit, then keeps W short jobs running for
->20 seconds: when a job is reaped, a new one is started. Jobs exit as
->soon as they start, so jobs/sec is how fast a server can start and
->reap. Jobs are started posix_spawn style (shared address space), not
->with fork().
->
->The long running children are what makes reaping expensive: they are
->ahead of the jobs on the children list, and they are what a waiter by
->pid has pending requests for.
->
->Scenarios
->  A  1 server,   16,000 long running, 256 jobs at a time
->  B  1 server,   16,000 long running, 4,096 jobs at a time (bursts)
->  C  32 servers in one process, each 4,000 long running, 256 jobs
->
->Modes
->  sync          blocking waitid(P_ALL), one child per call
->  batch         blocking waitid_batch(P_ALL), up to 128 children per call
->  iou-pall      io_uring, one waitid(P_ALL) request, re-armed each time
->  iou-pid       io_uring, one waitid(P_PID) request per child
->  iou-ms-buf    io_uring, multishot waitid(P_ALL), provided buffers
->  iou-ms-cqe32  io_uring, multishot waitid(P_ALL), state in 32b CQE
->
->With more than one server, each waits for its own children only
->(__WNOTHREAD). iou-ms-* need patches 1-3, batch needs the nana kernel.
->
->One run per cell. Six to seven users were logged in on the host during
->the runs. A second run of all of them were within a few percent. It's a
->stable test.
->
->Throughput, jobs/sec
->--------------------
->A: 1 server, 256 jobs
->                    stock       1-3       all
->  sync              1,940     1,984     2,040
->  iou-pall          1,877         -         -
->  iou-pid           2,003    27,110    26,715
->  iou-ms-buf            -    27,209    27,122
->  iou-ms-cqe32          -    27,426    27,172
->
->B: 1 server, 4,096 jobs
->                    stock       1-3       all
->  sync              1,886     1,795     1,833
->  iou-pall          1,864         -         -
->  iou-pid             N/A    27,625    28,086
->  iou-ms-buf            -    22,457    27,853
->  iou-ms-cqe32          -    22,558    27,805
->
->C: 32 servers
->                    stock       1-3       all
->  sync              6,680     5,965     7,162
->  iou-pall          7,478         -         -
->  iou-pid             N/A    61,609    60,879
->  iou-ms-buf            -   118,784   158,538
->  iou-ms-cqe32          -   124,542   160,597
->
->Stock iou-pid is listed as N/A for B and C. Every child that exits
->walks a waitqueue with a request for each child on it.
->
->The fast modes in A and B are limited by the cost of starting a job
->(~34 usec), not by reaping.
->
->Server CPU time spent reaping, usec/job
->---------------------------------------
->                         stock       1-3       all
->  A  sync                  473       463       448
->  A  iou-pid               5.0       2.2       2.3
->  A  iou-ms-buf              -       2.2       2.1
->  A  iou-ms-cqe32            -       2.0       2.0
->  B  sync                  488       516       504
->  B  iou-pid               N/A       1.9       2.1
->  B  iou-ms-buf              -      10.5       1.7
->  B  iou-ms-cqe32            -      10.3       1.6
->  C  sync                2,398     2,676     2,411
->  C  iou-pid               N/A       233       236
->  C  iou-ms-buf              -       117       6.6
->  C  iou-ms-cqe32            -       112       6.4
->
->Stock iou-pid looks cheap for the server because the cost is paid by
->the exiting children instead: each walks the full waitqueue.
->
->Time from child exit to reaped, p99
->-----------------------------------
->                         stock       1-3       all
->  A  sync               131 ms    129 ms    127 ms
->  A  iou-pid            119 ms    9.5 ms    9.5 ms
->  A  iou-ms-buf              -    9.2 ms    9.5 ms
->  A  iou-ms-cqe32            -    9.2 ms    9.5 ms
->  B  sync                2.2 s     2.3 s     2.3 s
->  B  iou-pid               N/A    143 ms    143 ms
->  B  iou-ms-buf              -     2.0 s    143 ms
->  B  iou-ms-cqe32            -     2.0 s    143 ms
->  C  sync               20.4 s    20.4 s    19.9 s
->  C  iou-pid               N/A    885 ms    287 ms
->  C  iou-ms-buf              -    209 ms    119 ms
->  C  iou-ms-cqe32            -    147 ms     96 ms
->
->waitid_batch()
->--------------
->batch is the median of three runs on the nana kernel. The others are
->repeated from the tables above: sync from stock, iou-* from all.
->
->Throughput, jobs/sec
->                         A         B         C
->  sync               1,940     1,886     6,680
->  batch             23,088    23,809   107,817
->  iou-pid           26,715    28,086    60,879
->  iou-ms-buf        27,122    27,853   158,538
->  iou-ms-cqe32      27,172    27,805   160,597
->
->Server CPU time spent reaping, usec/job
->                         A         B         C
->  sync                 473       488     2,398
->  batch                8.7       7.7      10.8
->  iou-pid              2.3       2.1       236
->  iou-ms-buf           2.1       1.7       6.6
->  iou-ms-cqe32         2.0       1.6       6.4
->
->Time from child exit to reaped, p99
->                         A         B         C
->  sync              131 ms     2.2 s    20.4 s
->  batch              11 ms    172 ms    385 ms
->  iou-pid           9.5 ms    143 ms    287 ms
->  iou-ms-buf        9.5 ms    143 ms    119 ms
->  iou-ms-cqe32      9.5 ms    143 ms     96 ms
->
->batch runs: A 23,593 23,088 23,015, B 24,174 23,765 23,809,
->C 112,768 104,924 107,817.
->
->batch returns the rusage of every child, the iou-* modes here don't
->ask for it.
->
->What each step get us
->---------------------
->
->1-3 vs stock
->  iou-pid goes from no better than sync to 14x in A, and does 27,625
->  jobs/sec in B and 61,609 in C.
->  Multishot matches iou-pid for one server, and is 2x iou-pid in C.
->
->all vs 1-3
->  A: nothing.
->  B: multishot from 18% behind iou-pid to level, p99 from 2.0 s to
->     143 ms.
->  C: multishot about +30%, reaping CPU from 112 to 6.4 usec/job.
->  Too few buffers: iou-ms-buf from slower than sync to 66-87% of
->  full speed.
->
->batch vs iou-ms-cqe32 (all)
->  15% behind in A and B, 33% behind in C.
->
->So yes, I do think io_uring is the right interface for this, and your
->refactoring is certainly useful for the last few io_uring optimizations.
->Not strictly needed, but they do get us further.
->
+>Thanks for letting me know. I wasn't aware of that repo actually.
+>Please treat it as a POC thing and not a documentation of the quote
+>format. The "d9 d9 f7" (CBOR tag 55799) byte sequence is the current
+>plan for Intel's DICE-based quotes. The plan is to publish the official
+>format soon. The attestation folks just did a redesign to better align
+>with industry standards.
 
-Thank you, so so so sooo much for trying my series and deciding io_uring
-should be the home, I have one short question tho, what about rusage? Have
-you tested/accounted for that? Since it seems you've got a better rig(s)
-then me :)
-
->
-
---- Thanks!
+Cool. Thanks!
