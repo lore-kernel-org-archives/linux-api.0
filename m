@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355214;
-	b=gDMQixVqASy+QpEpGp0xX9uiqNHJnl5zkZ3uf17qTvdngXLI/352WxnD6LfNZwSVw1rc
-	 RZdl9nCsOiVQ7xYlOHeawpdEvOK6YGTEZCf7vVzK8sliwIDAw/PHn3nCA1vEs2rTaDHmd
-	 0a61vhL9jzflKWH6vcop0vOm3gF2WupNLBEPALs+6300BWp1iLTy0zJqevYq1wAmkkQdb
-	 G9PDAe2TZaoNOO/N2YyTgf93l1u2o/lnyd2rhoR0QqMgMH+GPCPARxaqs+9NGok+GzYDQ
-	 869IdsiA6+CnZeuPZHBZ/cpkAVx/pemiWfYgcdK3bFi2zwOeQs280GIjZ+wiZ9jtKBQ==
+	t=1797355619;
+	b=G12cEQYEzj3OGhFREomFyLKMvtm+ADfQP7WNZx6oOIDFqsLv7oXRglmjFr8+40ScMqBG
+	 6lNm0DlBq3HtyC1mxPTGzwoZMeIRsbCX7LkMAlvJA//K+RAHDH4YAItPPMQs/LvV9iHKB
+	 x60N+QhKte/Zfj3vbI8E7FUCWT30vc+KLEsEmkPeG4uvmlZEPmiEHfDpvclz3mT6UzKFS
+	 LrOMIBYKfx9IG8hYruTvr4g/XDbc+yDhHGBbv1NUmPZ049J9c++em3X91G270UZCr3TMs
+	 oeEiFNJhdKkFdvQD7wgCkvTOodh0tdECrVKeeTAQbEwj70l4H/FDWdW2ZHwDMDNrD2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355214;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=;
-	b=VXAouxsM0qSZv1kV02OsB627UW/eAVcdLKnvM5mzudWbETXpaZzIeEC5NC1GD0OQeD3F
-	 YjoObbiEi56Td9FfwjzYTnX7+ggXopw23J3/3fxVa213kj3pBBt9YPHs7L7wB1HIHZkaa
-	 KFJbUGVrLK4sB+aXL7/IRCQFx2MbJQtls7Js+k0fNB1p8zLBFaxgQXeF4bXsfya0o4pgB
-	 RGgEf70l8ErgEqrZJAO6jr8+DPga8S77ftgaw0Y/M9a9y/FMAQyaGkq4Q/sptXQI8Pnuw
-	 WNzLFF+e/8v41zjmGBFScdGX1ODFUzz2/YXE3Lyaghm7j/LBy/JmckbJHKnnnfhpyuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355619;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
+	b=jAPaOI8MWHaJkzPO7A52FzKTeq4aiiqf3WUTx3xS6s0wv3NrsiFoxQM53vwgzskJTRgu
+	 9J+G880iQXqtDLdsFfz0ruF+5iEyaE4SrQ5lp3s02C6ksPbS4DTumMbu8matI4DpP+gGd
+	 D9+rWVekn/MTdTJvrajImLVW74lsdDCmLwKePv/xVR825O1bC9g/meMba1izMpiSxaSgW
+	 Afj9Du/M19TZXlCNqberbSUltTRF06SUT+tJzXK9WhHmjA5afAsDysHP7tak0D3WmN+xH
+	 W7WvffHIbfJh5/ZX9Wv4ZVUYPK7fccPHi/sNdITutyvnjxDGViw09bDSaO9iCe/CL2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lWJ1XU/8";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301CA606A321;
-	Tue, 15 Dec 2026 17:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301CA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D90D606A31F
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lWJ1XU/8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=; b=lWJ1XU/8DIgJhSXi+wHG/OmNRc
-	vQBiyfoYoDUc4pZVvYZ5rGWLolAIuYCFXwumDMoWT8l8vEyU2Av8ZN0epPJnC59N6xi5MzU6atuM8
-	ngiThl2bWqSOfCAGzbudvinpE36aXWXPLxGaNyLKGd3MWBBEImuwKELBZIlnvYKreH9zSKifhpl8k
-	YJfp/ls/0Zdu3aU3m44eSsvExWc9DZqHXcpYJqOqOBj7s/RJRYrbDNb6yg5LMk3VH79GxRwNjC5KP
-	LayuVWLHs3b1iVa532NCSnwlsvac8Ctp9xGmpCEGiC51yiIml9zIF7kkHAr+9x9MgVhE7SdyITyoK
-	07yyuz8Q==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWC7-0000000BG0I-0RUT;
-	Tue, 15 Dec 2026 17:20:07 +0000
-Date: Tue, 15 Dec 2026 12:20:02 -0500
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
-	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
-	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
-	ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-Message-ID: <vjmebl6dtxlgwhv3thvuxy2pdbkn5gj2464u2yjhnasznvozul@z4wbsgvmmhcn>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
- <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
- <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
- <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
- <ayAK8nY1eVuuVirb@gremlin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AB9E1F00936
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797355619;
+	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Mf3m3QBpw33T3QRVbml0aHrA7pq99e0QtvcJMzAk+XCNtAKXMJaQplDTNXLpAFzWS
+	 4Qm3VPb9SVyrssMa1FNtH0EefvmXn/9TTOHghAS2SRfL71iLgkLhgJiDntj6j7EfjN
+	 4LI0IOt/tw9jR6OoMzkwNKp4treQsw21mWGxuHC73z4HVi+NI4m3o7qxdH//M/48b5
+	 Xg9qe2v4TbrSIvEv9FNK5PPUK/z1orIMSnCQDrDXvCXMuYO++ua2Aad8LWLVhaWX/0
+	 JlrbE3ZFCdnIyh4n1I1jC/KtF3lIQbbd/RhdULkFWNs/0Lq2JLq8E6hYLMbmQotcK0
+	 S3eX70sGF2LQg==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3974c774fso830980e87.3
+        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 09:26:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErED3QT25KlrOPr6ytMt5vHvj1LshcsuDyCQUGxOA5CdFlipQSos0HORKvsb2q1pdhfFEIF02ARE2O4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmOyx5GGrVk+M6cmckMWuQ0YhHXAfDVYluXWOfj2K1qgbHZhMH
+	RX83Y+xWyeylNv7H/6hm+RdTHqdavSn7ZtXkAMTnDYDFB6wA9cjxwYP1VjJ0LgJyt/eX0cZcr76
+	pfXu0Kof72/clJLGtfxJJzdmp7QTgqJuQOVEJWBhj
+X-Received: by 2002:a05:6512:61a1:b0:5c3:a7c8:7bd2 with SMTP id
+ 2adb3069b0e04-5c5189d8e8amr2809715e87.55.1797355617507; Tue, 15 Dec 2026
+ 09:26:57 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -79,87 +59,98 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayAK8nY1eVuuVirb@gremlin>
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Tue, 15 Dec 2026 09:26:46 -0800
+X-Gmail-Original-Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
+X-Gm-Features: Aa3M54o-4-SI8klXLpTIqKiHU_N40YwJ1OOJLfq9QtACG-64LktPKLW4GUqRflE
+Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 26/12/14 03:42PM, Lorenzo Stoakes (ARM) wrote:
-> On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
-> > On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
-> > > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
-> > >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
-> > >>>
-> > >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-> > >>> will now use one.
-> > >>>
-> > >>>                                pte dirty   folio dirty   folio dirty
-> > >>>                                                           + patch 5
-> > >>>     64K                              922           683           490
-> > >>>     1M                              2902          6493          4089
-> > >>>     16M                            38996        102127         62346
-> > >>>     64K, 3 other threads           10303          1377          1003
-> > >>>     1M,  3 other threads           12191         11341          7440
-> > >>>     16M, 3 other threads           65322        139170         87777
-> > >>>
-> > >>>
-> > >>>
-> > >>> The pte is cheaper for a large buffer in a single threaded task, but it
-> > >>> costs a TLB flush on the next MADV_FREE.
-> > >>
-> > >> You'd assume that if you unfree that you actually want to use it and write to it? :)
-> > >
-> > > I guess if you want to use it instead of make better numbers for ASCII
-> > > tables.. ;)
-> >
-> > ;)
-> 
-> Yeah I think this is best overall, both ways get the lazyfree'd range to be
-> not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
-> range if pte clean), and NUMA balancing will also not skip if pte_dirty().
-> 
-> So get some 'bonus' properties too that way.
+On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
+:
+>
+> Hello,
+>
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is=
+ a
+> handle, use it, but don't change what it is".
+>
+> I want this for cells [1], which get their files from whoever creates the=
+m,
+> but I think it's useful for everybody who passes fds to something that th=
+ey
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file=
+,
+> and nobody can remove it:
+>
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+>     F_OFD_SEAL_META      changing its inode, like with fchmod()
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
+>     F_OFD_SEAL_SEAL      adding more seals
+>
+> There's also F_OFD_SEAL_ALL, which is all of them, and any that we add
+> later.
+>
+> Landlock and seccomp are for tasks, so you'd have to set them up in every
+> task that gets the file, and they can't tell it from the other files that
+> the task has.
+>
+> FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd=
+.
 
-That'll be addressed in v2, it marks the ptes as dirty.
+I've actually thought about this quite a lot, and I like the concept.
+Sadly I think the formulation you gave has a big hole in it that will
+either make it have quite limited utility with normal software or will
+make it unsound: non-OFD paths.  The big obvious ones are cwd and
+root.  If you have an F_OFD_SEAL_WRITE OFD to a directory (did you
+really mean to omit that from the list?) and you fchdir to it, then
+you have just exposed the struct path without the associated struct
+file.  Less insurmountably, there are whole lot of code paths that use
+struct path and forget the association with the struct file
+internally.  And there is even code that never has a struct file to
+begin with, including basically every *at API that doesn't actually
+open the result.
 
-> 
-> And yeah, the flush might be pricey but obviously as David says you would expect
-> somebody to be wanting to write to that range afterwards.
-> 
-> I guess there's also a bit of a philosophical problem here  - if I may (sorry
-> :P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
-> failing if it encounters already-freed parts of the range.
-> 
-> So what does it mean if a tree fal... err, a range is 'un' freed having been
-> freed?
+So the way I've imagined doing this is to have a concept of the
+capability set associated with a path, to carry it in struct file, but
+also to have the same capability set as a sibling to struct path in
+all the relevant places.  The latter would specifically mean that
+fs_struct gains two of them, one for cwd and one for root.
 
-In v2 it will return 1 to let you know, or you use the uffd to keep
-track yourself.  The return of 1 seems to be a good 'simple' use.
+I have a big brain dump here:
+https://lore.kernel.org/all/CALCETrXLBw0DxtYa_ipaSQRbkptphEonsq3CojFv7NJk9p=
+FOzA@mail.gmail.com/
 
-> 
-> I guess as long as you manage expectations - if there's stuff still there it
-> saves it from lazyfree, if it was already freed tough luck right?
-> 
-> But the invariant being that after you've done it, nothing more in that range
-> will be lazyfreed.
-> 
-> Actually, how does it work in terms of ranges that are currently non-present,
-> e.g. undergoing migration?
+If all this works, one should be able to open a read-only, beneath
+only fd to a directory, fchdir to it, and then be able to read but not
+write through relative paths.  And there would be no need to create a
+namespace.
 
-v2 will wait for migrations to finish, it was a bug here.
-
-> 
-> Because if it skips those, then that invariant doesn't hold, so I think the
-> series really should be clear about establishing that invariant.
-> 
-> For me I'd find it very confusing if I marked a range as 'unfreed' only to find
-> that some of it got migrated, retaining lazyfree, then got freed later.
-> 
-> I think that would have to definitely be locked down right?
-
-Yes, that has to hold.  When you say you need the data it cannot
-disappear because you said you can live without it sometime in the past.
-
-Thanks for looking at this,
-Liam
-
-
+--Andy
