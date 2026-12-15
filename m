@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326220;
-	b=JcjdGiJ4cR18Z10MLbWBFV/IzDRa+ObZ9uuRWzTsOpXq8B+Cnqt4tbpJY9rrJHBNQk7x
-	 DlNYJxdgDTW0ZYgmRj0LMGLE9/b/rO76K8av5P77dE0/Ejou0uNusoR10ibWHmiM9cALp
-	 PEZQFzVS7zIbJoKiRA9FBq0uJL4PGgVpmtx14C6CbGbgJIOCZu1t3va9mPOb5blIyd1K7
-	 u2+Zy3ecYVP0nitLeub7ycO/2jU85DrkGt+2zhzPbd9yIrDNJFEuKsSQe36VUUxoA37Yt
-	 9G1nRGRMhraPE/foSCGHBzwNs0qwTUOY0CuEVjxf9G3KN1yyCgzH8/8btxmuZxck3QA==
+	t=1797329999;
+	b=Z4KkES9q0VjRCELj4OVTkQ1f+y3XlYRU4PGK4ODi1WEKJ3pB58b0qjcVvbFxjhuGmrwE
+	 QFUY00HVOHI9EpHLU8W7Jjh14G6wCOZH4XX/NyuSPjmSXB1/eYNzaJJPMoWc3+toi/lrA
+	 QFMaMDjdXVO//66y4H94Kf/YFGGJgFwji7xwqkbmlSheHOmRxU6pPiHfFIA0fHHwXTXHW
+	 CT2UWOMgS9q1QVlNwcTtmnz7BHktKHPtBNgvTrPGDQnEHCH00VjUDWw6yfHEaZwI5p2v4
+	 dfurQK6rbUfoQKWVb7yxv6dI2z2/iBymlmFBIkllrhYiVCfnZb+Lgzq9XBSoB9he2NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
-	b=Os7TBFQ9fDGO1bvEM/L3naF+iaZMXmublqknOfrGvok0G6rj5jjpJohuySOlKm61Km7B
-	 cqYXd7HMGi3sk9LcL7RqeLeCKihqvpN36pDkwP9lFPZF3/MtPS21vhtH+4lKmWyfBnk5C
-	 FpQqnmSeeRtPlWkisSWnaGPxHq1lW95WPed75IC/A0kXVY9WYq/R8TaYgGLXEhIzY8uJx
-	 PFPXhsDxvPOywUdyS76kL4H17kp42P3Bvto9wy0MQY2OoylORfQtKCD5wgOmS7B+rQtmr
-	 Jmcp/oa/5S7aTg90TxIm2WO5xSEHeXYkQvttjb41UThm0GrZ8tKufKbt3twfUjZd44Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329999;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2CJeYdxEZl0tvdRAtqOaz/GVsH7MX5QUTtkSqxRPMYI=;
+	b=CXfQ8BsYU9ZYfOpidkFhfvZE4Znr+atIz5h/ipwhE8kxGn/eOFTBs4ZEgMkZKGXLqDu/
+	 ABJHc5Q+Jx1QcwuYjuoSO/W1JGf3sM0oM8bYLPd+4YzhPyUIORqmM04LW/+EyRoEmtjcS
+	 hXKI0SatsECVHuY/mJn4GllvWVv0s9X6DLI3g7laUhWXB0lVSRg6PNsPaKRqBv0Xi2U0B
+	 6dcXQ8JLP7eRWDxZacSqvk/0mt7ixA22+Gpe4ubBgbEAQcGbEO7rCjN+XVNPnNqE0tv4Y
+	 tLcc0DOLJh4hAFF7Sbt/sfniYp4580d3jPBgXiwQVZ88tXuOl3bRAJFg/ESCdJauCog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=OsvaN4FR;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qJ19276H;
+	arc=none smtp.remote-ip=95.215.58.186
+Received: from mta1.migadu.com (out-186.mta1.migadu.com [95.215.58.186])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D190E606A32E
-	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 09:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D190E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1C0606A31D
+	for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 10:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1C0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=OsvaN4FR
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b00573377eso4353091fa.1
-        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 01:16:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797326218; x=1797931018; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
-        b=OsvaN4FRIOfNIY+6Chxy0cvMnfieNfpQHMipI7sC9Afyxz8ydhOgC613anxROOQkZ2
-         1aJDYeaoZO6FXUzss4dS3+IWU8J2RnCbofLj8QKX5oQL0XUMortd7/Fw9A39aaeHbAZ/
-         Rg7NjrL7ulInyFqKL2HCPs5+cX+oueLqnJMHIQVIQuqyvIVXzhupuKE03MV9/lFpaVGh
-         KbkhmTdfJXgzGN+YqLIJV/B1zyksOYdgJIGs50jyTWQWMlFzU7twt45ByscUXEZJw8fP
-         aXRksNBwSLjSFg3bLD2NP+KC9P8hw8IktjUbmrMFwglHJuDdPPOqeCq/q/BUXjUjTebG
-         9N4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797326218; x=1797931018;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
-        b=ysxeY6wJJnQmmNlBR030qE8ods9tBfdBc6Fj3CZP0zu3hGQqdelsT2CCY/65u80mOp
-         Ie0FclcjjSiwVMmHtERbw2uMktm634SFgKuv7dkFWaI3BkMm5CRa02wOzGkzmLO7YiGd
-         WJiNglFV2d8+WQjcNMS4r2SQHN6Ss4MemEewRb1RmmQpzDv59PBsSu2qysZIJzDBlbdz
-         XHMjP4AbMXhvgeOqkpSz+dADplatY5gHL7/FG02Rhivxlbv4hHHMOSUmotPcNUKBfG98
-         vcJPIxYaEiokKqLXlsxL/JXJW47euntkvmu+WYEQAMOFwUaH8+zF0I2lIic39zKeiJUN
-         E4Qg==
-X-Forwarded-Encrypted: i=1; AL+hErHL0eB9mgfN7GoTdCd35L4xuYrlsbQvgMOcoOLWTUVOLBsV79jUk4W9b8Z4bID90jNVR0EMT1JBKVg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFp6bjWzRF7v+5K5BgITUjNd6mw9R2YpdNY+/X1vcm1cf1diKpp
-	VFW8jYwz9fB+h1srv53U0DCDIRPNjN2WPrmacrIno686ZiDdXeL5FywYOXbJVnCgXKs=
-X-Gm-Gg: AZFdTZed9GE62Lg9p9fDfyDq63GDH4semHoj9uJO+beEzrbmGeHmemN1qh9S9zcUncl
-	N5lskNRgBBobRYsugfWTV0WTQj+Rp6OuVJWqBvxkX4lK3OvXsX0SogjCPijnP/xDy9hQfNziDC7
-	E+mzRwh7JyP9y3fzBD/BGMSV/r55+f6yMVK61k/TjO2+hiA+qvFQR8zb+0yUfIAi69lBCKj6xzn
-	ll/Cs9jzPuAPfQDJqfr8PGQznDUOIfVQWJKQiw9gyfx6bnTU80UMbsvIJ/7VzgUAJBv7vkJOHv8
-	B1W080SWW+C1cxLzgoQql3A0pHNiJmMWldDkOvD7Q+NrflyX0X8onmlQZ5iZRcp4exQkUhiRgkc
-	lJkPOxyu42iuA5IuU5KSRgPVMqNBhrSH4F7eDlLQR56xvtICe32Yikzd3gtPnSClGyCM1KOWfse
-	eTCeRk3w/m0wPTTyUqFZB+5Rh6RW120El2BIIB3XCx13GNZYHhHwtavb8TgxI5AblthszcWLoL8
-	Y+cHV/5GdKuwxBB1zwCnRSrWIFAwo1sUaUe5C22U6lvPDWfK36kAaT99p+y9mQ0rW3imgEqIDd7
-	TA0BcqeDtb+8Rm9eOrP07Ulq6A/hJlo/iP0kOn+G
-X-Received: by 2002:a05:6512:1094:b0:5c3:9b93:c264 with SMTP id 2adb3069b0e04-5c53e76978dmr596838e87.21.1797326217225;
-        Tue, 15 Dec 2026 01:16:57 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm298301e87.78.2026.12.15.01.16.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:16:56 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:16:50 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <ayEBQFMmMfPi534x@FV6GYCPJ69>
-References: <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
- <axKOsolwxcVp0oxE@FV6GYCPJ69>
- <axL5AoaIN8KYeaT8@intel.com>
- <axa5KNdTgiGop9RV@FV6GYCPJ69>
- <20261207135522.GA4186851@nvidia.com>
- <axbOhaGYLd6J3q6o@FV6GYCPJ69>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qJ19276H
+X-Envelope-To: linux-api@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=d5Z+knjGWh4AipZhTHL3R37fWsTZDrmY72/E+Mmptu4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797329996; v=1; x=1797934796;
+ b=qJ19276HbNJDaXyA53cEKgdOXRpqul/qW0a2CQQ7OgiD+0kO9LG8jBdZopWLMrS3gj61YQes
+ NAdFc3ZpAUxymo6ng9Ms61sQE3WN0PmA9VNWehFH691L3N2172hteKaett4VJLlmIGhDVO73Nuo
+ DE26CUDoHMUMi3a1v243VnyE=
+X-Envelope-To: linux-api@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 403deceadd42fbb4;
+	Tue, 15 Dec 2026 10:19:55 +0000
+X-Mizu-Trace-ID: 403deceadd42fbb4
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 10:19:52 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Jens Axboe <axboe@kernel.dk>
+CC: brauner@kernel.org, linux-api@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, oleg@redhat.com
+Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
+ =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
+In-Reply-To: <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev> <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+Message-ID: <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -115,164 +66,204 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axbOhaGYLd6J3q6o@FV6GYCPJ69>
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Mon, Dec 07, 2026 at 04:47:10PM +0100, jiri@resnulli.us wrote:
->Mon, Dec 07, 2026 at 02:55:22PM +0100, jgg@nvidia.com wrote:
->>On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
->>> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
->>> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
->>> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->>> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->>> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
->>> >> 
->>> >> [..]
->>> >> 
->>> >> >>> >The comment should be improved to define what consitutes a 'format'. I
->>> >> >>> >was advocating that the format should define enough to check the
->>> >> >>> >signature and the challenge universally.
->>> >> >>> >
->>> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
->>> >> >>> >
->>> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
->>> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
->>> >> >>> >challenge and uses the CWT packaging which defines how the signature
->>> >> >>> >is placed.
->>> >> >>> >
->>> >> >>> >I think ARM uses this format too, IDK what AMD uses.
->>> >> >>> >
->>> >> >>> >The EAT itself should have information inside that describes the
->>> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
->>> >> >>> 
->>> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
->>> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
->>> >> >>
->>> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
->>> >> >>supposed to be self describing so userspace should be able to
->>> >> >>understand what it is after looking inside it.
->>> >> >
->>> >> >Okay.
->>> >> 
->>> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
->>> >> find this anywhere. Could someone from Intel jump in and point me to
->>> >> where this is claimed? Peter?
->>> >
->>> >Hi Jiri,
->>> >
->>> >The public documentation is not out yet. Intel should publish something
->>> >in the near future. The DICE-based quotes will be in the CWT EAT format,
->>> >but I think the exact details are still in the works.
->>> 
->>> Okay, thanks for confirmation. I will make this a generic cwt-eat format
->>> then.
->>
->>But just to be really clear, use of the cwt-eat format would require
->>that the eat be self-describing, ideally in a consistent way.
->>
->>IIRC there is a standard locator in the EAT that you should be using.
->>
->>I'd really be happy to see drivers come with dumps of what are in
->>their tokens before we allow them to use these generic
->>interfaces. Just so we know it is being done properly. Maybe that is
->>too much of a dream..
+On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
+>Hi,
 >
->Okay, I'm starting to be a bit clueless about how exactly to lay this
->out. I used AI to decode the CCA and TDX DICE samples. Here are the
->layouts at the same level of detail:
+>Took a quick look at this, because my initial gut reaction was "this
+>should be done via io_uring". So... hacked something up, as multi-shot
+>with io_uring is the obvious candidate for this. There's a branch here:
 >
->Arm CCA, delegated mode [1][2]:
+>https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=io_uring-waitid-ms
 >
->    CBOR tag 907: CCA evidence collection
->      map key 44234: Platform evidence
->        [263, byte string containing CBOR]
->          CBOR tag 18: COSE_Sign1
->            headers, Platform claims (including eat_profile), signature
->      map key 44241: Realm evidence
->        [263, byte string containing CBOR]
->          CBOR tag 18: COSE_Sign1
->            headers, Realm claims (including eat_profile), signature
+>which has 2 basic steps:
 >
->44234 and 44241 are map keys, not CBOR tags. 263 is the content-format
->number for application/eat+cwt. Both members are CWT EATs, even though
->neither has the optional CWT tag 61 [3]. The Platform token binds the
->Realm signing key, so the verifier needs both. In CCA direct mode,
->the Realm member is a bound claims set, not a second signed token.
+>- 3 patches on top of my current devel branch, adding multishot support
+>  for waitid.
 >
->Intel TDX, DICE [4][5]:
+>- Then on top of that, your 4 refactoring patches, and then a few
+>  io_uring patches again on top for taking advantage of that.
 >
->    CBOR tag 61: CWT
->      CBOR tag 18: COSE_Sign1
->        protected header: signing algorithm
->        unprotected header: X.509 certificate bag (x5bag, label 32)
->        signed claims: eat_profile, REPORTDATA, measurements
->        signature
+>That leaves us with 3 different things to test:
 >
->This is one CWT EAT. The nine certificates in the sample are carried
->in its header; they are not additional EATs. The sample carries the
->challenge binding in REPORTDATA (claim -212), not eat_nonce (10).
+>stock   master
+>1-3     + per-pid hash fix, multishot, rusage
+>all     + exit.c claim/finish refactor (Bradley Morgan), batched reaping
 >
->Intel TDX, legacy DCAP [6]:
+>and then I tossed in your waitid_batch() as well, so we can compare.
+>Those come further down after the initial test.
 >
->    Intel binary Quote (no CBOR tags)
->      versioned header
->      TD measurements and REPORTDATA
->      quote signature and certification data
+>All was run on my test box, which is a 2x AMD EPYC 9754, 512 CPUs. And
+>the tests were run in a VM: 256 vCPUs, 251G, each vCPU
 >
->The distinction is at the outermost level: CCA returns a collection
->containing CWT EATs, TDX DICE returns a single CWT EAT, and legacy
->TDX returns a binary Quote. So each needs to be treated differently.
+>Test case
+>---------
 >
->Any ideas?
+>A fake job server. Each server is one thread that first starts N long
+>running children that never exit, then keeps W short jobs running for
+>20 seconds: when a job is reaped, a new one is started. Jobs exit as
+>soon as they start, so jobs/sec is how fast a server can start and
+>reap. Jobs are started posix_spawn style (shared address space), not
+>with fork().
+>
+>The long running children are what makes reaping expensive: they are
+>ahead of the jobs on the children list, and they are what a waiter by
+>pid has pending requests for.
+>
+>Scenarios
+>  A  1 server,   16,000 long running, 256 jobs at a time
+>  B  1 server,   16,000 long running, 4,096 jobs at a time (bursts)
+>  C  32 servers in one process, each 4,000 long running, 256 jobs
+>
+>Modes
+>  sync          blocking waitid(P_ALL), one child per call
+>  batch         blocking waitid_batch(P_ALL), up to 128 children per call
+>  iou-pall      io_uring, one waitid(P_ALL) request, re-armed each time
+>  iou-pid       io_uring, one waitid(P_PID) request per child
+>  iou-ms-buf    io_uring, multishot waitid(P_ALL), provided buffers
+>  iou-ms-cqe32  io_uring, multishot waitid(P_ALL), state in 32b CQE
+>
+>With more than one server, each waits for its own children only
+>(__WNOTHREAD). iou-ms-* need patches 1-3, batch needs the nana kernel.
+>
+>One run per cell. Six to seven users were logged in on the host during
+>the runs. A second run of all of them were within a few percent. It's a
+>stable test.
+>
+>Throughput, jobs/sec
+>--------------------
+>A: 1 server, 256 jobs
+>                    stock       1-3       all
+>  sync              1,940     1,984     2,040
+>  iou-pall          1,877         -         -
+>  iou-pid           2,003    27,110    26,715
+>  iou-ms-buf            -    27,209    27,122
+>  iou-ms-cqe32          -    27,426    27,172
+>
+>B: 1 server, 4,096 jobs
+>                    stock       1-3       all
+>  sync              1,886     1,795     1,833
+>  iou-pall          1,864         -         -
+>  iou-pid             N/A    27,625    28,086
+>  iou-ms-buf            -    22,457    27,853
+>  iou-ms-cqe32          -    22,558    27,805
+>
+>C: 32 servers
+>                    stock       1-3       all
+>  sync              6,680     5,965     7,162
+>  iou-pall          7,478         -         -
+>  iou-pid             N/A    61,609    60,879
+>  iou-ms-buf            -   118,784   158,538
+>  iou-ms-cqe32          -   124,542   160,597
+>
+>Stock iou-pid is listed as N/A for B and C. Every child that exits
+>walks a waitqueue with a request for each child on it.
+>
+>The fast modes in A and B are limited by the cost of starting a job
+>(~34 usec), not by reaping.
+>
+>Server CPU time spent reaping, usec/job
+>---------------------------------------
+>                         stock       1-3       all
+>  A  sync                  473       463       448
+>  A  iou-pid               5.0       2.2       2.3
+>  A  iou-ms-buf              -       2.2       2.1
+>  A  iou-ms-cqe32            -       2.0       2.0
+>  B  sync                  488       516       504
+>  B  iou-pid               N/A       1.9       2.1
+>  B  iou-ms-buf              -      10.5       1.7
+>  B  iou-ms-cqe32            -      10.3       1.6
+>  C  sync                2,398     2,676     2,411
+>  C  iou-pid               N/A       233       236
+>  C  iou-ms-buf              -       117       6.6
+>  C  iou-ms-cqe32            -       112       6.4
+>
+>Stock iou-pid looks cheap for the server because the cost is paid by
+>the exiting children instead: each walks the full waitqueue.
+>
+>Time from child exit to reaped, p99
+>-----------------------------------
+>                         stock       1-3       all
+>  A  sync               131 ms    129 ms    127 ms
+>  A  iou-pid            119 ms    9.5 ms    9.5 ms
+>  A  iou-ms-buf              -    9.2 ms    9.5 ms
+>  A  iou-ms-cqe32            -    9.2 ms    9.5 ms
+>  B  sync                2.2 s     2.3 s     2.3 s
+>  B  iou-pid               N/A    143 ms    143 ms
+>  B  iou-ms-buf              -     2.0 s    143 ms
+>  B  iou-ms-cqe32            -     2.0 s    143 ms
+>  C  sync               20.4 s    20.4 s    19.9 s
+>  C  iou-pid               N/A    885 ms    287 ms
+>  C  iou-ms-buf              -    209 ms    119 ms
+>  C  iou-ms-cqe32            -    147 ms     96 ms
+>
+>waitid_batch()
+>--------------
+>batch is the median of three runs on the nana kernel. The others are
+>repeated from the tables above: sync from stock, iou-* from all.
+>
+>Throughput, jobs/sec
+>                         A         B         C
+>  sync               1,940     1,886     6,680
+>  batch             23,088    23,809   107,817
+>  iou-pid           26,715    28,086    60,879
+>  iou-ms-buf        27,122    27,853   158,538
+>  iou-ms-cqe32      27,172    27,805   160,597
+>
+>Server CPU time spent reaping, usec/job
+>                         A         B         C
+>  sync                 473       488     2,398
+>  batch                8.7       7.7      10.8
+>  iou-pid              2.3       2.1       236
+>  iou-ms-buf           2.1       1.7       6.6
+>  iou-ms-cqe32         2.0       1.6       6.4
+>
+>Time from child exit to reaped, p99
+>                         A         B         C
+>  sync              131 ms     2.2 s    20.4 s
+>  batch              11 ms    172 ms    385 ms
+>  iou-pid           9.5 ms    143 ms    287 ms
+>  iou-ms-buf        9.5 ms    143 ms    119 ms
+>  iou-ms-cqe32      9.5 ms    143 ms     96 ms
+>
+>batch runs: A 23,593 23,088 23,015, B 24,174 23,765 23,809,
+>C 112,768 104,924 107,817.
+>
+>batch returns the rusage of every child, the iou-* modes here don't
+>ask for it.
+>
+>What each step get us
+>---------------------
+>
+>1-3 vs stock
+>  iou-pid goes from no better than sync to 14x in A, and does 27,625
+>  jobs/sec in B and 61,609 in C.
+>  Multishot matches iou-pid for one server, and is 2x iou-pid in C.
+>
+>all vs 1-3
+>  A: nothing.
+>  B: multishot from 18% behind iou-pid to level, p99 from 2.0 s to
+>     143 ms.
+>  C: multishot about +30%, reaping CPU from 112 to 6.4 usec/job.
+>  Too few buffers: iou-ms-buf from slower than sync to 66-87% of
+>  full speed.
+>
+>batch vs iou-ms-cqe32 (all)
+>  15% behind in A and B, 33% behind in C.
+>
+>So yes, I do think io_uring is the right interface for this, and your
+>refactoring is certainly useful for the last few io_uring optimizations.
+>Not strictly needed, but they do get us further.
+>
 
-Getting back to this one. I did not make it "cwt-eat" in the end.
-This is what I have for RFCv3:
+Thank you, so so so sooo much for trying my series and deciding io_uring
+should be the home, I have one short question tho, what about rusage? Have
+you tested/accounted for that? Since it seems you've got a better rig(s)
+then me :)
 
-The base family gets one generic format, "cbor": a CBOR data item
-that says what it is, by its outermost tag, which is a registered
-one, and by the eat_profile of every EAT in it. The kernel says no
-more than that. Userspace decodes the item, picks the parser by the
-outer tag and gets to the EATs, which it would do anyway. One value
-covers both tokens:
+>
 
-    Arm CCA token         tag 907 over a CMW collection (RFC 9999),
-                          the Platform and Realm tokens in it
-    TDX DICE-based Quote  tag 61 over tag 18, one CWT EAT
-
-"cwt-eat" would fit the second and not the first, and a value per
-wrapper (CWT, CMW, detached EAT bundle, ...) would only repeat the
-outer tag.
-
-The standard locator you mentioned is eat_profile, claim key 265
-(RFC 9711, section 4.3.2). EAT leaves it optional, "cbor" asks for it
-in every EAT of the object. Both samples have it. The TDX one says
-"2.16.840.1.113741.1.16.1".
-
-A format is now the encoding alone: enough to parse the object
-without knowing which device made it. Where the bytes do not say what
-the content is, the object gets a profile, the third enum from the
-event log discussion [1]:
-
-    Object                Format         Profile
-    Arm CCA token         cbor
-    TDX DICE-based Quote  cbor
-    TDX DCAP Quote        dcap-quote
-    CCEL log              tcg-event-log  uefi-cc
-
-"dcap-quote" is defined by the TDX family and "quote-dice" is gone.
-The CCA row is what its provider would list, it is not in my series.
-CBOR that does not say what it is can't be listed as plain "cbor",
-its family has to add a profile value and list it with that. That
-goes for a CCA token whose Realm token leaves eat_profile out, which
-the CCA draft allows [2].
-
-evidence-get lists the representations an object may come in, each a
-format and, where it has one, a profile. The result of
-evidence-collect names the one it came in.
-
-This is less than what you first asked of a format, to be enough to
-check the signature and the challenge universally. The signature is
-found the same way everywhere, it is COSE. The profile says where the
-challenge is: the TDX sample has it in REPORTDATA (claim -212), not
-in eat_nonce.
+--- Thanks!
