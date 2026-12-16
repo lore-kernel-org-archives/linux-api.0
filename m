@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388466;
-	b=XAI801HK2cwi7LWw15n7yHXRQpOQyYLV3riaU+MOip3D3GmNy4VFrGjffDn6u91ms3xo
-	 OTieKm55enuNWC5O8KZSfV1JDSKKNz19O0f5m8qPrP2ZLgj4gGuUBliBQl6v0kfyyifyq
-	 EmOGzMqJLALwYabaBlDYnh4442FhFKB1GL/vIXluqin/7GLeaeyaMYZmKU46cRtY6kUnW
-	 CWt8cjeVOxZpIudcBsqE1Eqqm22tHKVMpbjQOjzkboiO2unJbO3Ctcu23ONoEoWpmM+7P
-	 hASAPSUZcjmmgUBVWTloOWhvP4KPHOmWxjYWa8OfMO4RbPSmfOkumhtCKIIshhsmf5w==
+	t=1797388471;
+	b=R3sF8x9N0uzEx9UOAgY6QNuGjXQ4GdKNB3CF4X6wkJEgC1N/pSk0tE2yaDoaoxuddfxG
+	 KAPPmJXyK3B15575i7NTuLOf8obSzQ4iLiR5mv2gvMRXGsmnNaELr1NhrWTI/qMeN9rNA
+	 t7RbF1gWEff9QC9V2q/ZjMMwm9gO4u0QD2XUgLTZBJv5h2xExSAcVjcCKTsnJSgef+Ix3
+	 GwmCoeNU00hEMHffXreA2tOPzuGz0Bt6qrpZ5yKvirojYt72KTkRtDqQ0bWhVgzfiy6II
+	 2e1ChpBe/R9i68lgNbyB4Boo+fe2YSg+gFUGexvlvm8B7vbdvod/QSOOEEHbjb/0/gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dgbq7Ur94l1vCqRhZvbECz0HL/ToVl6iWaowfNnnRvM=;
-	b=Yt1lSRlkveNcxqgtQhGCRhoGz0wYKEZ9t10zmQG8Z9odV586/H6ERz/fuYkBsWoGj3za
-	 sHsRHFObYBW60ZYqBJIQbGp6RiBNFUHBBYB8J3YnSrYwHd3CsiCO8n2v6GO47btgrWBWR
-	 dWyPYG61rN2+VnKW3j8nMkWIf7fw3VYEYt0Dd3PYGGCUqLM7EoxgRLy5MgHZ6yKA1OKnP
-	 W2iOSqxu9BsoHcKzC4rHVh9YJyJvXxBMHnw38vNVNlvBXqeInDvu0kfAm0bUXx3LwKWo0
-	 Bppyplp2oLw5t2I6je5wrqLvpoXevICjT9mr1/7te4g7bldSRMaR1myek/fDOSLkqSQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=XvIT33lTIDnPy/n5S0Wky13JJ97eJMbSU7gg3A3lNCc=;
+	b=MICKE1wZTvxh87s1mageuNlZMPhhIECQmzZ7AVqq3JZlu8x2MltydK1Z8wR0dMS99LLB
+	 LrLrzEm0sOZVZPXM7L40aIzMVc3yxTSF5r9FhzEWftxj0o6WbZw5pZbz7hAWqxgMe4t52
+	 5MS5p3cYGBBsOzxuZPHufUkQ47oB1ZTGstA8pHtidcNobq2wAAIADGHpOE4UZk3EAP7vH
+	 geYQ5CGVRivLOseR4SeDpb5lEUh5D4XEvx+32uZiMhuGMDA7YTGne1O9nDcsEG9LBHHXD
+	 28re7Kw3aJFDxWp1VHmILWRmGl24IfLLuC1pwyQqGcOurBIt5Pos0BbMIRwBwOF0XDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNG4VQ63;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=enew23gs;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C632E606A6A0
-	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 02:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C632E606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EBF606A6A5
+	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 02:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94EBF606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNG4VQ63
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5cd9b3131so611716c88.1
-        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 18:34:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=enew23gs
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so1548805c88.1
+        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 18:34:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797388465; x=1797993265; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dgbq7Ur94l1vCqRhZvbECz0HL/ToVl6iWaowfNnnRvM=;
-        b=yNG4VQ63s4bQ3Uv/6XUB/z8ycMsLIO0IGejV1YjGLCH83NYZPm7W1MJr3BxgqMGheI
-         7aneTtSHr0EMsb846YC5u7HLSwwSI9FcUDXYRmljIHvXVziihyanPga4LxdneJ6sH7H7
-         EfWHPrsMJ8Bh6LUsA21+Z2SPEHafrGJlP6tDssatc7Way7hnOXwrkCZ5AHmgzuVjBWfm
-         UNzo6mx1G0axMSxc1WlIP+2cJB2ro+xPrzljxTXeTDw+WI7hXuvOYQePZRO5xV2Ct79R
-         F6uP6yp/+OzIu+GSUFzG+E07s7ibR6mTO1IbHKmwSrTS18c614KbKBX0EsLTiTQjl07g
-         RFHg==
+        d=gmail.com; s=20260707; t=1797388469; x=1797993269; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XvIT33lTIDnPy/n5S0Wky13JJ97eJMbSU7gg3A3lNCc=;
+        b=enew23gsmVVelypE0FATFZCb28DUNeEMAFybj2GVTEuG4F4kT5pos07f4VbePF1YgI
+         IpdzVUNL9yunq5Q0NJSEjx4X2Hxo1l3MhdhHBFm8+4BJDy98pwaKxW1i4tm3Wov5JD+Y
+         RXikIa73fjUJyymTggKFQj8mpwWJDvTOfZIKoOjBun6hRKwgwkinZLFJDxcz1R8sALFx
+         IjEO6/tlR8ANMQMESIfGPyQeR0Poe9kKaZRUTTjA5uc3QeGu4DtLFQ9sNRxBlFkCM4jh
+         VFch7cTSXnHhl02M7mYMHf6AW3Sdz8awfc7gzwFzVXO41CcsyOOpFeGmyd0S83Ae/jIS
+         p+DQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797388465; x=1797993265;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dgbq7Ur94l1vCqRhZvbECz0HL/ToVl6iWaowfNnnRvM=;
-        b=UlEvKwNg+J+Jq3EonrXeEcP6lTtgabQZw31Dco+g/2yHuHrMYpKjfr1FrwD5kDhQw8
-         JiSE8dMg4fR18Ys49fioG9LMd/CDiUxT07Y2Q1fS1yje2xz51MlMoEBEx7ONJUD0cFRy
-         5pvmDyqwt/ef09yWPSneSb2+RrJ8hbl9o2FtSoOgz24lmFiNyLeTnl55r8UZKR4xEYC1
-         B3CJu3pLSpi/W1T5/JTwJlSCKxPK4dd2muXVZzqtRTX/N9Rm4FNMZOLE5/2ClSgacazS
-         I4H4QpA0ztwK2YLcJTMV1621F2R3edpujTV1jTN1EixPAT5ow6t1UKhlezQHUBOdpgnJ
-         fapg==
-X-Forwarded-Encrypted: i=1; AL+hErEZ182l9kU5P0uTyPiylaUySup2d0g6LxC75u8g9Ic8h3O79iYDLIFj7h0GXgId0bE3LccurAjIYKQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE28qfFFPSg1F6WdY24Il3hONaw9eSSyWo/ZwFg6IHfsKBMcavx
-	QJISdQxD1BLIW0pNuoWh4ffMV5COfiypVUWup/Yk/l3sxcKuHlWRpW07
-X-Gm-Gg: AZFdTZcbD2dkaQKpCNfJFYkwCcj+vXeEQaT566qwii1QP4BVdZDj5DaKDQbCV+5EeSj
-	+Vxp094eG9+sfZ8ZJwzn54yoDzhWxmTJpjcgJrN1Wo6Y6t/i2GkQbMZ0DoWbhh/eRLXz8w+ywFx
-	+2oVAtxOlZf4eQ4B7qarg2Pu76ikkqdLlWd3yF8gPZCPqY6BRYq7T6vdvRcbbjgWCk+mPAb3TMM
-	sJDfLjPXWzBbi7IrTpaTI8sLGasGsY3UXZQKB8NXv1RGP9vgOoWwn0UrxBAKXcE/Z8S6Q1E512r
-	rkAjXgctWmKL5O4vz/YBeqbIgek2xi94chk4Q5Vh8Eo9nSEtc/+3MVKwOs4QJjLHwSMvUkz2c6F
-	yEnFCo2HMIwMQoZTjVTRxLF3ppO2N7BZJchZUXRoEn5X/g+QIUKuO74FAF4Z9WeR98m/yLZGRsH
-	YnCyBi+O88ybRJ2AIB6kOtqKfgoESg977P3Sl+NdRUmwX/wzMzX0j65vgSl91zAYegHUjzZxFEE
-	Vmh5cxMMHo1LLZQ9UNSrx3wFjJ5ZiKCQ2th2Zz+KY++B2sPT5Sn+urTazqvO3yPAor0MIlhY4EE
-	N+3+vfjylMpC71FzGrKHezCkFC6IS09nEobEC+xG7qXv4iXh/EO+9ZU9fBcxIc95nxV6qNH284H
-	HzAI+bue8+IyamoTqn6J8fXNMN/urGd+slg/R+5SD8yKh5ws1Bdnw9BiSeZimsCfjolePI8A1uO
-	kx88Npg/q0ggbMPfj9LMDzNjej7Ig5WQfJRPh7fbRkB/iLcr6WZEu2jWxEaHrlCKR1r1GdOKzW2
-	7Zz9ZS71GKTF2MiEPptW80hZayOgesBhrUD1MD5s/sN26rTHHjK9QYfbbGCNS18wDSXm7zQMmSK
-	rUzDZnplh9LjMOc12dLX5IFX0xl0D5Pbvad0e+bOjq0tZ4jXNc3fLeyBBFbOBT8kAuKMGIXu
-X-Received: by 2002:a05:701a:cc06:10b0:1b7:721e:ec17 with SMTP id a92af1059eb24-1b8ed826e1dmr734246c88.7.1797388464636;
-        Tue, 15 Dec 2026 18:34:24 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797388469; x=1797993269;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XvIT33lTIDnPy/n5S0Wky13JJ97eJMbSU7gg3A3lNCc=;
+        b=VJDAeybyurodIzfSv+Ha9YQu6oeY0bWWFj0m1Tl2qrFe/mPl4ZcmlwyJ2PwF4Ctaiy
+         K/Isqfeki6W4ow9XZl2+GTHhoHZq6gIXO0Zm14jfgrqtPBSAMqdEOhxuOtVGG1ePbwEc
+         MKjupdhFGog5ucRwSaXsAclP1ZyBvc9dtzWX154ruWQ7oYxUxQ3iq9xIiCYgqspK2uRL
+         pCR8pxR7k43hI6CpWCGbKC4qvEj4+HN3fy+KRwwBqbUam5B7gFr3bNXIFAb4qt8+p3Rc
+         sY4wh0EroTjO4Sq1KaFbzW1dsvByVVhBQfv+o0PLF0dkIAw7AxuIYtu2txm8IbBQct6N
+         1Xhg==
+X-Forwarded-Encrypted: i=1; AL+hErEO/7xiBqWl4hOS77PjpwmIoecQhScoLyC6AuZebga42olzUW8IJ2pBaZxss7tKjjmLptghos6Zswc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl4X6j0/c0myWgImzvw67jH8Qh1MJwKI/jQm1/c9BV/QNCOcNx
+	O57ogdL5j/KxjlnayumYKwUyZbcfhUJOgnh0JZRvzCxXQ8G2gEfKDH5wEEoq0Oln
+X-Gm-Gg: AZFdTZcVmsNBBoxh4caUDUjJKfVcio3Yqg4dWekc5mCNoDFjib8vQlY3F90uCD7lbqF
+	TbYPcvXzpQSTB4uGKaxR5LoqEGcsoDxUqQ4ty2vPvO46g0N+jGy+Pt+oy962NL8cCoEtb0VTWh/
+	8+h5FaaGph74fXAfglSrIO82f1fXrsJKUTlkvdKpdDhf9sh0fkLW3EwAPRpDI+3FPgAtBkRqEK1
+	T0Ez5Xg6oWyN/s2aLrVg6nRqyujdsbxej97SykOQcRZ8TZoAkbjUGPPjmTglYMzxOsgrFXiqKg0
+	w4hBh5dviP2qL/+sQ7gR7mK/Eg5z55p664+GlVSL6+9EM10JyRmKEFmeEKpzi58YeAUqkAE6rSD
+	5QitJzRReaecBMosHoelOFrqlv2yZnbhzZz6w3f4QLUykMYdNDC2DBPU6vSzN7Qs2DDcpulChF7
+	XaRKixD9FXb8yCJZz/hGkaQ/Ex+Hhn2w51Dm148ddLpMKZ+TUda/Xj9voj6AYDUS+7F/cqp1w6F
+	KOR9prwCwUyVLpl86Y0Ken3ji/AKRjNq877aze5dcDN92Phgy/TaFp3F9Cc51xvrfzAGd6jFTwz
+	LYZcNb+/Vv7RT+Yzi+pruhAJkG+L2x7g92pUtzOKqVnPad4uR3L5+Xf5f3S4YUdDR3VBFF4DtYW
+	M4DY6eEVrqwSaJxE452TlmHCyG8zOFmCjW7oAiqr3smXBoaFimvalLv1CQWz+1T83rs0DX4mW4a
+	Q22fWA2lXqEYQEhi6kebDekvaU9NtHxBM5azicl6at3tmbT8ED5/1qpV/HQK5xBCfTpYSs/2iJD
+	4ZBYAt+DWsdx2YiTLwpSnhXq5nRghgyPoiE8s8Em+uNN/lb4F3t0P+kvA6nf6t+xsezKrgiWIQg
+	aQ3r+kWhRJWip9qNwBXlm1j21IKGGnep7uWkDjLmTFCq5Prnt3Q=
+X-Received: by 2002:a05:7022:b19b:20b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b859adbab3mr1348655c88.20.1797388468196;
+        Tue, 15 Dec 2026 18:34:28 -0800 (PST)
 Received: from localhost.localdomain (ip70-179-39-84.sd.sd.cox.net. [70.179.39.84])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm7875761c88.5.2026.12.15.18.34.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm8044614c88.1.2026.12.15.18.34.27
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 18:34:24 -0800 (PST)
+        Tue, 15 Dec 2026 18:34:27 -0800 (PST)
 From: Artem Andreenko <miolini@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Pavel Begunkov <asml.silence@gmail.com>,
-	io-uring@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	Artem Andreenko <miolini@gmail.com>
-Subject: Re: [RFC PATCH v2 0/2] io_uring: add CLOCK_TAI support for waits and timeouts
-Date: Tue, 15 Dec 2026 18:34:22 -0800
-Message-ID: <20261216023422.50193-1-miolini@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Pavel Begunkov <asml.silence@gmail.com>
+Cc: io-uring@vger.kernel.org,
+	Artem Andreenko <miolini@gmail.com>,
+	linux-api@vger.kernel.org
+Subject: [RFC PATCH v3 0/2] io_uring: add CLOCK_TAI support for waits and timeouts
+Date: Tue, 15 Dec 2026 18:34:25 -0800
+Message-ID: <20261216023424.50214-4-miolini@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <0b3884f0-075d-4733-880c-6048cda88c84@kernel.dk>
-References: <20261216000112.77497-4-miolini@gmail.com> <0b3884f0-075d-4733-880c-6048cda88c84@kernel.dk>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -103,25 +100,57 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2112; i=miolini@gmail.com; h=from:subject; bh=zQva9ZrRl/04x1vkrj3ndJ9lLV9bd5WrPoBY6sycEwo=; b=owJ4nJvAy8zAJebzwOiZnvnNTMbTakkM2Yo/Nj59HsH0y11QOmZFZnjFWlt9oW2rQ0XvO9/ou L93us95y1kdE1kYxLgYLMUUWRpb56/Vv//ZO6bEzRZmDisTyBBpkQYGIGBh4MtNzCs10jHSM9U2 1DM00jHQMWbg4hSAqZ6nz/CbbSNz+tJrkZKeH7nakvpTf2XfuaDL2Mq+ZS7nwp95AhaTGBk2XL0 f1R68cv28S4p3uYrLTj1co/9m0sUr2jf4k4XaVr5jAAA43VAd
+X-Developer-Key: i=miolini@gmail.com; a=openpgp; fpr=81859FAD2FDFF34B5C74463D4CE032E62E37D969
 Content-Transfer-Encoding: 8bit
 
-> Has issues: v2 fixes relative waits, but min_wait on an absolute TAI
-> wait and relative TAI OP_TIMEOUTs still move with clock steps.
->
-> Since this is a new feature, v3 should be rebased on for-7.5/io_uring.
-> The conflict itself is trivial.
->
-> Side note: Artem's "[RFC PATCH v2] io_uring/loop: add timeout support
-> for BPF event loops" calls io_get_time(ctx), and 1/2 here changes that
-> to io_get_time(clockid). Whichever series goes in second has to be
-> updated, or the build breaks.
+This series adds CLOCK_TAI support to io_uring for both
+IORING_REGISTER_CLOCK (ring wait timers) and IORING_OP_TIMEOUT /
+IORING_OP_LINK_TIMEOUT (via IORING_TIMEOUT_TAI).
 
-Rebased v3 onto for-7.5/io_uring (updating io_uring/loop.c in 1/2 as
-well), and updated 2/2 so both min_wait on absolute CLOCK_TAI waits and
-relative IORING_OP_TIMEOUT / IORING_OP_LINK_TIMEOUT with
-IORING_TIMEOUT_TAI fall back to CLOCK_MONOTONIC.
+5G NR gNodeB DU/CU radio-slot loops, O-RAN 7.2x fronthaul, and TSN
+workloads anchor periodic activations and TX deadlines to PTP-steered
+CLOCK_TAI (matching SO_TXTIME, sch_etf, and bpf_ktime_get_tai_ns()).
 
-Sent v3.
+v3:
+- Rebased onto axboe/for-7.5/io_uring (e2497e33c).
+- Patch 1/2: Also update io_uring/loop.c (from c4d70ebc3d91) to pass
+  its snapshotted clockid to io_get_time().
+- Patch 2/2: Fall back to CLOCK_MONOTONIC for min_wait (min_timeout) on
+  absolute CLOCK_TAI waits and for relative IORING_OP_TIMEOUT /
+  IORING_OP_LINK_TIMEOUT requests with IORING_TIMEOUT_TAI, so wall-clock
+  steps never stretch or prematurely expire relative durations (reported
+  by Jens Axboe).
 
-Thanks,
-Artem
+v2:
+- Patch 1/2: Add Fixes: 2b8e976b9842 ("io_uring: user registered clockid
+  for wait timeouts").
+- Patch 2/2: Fall back to CLOCK_MONOTONIC for relative io_cqring_wait()
+  timeouts when the ring clock is CLOCK_TAI and IORING_ENTER_ABS_TIMER
+  is unset.
+
+Tool-assisted content note (per Documentation/process/generated-content.rst):
+An AI coding assistant (Google Antigravity / Gemini) assisted with source
+analysis, drafting the patches/changelogs, and rebasing onto
+for-7.5/io_uring. Both patches were built with W=1 on arm64.
+
+Artem Andreenko (2):
+  io_uring: snapshot clockid per wait and drop clock_offset
+  io_uring: add CLOCK_TAI support for waits and timeouts
+
+ include/linux/io_uring_types.h |  1 -
+ include/uapi/linux/io_uring.h  |  5 ++++-
+ io_uring/io_uring.c            |  1 -
+ io_uring/io_uring.h            | 13 +++++++++----
+ io_uring/loop.c                |  2 +-
+ io_uring/napi.c                |  3 ++-
+ io_uring/register.c            |  6 ++----
+ io_uring/timeout.c             |  8 +++++++-
+ io_uring/wait.c                | 30 +++++++++++++++++++++++++-----
+ 9 files changed, 50 insertions(+), 19 deletions(-)
+
+
+base-commit: e2497e33c45ad8ab8368a92b8160f68f8b18b730
+-- 
+2.54.0 (Apple Git-157)
+
