@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456110;
-	b=uQfOfPLxZMRr44F84xmG9itx6rHtBUSqSn7TlFdjAmlaSQeMwYmNGQuup7AAGUO5WVO6
-	 KC0xVv7LHwW9iYHavRXTIMG7Wlg+FoD6BUOpUp4c7kPTLroZaMJESIzj2V7Au+DAgTj9h
-	 oQ7MhfcmMB0kYN2Su/KhSagJGQAvNBSYY1tO+DEZ501ky8eVmcyGIRra5cR86Du/n3Q4R
-	 i0yHrBopWEqTi8iQYTpoTLNV4mojvOrdp1aG6I7vK8A6aKxrc1k4MqNFhkU922SbvN9Ui
-	 qEYkCCOWpZAgJS2zh/qh6i7sY55Ov9vkaSZC2UQE3vfXAUNeyCxlcbiz+1wBszESjqQ==
+	t=1797456115;
+	b=hzs3PGy6FlCw/bB+EqXylATAau3b6j8nXB7ivdx/MRJzPbMxuBjp0EKjlZhfl7wivwSz
+	 9ZULCv4aW9hXVeUP4YxUtWLhr1MWqWoKslij8OPO6uY7yyFzuqHR1pVtei8WCiSkS0Qpc
+	 vnKnOetAKsmRM65FMqhQZb1qOHz7kTr4oF0D72aDK0yeDAOYzy2anZLzaJgPgYGTaj37C
+	 mVDCasuo4wgbP2rI9dkO+KOcB9CmMzCJo/jm3sABlr79NDH6Oy9aztHXqoAXpsBkiMRHt
+	 iRZvTyh+rmpv6sXXtTjyz0p9L+A3moLYI5jdhSY6nkSOdy8VCdM0eioK8nE6xIoDBJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456115;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=y2S0YXbGl02MEjTGh1pVwqgwmnfjJbZtuySq99mIcbI=;
-	b=IlHNMWFLXdciDJQ1vaaaNnqxJIOHJFNfIu4ZowiUBCcwt3MyQ+5dIZT7XJEGUxw7J+Dk
-	 7bq21u+XUjWEFlkcY5jy7MKXaSXL5d6/JDzXe8B2z4k1/BhswhmBZq6c9tF0wiVNvGIPv
-	 IM6vxeDHMpy+8BE8ttFKI91AbL01X43o5gx7glx70blHvUK/VOsN4g1MrE9mUwQf+wozc
-	 StqgfgHFDw5T0BNOs3s1NAj38yi6I91l4gcLLLBnYvATIKlC4vizG/TtXSZwEJmZVVzID
-	 qpvx2LQlbm76rZ2XwjEYMp3JYXfZFJpaPBy9efGQlYUJ4/elDNRuzBmkVUji2sbvHjw==
+	bh=oBjZ9GPAoKImZvMUsYGkH99qk0lie46BPuyrB1fUIYs=;
+	b=YQMHunEjKGrRJXYnXkIMKsNnMhZxDQzpFPG0XQW+Cnh++LC8aj2nwnIkIp5m1LiSRK8C
+	 b1ASQDFioRetG/DsSaslh+yq0Zj5xXiAzkAoL9RuCljk5iFMDCZHN/hQ4sTF/rvCAiYER
+	 1Uti+7cChx4PM7J0qtGBGwaMsBJkOygGug0X+R201N5GpUZ9XCJvl2au/Y0JeEM6/df2C
+	 6egKSSNxQnuq5Djnf9JiyIlSjri7y3rqUZvgn4D7ANCsi9D3zFGYhUfBg2QhXCS74JwJ6
+	 rzCkimVZL3KQBHpyfpGQC9rl9SN0K6Emq4tCIT3JqF6k4J2ybS5ZKqyH1o9ssqSy6FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=OdOfhUnZ;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=M+2NxuTz;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F260606A31D;
-	Wed, 16 Dec 2026 21:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F260606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A55606A321;
+	Wed, 16 Dec 2026 21:21:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A55606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=OdOfhUnZ
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=M+2NxuTz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=y2S0YXbGl02MEjTGh1pVwqgwmnfjJbZtuySq99mIcbI=; t=1797456109; x=2112816109; 
-	b=OdOfhUnZKxNLAcnE+xk/+WOBn5vyldnnkHB6z7fcE+usNN+3qMfccBQOcr+vFKXy5TcShqfdD8i
-	/zlTxvjA0+DUa0skWUuGLx9NBBTBbKUfwWRMt/nu0ibWXCGFK3GXGIDKm4d5AKH+olxbkNmnAvjRk
-	5Uizpsy9umJf1SHUiIYC8Rd+P74wv4le+Rs+EBt5nzhUiQJcBGwE7TWbNdtMy2zIllQLALU/0TlwA
-	MZJUY1WCWvWTchQCcTNIa9oSzMvLq2++0wEfJlD0dwJsDVA+8H+W3tJASUBDhYhud1GMkT/z/NpuJ
-	PtjX2fSOndfQphnUav/j3Jn6WyW+4KpXTFjw==;
+	bh=oBjZ9GPAoKImZvMUsYGkH99qk0lie46BPuyrB1fUIYs=; t=1797456114; x=2112816114; 
+	b=M+2NxuTzIYaViPzz/mWLT6Vpn5SHcOkNjMXXUUUYPm/oyv1RjQBfqH2zeX2INEgszWJvLyBPtxM
+	hG22QPk7g9KdPof2FKkRSoLSaEpfpAgDGQe/x8NiCaM5sWg5ju+4Ksy64VAqMMiI36bMeyFJBXGYP
+	jfwfdRv8BpqHS1HVG60sOLHzwUJ5CQyoeY+TzGqdCDbkR+jTX8IvBeCOCaohrYXFXVpT/qQZhnAaa
+	0PPNELk7uaV9fLm391ZTAEFUBGEymubXgGHsWUb+IU91AGKbOKnlT9Dl7TAdM4VU3AfWXt+WC1Nfn
+	QpiWA96Z95K6B03ECr61UvLQqXleA7LYI9kg==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xdwRX-000000071VG-23Ws;
-	Wed, 16 Dec 2026 22:21:47 +0100
+	id 1xdwRc-000000071VG-0jOF;
+	Wed, 16 Dec 2026 22:21:52 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Wed, 16 Dec 2026 18:21:15 -0300
-Subject: [PATCH v10 6/9] prctl: Add support for long user thread names
+Date: Wed, 16 Dec 2026 18:21:16 -0300
+Subject: [PATCH v10 7/9] selftests: prctl: Fix check_is_name_correct()
+ logic
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -62,7 +63,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-tonyk-long_name-v10-6-84c6c6e7172c@igalia.com>
+Message-Id: <20261216-tonyk-long_name-v10-7-84c6c6e7172c@igalia.com>
 References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
 In-Reply-To: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -80,95 +81,51 @@ Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org,
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
 
-Add support for getting and setting long user thread names with
-PR_{SET,GET}_EXT_NAME.
+check_is_name_correct() returns 1 for success and a negative number for
+error. However, it uses as assertion EXPECT_TRUE(), that evaluates any
+non-zero value as true. As a result, this test would never fail. Fix this
+by returning 0 on success and EXPECT_FALSE() accordingly.
 
-PR_SET_EXT_NAME can be used to set command name to a string up to 64 bytes.
-PR_GET_EXT_NAME returns the name of the command name up to 64 bytes.
+Do the same for check_name(): return 0 for success, and non-zero on
+failure.
 
-All args should be zero, otherwise the kernel will return -EINVAL. They can
-be reporpused in the future to expand the interface. Invalid memory
-pointers return -EFAULT.
-
-Relax the BUILD_BUG_ON() assert for the new supported length: it should
-have at least TASK_COMM_LEN bytes.
-
-Initialize sys_prctl()'s comm as 0, so builds without
-CONFIG_INIT_STACK_ALL_ZERO do not leak any stack memory with
-PR_GET_EXT_NAME.
-
+Fixes: e0606daeaab4 ("selftests: prctl: Add new prctl test for PR_SET_NAME")
+Fixes: d837813ff42e ("selftests: prctl: Add prctl test for PR_GET_NAME")
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- include/linux/sched.h      |  2 +-
- include/uapi/linux/prctl.h |  4 ++++
- kernel/sys.c               | 19 ++++++++++++++++++-
- 3 files changed, 23 insertions(+), 2 deletions(-)
+ tools/testing/selftests/prctl/set-process-name.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 02cc6f0691e0..25a61f0302a3 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2041,7 +2041,7 @@ extern void kick_process(struct task_struct *tsk);
+diff --git a/tools/testing/selftests/prctl/set-process-name.c b/tools/testing/selftests/prctl/set-process-name.c
+index 3f7b146d36df..843500051b13 100644
+--- a/tools/testing/selftests/prctl/set-process-name.c
++++ b/tools/testing/selftests/prctl/set-process-name.c
+@@ -74,21 +74,21 @@ int check_name(void)
+ 	if (res < 0)
+ 		return -errno;
  
- extern void __set_task_comm(struct task_struct *tsk, const char *from, bool exec);
- #define set_task_comm(tsk, from) ({			\
--	BUILD_BUG_ON(sizeof(from) != TASK_COMM_LEN);	\
-+	BUILD_BUG_ON(sizeof(from) < TASK_COMM_LEN);	\
- 	__set_task_comm(tsk, from, false);		\
- })
+-	return !strcmp(output, name);
++	return strcmp(output, name);
+ }
  
-diff --git a/include/uapi/linux/prctl.h b/include/uapi/linux/prctl.h
-index b6ec6f693719..7fe4afd30926 100644
---- a/include/uapi/linux/prctl.h
-+++ b/include/uapi/linux/prctl.h
-@@ -56,6 +56,10 @@
- #define PR_SET_NAME    15		/* Set process name */
- #define PR_GET_NAME    16		/* Get process name */
+ TEST(rename_process) {
  
-+#define PR_SET_EXT_NAME    17		/* Set extended process name */
-+#define PR_GET_EXT_NAME    18		/* Get extended process name */
-+# define PR_TASK_COMM_EXT_LEN 64 	/* Must match include/linux/sched.h */
-+
- /* Get/set process endian */
- #define PR_GET_ENDIAN	19
- #define PR_SET_ENDIAN	20
-diff --git a/kernel/sys.c b/kernel/sys.c
-index 6a72c7e644e7..019e64841fc5 100644
---- a/kernel/sys.c
-+++ b/kernel/sys.c
-@@ -2538,7 +2538,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
- 		unsigned long, arg4, unsigned long, arg5)
- {
- 	struct task_struct *me = current;
--	unsigned char comm[TASK_COMM_LEN];
-+	unsigned char comm[TASK_COMM_EXT_LEN] = {0};
- 	long error;
+ 	EXPECT_GE(set_name(CHANGE_NAME), 0);
+-	EXPECT_TRUE(check_is_name_correct(CHANGE_NAME));
++	EXPECT_FALSE(check_is_name_correct(CHANGE_NAME));
  
- 	error = security_task_prctl(option, arg2, arg3, arg4, arg5);
-@@ -2616,6 +2616,23 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
- 		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_LEN))
- 			return -EFAULT;
- 		break;
-+	case PR_SET_EXT_NAME:
-+		if (arg3 | arg4 | arg5)
-+			return -EINVAL;
-+		comm[TASK_COMM_EXT_LEN - 1] = 0;
-+		if (strncpy_from_user(comm, (char __user *)arg2,
-+				      TASK_COMM_EXT_LEN - 1) < 0)
-+			return -EFAULT;
-+		set_task_comm(me, comm);
-+		proc_comm_connector(me);
-+		break;
-+	case PR_GET_EXT_NAME:
-+		if (arg3 | arg4 | arg5)
-+			return -EINVAL;
-+		strscpy_pad(comm, me->comm, TASK_COMM_EXT_LEN);
-+		if (copy_to_user((char __user *)arg2, comm, TASK_COMM_EXT_LEN))
-+			return -EFAULT;
-+		break;
- 	case PR_GET_ENDIAN:
- 		error = GET_ENDIAN(me, arg2);
- 		break;
+ 	EXPECT_GE(set_name(EMPTY_NAME), 0);
+-	EXPECT_TRUE(check_is_name_correct(EMPTY_NAME));
++	EXPECT_FALSE(check_is_name_correct(EMPTY_NAME));
+ 
+ 	EXPECT_GE(set_name(CHANGE_NAME), 0);
+ 	EXPECT_LT(check_null_pointer(CHANGE_NAME), 0);
+ 
+-	EXPECT_TRUE(check_name());
++	EXPECT_FALSE(check_name());
+ }
+ 
+ TEST_HARNESS_MAIN
 
 -- 
 2.56.1
