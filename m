@@ -1,107 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418341;
-	b=kUN48lanqWCITOEvbMdqRsnGIyc2ZOAxuEU8mFUG5PRIdajN4OrgpFAM50Ki9s1jUQS/
-	 /bREd/InF72IgIolctPPsPdbl0LwJ4xgAvBNADJTnSWPNYRiWWA+BOrb5ur5lDsmQrHVK
-	 P2sUbItNu5pXMj3CRHSojMIHsFY4K/keD22C/kl+MlZyiExHiYwZYze9wviSJf+gbVgyB
-	 ZDWTXxxtco7UUTpHO7kYgeZ5e1AqM2ubPYIE4zvAN56qaapBe9D7xVjmb4ofNd/vutw3Q
-	 5edP/KI1qRkF6G1i341feFjxtmjmi9YMrOnTF/vuA/jkaEZACmzuks4mI9BtHnppqbw==
+	t=1797432529;
+	b=NkQjwakzjNglAuD+EWIIuAfI4BEm7j7vhkbMmEvRhmCjP987YC4sWW+ltA9fpskv+2Tk
+	 LFuZOqEicQ47fyEAO+z6r6vlOTDUQhf1KDYKAS6aWA3bAth89VedvGvZoQkNQAiC6rDnP
+	 fDqdD3bu5xaRph148C8PVKAvk+KI0v6KqSzT8jt4hA60/v/8TLBIax6NlgswuRSFvLwJw
+	 fv6u1A4htKXbA2+mBw2e9A9f1cIbvSdwQ2uXvVVVNkKLrc6iN8if7iDKrZWi3zqYF2/cf
+	 ZQ+Y+MIMR1IbKUc/sA/Ou3PxqU25tcHoDDEaKyFzIN/zaiIkVS7uD3T54O4sJbWtXHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gQpbzpMjRdS+Y+xEdbYdl7prPa1ZZSlqjXSwN6W8KZU=;
-	b=C+nasXdYi3S4KgN9hWqImF9gfnFQlEQfqb091AIOShjcrUhfutRisRFYyOU0IHdNn4Fu
-	 hU2yUGnx0s8775D6XDZqi5IJnHXbjjReX8krT/zGjQqusFNqoQs3agEAnQ2W+2UI4sbN7
-	 ftQP28CLHyQMPpOQ6Sc+lvg8kIw7b1lpRuwp0tSnXufMdqTx1a6xzcIa9pN7PYogZaLP/
-	 QS/woBGSgFOJTlxfTL4hrpo8/fzqQN+xdUX47UDnhoZJeOHZY0aq2tmHRDfhlQiEInim+
-	 fuoukwhEt3E4My8S7ye7bcB++qJblO246Otppd40gIChLtRHXPxSWCuGjj3y75nCdQw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=K3MlaaOg5/pGZb3MtTyt/5vwpuOGXeQ0fggxBHH8QeM=;
+	b=NV5IbFpMAK8l/TiwPleJ4DnrJkQwVeEZzvWWNgzLWelbqwdYDfXXqeEU1l1IOk4UO9RA
+	 cuQco/TiC4rIe4PMQz1yRPI0TfdCIkD9ylVpK9MLxaUINALVAU0kszfL0qXpkC+icU1Ue
+	 ky7bW/BmamwxnLugo3t0A6NKJGY+B2utMPN1d+LxDns4Dz38V+CG7MzjBlmWy1vEGeBoL
+	 dn12qKRMXF7GYvZYafe8RhBCZZx5/K70t/Kygu3VPN/iOY4F+0WUhR7w86qciwv2UzKNE
+	 g6Qn3ti8E6ShqtZN5pXoo+NkXOjfm6PFyIDw7hO4MiZ49JS5sprROafVOdhuxOsIh1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dilger.ca;
-	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pFYI7vvL;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSsUUDqF;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E595E606A6B7
-	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 10:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E595E606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E34606A31D
+	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 14:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5E34606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pFYI7vvL
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso946178a91.1
-        for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 02:52:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSsUUDqF
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo410665f8f.3
+        for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 06:48:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418340; x=1798023140; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gQpbzpMjRdS+Y+xEdbYdl7prPa1ZZSlqjXSwN6W8KZU=;
-        b=pFYI7vvLgjyEbEAmpokp6A+l04EG4zefo6KpUQiTFNsMT5diJITE+C/VznUD3SlLyx
-         vL7srQ/pQ988COEafxL5KARxlV6b+5vnQ/Xz591DIY/kaT2oCqoiT1R9u4zHYWn0l2aE
-         itg2umd+YTU3nNtxRl+gcsbDJ20fcgbNo0HBVsVjPsB8ailCckUqrtFCY5M5/FU+cKNF
-         CXhG8LSv1jE46vXDYKZV/oVwmaT+KkL9t7yRjXx0qY+fUads3rQmBEEytIzy3yNT+x18
-         6cx9kmhSoAYLLElsux2rt02kDL5lVhqx4XR0Lm76N8eEFxEktMiQU6/9b096+p1JPK9R
-         2/wg==
+        d=gmail.com; s=20260707; t=1797432527; x=1798037327; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=K3MlaaOg5/pGZb3MtTyt/5vwpuOGXeQ0fggxBHH8QeM=;
+        b=qSsUUDqFlKUeO3QnuxaMTp5MY2YfCDTzgK4Xq9aUlrdlRoGb6ACHoP3J5mBJPAG6XB
+         VGVJICHil06uXgP1f9S0IuVif5ztLtrvWsizJhISCSozc/ky3ha3ptOe11jU/wcX3nAN
+         TL74ihXaO/rzm2eLX5xnnpIQqBVXJcCNsh/wYzpAjs19pHREwlVQPA6pjz2HflArIDqF
+         56Y1LECkjn2NTuO7tx4SY/mZPeL8omIbSjKEv3iMlDFU/LjFvolTj+u7Cldig7a68kpi
+         mvmW3AsYMR04q/Q7g5jYp0ZMNeeE2hWcZhgY2xNzRtxOjwwgJQODJDHzbIk1eGALfntg
+         YWeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418340; x=1798023140;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gQpbzpMjRdS+Y+xEdbYdl7prPa1ZZSlqjXSwN6W8KZU=;
-        b=gUM4wa62nvENsehnPHSSA2/1Wrb1cr+JqWib9Y+p+fob3TF5e4uFrTVcb9HEs/JM/l
-         h7ZsaSjZV4+QlrOjP6MIrSF/HpjM1pacJn3tMsSnqM5qNjVqetDaFX2Rif9gwwzqFx0S
-         fVunwPVvgGm37jniAaxAMSSlrYOdgMQmnERWyzt+s13nI0AosfgAHAl7JqvZHilfFqc0
-         jUaVRilr8A/tBIRE/FGiUh5NCro1quhzASWfy6XoczhKVOVSh9ichRAeh+PR8r3GgYPO
-         4rQm+nxGuAgBlKH3QWpZLJgpOeqM1a1vFnDFUh2Z6EUqSu8gZRySnTSUGoB8HRpSdgBm
-         U1Lw==
-X-Forwarded-Encrypted: i=1; AL+hErG/R2vb88pO1LiJFci15354QWeCad6AsOwQwupdOGlUTKQYoDp6weZvSbiCcENoX+804hqbITb1h08=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5jn7L8VH7VOWmS7pNqTmZXrBzs76ezpNEAKAS/0kczVqQHl0K
-	BZZrq2JgAiFutmWi0OuDs1c/DYvpOdle0EKV6zUGWTXQ5DXXC45hzSBnpXvK62jyRnkVORwAfY5
-	EzJ1y0ssXgA==
-X-Gm-Gg: AZFdTZdw/AwC/WCaz6Kj1EKGUlGm1cgVOIfdwO5klj1vaVJhInhRMT4n2LFMrVcviE6
-	M26uvTR4hW/g9ACOYBVQqPi//PFkpRkt0enfdOnWngnZylaRUxRGuhKQ+7Yo0NOacD+rcex1+wU
-	ZMaxd+IQaLK+zXLSbPLmcWcr8RxKZtLeYsx/tXC24nwwbJgfu0OjrnmwLSgMSEb2wekswmh5ZaB
-	Y1J2kyAdIrG8XUx/bX40Q3f0tV1/I+AEpBLuCh5ewtrw4ymRgR9OudL2fJg/5KL4rygGctzCX9p
-	eBnuMjs/lKoXEk7Jdwb5OdTCjCuA62r5ZYmP+UG26bP7nWtuteNJUWFX6QVHdnpMFjdCfV6SZsw
-	D0ExQ0N2BuzfrQIv/reFt+yqKUgFwMfjyq4xU2I5NY0WwrJCJ/DgI7hCBbKRjonT58ERNjeQpIl
-	wXpKtyAZWLucu+vA0z53foP/Z2k0FOGvBk+ptFgNmB9WxjfXPSNZGh27ZjoG9RFqwVgs91w7+Pv
-	8/4l0sEFYJtgdB/MB3V4psCgsfYOMZfTRrvxg67UGJVigJ83Z7QZKyW2iIgn4U4RG+NLZ9nL8W/
-	2ZsZsiaRT5Ke+oaaHLOwEWBH8vqMARHFFwm8qD0Ww3lp4ktOY33rPTdhK7Ol7gz6ghUF4GQGRg9
-	dKs1feqnp38RGK1M=
-X-Received: by 2002:a17:90b:3850:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b94c74275amr1552901a91.8.1797418340264;
-        Wed, 16 Dec 2026 02:52:20 -0800 (PST)
-Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78f6sm9568079a91.6.2026.12.16.02.52.19
+        d=1e100.net; s=20260707; t=1797432527; x=1798037327;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K3MlaaOg5/pGZb3MtTyt/5vwpuOGXeQ0fggxBHH8QeM=;
+        b=M7L/KDGiUNH1xxPWM/iwtSvEUutz9x5y9o1RaGUKFWxlUvobEkJ2Ifd22IYlx6jyCj
+         t0X8YEbf0BX1xc8ZlqFWXDbSVtjEO04Bc2dnGTHcdk7hI2w63Kf5wqzUqUF4CtVES0mo
+         fG7VdH5mNeWVsn+U4qINibcpSD6vyylgcXAORG6wylbfwEGIk7NwonfAi8RCP/qtX9FS
+         v9D+hejpZdhhzNKYh95QTse7dc8lumjtsF2wSdoRuea/oh7l8ubcDnU0OHzX5yTMK45T
+         V3ejGu4N7oUZyBULfdLgra4h3G7yqt/lw04WA8NbeY8/rDChRiO2pwdy72jQQ+Vr9Yk6
+         gSyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkpepvmSDDNhlxFfxW6dx1zRAQyp011RAb4NIxqpIk0ApwjHUHcPGnJvKn+icNUZF5Lhk3YMTKFL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHjhAbRUL6Dxyg9V/M1A7cW9K7OOhwG1NVSEX6ALDx4qOQLsY6
+	LrXHQ/SkTEgGm4CbdHJ+zwtgpYO3dAcXvrhcop7YriDx4NQp1tvcSviM
+X-Gm-Gg: AZFdTZe2qQyMiX5t1HUeN1qZyDZP9KOR1V5tr2N4JeV2WZzYzAVrKIPtiG3PqWru2gS
+	X7QiCRkJSjvOQjPGOibKw12nXvsih9X/vqlHImI6FYwRyIWTPRN1ODgeF9o457EnabQtHCbiQSU
+	KTRkqiXySBVQF5QPFE1ZLb8zgfAj/AYAHxWwoXrZIu8GHxedj0l4nW9ByUNBiF2smjyMSj2F4Yv
+	3cBoLnPZaS2pu+/qE+7tUhHb4D6bSFI6F61PokGQDgSWjfkevQQJ7KICo9qaMUi2xSuDpGJG35r
+	PGVEF7DUYg+jRv9dKrXAt5N3moJ7w37TU9vOTxOH/n3c5Ci3kmru93FMKX3zKUDOig5xelKULoz
+	xlaXSwsH3iJ5i97H8FpgwXJ2AKOVJbN1w2ipb7eTz1r02HajR3/5MxNIkq5FUmrkuEBM+gb4iJ/
+	gwUuHjbpE2FwYhPedrPANDswG0EJUO8a1EFNvX/3fPpImArx7n2YW8I84z4s5mV4YoROi1+blXB
+	5gQrlmNB21BLIkbdtRvKgoyeUNT/DBo2zv3uhVW2VkJID24pi3CHZeqHojVnETUayRh03yN4Wba
+	W3jp7GGZszdNVzAJzr6KxqoGyORlWYsnvwSjeZcc4IKrVcpewr96GDU8bwCuhV2g+4toaoq0QqQ
+	PfaKWdjDoL+w+WPBn8qHbJwgl5+W8qTy4tprzHikuMcmsUDbeAKWUnHTT0STb9dVmXrslugco8+
+	8C
+X-Received: by 2002:a05:6000:4b15:b0:48c:4a62:9af7 with SMTP id ffacd0b85a97d-4ea7f94d1e6mr5083205f8f.28.1797432527069;
+        Wed, 16 Dec 2026 06:48:47 -0800 (PST)
+Received: from f (cst-prg-84-54.cust.vodafone.cz. [46.135.84.54])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm6159793f8f.30.2026.12.16.06.48.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:52:19 -0800 (PST)
-From: Andreas Dilger <adilger@dilger.ca>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>,
-	David Howells <dhowells@redhat.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Carlos Maiolino <cem@kernel.org>,
-	Dave Chinner <david@fromorbit.com>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	Chao Yu <chao@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/5] f2fs: report the project ID and PROJINHERIT in statx()
-Date: Wed, 16 Dec 2026 03:47:36 -0700
-Message-ID: <20261216105146.1375614-5-adilger@dilger.ca>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216105146.1375614-1-adilger@dilger.ca>
-References: <20261216105146.1375614-1-adilger@dilger.ca>
+        Wed, 16 Dec 2026 06:48:45 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:48:41 +0100
+From: Mateusz Guzik <mjguzik@gmail.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>, 
+	Jens Axboe <axboe@kernel.dk>, linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, oleg@redhat.com
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+Message-ID: <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+ <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -111,55 +103,66 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-eiern-banken-stark-433308821f35@brauner>
 
-Return the inode project ID for STATX_PROJID when the filesystem has
-the project_quota feature, and report the PROJINHERIT inode flag as
-STATX_ATTR_PROJINHERIT.
+On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
+> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
+> > On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
+> > >So yes, I do think io_uring is the right interface for this, and your
+> > >refactoring is certainly useful for the last few io_uring optimizations.
+> > >Not strictly needed, but they do get us further.
+> 
+> I don't think it has to be one or the other. Multishot waitid makes a
+> lot of sense for anything that already runs a ring.
+> 
+> So I'm fine with having both. Both can easily sit on top of the same
+> code and report the same thing. IOW, the claim/finish split goes in once
+> and the system call and multishot waitid are just two ways to get at it.
+> That's how sys_waitid() and IORING_OP_WAITID work today.
+> 
+> > Thank you, so so so sooo much for trying my series and deciding io_uring
+> > should be the home, I have one short question tho, what about rusage? Have
+> > you tested/accounted for that? Since it seems you've got a better rig(s)
+> > then me :)
+> 
+> waitid_batch() always collects rusage for every child and there's no way
+> to turn it off. Rusage needs to be opt-in in both.
+> 
+> For the system call it can just follow the model where the array size is
+> determined by userspace and we have a reasonable cap in the kernel.
 
-Without the project_quota feature every inode has the default project
-ID 0, which cannot be changed, so STATX_PROJID is not returned in that
-case.
+I don't know if there are real programs where this helps and I'm not
+going to argue otherwise.
 
-Signed-off-by: Andreas Dilger <adilger@dilger.ca>
----
- fs/f2fs/file.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+I'm going to argue that the first order of business is removal of read
+locking in the waitpid path and whatever further work should build on
+top of it. Note this would also help the new machinery. Worst case,
+whatever new code must make sure to not get in the way of removing said
+lock acquire.
 
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index e2c0f50833..6bf9cee444 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -1060,6 +1060,12 @@ int f2fs_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 		stat->btime.tv_nsec = fi->i_crtime.tv_nsec;
- 	}
- 
-+	if ((request_mask & STATX_PROJID) &&
-+	    f2fs_sb_has_project_quota(F2FS_I_SB(inode))) {
-+		stat->result_mask |= STATX_PROJID;
-+		stat->projid = fi->i_projid;
-+	}
-+
- 	/*
- 	 * Return the DIO alignment restrictions if requested.
- 	 *
-@@ -1087,12 +1093,15 @@ int f2fs_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 		stat->attributes |= STATX_ATTR_IMMUTABLE;
- 	if (flags & F2FS_NODUMP_FL)
- 		stat->attributes |= STATX_ATTR_NODUMP;
-+	if (flags & F2FS_PROJINHERIT_FL)
-+		stat->attributes |= STATX_ATTR_PROJINHERIT;
- 
- 	stat->attributes_mask |= (STATX_ATTR_COMPRESSED |
- 				  STATX_ATTR_APPEND |
- 				  STATX_ATTR_ENCRYPTED |
- 				  STATX_ATTR_IMMUTABLE |
--				  STATX_ATTR_NODUMP);
-+				  STATX_ATTR_NODUMP |
-+				  STATX_ATTR_PROJINHERIT);
- 
- 	generic_fillattr(idmap, request_mask, inode, stat);
- 
--- 
-2.43.0
+Everyone's favourite workload of building stuff does have the following
+characteristic: first call to waitid & co after fork finds there is
+nothing to reap. If the call is blocking, the wakeup finds someone to
+reap. This can happen on all CPUs in parallel leading to quite a bit of
+contention on tasklist_lock when paired with fork and exit paths.
 
+The first iteration which typically does not find eligible processes
+justifies taking tasklist_lock for reading. Even then, actual reaping
+requires a write lock.
+
+While the fact that the lock is global puts a ceiling in scalability,
+the read -> write usage pattern exacerbates the problem.
+
+I have not seriously looked into this in the Linux kernel and it may be
+there is nasty stuff making it complicated.
+
+However, chances are decent this is solvable with a per-process (not
+task!) sequence counter updated on every reaping, reparenting and
+whatnot in lists the caller would look at. The fast path should be able
+to reliably walk the list and "consider" all threads without resorting
+to taking the tasklist_lock at all as long as the counter did not
+change.
+
+This is my $0,03. I am not signing up to doing any work here.
