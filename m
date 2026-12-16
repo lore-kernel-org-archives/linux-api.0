@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388472;
-	b=E9FZX5pm9wTQFUgV9D5cOM9TKtMQLmUVq1rWnj31ckQxH1p6jxGKwHGPIx97B3OGj1XT
-	 KuGvoKyudyArSfOQAI+2bK59fMGlexj7CdPRZObgiHJ/nU81NBKY5MAgiCgLlifQ2auXf
-	 QKegJQqgRkN9YHf0U3B+amftMCWmNUfl60Q6IsL8E4RobjVJRbFZbJpjhKdi0CHEaQBmJ
-	 CXoy4jp+IU7nuR0yvaY7zfqytRmrvDCA7aivJJEFMwqE7ZTIx8Vcv3Cv2JQ/UNk5hLTdb
-	 nYvHMV0GUUpQ7DZsJ/lKrfRcB+61lwAyXIyUtEbQtZRLDVOw9LCkuvdChRUKrNkXuww==
+	t=1797395315;
+	b=NAuX146YKkbk6DDitDMng6ehD7yM5LEHApQT/Xf/zNhVBL4Y1ED9ABcF6UMEPVJkIQLd
+	 etenZzD56z815HrDOx0Z6Wlc5OtJADPCqESVprrn/22PTi1PzWi/mgG+XU3LlI3VKtmPb
+	 TYcV+YQ7IgLBlRALon1Fg776jo0ztdNLTBVAlMUE2+OCK9fCOH63KWNjPyoVtfQzluiEw
+	 flomwNVAHmvCNzy6gB/54rTfEqbVzrqx7LSJVUN3VHNwWKMe0BRwI3Dne3izQAAHrLCsu
+	 /2L4cLiINL9rQpDyVm16Ete+9/Lf3p4KeCHTzLO6WzTSWdGYD4sE20jWeBM/kWjoLvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388472;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=aUyz+xLdLbr4e4vpdZYhQ7heg3NbMKsTFR1Rf+cq1m0=;
-	b=pymZOlccmBvw8eK7VTsZmNUyUAZVhMKDN5crgZKTWL31X7zANrstNws1dTNYKO2n4KHR
-	 uRaQ+RdsbNy8SjPimUrd0QYZDAqt6rZttBMlfasLQAEe/nMkbBWj7VpFB01QAFuQuvfNb
-	 VWB8mzBvDuPf4vav8YYhHX3galYdoXtLhNrgwwX1pWcOma/Zi9lqb7/BbyQJBCvQGkgKT
-	 0TE0nABJqk6EvTs0nVBAqwH8kYwPl4VV3Aj7PuztBt9TkR941cWafL2oEGPC7lqnNSs9/
-	 A+fKQiIGO8lt50rGmx3PdBfRD3gPzYGrET6KFOiuDh1MLAuHKZ3lXop3xP6n8MoRdPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395315;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	b=a1PRuwMXtDnXOU4LJG766mXZmW0SYhkyDpLh46RtK5XiYerY+KurtDgGG5ayGRb4VkUP
+	 W42L3plRgtfVRdQR4Fa/qMMV6gPqUu+blw44bRlhst11R0wAsNjRsUIdq4nOn6OFzw/I9
+	 MlhxZ91JWCUf/3boxUv2ryMvhtfOVjsxLgC5kejQ4e5M7ZVoO4xvWWTga222GMeGqkN5u
+	 Y/eh4AgE8RK9v1slQ5B46IFn81Gn8QApYh5uw+Z2vMUdFmcIFQZd/5phC26c+TrjjMcMA
+	 oAjBJgb7Dv+gtZFcoomPuqmtmNWtIi81HO7CV0p96BD03Ost5YgHPvM74jHkaRg2UaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqdsysQ1;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5753B606A6A7
-	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 02:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5753B606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA4D606A324
+	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqdsysQ1
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1142913c88.1
-        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 18:34:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797388470; x=1797993270; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aUyz+xLdLbr4e4vpdZYhQ7heg3NbMKsTFR1Rf+cq1m0=;
-        b=ZqdsysQ1hyWp0lYurKNQNmZq5FFgWyHsyEdPtb4njmTGmwIct5CWSMztXjR2nmSSsa
-         nlEJ1xfQabWYzyS+wdGiPTzIqx9nWxFQU34pu2yqKpv5CyJR9u4qS/tm9VY1uLFbfdp0
-         youdCBrQL+X0aWG6hicr84o572dumtWbobkNc25y8mWVW55Yh1O4oV0sl/SFEqFv14z7
-         RR1fQyogV449cuM8Ln+dCW7mwFgQrNsadxcX3S3fYKVFpT5YWQAdbUb0nGEaYoq56F41
-         fzkqV49//fY+h8iHb0jAm9QtkydJny/hLPnbv0X6NIdhut+CWznyKsIiPiZc1ofAPIZa
-         l4Uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797388470; x=1797993270;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aUyz+xLdLbr4e4vpdZYhQ7heg3NbMKsTFR1Rf+cq1m0=;
-        b=RQfdcw+JrsnXqlIA0XZHZ4RFKUSC8zpQmylCze+2Jh5SVyIy7k/SYz8vynpgxvRtgc
-         rIGNMjM9gIGEp6grGtcfXqsDkJq+h4Rimd/naADejp1GDGPMkagRFsqAkclzt9g1xw85
-         1ewc9OqaPwtgcJBK1Kxw4iwJYTrz7VCVhzIF1OcmLWkq8MjDkN7zyy649qAWYac5hXIR
-         4Y66/u5pC0X6iJNphI7MIIj8IxE3+m+jg82mgm1IgICYg03QWLllU/Fp5qjhB15s+lY6
-         4GnEJo4DDHL6SLfdxArEJkiUk/Jf8RhPTO48E/uMK6rMGSDyioNfMmTFcGgypWbjpMOJ
-         GNVA==
-X-Forwarded-Encrypted: i=1; AL+hErGVC3NZmkbZ8KyqqBrnnbpwBGjfoa2fc68hP/1HGvIiag6pOub2v2+PylQENjsrgugq8gPDQu8ZPco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHZHo69PbPK5Bz06TQXI9LveIQRnxTRCLGOxUrzbn2aiQvZ+PL
-	08abLkJlUJEqX+Zf+UHPlscdiyzM7rafTx5L9Qx+cKbADM/rMSAuYJAk
-X-Gm-Gg: AZFdTZfCtj2pvfRkPU4ZNkhawSEwnPBxcyolf6Pll/Suo+VfBjjRSu+HoviZ6ZUVMqG
-	lKx4oPH4qmg03nolTS6AMQPtV5n13zD6NLOQEuvfx9Ifnia8YBJlE5SlC2QSW3/UYspr3/33+lb
-	GuC7jGsKpSBJt9G+4xajsPXKmvDtuVmUA6jlCUPvc2Eooo6xYQRyA06Q4sCYJeFN6IzfAaMmQc4
-	njcffcaMB6UpxWakKlHgq7506fN2juvjZU4U8touYoYSdvSPA1VjQSFk8Fah8cvUupDJWHRCGGR
-	N/2EHT1XVyZWOcvEC7dQQM9OGW2OPZNpXyGVPowJuUh9JC2ZT/Qjj1SqO9Wi5UC+KNIYRbftpxs
-	H0R3Tm6fZff3b/AGK/UhH+JfsjLBRH8AEfBENWJ8l3fWDxm/L1Zmw5mEvtTE1obUGTPROv9/Y1w
-	eFh3maBWOZj9pEM5NIUwhZl+KBmrgoMMvYwoy0xRUKZFBIj7ZQCHwjH+km5EiK9lLvqZ9rK+sCI
-	bwowlJYF/nInEfLhpQoXRF5woWFABEkIS82JM57z8/Bx5qkdt+Q7dHVXyso1ucgfXqJEsKgWAih
-	klJfT8tXBd8iEPd3Qy8rIEFr1mdlyOMmmlN7hW5bNHmk1WWj9na8nPtch8vRzl3/MjoKXitxxai
-	y3QfP+QQlzibUIznZFCblWKpt3myMHQogO0mj8LyraOtrMSG8NO/idrzJh50pcZmzJAcw4kXSct
-	310vkCHP1wCUSNvSoRBOIDrIp1OdrRhR6n6bDONvRMdjtGL8QHSrHP51OHStWu6E+roqczGgWVb
-	cUYrQuFURvLWtH+ShPWM6jpWGAeIqrnejioLlOhaS4M3Tjteds0el0k7FOOSDTQifQDS82yHzXr
-	8rYHHPAg81Ozai9kZfuh+V+++oif9arU6qVxIkK3MOilDI1v8m4=
-X-Received: by 2002:a05:701a:6960:20b0:182:d0a8:d1a9 with SMTP id a92af1059eb24-1b8e11bc637mr819835c88.0.1797388470392;
-        Tue, 15 Dec 2026 18:34:30 -0800 (PST)
-Received: from localhost.localdomain (ip70-179-39-84.sd.sd.cox.net. [70.179.39.84])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm8044614c88.1.2026.12.15.18.34.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 18:34:29 -0800 (PST)
-From: Artem Andreenko <miolini@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org,
-	Artem Andreenko <miolini@gmail.com>,
-	linux-api@vger.kernel.org
-Subject: [RFC PATCH v3 2/2] io_uring: add CLOCK_TAI support for waits and timeouts
-Date: Tue, 15 Dec 2026 18:34:27 -0800
-Message-ID: <20261216023424.50214-6-miolini@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216023424.50214-4-miolini@gmail.com>
-References: <20261216023424.50214-4-miolini@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB9D1F01570
+	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797395315;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ax7JTVRX3jzfiM8+s8WqiuofRP2zTqRttT5dLVAPNhL3752XAIy8ib05SYppxg08o
+	 drV/oBBOLnBhQrkMZia4RnqPJxMuJ54Ar62sLGKU4Qfw0q6zE5RtrH5BwF3O3rPnwc
+	 BtJkr8jV8TdawnS6az5yc8yxtpPlGDqRhoewuxsGf560FlIxC3mkuUuNZLf9f+GFA6
+	 G0h2cnW4+JPILKh2hRj5+1s8rn1D8Kb8A7z0WxFZjvs8QZWb31LxE8gR/m5MCHpERI
+	 B81t+FXfVhzY8Jaoyst2TYOdzA4tggXjB2BoVRPhfDUFkLypapZMr7JK6plouREyhb
+	 K4AFZtR9JNigA==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so13202731fa.2
+        for <linux-api@vger.kernel.org>; Tue, 15 Dec 2026 20:28:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEkdgb8W4htbipSutszgkRiz4Y/ihblcGCPVLA17oDVJmmtDdzjiM/M8/Nm19OgLMime2EowWyP4bA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBhvykDprvMxTuhURgZ2xDOey8nej1tzwtyRjzDbK7Kg5kc8SH
+	04n18Wft5FUx/TO9wb7a+XzJLHrST7Nsvnz83pdc89OXm2bRMfMPhT1h5VDfeFCQt13VwO/xaf3
+	mkzOerJa+eqHSev8TRISE7MEFczWVYhwgG19l24jK
+X-Received: by 2002:a2e:b888:0:b0:3a9:7f37:9bbc with SMTP id
+ 38308e7fff4ca-3ba09750040mr1856281fa.11.1797395313773; Tue, 15 Dec 2026
+ 20:28:33 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -104,150 +59,125 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5409; i=miolini@gmail.com; h=from:subject; bh=3exU/JFVjFj9ObVg/vCHB6Hlq3pVRmR4EEpVO7HrK64=; b=owJ4nJvAy8zAJebzwOiZnvnNTMbTakkM2Yo/Nj47YL6ShcFWe8Gebfd2XGR+O+thSEU/U9LMJ V0T1U6/O7OoYyILgxgXg6WYIktj6/y1+vc/e8eUuNnCzGFlAhkiLdLAAAQsDHy5iXmlRjpGeqba hnqGRjoGOsYMXJwCMNWaIgz/CxW0uY8Gar4TtEi+XcFynPGUtdrmF0q/zhSXeQTOuSN3l+G/c91 h44f6aW/MLp3cr9qW1/LpeJ51hYGMps9F7lNTXy3nAAAiMFCl
-X-Developer-Key: i=miolini@gmail.com; a=openpgp; fpr=81859FAD2FDFF34B5C74463D4CE032E62E37D969
-Content-Transfer-Encoding: 8bit
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Tue, 15 Dec 2026 20:28:22 -0800
+X-Gmail-Original-Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+X-Gm-Features: Aa3M54psWdrdMYKRVkWyGX7OVHgVnBWTYRwoUdWapufuyfbcmtDtpZ2mgGjfWjM
+Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Time-sensitive workloads such as 5G NR gNodeB DU/CU radio-slot loops,
-O-RAN 7.2x fronthaul, and TSN applications schedule periodic activations
-and packet launchtimes on PTP-synchronized CLOCK_TAI rather than
-CLOCK_MONOTONIC (which drifts relative to GNSS/PTP grandmasters).
+On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
+:
+>
+> Hello,
+>
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is=
+ a
+> handle, use it, but don't change what it is".
+>
+> I want this for cells [1], which get their files from whoever creates the=
+m,
+> but I think it's useful for everybody who passes fds to something that th=
+ey
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file=
+,
+> and nobody can remove it:
 
-Allow CLOCK_TAI in IORING_REGISTER_CLOCK (via ktime_get_clocktai() and
-HRTIMER_BASE_TAI) and add IORING_TIMEOUT_TAI (bit 8) to
-IORING_TIMEOUT_CLOCK_MASK so IORING_OP_TIMEOUT and
-IORING_OP_LINK_TIMEOUT can arm CLOCK_TAI deadlines directly.
+Contemplating more concretely:
 
-Because CLOCK_TAI is settable (e.g., via clock_settime(CLOCK_REALTIME),
-phc2sys, or ADJ_TAI), fall back to CLOCK_MONOTONIC for all relative
-durations:
-- relative io_cqring_wait() timeouts (without IORING_ENTER_ABS_TIMER),
-- min_wait (min_timeout) on an absolute CLOCK_TAI wait,
-- relative IORING_OP_TIMEOUT / IORING_OP_LINK_TIMEOUT requests with
-  IORING_TIMEOUT_TAI (without IORING_TIMEOUT_ABS).
+>
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
 
-Signed-off-by: Artem Andreenko <miolini@gmail.com>
----
- include/uapi/linux/io_uring.h |  5 ++++-
- io_uring/io_uring.h           |  2 ++
- io_uring/register.c           |  1 +
- io_uring/timeout.c            |  8 +++++++-
- io_uring/wait.c               | 21 ++++++++++++++++++++-
- 5 files changed, 34 insertions(+), 3 deletions(-)
+I'm wondering whether this one should be implicit.  If an OFD has
+seals at all, then don't you kind of have to set this to avoid
+bypassing them all?  Maybe the rule should be that the kernel will not
+allow reopening a sealed OFD until such time as someone adds support
+to the kernel to propagate the seals to the reopened OFD.  (Or just do
+that as part of this patchset.)
 
-diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
-index 401b33422..2fc7812c2 100644
---- a/include/uapi/linux/io_uring.h
-+++ b/include/uapi/linux/io_uring.h
-@@ -393,7 +393,10 @@ struct io_uring_waitid_info {
- #define IORING_TIMEOUT_ETIME_SUCCESS	(1U << 5)
- #define IORING_TIMEOUT_MULTISHOT	(1U << 6)
- #define IORING_TIMEOUT_IMMEDIATE_ARG	(1U << 7)
--#define IORING_TIMEOUT_CLOCK_MASK	(IORING_TIMEOUT_BOOTTIME | IORING_TIMEOUT_REALTIME)
-+#define IORING_TIMEOUT_TAI		(1U << 8)
-+#define IORING_TIMEOUT_CLOCK_MASK	(IORING_TIMEOUT_BOOTTIME | \
-+					 IORING_TIMEOUT_REALTIME | \
-+					 IORING_TIMEOUT_TAI)
- #define IORING_TIMEOUT_UPDATE_MASK	(IORING_TIMEOUT_UPDATE | IORING_LINK_TIMEOUT_UPDATE)
- /*
-  * sqe->splice_flags
-diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
-index e4ee5d64c..b313faac5 100644
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -590,6 +590,8 @@ static inline ktime_t io_get_time(clockid_t clockid)
- 	switch (clockid) {
- 	case CLOCK_BOOTTIME:
- 		return ktime_get_boottime();
-+	case CLOCK_TAI:
-+		return ktime_get_clocktai();
- 	default:
- 		return ktime_get();
- 	}
-diff --git a/io_uring/register.c b/io_uring/register.c
-index 802cfd6a9..38495369f 100644
---- a/io_uring/register.c
-+++ b/io_uring/register.c
-@@ -453,6 +453,7 @@ static int io_register_clock(struct io_ring_ctx *ctx,
- 	switch (reg.clockid) {
- 	case CLOCK_MONOTONIC:
- 	case CLOCK_BOOTTIME:
-+	case CLOCK_TAI:
- 		break;
- 	default:
- 		return -EINVAL;
-diff --git a/io_uring/timeout.c b/io_uring/timeout.c
-index 9a98b996b..456f0a1d1 100644
---- a/io_uring/timeout.c
-+++ b/io_uring/timeout.c
-@@ -43,6 +43,8 @@ static clockid_t io_flags_to_clock(unsigned flags)
- 		return CLOCK_BOOTTIME;
- 	case IORING_TIMEOUT_REALTIME:
- 		return CLOCK_REALTIME;
-+	case IORING_TIMEOUT_TAI:
-+		return CLOCK_TAI;
- 	default:
- 		/* can't happen, vetted at prep time */
- 		WARN_ON_ONCE(1);
-@@ -454,7 +456,11 @@ static enum hrtimer_restart io_link_timeout_fn(struct hrtimer *timer)
- 
- static clockid_t io_timeout_get_clock(struct io_timeout_data *data)
- {
--	return io_flags_to_clock(data->flags);
-+	clockid_t clock = io_flags_to_clock(data->flags);
-+
-+	if (clock == CLOCK_TAI && !(data->flags & IORING_TIMEOUT_ABS))
-+		return CLOCK_MONOTONIC;
-+	return clock;
- }
- 
- static int io_linked_timeout_update(struct io_ring_ctx *ctx, __u64 user_data,
-diff --git a/io_uring/wait.c b/io_uring/wait.c
-index 4b15bbf6a..8b4ff1c3e 100644
---- a/io_uring/wait.c
-+++ b/io_uring/wait.c
-@@ -111,6 +111,18 @@ static enum hrtimer_restart io_cqring_min_timer_wakeup(struct hrtimer *timer)
- 			goto out_wake;
- 	}
- 
-+	/*
-+	 * If min_timeout used CLOCK_MONOTONIC on a CLOCK_TAI wait, we cannot
-+	 * switch this timer's base via hrtimer_set_expires(). Wake up so
-+	 * io_cqring_wait() re-arms iowq->timeout on CLOCK_TAI.
-+	 */
-+	if (iowq->clockid == CLOCK_TAI) {
-+		iowq->min_timeout = 0;
-+		iowq->cq_tail = iowq->cq_min_tail + 1;
-+		wake_up_process(iowq->wq.private);
-+		return HRTIMER_NORESTART;
-+	}
-+
- 	/* any generated CQE posted past this time should wake us up */
- 	iowq->cq_tail = iowq->cq_min_tail + 1;
- 
-@@ -136,7 +148,12 @@ static int io_cqring_schedule_timeout(struct io_wait_queue *iowq,
- 	ktime_t timeout;
- 
- 	if (iowq->min_timeout) {
--		timeout = ktime_add_ns(iowq->min_timeout, start_time);
-+		if (clock_id == CLOCK_TAI) {
-+			timeout = ktime_add_ns(iowq->min_timeout, ktime_get());
-+			clock_id = CLOCK_MONOTONIC;
-+		} else {
-+			timeout = ktime_add_ns(iowq->min_timeout, start_time);
-+		}
- 		hrtimer_setup_on_stack(&iowq->t, io_cqring_min_timer_wakeup, clock_id,
- 				       mode);
- 	} else {
-@@ -234,6 +251,8 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 	iowq.nr_timeouts = atomic_read(&ctx->cq_timeouts);
- 	iowq.hit_timeout = 0;
- 	iowq.clockid = READ_ONCE(ctx->clockid);
-+	if (iowq.clockid == CLOCK_TAI && !(flags & IORING_ENTER_ABS_TIMER))
-+		iowq.clockid = CLOCK_MONOTONIC;
- 	iowq.min_timeout = ext_arg.min_time;
- 	iowq.timeout = KTIME_MAX;
- 	start_time = io_get_time(iowq.clockid);
--- 
-2.54.0 (Apple Git-157)
+Otherwise we may end up in the awkward state where programs want to
+seal REOPEN but only on kernels that aren't smart enough to not need
+it.
 
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+
+On the one hand, this is kind of critical to making read-only stick.
+On the other hand, I think it's somewhat gross to express no-writes by
+setting the readonly flag and then sealing flags.  I have mixed
+opinions here.
+
+>     F_OFD_SEAL_META      changing its inode, like with fchmod()
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
+
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
+
+This is kind of cool.  I guess you could use it to give something a
+socket that is bound to a particular address / interface without
+allowing the holder to change those settings.
+
+>     F_OFD_SEAL_SEAL      adding more seals
+
+Can you give an example of what this one is for?
+
+>
+> I'd like to know what you think about the whole idea, and also about:
+>
+> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
+s
+>   that for signed error codes, but it's never returned.  F_GET_SEALS has =
+no
+>   argument, so adding 0 seals is how you read them.  I can also add new
+>   fcntl commands instead.
+
+I think these OFD seals are sufficiently different from memfd (inode)
+seals that it doesn't make sense to try to combine them at all.
+
+>
+> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
+>   uses this may break there.  Without it, you'd have to change all progra=
+ms
+>   for each new seal.
+
+Can you give an example of how one could usefully use this?
+
+>
+> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
+IN
+>   in that user's namespace.
+
+You're getting into the space of fine-grained capabilities, and I
+don't think that using f_cred really works well here.  Users of this
+thing are going to want to have more and less privileged tasks that
+have identical cred.
+
+My brain dump completely solves this problem by making the act of
+*opening* an OFD set the restrictions.  I admit that it doesn't cover
+the socket case.
+
+
+I'll keep contemplating.
