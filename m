@@ -1,55 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453163;
-	b=WMw5KwECXXCK9C0tcHN9AeEhQ7itpJP7OGQ3ohK00ddHuHfoQniBH4ToZLrYWX2Ro/fZ
-	 UiQNSITCEQXUPzKG8Lt4wkihdO29t6D4NyUCha1yeyD6R92RO5VhQj8PEyzAqKAVnMDBu
-	 5r2VCCfJ90/dS/DSsjPXU2WChB5IaXm2ErCOc16EC8SlejGrSWc8gMYXzd3Hp6RAttYYJ
-	 vvvCYJqpAk7Q6lYnWfDROVt0Qf3agh0f7qOlcHGr65tQiiure1Rg6Pw+9wp7c27i/4oSu
-	 37u0l3hssMvMlJY4UygpIcPsj3YEu4PsHMVS+86N2/nZ0jTP0VkMihMiDYvDdpBW1og==
+	t=1797455749;
+	b=dHgcbTlJA7i8GrfGwzx3suTyF0RSy91pMYQfzBUfdWDWzrnyF+BxHcnuegZNTbclOtEW
+	 wqMSXEF0Zz8cC7YQAQLUH5++HDZ2hqBu9ALFT+EoY7PhYCHwNIkqmHBBmbHJs4wU777ec
+	 zGbG5gxA6j+LmjVr23Kd1GalUfGUQNcJm7HSpk73jfhF/g2a22h5lj7Ez7FuXde6aCH+2
+	 WoEGng8J7nvVf6EI3R1ryyxl6+gUPh98VtdAnQ/sV1G49nXLt5BarKMViNdi8oeXMyQvK
+	 lCPTCQeQBRBkIo5y7RnFaC549dEv5EvAKEnDiAaiNnp9i3WGnwoWAVeCbc2tWgSxAKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453163;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
-	b=ZA+UGnnfMATdqZBikGcIhTCvk8UT060jXOqbYTl0XjDcCQgShtskapByMH6SuQmny1+A
-	 T1jDYkBA/YOepUvviZX+ohnGI5fAmH87l2L+/pqaVyw46J65G7IiUr6qgMibQj2o4l5cs
-	 t6bL6In5CAuU8oT9s9YhKkE2AMr8olSHPbtWlKtKsnCNBGN6dkombgj/EkshMfJCNGI7y
-	 egeHZPj0LzYdt/LedJ4Ir4x0z/c9Ix4LFt7CQQrOS/Mo05QDL+DF5damI5w49+CY56JaD
-	 qmY2rEA2LPXlhGb0AMO1T7KlcCgyc6oo5kmmxgXzZx7J3GFJjqv+A2GseZZmx7fI+kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455749;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mUtluX9v5hIvsPcUQCISdmmJDDcT7CeECoTr3qV6fts=;
+	b=B7/EjVYqo8ET0AWqE0DZ+klIDcUOHuKkAE5pbWiDfPXmBKRpYa4QpE80Y/02smyFmJOI
+	 L7Dae36n6Vtnehh+XgMqfTihf1YnJ/vo2iSmyVDMFUZu4drESFkZN6PSlxeerYJ6a1UtO
+	 ej5/pYK/k+Z9AgfawCmtQuWtB2FlooNae2Np1N+X8Pmj/suYbseeFeWi+fpVeLRH9f1Tw
+	 XgTsvfmu5hz3ej8IOKoQKR+/sc2fEZ6uMFRF0KkzfgHCpPGRNGbt8MxOWfDNO0J7NUbuf
+	 v+LnagP/Upyf3vxYBiUx7Qq5nHONQgJklGFZAXZT/tXbMgYrb9BsgeYSX0XFPaqY7pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUnVLMC5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A01606A6A3
-	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4015C606A326;
+	Wed, 16 Dec 2026 21:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E89C1F0156D
-	for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUnVLMC5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5791F00936;
+	Wed, 16 Dec 2026 21:15:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453163;
-	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FxzdV4kwHuya491fc9U28cSIZWobYppfkOvJjT2jIoWkmGUIZTZ5r9I3rdsHdcSNR
-	 5dMn4vh5KRjgFjLaHH8XHLHu65VEf+3X+sKaPFXTaZQeklRlfx7Lhitg7x34xAAmAF
-	 eL8KNuweIpq8TEbsIwvj0rLnO3jS08Um8CqCnEru0wWilFQldKXanl5X85dg/DAcnC
-	 jsRSoFSHhybzM/6uw4LjtLPpysZqzHIV406dTTqRRIhbFgT5OKWsk1SGzPrY5tjeZ/
-	 j17NtBzye1L6djpw6f8Enna72lRqQDqjB5m7DQ9iseoE8PkD4rjHUBcDRBfyXta0mN
-	 MoZySDRiO+urw==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so2112685e87.0
-        for <linux-api@vger.kernel.org>; Wed, 16 Dec 2026 12:32:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGqEoShRpjCTj51VpIZTwhnG+5vDJe6a+ACTXAWDohqwlhnH3Q6Wh6qrL0W62mYQDsNezqZdKw3lgM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGK5ip7MaJo3Hp6v5BzmsQVusvT/Vmjqwd0VQdMipiRjxt2/gLy
-	Fmzs+Dx7AXHxslIhy2yUPKm5Yt6QRXs58AiaUEV46TZdmMWJXmbhdSabFCYdKazjRw2mGQVlStZ
-	fY/gwBoKJ7N7ctEzYJaglOWkLKxEde6x2rlSZZpUG
-X-Received: by 2002:a05:6512:3ca9:b0:5c3:994a:404f with SMTP id
- 2adb3069b0e04-5c54bfdb85emr1333981e87.46.1797453161464; Wed, 16 Dec 2026
- 12:32:41 -0800 (PST)
+	s=k20260515; t=1797455748;
+	bh=mUtluX9v5hIvsPcUQCISdmmJDDcT7CeECoTr3qV6fts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DUnVLMC51NGACu50ltleKQAHL/qpGR/8ArUSXIqpmKflLbSG9a5RRrc777xp3Wcl9
+	 B5FG5irYDdTpPfLrVu+yA5yB/00F4NPuzhVlhECxhgJzFCuzecAUy1k59TL+9nGB7A
+	 JLIcEQImn+fbdJFC0UZ4dp08e0mpNuvwXOEiG3pCj//F7OUN+HW23TCfHFUfVzDmdz
+	 Bx2EGlDJgSmd9A7L9vG/bHEPxA1CL6cgUq5sKZJdy6nAUcam0JKIWinLPV/dLfFn1C
+	 VxeGmqhDGMJtpzmBeOkyuGlbTe+Izf84R7OYvWKEj2if51c2IySPiIn7wXB88fUxHX
+	 MkGnRC4pAZqHg==
+Date: Wed, 16 Dec 2026 13:15:46 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: hang.suan.wang@altera.com
+Cc: Dinh Nguyen <dinguyen@kernel.org>, linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Sean Rhodes <sean@starlabs.systems>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Steven Price <steven.price@arm.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	linux-doc@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>,
+	Olivia Mackall <olivia@selenic.com>, linux-crypto@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	muhammad.nazim.amirul.nazle.asmade@altera.com,
+	tze.yee.ng@altera.com, chee.nouk.phoon@altera.com,
+	genevieve.chan@altera.com, adrian.ho.yin.ng@altera.com
+Subject: Re: [PATCH v4 0/2] firmware: socfpga-fcs: add FCS random number
+ ioctl.
+Message-ID: <20261216211546.GB11875@quark>
+References: <20261216083254.417890-1-hang.suan.wang@altera.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -59,47 +73,51 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io> <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 12:32:30 -0800
-X-Gmail-Original-Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-X-Gm-Features: Aa3M54pUPwfOcU-SVvyjqDFQ3B9ugD-fyifVBLIu4DuXvMrRregMKgE6M5wmQQs
-Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216083254.417890-1-hang.suan.wang@altera.com>
 
-On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote=
-:
->
-> F_OFD_ADD_SEALS needs to know if it was the current process that opened a
-> file.  f_cred has the credentials that it was opened with, but they don't
-> say which process they're from.
->
-> struct cred already has the keyring of the process, so add a cookie to it
-> too.  fork() sets a new one, and threads, execve() and everything that
-> changes the credentials keep it.
+On Wed, Dec 16, 2026 at 12:32:52AM -0800, hang.suan.wang@altera.com wrote:
+> From: Hang Suan Wang <hang.suan.wang@altera.com>
+> 
+> In v3 of this series, the RNG was a hw_random driver ("Add FCS Random
+> Number Generator (RNG) driver"). Following the v3 review, v4 drops that
+> driver and exposes the random number service as an ioctl on
+> /dev/socfpga-fcs instead. The SDM RNG works only while a crypto session
+> is open, and that session belongs to the file that opened it, which
+> does not fit the hw_random subsystem.
+> 
+> The SDM is the hardware security controller in Altera SoCFPGA devices. Host
+> software reaches it through the existing stratix10-svc mailbox, which uses
+> Arm Trusted Firmware SIP SMC calls.
+> 
+> The Agilex FPGA series generator is an SP 800-90A compliant DRNG hardware
+> block in the SDM, in particular, Agilex 7 is SP 800-90A compliant DRBG
+> generation flow and is seeded with the TRNG hardware block.
+> 
+> FCS_IOC_RANDOM runs on that session, next to FCS_IOC_SDOS. The same file
+> must have opened it with FCS_IOC_OPEN_SESSION: the call fails with
+> ENOTCONN if no session is open and EPERM if another file owns it. The
+> open and close session ioctls were added in the previous series:
+> https://lore.kernel.org/all/179492434088.3111216.6016447945055810112.b4-ty@kernel.org/
+> 
+> The ATF accepts only a non-zero, 4-byte-aligned length, from 4 bytes up
+> to 4080 bytes per request. The SDM writes a 12-byte header in front of
+> the random data, inside that length. The kernel checks it and returns
+> only the bytes after it.
 
+This is missing any mention of a use case.
 
-Doesn't the fact that execve doesn't change it (and setuid doesn't
-change it, etc) seem like a further indication that this design is
-problematic?
+Linux userspace uses getrandom(), /dev/urandom, /dev/random, etc.
+
+Userspace is unlikely to be updated to use a vendor ioctl
+FCS_IOC_RANDOM.  It doesn't make sense for userspace to pull bytes from
+a closed-source firmware RNG using a vendor-specific ioctl instead of
+just pulling bytes from Linux's RNG using the standard APIs.
+
+If you cannot find a way to correctly implement hwrng which would make
+this act as an entropy source to Linux's RNG (without circularly
+depending on Linux's RNG as your current code does!), then it seems
+quite unlikely that there is a use case for this.
+
+- Eric
