@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463909;
-	b=YQqoh1/OHJsGjw0axKVxqiGFdyHuid9gmRJ9pyb+yer8D7tZ9f5okUzk8ax1w+IJkHJS
-	 O59dLnN0/9m/4+DujPm36NNfjRXTdg2x6dqK/8yek3J2c/NoAoPtqUUbT6p29M3c0g7H0
-	 YIINduKS46V0dxFqJR6iI9x2AeXFNkAQb76vuIaqs8/UCMajNbalCs6fuqXW9t7u17kyM
-	 kgaTCXTUj9L3/JqjWMr6jjUvcADKQCNMgpFAcCFfdLeedBr86a7gmsmT6XN9RwMUAcjIq
-	 BeWK7DNMdaoTdnHD8J2Z6sWXUr+I5NXuMnTUeL5QxQm2hLJpjtm1evqcmdKuQV0bmjA==
+	t=1797466656;
+	b=cyEINBV7BbDtRLgdCo4kE41s8hDdFAHWtPlv5lEEkmfl5A391bImPl8GfjkxxzlkO/eV
+	 fuo7mF8X5UkTS2gzD8CWl2C/E4Z/zoWsKNlZYwYzTewZucbJnAdSAF+AGHDXamAnGnmQS
+	 v1o2kd60x4MO/5GkUWDV3Y0aZv+4nZFjy/tniWLiir46/j3DQsEUUvZWiFj8x4Ho9sjlv
+	 3OhcK9Cddju5jVOEKdHWoiCzWAnISnQw4iEDR+NeBm4KfaUSibGSP7SgPPTvOq6CYr5Yd
+	 s02zANzRuHCeKpr2PBxLIgcJaaYRF2ZYYfIiob1bbv5Q8xLpvlJbgGW6nIMLizJhHcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463909;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=zYHSYNiZvpPHdDQSLrTb0t5tr5eB036d8eNEospeIe8=;
-	b=hVhxh5yanF+eE5kQCclwVH67Ogskahx+0hMvbbDeSP5/HetLz42M1kDbbr8f703EII2m
-	 gRKK9cDkuFBYJXrZN5ilNqvh/y5/2pfHJKI1QjVZAezWH9Nn2rnvmwflDLI5TshuDXXFA
-	 SOtrzpEHJP49Hype+ZBekq6aeCkPP1YbWQ0QULmSWVT+hHhr+ECmnktWudz8pYMFnQ88P
-	 ilA2asQxNTqlx4hwmP/rM/YkB8VLSAJboNoBixmWtLDg3nqXKh8zV27G/t6rqu7SJju7l
-	 WPHnKjubbWDj22/fg6eQwm/1VbLM/hbflBdo77e9vE2+yWT2UlxzYSxEDRKzrNatPig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466656;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gUjFqVRV0DcmRHrASLGB9qVqW+FETwIb/9LwTlQyAf4=;
+	b=01vFgxb6lv3LuhnbaoLESM1LeuUccP+wzQjq0euKGdr65jcDLvqSiZWnkyj3Gbis6uUR
+	 RLUYE1mt06tG+p8z27vgF3miGfM8Rv6QEUxTKiUckHnLvLBDEh3pabxJuM1vuInbLsfne
+	 87tAJQjgwXa7z8OkJFc36sw56yD++j+2s/IODaVucfsT8Gfn7jFwaNUspqbnsjKq2+bMQ
+	 ZfwFJwJavWZRrgN+yMKsnzMK/W91Bj7lfKRKXw6OJJAWZX3GkaX5H65twaMpaSqPHUiAq
+	 Sf5XKY/IgAeAH2HKAnS7hWZBUWq+NBnb4FMpasSgU7F4SnnJgx9k3Rm+LZLV0YgKUHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AWKla+aw;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGwIqYks;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA96606A31D;
-	Wed, 16 Dec 2026 23:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F18606A31D;
+	Thu, 17 Dec 2026 00:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AWKla+aw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=zYHSYNiZvpPHdDQSLrTb0t5tr5eB036d8eNEospeIe8=; b=AWKla+awKtDF2V1TigDGM1Tkz9
-	ztJp+3UT5h6Ru8YXC73Wxrqo4lNnUux97h6L3vG+I9OZ8/EpxqMIN687hy+KBn+QVCnvgbWxq9u81
-	hcWy4haXecAHAXVI8JhB6epavoRCMlEdkv6BCrd6olVj6F9Rro5f8E20xLQtttsyrFRISOGCouRv4
-	ZZpnEePlAvihwt2j7CQjYk15Y4PQNtz9wAA+bKKBDZBC5qijBl4CVgMlmPiuO4W+VdArg2RSVZtqH
-	gyTvNZR53yqcvmolS4lwntRlm0LM5KxPg8AWRHkqIJ3Am9MmcblzwezcfPv/wbnay6YsOepLQwd/d
-	lLL+m+jg==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdyT9-0000000CDp8-2q1H;
-	Wed, 16 Dec 2026 23:31:35 +0000
-Date: Wed, 16 Dec 2026 23:31:35 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>,
-	Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
-	keyrings@vger.kernel.org, netdev@vger.kernel.org,
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-Message-ID: <ayMfV-aASdqJgqus@casper.infradead.org>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGwIqYks
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEDDE1F00936;
+	Thu, 17 Dec 2026 00:17:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797466656;
+	bh=gUjFqVRV0DcmRHrASLGB9qVqW+FETwIb/9LwTlQyAf4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DGwIqYks76QvaVwJwgnQZGwRm1oT6YWTEbRUKWLrfVQxJRrz7kIrJAxQP7TkxmDQb
+	 aH7S3S/wZ02KsMef7DWDUBvTO1kWwWnTxa4iytLncpW8ECmpLpygLRu+YJzl2q1lSn
+	 nw1uq1EsQu0IXc6rqmGCLw2DpX5wZGPrTEL6G8Yuwg14hLd5SRf2yuBfNZjQQW+6Bp
+	 SKti1Kk7679ggjHe6IhY6oPiMX1LW7YoiMSM6xDf42PbaddFfd43DNNB4RjOvfI1tc
+	 smEEQN1QT/efy4U5pSNAnILxV1m++AZIDNNw7JWr3KdXD5n2d73Cv/KYd6t9zlyaZ3
+	 k/jDir3wS7y5g==
+Date: Thu, 17 Dec 2026 01:17:32 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Alejandro Colomar <alx@kernel.org>, 
+	linux-api@vger.kernel.org, linux-man@vger.kernel.org, Jan Kara <jack@suse.cz>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>
+Subject: Re: [RFC v1] include/uapi/linux/sched.h: Add UNSHARE_* flags for
+ consistency
+Message-ID: <ayMpdvm18OBwi0FQ@devuan>
+References: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
+ <20261214-ankurbeln-quecksilber-intolerant-f70f76f59976@brauner>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -87,21 +59,98 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="63kj7qhqabut2fuq"
 Content-Disposition: inline
-In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261214-ankurbeln-quecksilber-intolerant-f70f76f59976@brauner>
 
-On Wed, Dec 16, 2026 at 03:20:22PM -0500, Josef Bacik wrote:
-> struct file grows from 176 to 184 bytes.  That's still three cache lines, and
-> a bit in f_mode says if there are any seals, so nobody has to read the third
-> one for files that don't have them.
 
-FWIW, that costs us 5% extra memory for files:
+--63kj7qhqabut2fuq
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Alejandro Colomar <alx@kernel.org>, 
+	linux-api@vger.kernel.org, linux-man@vger.kernel.org, Jan Kara <jack@suse.cz>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>
+Subject: Re: [RFC v1] include/uapi/linux/sched.h: Add UNSHARE_* flags for
+ consistency
+Message-ID: <ayMpdvm18OBwi0FQ@devuan>
+References: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
+ <20261214-ankurbeln-quecksilber-intolerant-f70f76f59976@brauner>
+MIME-Version: 1.0
+In-Reply-To: <20261214-ankurbeln-quecksilber-intolerant-f70f76f59976@brauner>
 
-4096 / 176
-23.27272727272727272727
-4096 / 184
-22.26086956521739130434
+Hi Christian,
 
-so we go from 23 objects per 4KiB page to 22 objects.  That may be a
-price worth paying; I just want to make it explicit what the cost is.
+> Date: 2026-12-14 12:55:14+0100
+> From: Christian Brauner <brauner@kernel.org>
+>
+> On Tue, 01 Dec 2026 13:37:15 +0100, Alejandro Colomar wrote:
+> > These are just aliases for the same bits from CLONE_* flags (except for
+> > UNSHARE_EMPTY_MNTNS), but they make unshare(2) read consistently, and
+> > make it easier to document.
+> >=20
+> > User-space doesn't need to worry about implementation-details concerning
+> > bits shared between system calls.
+> >=20
+> > [...]
+>=20
+> Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+> Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+
+Thanks!
+
+The unshare(2) manual page mentions CLONE_THREAD, CLONE_SIGHAND, and
+CLONE_VM as being ignored in single-threaded mode, and invalid in
+multi-threaded mode.  Is this correct?  If so, I assume we don't need
+to add UNSHARE_* flags for them (I didn't add them in this patch).
+Do you agree?
+
+
+Have a lovely night!
+Alex
+
+>=20
+> Please report any outstanding bugs that were missed during review in a
+> new review to the original patch series allowing us to drop it.
+>=20
+> It's encouraged to provide Acked-bys and Reviewed-bys even though the
+> patch has now been applied. If possible patch trailers will be updated.
+>=20
+> Note that commit hashes shown below are subject to change due to rebase,
+> trailer updates or similar. If in doubt, please check the listed branch.
+>=20
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+> branch: vfs-7.5.misc
+>=20
+> [1/1] include/uapi/linux/sched.h: Add UNSHARE_* flags for consistency
+>       https://git.kernel.org/vfs/vfs/c/bbbd23b32717
+>=20
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--63kj7qhqabut2fuq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsjKhwACgkQ64mZXMKQ
+wqk3jhAAu9AkyQfb5cLeONISO68vrFuJXT5E2yRT3iyPAaEUOk/0E/4uKkg9UX65
++XFxcy85YbWtgBOvH3qEdIycZQkGPMJM/cKPzxHjqJPTxB5Hvwi6uybdpdCoL2jc
+Bk93gtYLyUEU+Q0Obco9QqBq+zeeIrD7uYSu0I2W3krCMlgXUxaFukWezzDkAwEO
+uDRLyzan3i6ADbVQcwMYrtcHB5KNofLEUtoVgarMWu9U5G2hwu4NpB6AtInVPUOx
+mvoq8hToXYmEb5+SErN6P91kx/Dir6SbzYuplpQ8gTzAlb4M9ise5yYxEIX/8YXb
+BT5D9NEmjH6pbTGmGqR3MHWt8IzgvSVYu+Ta4Ee6bUDRZ64ba1TqFfRht3ncnYN0
+Ymu51DjqaYwt5eaIu4O45ifFUKHCCMN8et/7HpizGmP4+t+YYu0hfbwGqOPA1Jdj
+Sa1MWMfDICDgnF4KqfMFRkx6538LNc/KXFt+sIlEnWYaFWiAHaUFRR9++nE1hMHh
+u+wg/X7q1geXeS1CiJsK8XXkNt0lLPNvEzRWSbna9pbySqfkB8vWhOjbhwv1t+RC
+sgnhEDonJxFyMy7fc5TtpetWZSspiRom14olZUh/B8EF6FfBBTqOwbC/Al5KJOVC
+fL04RbWh8EcqXjeKr1rm+zfvhop9N1aqqzTPzaSvnxlNMnB4Gjg=
+=Phk5
+-----END PGP SIGNATURE-----
+
+--63kj7qhqabut2fuq--
