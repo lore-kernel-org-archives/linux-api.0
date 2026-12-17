@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521511;
-	b=vJkeZzvvzFm5/Jk7aRQCkrUaSZINbJacjhUATPaaJ00GVlGyAnQCDpKaaydr1rtXvvmH
-	 +pqwTTsAL/q9xrxu2xrAXh5I+xaEmfgWUAoxR3RMuPB/zKdhHP3fOFXciIw59BoLoIRMS
-	 NF7xkqWyPIElrdXjOKRRiady1RgoXXwX/PdABjWg2JlB4dhmsomBOfRfnVJzMmnj/gKQr
-	 +LvB6ePE0ONvwHj0BSIdDpr6WIctGlaZOky8+hEEkBOzmfH0fJWtC2S6AsOC1wDRv6l95
-	 SvWx6TE+gQcU+bVi56RKXMdNqEMOOXYs1myTjjmXdFqg0OYtiF02gEy42Ckxc3uM9Aw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521511;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=;
-	b=Yga58HC9mn5vl4QICZgKXfu4XBOa28NKVmu6BEwsQrgJVGd2Mk6Hz4IW32iL3J4c/35Z
-	 bUU4RSFHrGNEF8cSQ5tKNg7K8MVmAx05w08pgDWRe9PBi1FnRBOJfxMV66Y78WEGZnn04
-	 W31KPFD0SKVeKpODA51pje3aNLCC0I1BWtV7LVOhMWOnn2SW7oAV6UAAJY/u77Vvil8Jn
-	 jO6cfMYdPhfwlKWGtHPytZHjLgiYKFm8kzFpy+9za6FOiHNNCw+CKfalVLYtenAheFxLE
-	 r47fm7bbFMoWTwibcamEcK5A+/4FZgmXaY7Qp6AkasZ2vw3izk0g2kAEFlp2y6xeFVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797521705;
+	b=opZppwOFgRXicNQ1EfxSFLUuLq1ZFiLwKJWXo/dwl4iRxNf+v6DkoapjsTm7dJye7RTw
+	 GdiWb6149z3CGUj6b8CYUPHeHL9xwJ/uHiDq1aCVeCzgBbmXD0XzffrvdOkZHY7NwI8OF
+	 pk8p447xj8FUj4oxmb2FvfJ57aqFCfcF1Gr56y/FcV9Raui9MqMzXJv7yyhFt+hwq3WAG
+	 godVXcERIrOSSF8YyWuJoxX5E2uhnlAQ9tNnpHem5jkLRClqJ2Yv2wHwu+kPeIzsea0Eq
+	 ngOyHilip54qy6HArnSF81ZsKEc2wDtPnuMXtlNUtfk86NFSPmecxIZtV9WZudqxiUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
+	b=cCkhBKZ325qb85RgUasupJPG0LDuOEc/3PWy8bJKz5MgUr298cREnIDE4tWG/cS3yImf
+	 0U/vvXq3BCJgRYA80s3lX5d5bcmTmZ5Onx88S6YUhQuRE4bxFlwnATzjv7oJv3XT2lYOK
+	 nra9Z/JWv9EBrU5OxH/ak+lTzO38qYK8DgwQKuvLLTJ/ns4Jludmi3D5rBWlwbjvJ8os/
+	 88g8MepDR2Sw+GvtmLk4yInhTwkH+OE0oh1PPdAcWpF7jRObQvVNFMDTHGPJPTcxFxgLM
+	 rtIS8HlVc/xx9PE8T7IT4xTudkZPrtVhcMVfVFtTvGJjKn5zFr4pHp7kmtuQ14ZF/Xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IxRkSajr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A002D606A32C
-	for <linux-api@vger.kernel.org>; Thu, 17 Dec 2026 15:31:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A002D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C3B606A32C
+	for <linux-api@vger.kernel.org>; Thu, 17 Dec 2026 15:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C3B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 2DF9C13000F4
-	for <linux-api@vger.kernel.org>; Thu, 17 Dec 2026 10:31:50 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:31:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521505;
-	 x=1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=
-	U5gJXQHmIbHvhww8vVCaR/358wl6kaYvM29nhGwcVgEUgvXXOUVdgLK+njSNpDnp
-	Rd8Kla71TwJU0RExazT1u5I/V8MYQxWBm9JD6fyo8c3VXMWnizBRTXjJhwDq+0Bz
-	ud8oeWaToMztw2X3zuDbmgCOgM4Nuq51bR5CPl+q7r1GwbaUnQI+PEoAAnE2gxoI
-	ZahFmZkm7qv2MUk2rLjeDG6FA1idMeK00N4wk6dEy+/WQXqxQ57SFj8m84uHsoxd
-	wl6EvaOiuG1xubmGkzKjm1gmCkfUOYwr7ks5Pl9pO3CA0xEjwCQDrfdKVum6Z+FW
-	RO42VFjmiqjKQzdJPMQ41A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521505; x=
-	1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=r
-	DuGcRTHxtcYi00pFj74MExJKox6Q28mntifBp1ihPZpJUtp0rTe3cF0REfSq05Q9
-	ix/MgV/osHaVJDe5/J1N7YSV0Xnme1Vu+SeSTq6NFsQpVrbQbFrvs+7AofV2GKjl
-	4bfgwgyflKVoHA4UHFjRUD5TUqkNOL6rLP6ZvRTS5qgYtYKCzTpvDYe3bqloVvmD
-	awjpY/A8fSGozrTSrpSDAXB5SG67Eo5eSWMUIVw9YZocCzibL0bC0nIDF8vcjuo+
-	VDB88ilHg08faT+NIaBDEwRKOw5DXaPLAwJdB39r+SPrHqPiHIxg7OYhjbYohaXI
-	FMM07jZUs89R4di5tPjcQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521505; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:bT+FHUpUo3UIBnlXon1VW+Iuuxvsohxx/p66+H9NPhbEgYa
-	C0tki4iaNpLN6aegn5gwQ4J1UUiB7KnJOM8mdhBq3K9iXl6i1pwq8DpBTDOJYrIo
-	sn8pNhqo1ZfhQJrxQgpxgEDqBzbF5JLtyEVi7SVkUFfcpXKBbniMiqtkpZRJhj2t
-	XXfF9Z5U+3VsIuttZsO3YrI80nMnGiIOnF4F8+qDZBLZ5hi+X1SsHP7X3/i0ncs0
-	sGy2lG8RjN8cb0NiWsvO/mpN7fz7q/hj1MMgtGLLs75XCfKepR5Vou803WHsMGfj
-	b6n7x4ckfkv1p7dFrTN7JrwWsCDVlpK1a45NPuw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:58Am6szVW01JxmW1SetFd2WAnujLBpzX3aCbEt2ZXOA=:0zJOsbFDEaS/6ajGmsC0j78Tpl9CzdPEJj92jEmQhmY=;
-X-ME-Sender: <xms:YAAka-agl4GMhM9ENmzJWf_S7xW7vJxCCsD4WU-qPDwhpuYwb-iD3w>
-    <xme:YAAka8P5tAsEgKJw1zmmKDOyRMSddpXYhdjV5sZICRAPtvDHCQivqgJDJJRB--dJE
-    BB7_OuiOuEJQKI88OeuCtss_J48ggB0XxhOEhhroCcohcHNZcysDdvO>
-X-ME-Proxy-Cause: dmFkZTEKE4w8YUzJ6r6QMVakO8zdmlk+0Up2JWXp5wrciaMgxwJ/pQtEOvMn+QM8DerUhR
-    PyLfrLWw1hi6xlhNzUf7lEOiXHeOF/Q0YBj+HNpFT9o3Ebd7soubHpuVp9AfWe1Kukfu4C
-    uiwGDcLii7GnrGPSXaqCRIOMpS5XCtQGBw+B6HALAAmp9wACerhBa3oW3DC3hALeNVu40U
-    +N2GWRfIa+umThCSxFOlluLXHuol5sXkkSShJolNLJF2bS3b0U4sJhxtiZ18aiqqPmDRxq
-    X5uV8N2fPgsQE91deZYZxOXce/vKSJLAxiDw3OBUCrCrRyiwkhD6KnmCSQSkV7gUO6Bmno
-    s2U6HqgBCqdR34HEglwnVRomijRXEjhXks0p6F6zuWdyAyfMxf5Rmor10aa9UoI7BSUmmK
-    hfpuYWBpdKC6e6yZo3/hZUq4dZUNWT235HoVCmDAbrXs4+dEY5bVBmaTh80GP3JcODkM2W
-    uT9w1pO4PrbcOoTvVbmoHwY0QQTOdGtMEPn7GZM4q+JL/0rDMuNfZmuuWcF94RvVsK15Sz
-    SUYOyVFzmInzpjP1S7fV38kqe8iqWexiKOPB+LkOLQcZERTV8AxW/fWRVT6NxsI5CqqRyX
-    /q4PqIrpW52UMjOY4gjVcTTwo0aFwk/igPy89kgKZVTL3ThoaqW9aYfYQocA
-X-ME-Proxy: <xmx:YAAka2m9iGIeCyS5neIM5dFkO0GLgeERuOtzHMhaypYTXPi3zaHGFw>
-    <xmx:YAAka5MacJc-VI0ycUssvZBO_1nMUpOmEFRhZ7bEv3LFpkEBdmwHkw>
-    <xmx:YAAka-Bo0FgrY8djShjPFSdpzX81iEckTbbBrsyWB-iWoFjidZkYag>
-    <xmx:YAAkayUv4XD-DWUAeLW3tZiQPIlxVIYKIH0f__VfdtbAVdYy-kGFMw>
-    <xmx:YQAka6oB2bHQzhR67ZvIe_wYOmb0v34QHbYAuyAl-Hpdr4TI-sM-MEkk>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A8FC6B6006E; Thu, 17 Dec 2026 10:31:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IxRkSajr
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b6202bd026so510746c88.0
+        for <linux-api@vger.kernel.org>; Thu, 17 Dec 2026 07:35:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797521705; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qu5NsdYr1qX+CP7MMCXGIV+pFbfmSfNKt07/o1MjFaVJfK7aXr6NgP3wLjl9jDHBDd
+         AIEw8Anu4l7sIg1JORspOzviximVU2JauJ4Ri2oXLU1cH62NTtHiwH7YYclPC0F/0odW
+         e0c1ia0T/8hV92pbPnkNZ9EOQ1+1xAzO/CJCxQbVqeWaABaCxjaRqWgR0/Q9ujwAgLDv
+         fF0hbm81OHhfH8EyDntEQqzChleWlPXo/vrvC1v8iF9dgb/HykhhKFpgzaQoDItfwNoq
+         RcuxDZsw5F0+aKJDqNtO8VqFJLPThPAfbM38Jx7BjSLYQ4V455FpSrVQdFOewqK1fDys
+         Xxnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
+        fh=YTbGdGMGvLR7qgTOe+zGk82W31txs6u4TF8GxtZWHS8=;
+        b=Hyo6KfdTefVqdT6j4mgPNAV0w+O2ImfM4utfCCwKJnguSKgL1Ja5iHuAiuyXGF1981
+         r5U2jrprfkhVqhnyYfVSkjVRy4Lj08alDJ+4sgGPdaP4IGCTFBPGK2N4aH3fW86JY9w4
+         Qzk8P1yIuIIFeDf17Y6OFlRXEv/cKuOu5AgJqtaee/BP0lVCfOxR+VKptxC+VJj0shig
+         wBM3z/j1ulcJBjBV6lza1WulUGZLTXvBqLgf4kF2xmiAtzMn7fdOoNY0Q2DB8DXOOO3F
+         lSvM2aEtskUOfCT70r9DjzFYv9T/G6qJOKBxuoql2QPmxzGt/jGll12h0znux7e04J+b
+         cRJg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797521705; x=1798126505; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
+        b=IxRkSajrLxpfL8ubJP7fnP2X4l8nJvYdOWfJ3r/lo0O5eUaLzRflHO/FSGtXDiFWYH
+         wIwyh+bdsrkSrPKjpyDlz5J15THrDLaWCpkGtxZjP5ro/2pCFiYSZ8pv27ayATRUoBZr
+         yQJJH1OCPF+psO/nVAkftL2+Xb8xmKo5b5xbxlavS+r15pw9XDmZFYejuHGDtfOqGrku
+         Sfnv33cBBi/0clygMve2J+OzC0DpuIclE14GtY0AnEUkdHuceJE2XcRi2tTTQ/xBNHW+
+         VsIRP/vaf1c8W29D3+gf4FjPly5viMZsCCGMaWcXDgqsSfH/GxYeFz4YxTJqtZQpdvQZ
+         EhFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521705; x=1798126505;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MgevWiSSe/fxxqoHgezHpGi+z6y6mH/ypOGsOpL0hBs=;
+        b=2RDxjC97CyG7S+44iBqf1V3J3DJuBMsg66VQPgKw4ythutlS/xhBShP0lUMByqwpBQ
+         3dyD4bUHEK/FRCt4Z8GUnngqkBJc4jApUA9fawLTY1bQU08EGAfpuSUI8KDUOtlSZ1qb
+         R5U1eCz+XG/rpv0/4VTetUc5jI5bKwrH43JVLr+Y+Y92q/LLDDorXwjrKDAq9wDbLaAn
+         J84iWkyZWYC834LTw/E8VZ0O4G2hfp/be6z14HwBpNfvO7GOaQc+9FAz8fBT4v0Fw8Cg
+         +t9jalre/vJOXydPFKpduKREMFizwtjIaccuG8DeuoDB9LXyuWikwyNreFoja0grYog9
+         nr6w==
+X-Forwarded-Encrypted: i=1; AL+hErGBBhdVBxhzHZonMCz3YKy9nfDashBG+a1kysJUyl3ENpb/x+i6OxuML893WMn98mV6MDupgavm7Rs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTQASsxIzIAhLw8dhLjWDoiUfJ90eFqKRpWHl+atwn3Rrryq20
+	mGCdNl0Fyqjkr8u1ydVVp5Gd/LQpZdmAIWO7VzAGB/i8lgLnz005tpsl6BC7CK8zQmjvzgIYV/j
+	NNOMAgZxkd9KSnoHecos50VaN0ZCVh+I=
+X-Gm-Gg: AZFdTZcYZ5BIJmfPBqXB9RZinGVfrrinJzy7AJofA6leFQKksHhzOaKWEGMYu9fbypJ
+	aIYj4rwLQAap/j9vjEWtV0Ntz/DyemaxFlNfahCJRF8NhunC0CRhaoeCUrakkmOFpolgaovkh8H
+	4SQpdg8syJrhBJjvl6qJ46zktPV6kBcTR1jY2hpa3WoVEBE7+2UxoP5nUDG+Ob9nqRT81GjSR+p
+	KEaoPZl0L6e4Ib8HesWz5M0L3mlAVZf6XXNTwSYqppskKE0zLPaUsfaR/a9EaLr5JcgfcWJyE/K
+	ml5x9oNsT/ZKT+pHJfdmjzAb1UfWq1Av9+WXUvlw9lHljYlgdWlmQPxtwpr0cGl1Jr5lRBkxhQd
+	FLOx40WDHJ0KHzMJwWsHy3H6jAt/gCcfe2KB2LQ0vIiQ9tKuv6GbxGwSk8EyJJ40LGf5gNklJax
+	nk5iwSpCG2c4xpjNjd/eU1rK2ZDZtqhFZdC4A1LTiJAgcikTJRSUxXyQptp4dnoqIV1dLbNJA=
+X-Received: by 2002:a05:701b:4518:10b0:1b2:6d4d:9d8a with SMTP id
+ a92af1059eb24-1bacae93399mr3490074c88.2.1797521700012; Thu, 17 Dec 2026
+ 07:35:00 -0800 (PST)
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -115,74 +105,115 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AaL02cyoLW3g
-Date: Thu, 17 Dec 2026 10:31:24 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Andy Lutomirski" <luto@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797461358.2684fedb7c28@bacik.io>
-In-Reply-To: 
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
- <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk> <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner> <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <74F753E6-1169-408F-94FF-6A3C36A6DF5F@linux.dev>
+In-Reply-To: <74F753E6-1169-408F-94FF-6A3C36A6DF5F@linux.dev>
+From: Mateusz Guzik <mjguzik@gmail.com>
+Date: Thu, 17 Dec 2026 16:34:47 +0100
+X-Gm-Features: Aa3M54rg06Jkswx75vnZ9Xt6Cf2ZzY-c3ULOwkqjpCpkJQ0jy3F9_xRIGbNoOLc
+Message-ID: <CAGudoHHpO9N9UyX54sZq0B7qdreOLLm08kwHdPgonBU8x+f8zw@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Christian Brauner <brauner@kernel.org>, Jens Axboe <axboe@kernel.dk>, linux-api@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	oleg@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 02:25:38PM -0800, Andy Lutomirski wrote:
->   setuid(10);  // drop privileges (and check return value!)
+On Wed, Dec 16, 2026 at 5:27=E2=80=AFPM Bradley Morgan <bradley.morgan@linu=
+x.dev> wrote:
 >
->   // I'm the now-unprivileged parent!
->   seal;  <-- allowed!
+> On 16 December 2026 14:48:41 GMT, Mateusz Guzik <mjguzik@gmail.com> wrote=
+:
+> >On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
+> >> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
+> >> > On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote=
+:
+> >> > >So yes, I do think io_uring is the right interface for this, and yo=
+ur
+> >> > >refactoring is certainly useful for the last few io_uring
+> >optimizations.
+> >> > >Not strictly needed, but they do get us further.
+> >>
+> >> I don't think it has to be one or the other. Multishot waitid makes a
+> >> lot of sense for anything that already runs a ring.
+> >>
+> >> So I'm fine with having both. Both can easily sit on top of the same
+> >> code and report the same thing. IOW, the claim/finish split goes in on=
+ce
+> >> and the system call and multishot waitid are just two ways to get at i=
+t.
+> >> That's how sys_waitid() and IORING_OP_WAITID work today.
+> >>
+> >> > Thank you, so so so sooo much for trying my series and deciding
+> >io_uring
+> >> > should be the home, I have one short question tho, what about rusage=
+?
+> >Have
+> >> > you tested/accounted for that? Since it seems you've got a better
+> >rig(s)
+> >> > then me :)
+> >>
+> >> waitid_batch() always collects rusage for every child and there's no w=
+ay
+> >> to turn it off. Rusage needs to be opt-in in both.
+> >>
+> >> For the system call it can just follow the model where the array size =
+is
+> >> determined by userspace and we have a reasonable cap in the kernel.
+> >
+> >I don't know if there are real programs where this helps and I'm not
+> >going to argue otherwise.
+> >
+> >I'm going to argue that the first order of business is removal of read
+> >locking in the waitpid path and whatever further work should build on
+> >top of it. Note this would also help the new machinery. Worst case,
+> >whatever new code must make sure to not get in the way of removing said
+> >lock acquire.
+> >
+> >Everyone's favourite workload of building stuff does have the following
+> >characteristic: first call to waitid & co after fork finds there is
+> >nothing to reap. If the call is blocking, the wakeup finds someone to
+> >reap. This can happen on all CPUs in parallel leading to quite a bit of
+> >contention on tasklist_lock when paired with fork and exit paths.
+> >
+> >The first iteration which typically does not find eligible processes
+> >justifies taking tasklist_lock for reading. Even then, actual reaping
+> >requires a write lock.
+> >
+> >While the fact that the lock is global puts a ceiling in scalability,
+> >the read -> write usage pattern exacerbates the problem.
+> >
+> >I have not seriously looked into this in the Linux kernel and it may be
+> >there is nasty stuff making it complicated.
+> >
+> >However, chances are decent this is solvable with a per-process (not
+> >task!) sequence counter updated on every reaping, reparenting and
+> >whatnot in lists the caller would look at. The fast path should be able
+> >to reliably walk the list and "consider" all threads without resorting
+> >to taking the tasklist_lock at all as long as the counter did not
+> >change.
+> >
+> >This is my $0,03. I am not signing up to doing any work here.
+> >
+>
+> I dont think this series gets in the way of that tho. Claim
+> and finish are split out, so a sequence counter fast path
+> would replace how claim finds children, finish stays as is.
+> Batch also takes the read lock once per call instead of once
+> per child, so it cuts acquisitions today rather than adding
+> new ones.
+>
+> The empty first call still takes it, same as waitid today.
+> If the counter idea works that path gets fixed for both.
+>
+> Is your objection to the syscall itself, or just that the
+> locking work should come first?
+>
 
-Yup, fixed for v3.
-
-> 1. If you want a restricted OFD, use a new syscall/API to create a
-> restricted OFD.  This completely sidesteps all possible issues where
-> we need to understand what happens if you seal an OFD that someone
-> else is using.
-
-Yes, but there's the socket usecase. I'll add an openat() API for this, but we still have to use the fcntl path.
-
-> 2. Only allow sealing an OFD if it has no other users.
-
-That fails randomly.  If another thread forks, or somebody looks at
-/proc/<pid>/fd at the wrong time, it has another user.
-
-> But if we allow
-> seal-after-create, then I don't think this actually holds, as the
-> fchmod caller might check the seal, sleep, and then update metadata.
-
-Right, a call that has already started can still succeed, and the documentation
-says so.  You have to seal it before you fork or pass it on, and then nobody
-else can have started one.  With openat2() you don't have to think about it.
-
-You were also right about F_OFD_SEAL_ALL, I'll drop it in v3.
-
-Thanks,
-
-Josef
+I explicitly said getting rid of read locking is of known real-world
+benefit and should be done first. While I question whether the
+proposed mechanism is all that useful, I was not protesting it.
