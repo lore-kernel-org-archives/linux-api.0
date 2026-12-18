@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606832;
-	b=T7IedrYDBRZC9Uy7zqb0Nx9X2H0JXLjs66OGaAzwMZ8SykjQxj3gTBtUCIlKqMJPl+yc
-	 pS1Uz4w97jvwAMqLFIP+YlyKPFTirlTsOMnT+GsZJQioS/gkfzmx1QnU1UVhjwJEZtERD
-	 wfgHHup+xmGGhD5nVbcwjPb/h+trDsQYS3K1RvRCTJ6w1wxWZ2lFb5dI9vMtPMC7YKESh
-	 cr76Xg8O9zvJYyRSdm72wBOhLavXGCj0lvO5uA8zQeBFcFx8znoY2cd3nR7fKFMycsgbh
-	 hwfVckJwMutV1pZdcracEU3jmP/kBVbYebaN8yWPLsKPfrUtEH0d6KunQKrsu5tzgLg==
+	t=1797606889;
+	b=MyqyCY1lCIa2WUnk8JudubRpeTqH/w0gj4r8QRrCJXB2SnfyHk7DPmkowdn7ySBbr/cn
+	 0DKC08auo04jdC9vyGB8tp3NQmegmerf3LlavDOrePjYb2E1/LqRGwNH4qn8CAL6/AyFD
+	 nSlZ9W/ra5njxhUKRnmPuXp4HSHoWIUWmj39fP6p0DRWnYSMRNi0pdgwWdS4ZsyMUdEFY
+	 g5+N/xL4aV2rvHw4LSI540bNMKduK/kAHjIJHtsPSifBm2oVPuUnwAsQKT8h94/3+JdKZ
+	 1zrxxNZsCgkTMq1ueZODkUyh2rjjmG4d4Pd8quYe2qIHdNiwDhaU+Ik+8EcAgfCqHnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606889;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=q0y2/TfLL4HsCJexxtaOgZjFThcdPZQX6U9R5oJqEp0=;
-	b=ece3T+XyGjonV/pAKMgfOT4nwHAnzyYu19uOcfzNlboMnI3mko5tjL0IxTWmgZF2Ldcl
-	 z7PH7F145x3K2qnxqxg1pO2y1n3nAp3zYUPTyVro2i9G/cEMKvcjdPunQVhVgH/Zt0xw7
-	 fc7Bb0OVG24yWfzAi65oUuM8EMVrnQoKyJdcwa8aiom6XNiiDqRRTZ3/oi9wBFcKGQGfW
-	 cYEPmamnMpMZeAtH3hdECYCLV+dSD3hhJXWRzbBrqC1qlLEdvd0Q80faW8v7X5onSSPt6
-	 YiS+iNEzg9Cd2GcvDdZ8exMckWCrXUDXqp3h1uXROIeoZ/X8g7mwdy8D+JBxeSe8g8g==
+	bh=gwEGjUaADQ76LiBRVFRl+rjsXpW+XlHY6TawJK6esxs=;
+	b=NJSANpdlKHenTXF47EgW6rhMTRqj3n7i5dru+j0nGJEHN3aCrJyt1r8DgaI/DNgD3bVo
+	 lh7sBXd6YeeZzkXAO40E47601se/ysIF2ifCGYgAmYJIGtA3HdMfIEpO612kHeE6xvJyN
+	 1XfAm+gO6tFv9r5Q6WZ36xuVSr+/LG67oMVZ/40hgPXWrRefuBTXeIaPEm6U0LU75yOjX
+	 xY2QNXZ5S9AceA+JiOQCVYwUwDdARyusksem2Dogft2IhNjgUGyiWly+EahTOk6f9u/h9
+	 f+uzibKaMUeVQYJg0yNRBPfsUVm3LIDuoY3OSIaM5N+y2QqPiF8b331QaI5Ws6QAk8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="FF/Psq6Y";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G0Rpi8hL;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=VINkqRM0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IWag3G16;
 	arc=none smtp.remote-ip=202.12.124.140
 Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3494F606B117
-	for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 15:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3494F606B117
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D15A606B133
+	for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 15:14:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D15A606B133
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=FF/Psq6Y;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G0Rpi8hL
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=VINkqRM0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IWag3G16
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 87E4713008E7
-	for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 10:13:47 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id DA386130085C
+	for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 10:14:41 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:13:47 -0500
+  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:14:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606822;
-	 x=1797610422; bh=q0y2/TfLL4HsCJexxtaOgZjFThcdPZQX6U9R5oJqEp0=; b=
-	FF/Psq6YQIDIrm5Jz4l/Y2tFVJxUytfMCA6xdpM8lP/viqTtFLay+7hQXRcwHloD
-	CxbCj4IXG08MVaLHh5cIJMJd3AoEcL1Rod2B7WadBuwxyTQ0IzsEWtr9GyFAJXAF
-	JsTDOJtGHebsmRTynPbEyyFN0+ecw0YUnq83sW1bXqYEt59XzJzyHjI/Vyt75SB1
-	pKRe0UDm3O6etSAeWrH6LSZPit4o14JeuPXKYmanNHdrf/6DbfLF/gFbLB/BgMtG
-	Q6QkOr4hQN0EdTtcImfb50qJimFK3kkY6/QoPDtyBO89C5feAUjFOMdpmWcfZ2QU
-	jSTf0mdyTn2qKOkAUuAxFg==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606877;
+	 x=1797610477; bh=gwEGjUaADQ76LiBRVFRl+rjsXpW+XlHY6TawJK6esxs=; b=
+	VINkqRM0nxfiyr5NooQOJmuWt/N4bVVl9e8SnYJxmSlp6KDWaz9mZR5oiv/4rji8
+	Lt90sIi83DIkGQU/5xG/QpiDzyaUkHF8F6KZOZYMAb6CduVTzKiwa2lg4O/I1j/E
+	nHmCpieudEJJVI/4TxrRudv0Awphx9ucZ4AehxQZ59CVoGyDzqszQb0AIWERP1ot
+	dXCVVJVMOKmgd36oBudXJMf+BXgwGjAiHIvcYXdmPI5epglZP4T3LZ2w4pjWZNrm
+	1vvNsr/j41tNy9aAHQmmoq9ymCAFGySLf+kUdlK8OOWGGewpPU6ZrqWbVeFOGmCL
+	tVhPBfJsxk0VOxvrkvpqnQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606822; x=
-	1797610422; bh=q0y2/TfLL4HsCJexxtaOgZjFThcdPZQX6U9R5oJqEp0=; b=G
-	0Rpi8hLrE6h2ZEu4Q5BRE+l8A7eWus4SuxTy4VuJfihkhDx7sY7QiOybkszbqRIz
-	vnq5P8qTt3Q/8QtA4yBsJXLLiUaut0aqZeYgHQFByXnMoJd1L+7q3A5hEuKmKq+g
-	+IvlWapJxKayLM/yfHNeij0WNPAEL5BQ1VD6v3Tsese4m+yWhOv3crxGQZ5mWlfe
-	SOHOwA2TtrJamzPFAwAocqlljHpsIg1+EKiHNfX+2bdhD0wr4oLG74SJ+Xu3pTlH
-	7UT6JE8HlLgeRYJN+elM4stkusruJ/k3flJRcPYd5YFULJBFkgxuXAIT0c1isDnx
-	MolFMgyAs+WpS+wa+uhKw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606877; x=
+	1797610477; bh=gwEGjUaADQ76LiBRVFRl+rjsXpW+XlHY6TawJK6esxs=; b=I
+	Wag3G163RqVAGmgE24g9+a5JtvvIP/OdvHVFDkNQ2qiSfptFssNNWSbfygfBqYo7
+	aJX9CXY0u2Z8Yz8+coq/XtId4vafZ7UMK8uK2ktjauBAQ+OPadVls2vLZd4+0BNh
+	Hf532/fGxnZH6fnDUv2wbnLQIWs2/w3MdenYibd8YHSDjaENO96qUvA9WiOwu0Xn
+	9x/sN1E9UBrdz7wt1lXHmyjfSpaTzuviek5NdOf+xw9QacMR5D5awlJQxiIiL1nS
+	rznTFt39ycRI6zd8R4cygIdZouCmR9K7Ew6tTn07uiaBrhizggwDwFF5olXHxHrt
+	nPHycjXQ7U944wx4G3grA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797606822; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797606877; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:T4GGvArHwn7/NcaP4b4F31WrRWXJV3R45WqPOf6Hz0sCdg0
-	38xKJkrkSGwLTQv5M3mpl5qzDPGPrRV6jRDBYeEy9Vu+zAGou7QyEvdzM+BmhJ+y
-	Kl7jnlqBcHugd5rftKypkezZodZrp3MdvUKjjF4525JwrPOXd7hvdcXXsoq3dU38
-	30ZDq0fTOhI02yukXc+liRx2dWEEFodxoF0uqk7juFmKBhWJLPQvXRnT2zmZrBZV
-	n8ehMY8X81vk0dSQJnPPdpiVVbqzYJWnZ62e61DT4g2TOJ/KAd06bnAiNBsUHZtn
-	/PfIjNviMI03RXkdsuI9PW9YFyiUeieWjOokwqA==;
+	s=fm1:rsa-sha256:njSwgqDGh+8gd1/xkP8rdSVLAkbZInrUAgQ6Impu8BFuN5p
+	IIvqjnn/Rp3ZvK/NYgAWuyl4/7X4PA6g1ziVaYan0sSiYVN6Lth/rjvZgYfnD/iG
+	DdU29qIUdG0ZyBu1kcKw95U1M468Yzwx1TFdUZJ7u6TDJdp3iI05tcwTQU5PWRfr
+	nG1rd6inBHoHbXo9CqibtOxMrrEAVQZ/e2i5Bx60Mbj5UKtXBo0WfZpaj/Gg0/MM
+	qu+9bNHKOcKzP4obHbV0LHqWMStKsLrVbhF/Ao006AmXStFZVYAE4JTygEx5pigl
+	towuL1AcOjkWr4lTKe2JxV1eat3Yi3S3cm+M4rA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:L9q78SKrUWHQ3+f7u5pNIZb2yKH16HWcvvO+zhp8/zU=:DHUjIPFMkwQN+x8sXMWFljxrR/gejUMA3n9rBByGjGg=;
-X-ME-Sender: <xms:pU0la28YvAZFH-l2v0t98i7yBmSWeDeImLLLROMRtXQdYSMlKava4A>
-    <xme:pU0laxj17H-Kxy1cnG_1MfJnK6uIN5nn-yOIGzEG8V3uRq6oSgQ9AvAFu78ZP1wbu
-    UOhc6OclgN_DEznHYTtNR8RAwYBi0bqAkuf7wszMZZZEmyulyH7FstS>
-X-ME-Proxy-Cause: dmFkZTGQ0/QKZLhT1mAjWM3JE0DrGVAfcArczjqPINsTB7auZFWi2fhmsD1XMk65+vRqCX
-    hQx0nMD9KNv2RzxK1M1KDBJe6VUZKeOrQjd5Lgn8ZssmhfiT5SS/LE+/mMlnm09/SDewZI
-    23lcCLkp0az/xupRdW5vtyLnKyrtFWX09RG3joKPB1MLuPI3Dxx7rrATmmYA8RaFHtZJsB
-    3USm10HWvDLHrtE9eX6ceoxW1IGRx4PJNy5JctO1tFVgiOD8OlWdJZOp4KYSa2fXsd0OEY
-    MP3kNoUi6YCVLY6voPXn9gYeHxSk/9bbNErF5w9TvUfvarAp9VSSjkcF+JVby8uo12HLPk
-    VXS7GCwsdEg5xSHtoA7UG+b+ZZ2xmHuW+PGEO6z/DkJ9URWvNO3K4Hkzc0pbdg4zZ69kis
-    2wfsQBz17KMRXZ2sTT04kNi4J09EHWYI+tF5EL0RrjFi5395cdN+CrhUmLxFFulP92ToaH
-    bVo+7FBYuxzXhQanbLOvGK7YJnNnF05O82rQpLPEdWtquWLwWywvC8rv7/FjW/Q+plNFLa
-    aeza61kzZXOf5gnPAxMvWGlDjIvgnPhfsZfiqV0RuRrNuEkWnzNttlxFmbLCRyaUn2BwaS
-    yZS3dunWn2qcdxin1kfpuidZoUAdfIhASGHfZjGB2l3qQwQXuYZmWTzOKZRA
-X-ME-Proxy: <xmx:pk0la139yBLFqF6FnsdA7Jn9TCdZqPm7l_wLG9KwyGRPbynFrFDp_w>
-    <xmx:pk0laya3Wl5_lyWvN5XOlHB1vjhT-SDX0lPV7fDfsQN-j6m1QgrzrQ>
-    <xmx:pk0la76UwGkTqqDSsffRGGs8m1t5XIbKacA4KcB9ZTujOWKb0CrgUA>
-    <xmx:pk0lawKqxk67-L-CN8In29yt64Zv5efkVzX6EniFTVm56-VZ3tiPyw>
-    <xmx:pk0la1j8dwpVFAiu2mRewvF2acvALdAt454HAFtMDOCrLguPMHovlEj7>
+Message-Instance: m=1; h=sha256:VzBfizy2+ujwr4mz77nWiyTw3WUdZOXGHfojNY0CU5g=:QYdt5iXrLFtKMbmbO5NtSODYzuGtVl75vEUInznFf3I=;
+X-ME-Sender: <xms:3E0la6beFKcWqMZZ8q2Qj4Eh49FKM8dSZgnoCPWUJtiMG3O23FqDBA>
+    <xme:3E0la4PEgvRwEowkNnA7qecV-s57zvKeR_-AUymk5SI7j0fzHBCK-2voBsKxgwcIm
+    du1hf4Ml9kT1ZAJ1qVqZ-5gJesuD23I2zejz8VinHYXf5QvJ_wBMnye>
+X-ME-Proxy-Cause: dmFkZTER+1q9k8zGu2HpceV31g8Ax1/K9AcUuOF73lted7m6xazCglVSPr4kcPElCk8QOr
+    smNbQhJatOXRUjSosfXyOCXVMvWmxLipIK9SU22DcIczNYgc/JbSXe77zJHrFc8sPqk8PU
+    6mV+XnUeziKhFdZCIl9jrbQS5CcX1HMnmFDddW3Gsv/0wcBMB2gkE5Mvde2FAxkdipu1X3
+    00hWlHq7SartNlDXGdS1N/DZSHslWYyO/3ry3PBQn3MHW72YLY0JrDehlP2E+jZvpv351H
+    EJpjXjqTxq8+dytOquYbXuscsKbV2O6bCbRst5JWE+4GNtMghlKtFfHJDHv7GqOCBKpaWx
+    Qzj6/5wIHvu/gMFaoR+XLPAzKyEZl+DrGLkVu6ceyKjEMvxQ+yBL9ptY47K9j38u7drVmD
+    YSF6RR5MWbFLW87+V8fAt7RpGgUlYkNfgWNUL/hP1aYBD4MGSaXDVK+tOqZDwm2Tn0sama
+    3+/258zJGX5BtXfvHrWjxGLftbr5OXZhntrpAcj8wYIMBySE0sYkNvF04dkNoGojDkemyD
+    ix4hsXti1dijualUsdXRApH8VErJzeqfc9VopGHSzxmrlByBCLfbl0BRht3eOxBhZanrG6
+    AnGvHnw5HIvLlk2bJG88/EhTGlxj3ZIhN3Mo49E3RVhOIAGynY3EuVNLwspw
+X-ME-Proxy: <xmx:3E0la1yaG8Pxk67gA01PTUwA2G6Aksoe_5elNTCMx3xyzbXdbJxA6A>
+    <xmx:3E0la7mpqIdzv1BAsljyr5pPBcYK-wTPtR54gs5X3IlIYBSg7V5uOg>
+    <xmx:3E0la1XvZCFwVp5Vj9nbC1vTEEFf0bcQCutAHbo0k9Mpr8iwNOtiwg>
+    <xmx:3E0la03mWJ7OY6QCY9GpXNXY7EKMjWGM0KuphyZs8wb-4vO6W9KRYQ>
+    <xmx:3E0la_MlaBblhd7Ft3Chjp1bPm0qbyDKVVSQPmJAWWyDsHcefqwIY-4U>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id DF9B9B6006E; Fri, 18 Dec 2026 10:13:41 -0500 (EST)
+	id 18F8BB6006E; Fri, 18 Dec 2026 10:14:36 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
@@ -116,7 +116,7 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: A_jicILu1-_c
-Date: Fri, 18 Dec 2026 10:13:21 -0500
+Date: Fri, 18 Dec 2026 10:14:14 -0500
 From: "Josef Bacik" <josef@bacik.io>
 To: "Christian Brauner" <brauner@kernel.org>,
  "Alexander Viro" <viro@zeniv.linux.org.uk>
@@ -141,331 +141,1288 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
  linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
  netdev@vger.kernel.org, io-uring@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Message-Id: <20261218-b4-ofd-seals-v3-12-93593b025d9b@bacik.io>
+Message-Id: <20261218-b4-ofd-seals-v3-14-93593b025d9b@bacik.io>
 In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
 References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-Subject: [PATCH RFC v3 12/15] Documentation: describe the seals of open files
+Subject: [PATCH RFC v3 14/15] selftests: test F_OFD_SEAL_BENEATH
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Add a document about how to add seals, who can do that, and what each of
-them covers and doesn't cover.
+Test that lookups can't leave a sealed directory, that the directories
+beneath it get the same seals, and that nothing can turn it into a path.
 
 Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- Documentation/userspace-api/index.rst     |   1 +
- Documentation/userspace-api/ofd-seals.rst | 292 ++++++++++++++++++++++
- 2 files changed, 293 insertions(+)
- create mode 100644 Documentation/userspace-api/ofd-seals.rst
+ tools/testing/selftests/ofd_seals/.gitignore |    1 +
+ tools/testing/selftests/ofd_seals/beneath.c  | 1251 ++++++++++++++++++
+ 2 files changed, 1252 insertions(+)
+ create mode 100644 tools/testing/selftests/ofd_seals/beneath.c
 
-diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
-index a68b1bea57a85..2905861025606 100644
---- a/Documentation/userspace-api/index.rst
-+++ b/Documentation/userspace-api/index.rst
-@@ -21,6 +21,7 @@ System calls
-    ebpf/index
-    ioctl/index
-    mseal
-+   ofd-seals
-    rseq
- 
- Security-related interfaces
-diff --git a/Documentation/userspace-api/ofd-seals.rst b/Documentation/userspace-api/ofd-seals.rst
+diff --git a/tools/testing/selftests/ofd_seals/.gitignore b/tools/testing/selftests/ofd_seals/.gitignore
+index 69d1b13094b07..1c878f2a75b87 100644
+--- a/tools/testing/selftests/ofd_seals/.gitignore
++++ b/tools/testing/selftests/ofd_seals/.gitignore
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++beneath
+ flags
+ ioctl
+ meta
+diff --git a/tools/testing/selftests/ofd_seals/beneath.c b/tools/testing/selftests/ofd_seals/beneath.c
 new file mode 100644
-index 0000000000000..82eb274a416c8
+index 0000000000000..586be185977ca
 --- /dev/null
-+++ b/Documentation/userspace-api/ofd-seals.rst
-@@ -0,0 +1,292 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=================================
-+Seals on an open file description
-+=================================
-+
-+A seal takes one kind of control over an open file away from everybody who
-+holds it, and still lets them use the file.  Seals are for handing a file to
-+somebody who should use it, but not change it: a log file for a program that
-+must not open it again for reading, a device for a helper that must not
-+reconfigure it, a listening socket for a worker that must not bind it elsewhere,
-+or a directory that a worker must not leave.
-+
-+Seals are on the open file description, which is what ``open()``, ``socket()``
-+or ``accept()`` create, and what ``dup()``, ``fork()`` and ``SCM_RIGHTS`` share.
-+So a seal binds every holder of the open file, including the one who added it.
-+To keep control over a file, open it twice, and only seal the one that you hand
-+over.
-+
-+Seals are never removed.
-+
-+.. contents:: :local:
-+
-+Interface
-+=========
-+
-+``openat2()`` with ``seals`` in ``struct open_how``, which are ``F_OFD_SEAL_*``
-+values, opens a file that has these seals from the start.  If the file does not
-+take one of them, it fails with ``EINVAL``, and does not create or truncate a
-+file or open a device.  With ``O_EMPTYPATH`` it also opens a file again that is
-+open already, and seals only the new one, which has an offset, flags and locks
-+of its own.  This takes the permission to open the file once more, so it can
-+fail for a file that somebody else has opened, such as a pipe of another user.
-+
-+That is not enough for files that have to be set up before they are sealed,
-+because the seals forbid it: a listening socket has to be bound, and
-+``/dev/net/tun`` needs ``TUNSETIFF``.  After that, a socket cannot be opened
-+again, and neither can what ``eventfd()`` returns.  Others are not the same then:
-+``/dev/net/tun`` and ``/dev/ptmx`` give another device, and a pidfd loses flags
-+such as ``PIDFD_THREAD``.  So these files, and all other character devices, can
-+also be sealed in place:
-+
-+``fcntl(fd, F_OFD_ADD_SEALS, seals)``
-+  adds ``seals`` to the open file.
-+
-+  ``EINVAL``
-+    The kernel does not have one of the seals, or not for this kind of file.
-+  ``EOPNOTSUPP``
-+    Only ``openat2()`` can seal this kind of file.  That includes pipes, because
-+    they can be opened again.
-+  ``EPERM``
-+    The caller may not seal the file.
-+
-+``fcntl(fd, F_OFD_GET_SEALS)``
-+  returns the seals of an open file of any kind.  Every holder may do that, also
-+  with an ``O_PATH`` descriptor.
-+
-+``F_ADD_SEALS`` and ``F_GET_SEALS`` are for the seals of a memfd, such as
-+``F_SEAL_WRITE``, which are on the inode and have nothing to do with these.
-+
-+Who may add seals
-+-----------------
-+
-+Whoever can open a file can open it with seals, because nobody else uses the new
-+open file yet.
-+
-+But ``F_OFD_ADD_SEALS`` binds everybody who holds the file already, so not every
-+holder may use it.  It takes one of these:
-+
-+- being the program that opened the file, in any thread of its process, unless
-+  it has changed its ids or given up a capability since
-+- ``CAP_SYS_ADMIN`` in the user namespace that the file was opened in
-+
-+So a program cannot seal a socket that it inherited or received, from another
-+process or through ``execve()``.  Neither can it seal one that it opened before
-+it dropped privileges, because somebody who still has them may use the same
-+socket.  That goes by the uid, the gid and the capabilities.  Seccomp filters,
-+Landlock rules and supplementary groups do not count.
-+
-+Seal it before you fork or hand it over.  A call that has already started when a
-+seal is added may still succeed.
-+
-+Which seals a file takes
-+------------------------
-+
-+======================  =========  ======  ==========
-+Seal                    Directory  Socket  Other file
-+======================  =========  ======  ==========
-+``F_OFD_SEAL_REOPEN``   \          yes     yes
-+``F_OFD_SEAL_FLAGS``    yes        yes     yes
-+``F_OFD_SEAL_IOCTL``    yes        yes     yes
-+``F_OFD_SEAL_ADDR``     \          yes
-+``F_OFD_SEAL_SOCKOPT``  \          yes
-+``F_OFD_SEAL_META``     \          yes     yes
-+``F_OFD_SEAL_BENEATH``  yes
-+======================  =========  ======  ==========
-+
-+Every seal also adds ``F_OFD_SEAL_REOPEN``, or ``F_OFD_SEAL_BENEATH`` for a
-+directory.  Otherwise the file could be opened again without the seal.  A later
-+kernel may prevent that in another way, so if a read-only file has to stay
-+read-only, add ``F_OFD_SEAL_REOPEN`` yourself.
-+
-+If you do not trust whoever gets the file, add every seal that it takes.  A
-+later kernel may have more.  If the kernel does not have one of the seals, both
-+calls fail with ``EINVAL``, so a program can ask for all that it knows, and
-+leave out the newest ones if that fails.
-+
-+Seals
-+=====
-+
-+A call that a seal forbids fails with ``EPERM``, no matter who makes it.  The
-+exception is a lookup or rename that would leave a directory with
-+``F_OFD_SEAL_BENEATH``, which fails with ``EXDEV``.
-+
-+F_OFD_SEAL_REOPEN
-+-----------------
-+
-+The open file cannot be opened again.  Without this, whoever has a descriptor
-+can open the file through ``/proc/self/fd``, and only the permissions of the
-+inode decide how.  For example, that makes the read end of a pipe a write end.
-+
-+The seal forbids:
-+
-+- using ``/proc/pid/fd/N`` as a path, such as for ``open()``, ``truncate()`` or
-+  ``chmod()``, and with ``O_PATH``, too
-+- using the descriptor with an empty path, such as for ``openat()`` with
-+  ``O_EMPTYPATH``, or for ``execveat()`` or ``linkat()`` with ``AT_EMPTY_PATH``
-+- ``move_mount()`` of the descriptor, which would give the file another name
-+- ``PR_SET_MM_EXE_FILE``, because ``/proc/pid/exe`` opens the file again
-+- ``FUSE_DEV_IOC_CLONE`` and ``SIOCKCMCLONE`` of the descriptor
-+
-+``stat()``, ``readlink()`` and ``access()`` with ``F_OK`` still work, and so
-+does opening the file by its name.
-+
-+The seal does not cover:
-+
-+- ``/proc/pid/map_files``, which needs ``CAP_CHECKPOINT_RESTORE``
-+- ``/dev/tty``, if the file is the controlling terminal
-+- ``open_by_handle_at()`` with a handle, which fanotify and XFS also give for a
-+  sealed file, and ``XFS_IOC_OPEN_BY_HANDLE``, which needs ``F_OFD_SEAL_IOCTL``
-+- ``BPF_OBJ_PIN``, DRM leases, and what fanotify and FUSE passthrough open for a
-+  task with ``CAP_SYS_ADMIN``
-+
-+Programs that open ``/dev/stdout`` or ``/dev/stderr`` fail if it is sealed.
-+
-+F_OFD_SEAL_FLAGS
-+----------------
-+
-+The file status flags except for ``O_NONBLOCK``, the owner and the signal of the
-+open file do not change.
-+
-+The seal forbids:
-+
-+- ``F_SETFL``, if it would change ``O_APPEND``, ``O_ASYNC``, ``O_DIRECT`` or
-+  ``O_NOATIME``
-+- ``RWF_NOAPPEND``, if the file has ``O_APPEND``
-+- ``F_SETOWN``, ``F_SETOWN_EX`` and ``F_SETSIG``, and the ioctls ``FIOASYNC``,
-+  ``FIOSETOWN`` and ``SIOCSPGRP``
-+- taking a lease, a delegation or a dnotify watch, which can change the owner
-+  and ``O_ASYNC``
-+- giving a pipe to autofs, which turns on ``O_DIRECT``, and which fails with
-+  ``EBADF`` or ``EPIPE``
-+
-+F_OFD_SEAL_IOCTL
-+----------------
-+
-+Only these ioctls still work:
-+
-+- ``FIOCLEX``, ``FIONCLEX`` and ``FIONBIO``
-+- ``FIOQSIZE``, ``FIGETBSZ`` and ``FS_IOC_FIEMAP``
-+- ``FIONREAD`` for a regular file, a pipe, a socket or a terminal
-+- ``TCGETS``, ``TCGETS2`` and ``TIOCGWINSZ`` for a terminal, which ``isatty()``
-+  needs, and which fail with ``ENOTTY`` for other files
-+
-+All others fail, including those that a later kernel adds.  So does
-+``IORING_OP_URING_CMD``, except for a socket, where it stands for socket calls.
-+
-+There is no way to allow single ioctls.  For example, a shell needs its terminal
-+without this seal.
-+
-+F_OFD_SEAL_ADDR
-+---------------
-+
-+A socket stays bound, connected and listening where it is.  Add this seal when
-+the socket is set up.
-+
-+The seal forbids:
-+
-+- ``bind()``, ``listen()`` and ``connect()``, also with ``AF_UNSPEC``
-+- sending to an address, so a datagram socket has to be connected
-+- ``shutdown()`` of a listening socket
-+
-+The sockets that ``accept()`` returns have the seal, too.
-+
-+The seal does not cover:
-+
-+- the route and the source address, which need ``F_OFD_SEAL_SOCKOPT``
-+- SCTP, and the groups of TIPC and netlink, which need ``F_OFD_SEAL_SOCKOPT``
-+- protocols that use ioctls for this, which need ``F_OFD_SEAL_IOCTL``
-+- ``shutdown()`` of a listening Bluetooth or RxRPC socket
-+- the addresses in what raw and packet sockets send
-+
-+F_OFD_SEAL_SOCKOPT
-+------------------
-+
-+The options of a socket do not change.
-+
-+The seal forbids:
-+
-+- ``setsockopt()``, except for ``SO_DEVMEM_DONTNEED``
-+- ``getsockopt()`` with ``SOL_SCTP``, which can also connect a socket or split
-+  one off
-+- sending control data other than ``SCM_RIGHTS`` and ``SCM_CREDENTIALS``, so
-+  ``AF_ALG`` and the TLS record types of kTLS do not work
-+- ``MSG_DONTROUTE``
-+- changing the owner of the socket, which routing rules can depend on
-+
-+The sockets that ``accept()`` returns do not have the seal, because whoever
-+accepts a connection has to set it up.
-+
-+The seal does not cover KCM, PSP and the sockmaps of BPF, which take a socket by
-+its descriptor.
-+
-+F_OFD_SEAL_META
-+---------------
-+
-+The metadata of the inode cannot be changed through the open file.
-+
-+The seal forbids:
-+
-+- ``fchmod()``, ``fchown()``, ``futimens()``, ``fsetxattr()`` and
-+  ``fremovexattr()``
-+- ``file_setattr()`` and the ioctls ``FS_IOC_SETFLAGS`` and
-+  ``FS_IOC_FSSETXATTR``
-+- ``F_SETPIPE_SZ``, ``F_SET_RW_HINT``, ``FS_IOC_WRITE_STREAM_SET`` and
-+  ``F_ADD_SEALS``
-+- taking a lease or a delegation
-+
-+The mode that the file was opened with still decides about the rest, so whoever
-+may write to the file may also truncate it.
-+
-+The seal does not cover other ioctls that change the inode, such as
-+``FS_IOC_ENABLE_VERITY``, which need ``F_OFD_SEAL_IOCTL``.
-+
-+F_OFD_SEAL_BENEATH
-+------------------
-+
-+Lookups that start at the directory stay beneath it, as with ``RESOLVE_BENEATH``
-+of ``openat2()``, and fail with ``EXDEV`` otherwise.  This goes for all calls
-+that take a directory descriptor, such as ``openat()``, ``unlinkat()`` or
-+``statx()``.
-+
-+If a rename or a mount races with ``..``, they do not fail with ``EAGAIN``,
-+unless the caller passed ``RESOLVE_BENEATH`` or ``RESOLVE_IN_ROOT`` itself.
-+
-+A directory that is opened through this one gets all of its seals, and lookups
-+that start there stay beneath *that* directory.
-+
-+The seal forbids these, because nothing would keep the lookups that come after
-+them beneath the directory:
-+
-+- ``fchdir()`` and ``fchroot()``
-+- ``open_tree()`` and ``move_mount()``, with the directory or with a lookup that
-+  starts there
-+- ``open_by_handle_at()`` with the directory as the mount
-+- making the directory an overlayfs layer with ``FSCONFIG_SET_FD``
-+- following ``/proc/pid/fd/N`` to the directory, which fails with ``EXDEV``
-+- moving a directory into or out of it, which fails with ``EXDEV``
-+
-+It also forbids ``mount_setattr()`` and ``fspick()``, with the directory or with a
-+lookup that starts there.  So a detached mount that is read-only stays so for
-+whoever gets it.
-+
-+``execveat()`` of a script fails with ``ENOENT``, because the interpreter could
-+not open ``/dev/fd/N/script``.
-+
-+The seal does not cover:
-+
-+- absolute paths, the working directory, and other open files that the task has,
-+  even of the same directory
-+- ``open_by_handle_at()`` with any other file of the filesystem as the mount,
-+  also one that was opened through the directory
-+- ``XFS_IOC_OPEN_BY_HANDLE``, which needs ``F_OFD_SEAL_IOCTL``
-+- what fanotify opens for a task with ``CAP_SYS_ADMIN``
-+
-+What no seal covers
-+===================
-+
-+- the file offset and locks
-+- system calls for special kinds of files, such as ``epoll_ctl()``,
-+  ``timerfd_settime()``, ``bpf()``, ``pidfd_send_signal()`` and ``setns()``
-+- what a netlink socket asks of the kernel
++++ b/tools/testing/selftests/ofd_seals/beneath.c
+@@ -0,0 +1,1251 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * F_OFD_SEAL_BENEATH: a walk that starts at a sealed directory stays beneath
++ * it, and a directory that is opened by such a walk is sealed like it.
++ *
++ * The tree that every test walks in:
++ *
++ *	top/outside		a file above the sealed directory
++ *	top/root/		the sealed directory
++ *	top/root/file
++ *	top/root/a/b/
++ *	top/root/up	-> ..		leaves
++ *	top/root/abs	-> /tmp		absolute
++ *	top/root/in	-> a/b		stays
++ *	top/root/a/back	-> ..		stays: it ends at root
++ *	top/root/a/out	-> ../..	leaves
++ *
++ * A walk that would leave fails with EXDEV, as with RESOLVE_BENEATH. What the
++ * seal refuses outright fails with EPERM.
++ */
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++#include <unistd.h>
++#include <linux/openat2.h>
++#include <sched.h>
++#include <signal.h>
++#include <sys/mman.h>
++#include <sys/mount.h>
++#include <sys/socket.h>
++#include <sys/ioctl.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <sys/sysmacros.h>
++#include <sys/types.h>
++#include <sys/wait.h>
++
++#include "../kselftest_harness.h"
++#include "ofd_seals_test.h"
++
++/*
++ * A walk that openat2() was asked to keep beneath something fails with EAGAIN
++ * after a ".." when anything was renamed or mounted meanwhile, anywhere in the
++ * system. That is no answer yet, so ask again a few times. A walk that the
++ * seal keeps beneath is not told so, see no_eagain_under_a_rename_storm.
++ */
++#define AGAIN	20
++
++/* openat() and close again: 0, or the errno. */
++static int try_at(int dfd, const char *path, int flags)
++{
++	int fd, tries = AGAIN;
++
++	do {
++		fd = openat(dfd, path, flags | O_CLOEXEC);
++	} while (fd < 0 && errno == EAGAIN && --tries);
++	if (fd < 0)
++		return errno;
++	close(fd);
++	return 0;
++}
++
++/* openat2(), asked again after EAGAIN: the descriptor, or -1 with errno. */
++static int openat2_again(int dfd, const char *path, struct open_how *how)
++{
++#ifdef __NR_openat2
++	int fd, tries = AGAIN;
++
++	do {
++		fd = syscall(__NR_openat2, dfd, path, how, sizeof(*how));
++	} while (fd < 0 && errno == EAGAIN && --tries);
++	return fd;
++#else
++	errno = ENOSYS;
++	return -1;
++#endif
++}
++
++static int try_openat2(int dfd, const char *path, uint64_t flags,
++		       uint64_t resolve)
++{
++	struct open_how how = { .flags = flags | O_CLOEXEC, .resolve = resolve };
++	int fd = openat2_again(dfd, path, &how);
++
++	if (fd < 0)
++		return errno;
++	close(fd);
++	return 0;
++}
++
++FIXTURE(beneath)
++{
++	char top[64];
++	char root[96];
++	int dirfd;
++};
++
++FIXTURE_SETUP(beneath)
++{
++	char p[160];
++	int fd;
++
++	strcpy(self->top, "/tmp/ofd_beneath.XXXXXX");
++	ASSERT_NE(NULL, mkdtemp(self->top));
++	snprintf(self->root, sizeof(self->root), "%s/root", self->top);
++	ASSERT_EQ(0, mkdir(self->root, 0755));
++	snprintf(p, sizeof(p), "%s/a", self->root);
++	ASSERT_EQ(0, mkdir(p, 0755));
++	snprintf(p, sizeof(p), "%s/a/b", self->root);
++	ASSERT_EQ(0, mkdir(p, 0755));
++	snprintf(p, sizeof(p), "%s/file", self->root);
++	fd = open(p, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
++	ASSERT_LE(0, fd);
++	close(fd);
++	snprintf(p, sizeof(p), "%s/outside", self->top);
++	fd = open(p, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
++	ASSERT_LE(0, fd);
++	close(fd);
++	snprintf(p, sizeof(p), "%s/up", self->root);
++	ASSERT_EQ(0, symlink("..", p));
++	snprintf(p, sizeof(p), "%s/abs", self->root);
++	ASSERT_EQ(0, symlink("/tmp", p));
++	snprintf(p, sizeof(p), "%s/in", self->root);
++	ASSERT_EQ(0, symlink("a/b", p));
++	snprintf(p, sizeof(p), "%s/a/back", self->root);
++	ASSERT_EQ(0, symlink("..", p));
++	snprintf(p, sizeof(p), "%s/a/out", self->root);
++	ASSERT_EQ(0, symlink("../..", p));
++
++	self->dirfd = open(self->root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_LE(0, self->dirfd);
++}
++
++FIXTURE_TEARDOWN(beneath)
++{
++	char cmd[128];
++
++	close(self->dirfd);
++	snprintf(cmd, sizeof(cmd), "rm -rf %s", self->top);
++	if (system(cmd))
++		fprintf(stderr, "# could not remove %s\n", self->top);
++}
++
++TEST_F(beneath, reads_back)
++{
++	EXPECT_EQ(0, seals_of(self->dirfd));
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	/* A directory is never kept from being opened again: no REOPEN. */
++	EXPECT_EQ(F_OFD_SEAL_BENEATH, seals_of(self->dirfd));
++}
++
++/* Every way up works without the seal. */
++TEST_F(beneath, all_of_it_works_without_the_seal)
++{
++	EXPECT_EQ(0, try_at(self->dirfd, "..", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "a/../..", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "../outside", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "up", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "abs", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "a/out", O_RDONLY));
++}
++
++TEST_F(beneath, dotdot_is_refused_only_where_it_leaves)
++{
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "..", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "../outside", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "a/../..", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "a/b/../../..", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "./a/../../root/file", O_RDONLY));
++
++	EXPECT_EQ(0, try_at(self->dirfd, ".", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "a/..", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "a/b/../..", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "a/b/../../file", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "file", O_RDONLY));
++}
++
++TEST_F(beneath, symbolic_links)
++{
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "up", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "up/outside", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "abs", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(self->dirfd, "a/out", O_RDONLY));
++
++	EXPECT_EQ(0, try_at(self->dirfd, "in", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "a/back", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, "a/back/file", O_RDONLY));
++	/* The link itself, not where it leads. */
++	EXPECT_EQ(0, try_at(self->dirfd, "up", O_PATH | O_NOFOLLOW));
++}
++
++/* An absolute name does not start at the descriptor. */
++TEST_F(beneath, an_absolute_name_is_not_its_business)
++{
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(0, try_at(self->dirfd, "/tmp", O_RDONLY));
++	EXPECT_EQ(0, try_at(self->dirfd, self->top, O_RDONLY));
++}
++
++/* A directory that the walk opens is sealed like the one it started at. */
++TEST_F(beneath, directories_inherit)
++{
++	static const int how[] = {
++		O_RDONLY, O_RDONLY | O_DIRECTORY, O_PATH, O_PATH | O_DIRECTORY,
++	};
++	unsigned int i;
++	int want, fd, n;
++
++	/* Any seal of a directory that refuses something brings BENEATH. */
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_IOCTL));
++	want = seals_of(self->dirfd);
++	ASSERT_EQ(F_OFD_SEAL_BENEATH | F_OFD_SEAL_IOCTL, want);
++
++	for (i = 0; i < ARRAY_SIZE(how); i++) {
++		fd = openat(self->dirfd, ".", how[i] | O_CLOEXEC);
++		ASSERT_LE(0, fd);
++		EXPECT_EQ(want, seals_of(fd));
++		EXPECT_EQ(EXDEV, try_at(fd, "..", O_RDONLY));
++		EXPECT_EQ(0, try_at(fd, "a", O_RDONLY));
++		close(fd);
++
++		fd = openat(self->dirfd, "a", how[i] | O_CLOEXEC);
++		ASSERT_LE(0, fd);
++		EXPECT_EQ(want, seals_of(fd));
++		/* With O_PATH too the seals are read, and more can be added. */
++		if (how[i] & O_PATH) {
++			EXPECT_EQ(0, seal(fd, F_OFD_SEAL_FLAGS));
++			EXPECT_EQ(want | F_OFD_SEAL_FLAGS, seals_of(fd));
++		}
++		/* It has itself as what it stays beneath. */
++		EXPECT_EQ(EXDEV, try_at(fd, "..", O_RDONLY));
++		EXPECT_EQ(EXDEV, try_at(fd, "back", O_RDONLY));
++		EXPECT_EQ(0, try_at(fd, "b", O_RDONLY));
++		close(fd);
++
++		fd = openat(self->dirfd, "in", how[i] | O_CLOEXEC);
++		ASSERT_LE(0, fd);
++		EXPECT_EQ(EXDEV, try_at(fd, "..", O_RDONLY));
++		close(fd);
++	}
++
++	fd = openat(self->dirfd, "", O_RDONLY | O_EMPTYPATH | O_CLOEXEC);
++	ASSERT_LE(0, fd);
++	EXPECT_EQ(want, seals_of(fd));
++	EXPECT_EQ(EXDEV, try_at(fd, "..", O_RDONLY));
++	close(fd);
++
++	/* IOCTL came along: the new open file takes no command either. */
++	fd = openat(self->dirfd, "a", O_RDONLY | O_CLOEXEC);
++	ASSERT_LE(0, fd);
++	EXPECT_EQ(-1, ioctl(fd, FIONREAD, &n));
++	EXPECT_EQ(EPERM, errno);
++	close(fd);
++}
++
++/* What is opened through a descriptor that inherited the seals inherits them. */
++TEST_F(beneath, grandchildren_inherit_too)
++{
++	int a, b;
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	a = openat(self->dirfd, "a", O_PATH | O_CLOEXEC);
++	ASSERT_LE(0, a);
++	EXPECT_EQ(F_OFD_SEAL_BENEATH, seals_of(a));
++	b = openat(a, "b", O_RDONLY | O_CLOEXEC);
++	ASSERT_LE(0, b);
++	EXPECT_EQ(F_OFD_SEAL_BENEATH, seals_of(b));
++	EXPECT_EQ(EXDEV, try_at(b, "..", O_RDONLY));
++	close(b);
++	close(a);
++}
++
++/* Nothing can be walked from a file that is no directory. */
++TEST_F(beneath, other_files_get_no_seal)
++{
++	int fd;
++
++	ASSERT_EQ(0, seal(self->dirfd, EVERY_DIR));
++	fd = openat(self->dirfd, "file", O_RDONLY | O_CLOEXEC);
++	ASSERT_LE(0, fd);
++	EXPECT_EQ(0, seals_of(fd));
++	close(fd);
++	fd = openat(self->dirfd, "made", O_CREAT | O_WRONLY | O_CLOEXEC, 0600);
++	ASSERT_LE(0, fd);
++	EXPECT_EQ(0, seals_of(fd));
++	close(fd);
++}
++
++TEST_F(beneath, openat2)
++{
++	struct open_how in_root = {
++		.flags = O_RDONLY | O_CLOEXEC,
++		.resolve = RESOLVE_IN_ROOT,
++	};
++	int fd;
++
++	if (try_openat2(self->dirfd, ".", O_RDONLY, 0) == ENOSYS)
++		SKIP(return, "no openat2()");
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++
++	EXPECT_EQ(EXDEV, try_openat2(self->dirfd, "..", O_RDONLY, 0));
++	EXPECT_EQ(EXDEV, try_openat2(self->dirfd, "up", O_RDONLY, 0));
++	EXPECT_EQ(EXDEV, try_openat2(self->dirfd, "..", O_RDONLY,
++				     RESOLVE_BENEATH));
++	EXPECT_EQ(EXDEV, try_openat2(self->dirfd, "..", O_RDONLY,
++				     RESOLVE_NO_XDEV));
++	EXPECT_EQ(ELOOP, try_openat2(self->dirfd, "in", O_RDONLY,
++				     RESOLVE_NO_SYMLINKS));
++	EXPECT_EQ(0, try_openat2(self->dirfd, "in", O_RDONLY, 0));
++	EXPECT_EQ(0, try_openat2(self->dirfd, "a/b/../..", O_RDONLY,
++				 RESOLVE_BENEATH));
++
++	/* RESOLVE_IN_ROOT has the directory as its root and ends there. */
++	EXPECT_EQ(0, try_openat2(self->dirfd, "..", O_RDONLY, RESOLVE_IN_ROOT));
++	EXPECT_EQ(0, try_openat2(self->dirfd, "/a", O_RDONLY, RESOLVE_IN_ROOT));
++	fd = openat2_again(self->dirfd, "../..", &in_root);
++	ASSERT_LE(0, fd);
++	/* What it opened is the sealed directory, and it is sealed. */
++	EXPECT_EQ(F_OFD_SEAL_BENEATH, seals_of(fd));
++	EXPECT_EQ(0, try_at(fd, "file", O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(fd, "..", O_RDONLY));
++	close(fd);
++}
++
++/* The link in /proc leads to the directory with nothing above it. */
++TEST_F(beneath, proc_fd_link)
++{
++	char p[64], q[96], buf[PATH_MAX];
++	struct stat st;
++	ssize_t n;
++
++	snprintf(p, sizeof(p), "/proc/self/fd/%d", self->dirfd);
++	snprintf(q, sizeof(q), "%s/..", p);
++	if (try_at(AT_FDCWD, p, O_RDONLY))
++		SKIP(return, "no /proc here");
++	EXPECT_EQ(0, try_at(AT_FDCWD, q, O_RDONLY));
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++
++	EXPECT_EQ(EXDEV, try_at(AT_FDCWD, p, O_RDONLY));
++	EXPECT_EQ(EXDEV, try_at(AT_FDCWD, p, O_PATH));
++	EXPECT_EQ(EXDEV, try_at(AT_FDCWD, q, O_RDONLY));
++	snprintf(q, sizeof(q), "%s/a", p);
++	EXPECT_EQ(EXDEV, try_at(AT_FDCWD, q, O_RDONLY));
++	snprintf(q, sizeof(q), "%s/file", p);
++	EXPECT_EQ(EXDEV, try_at(AT_FDCWD, q, O_RDONLY));
++	EXPECT_EQ(-1, stat(p, &st));
++	EXPECT_EQ(EXDEV, errno);
++
++	/* Reading the link jumps nowhere. */
++	EXPECT_EQ(0, lstat(p, &st));
++	n = readlink(p, buf, sizeof(buf) - 1);
++	ASSERT_LT(0, n);
++	buf[n] = '\0';
++	EXPECT_STREQ(self->root, buf);
++}
++
++/* The working directory and the root are paths, and a path carries no seals. */
++TEST_F(beneath, no_cwd_and_no_root_of_it)
++{
++	char p[64];
++	pid_t pid;
++	int status;
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	snprintf(p, sizeof(p), "/proc/self/fd/%d", self->dirfd);
++
++	pid = fork();
++	ASSERT_LE(0, pid);
++	if (!pid) {
++		if (fchdir(self->dirfd) != -1 || errno != EPERM)
++			_exit(1);
++		if (chdir(p) != -1 || errno != EXDEV)
++			_exit(2);
++		if (chroot(p) != -1 || errno != EXDEV)
++			_exit(3);
++#ifdef __NR_fchroot
++		if (syscall(__NR_fchroot, self->dirfd, 0) != -1 ||
++		    (errno != EPERM && errno != ENOSYS))
++			_exit(4);
++#endif
++		_exit(0);
++	}
++	ASSERT_EQ(pid, waitpid(pid, &status, 0));
++	EXPECT_TRUE(WIFEXITED(status));
++	EXPECT_EQ(0, WEXITSTATUS(status));
++}
++
++TEST_F(beneath, fchdir_works_without_the_seal)
++{
++	pid_t pid;
++	int status;
++
++	pid = fork();
++	ASSERT_LE(0, pid);
++	if (!pid)
++		_exit(fchdir(self->dirfd) ? 1 : 0);
++	ASSERT_EQ(pid, waitpid(pid, &status, 0));
++	EXPECT_TRUE(WIFEXITED(status));
++	EXPECT_EQ(0, WEXITSTATUS(status));
++}
++
++/* open_tree() makes an open file of a path without do_open(). */
++TEST_F(beneath, open_tree)
++{
++	int fd;
++
++	fd = sys_open_tree(self->dirfd, "a", O_CLOEXEC);
++	if (fd < 0 && errno == ENOSYS)
++		SKIP(return, "no open_tree()");
++	ASSERT_LE(0, fd);
++	close(fd);
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, sys_open_tree(self->dirfd, "a", O_CLOEXEC));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, sys_open_tree(self->dirfd, "file", O_CLOEXEC));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, sys_open_tree(self->dirfd, "",
++				    AT_EMPTY_PATH | O_CLOEXEC));
++	EXPECT_EQ(EPERM, errno);
++	/* An absolute name does not start at the descriptor. */
++	fd = sys_open_tree(self->dirfd, self->top, O_CLOEXEC);
++	EXPECT_LE(0, fd);
++	if (fd >= 0)
++		close(fd);
++}
++
++/* A mount that is attached gets a name, and the name opens with no seals. */
++TEST_F(beneath, move_mount)
++{
++	int ret;
++
++	/* The directory is no root of a mount, so this fails, but not for us. */
++	ret = sys_move_mount(self->dirfd, "", AT_FDCWD, self->top,
++			     MOVE_MOUNT_F_EMPTY_PATH);
++	ASSERT_EQ(-1, ret);
++	if (errno == ENOSYS)
++		SKIP(return, "no move_mount()");
++	if (errno == EPERM)
++		SKIP(return, "may not mount here");
++	EXPECT_EQ(EINVAL, errno);
++	EXPECT_EQ(-1, sys_move_mount(self->dirfd, "a", AT_FDCWD,
++				     self->top, 0));
++	EXPECT_EQ(EINVAL, errno);
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, sys_move_mount(self->dirfd, "", AT_FDCWD,
++				     self->top, MOVE_MOUNT_F_EMPTY_PATH));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, sys_move_mount(self->dirfd, "a", AT_FDCWD,
++				     self->top, 0));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, sys_move_mount(AT_FDCWD, self->top,
++				     self->dirfd, "a", 0));
++	EXPECT_EQ(EPERM, errno);
++}
++
++/* A new tmpfs that is mounted nowhere yet, as fsmount() gives it. */
++static int detached_tmpfs(void)
++{
++	int fs, mnt;
++
++	fs = sys_fsopen("tmpfs", 0);
++	if (fs < 0)
++		return -1;
++	if (sys_fsconfig(fs, FSCONFIG_CMD_CREATE, NULL, NULL, 0)) {
++		close(fs);
++		return -1;
++	}
++	mnt = sys_fsmount(fs, 0, 0);
++	close(fs);
++	return mnt;
++}
++
++/* The mount does not change through a sealed directory. */
++TEST_F(beneath, mount_setattr)
++{
++	struct mount_attr ro = { .attr_set = MOUNT_ATTR_RDONLY };
++	struct mount_attr rw = { .attr_clr = MOUNT_ATTR_RDONLY };
++	int mnt;
++
++	mnt = detached_tmpfs();
++	if (mnt < 0)
++		SKIP(return, "may not mount here, or no new mount interface");
++	ASSERT_EQ(0, syscall(__NR_mount_setattr, mnt, "", AT_EMPTY_PATH,
++			     &ro, sizeof(ro)));
++	EXPECT_EQ(-1, mkdirat(mnt, "a", 0755));
++	EXPECT_EQ(EROFS, errno);
++	EXPECT_EQ(0, syscall(__NR_mount_setattr, mnt, ".", 0,
++			     &rw, sizeof(rw)));
++	EXPECT_EQ(0, mkdirat(mnt, "a", 0755));
++	EXPECT_EQ(0, syscall(__NR_mount_setattr, mnt, "", AT_EMPTY_PATH,
++			     &ro, sizeof(ro)));
++
++	ASSERT_EQ(0, seal(mnt, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, syscall(__NR_mount_setattr, mnt, "", AT_EMPTY_PATH,
++			      &rw, sizeof(rw)));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, syscall(__NR_mount_setattr, mnt, ".", 0,
++			      &rw, sizeof(rw)));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, mkdirat(mnt, "b", 0755));
++	EXPECT_EQ(EROFS, errno);
++	close(mnt);
++}
++
++/* Neither does the superblock, which fspick() gives to whoever may change it. */
++TEST_F(beneath, fspick)
++{
++	int mnt, fs;
++
++	mnt = detached_tmpfs();
++	if (mnt < 0)
++		SKIP(return, "may not mount here, or no new mount interface");
++	fs = syscall(__NR_fspick, mnt, "", FSPICK_EMPTY_PATH | FSPICK_CLOEXEC);
++	ASSERT_LE(0, fs);
++	close(fs);
++
++	ASSERT_EQ(0, seal(mnt, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, syscall(__NR_fspick, mnt, "",
++			      FSPICK_EMPTY_PATH | FSPICK_CLOEXEC));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, syscall(__NR_fspick, mnt, ".", FSPICK_CLOEXEC));
++	EXPECT_EQ(EPERM, errno);
++	close(mnt);
++}
++
++/*
++ * What is mounted beneath the sealed directory has a root with no seals, and
++ * ".." from there crosses the mount point to the sealed directory and above.
++ * So nothing is attached through the descriptor either. This runs in a mount
++ * namespace of its own, so that what the first half mounts goes with it.
++ */
++TEST_F(beneath, nothing_is_mounted_through_it)
++{
++	pid_t pid;
++	int ret;
++
++	pid = fork();
++	ASSERT_LE(0, pid);
++	if (!pid) {
++		int dir, mnt;
++
++		if (unshare(CLONE_NEWNS) ||
++		    mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL))
++			_exit(77);
++		/* An open file of the directory in this mount namespace. */
++		dir = open(self->root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++		mnt = detached_tmpfs();
++		if (dir < 0 || mnt < 0)
++			_exit(77);
++		if (sys_move_mount(mnt, "", dir, "a",
++				   MOVE_MOUNT_F_EMPTY_PATH))
++			_exit(errno == ENOSYS ? 77 : 1);
++		close(mnt);
++		mnt = detached_tmpfs();
++		if (mnt < 0)
++			_exit(2);
++
++		if (seal(dir, F_OFD_SEAL_BENEATH))
++			_exit(3);
++		/* Onto what is mounted there already, and so beneath it. */
++		if (sys_move_mount(mnt, "", dir, "a",
++				   MOVE_MOUNT_F_EMPTY_PATH) != -1 || errno != EPERM)
++			_exit(4);
++		if (sys_move_mount(mnt, "", dir, "",
++				   MOVE_MOUNT_F_EMPTY_PATH |
++				   MOVE_MOUNT_T_EMPTY_PATH) != -1 || errno != EPERM)
++			_exit(5);
++		_exit(0);
++	}
++	ret = wait_for(pid);
++	if (ret == 77)
++		SKIP(return, "may not mount here, or no new mount interface");
++	EXPECT_EQ(0, ret);
++}
++
++/*
++ * A directory that is moved takes its ".." along. Moved in from outside, an
++ * open file of it that has no seals then walks up into the sealed directory
++ * and above. Moved out, it has a name outside that opens with no seals. So a
++ * directory does not change sides, as it does not change mounts: EXDEV. Other
++ * files may, and a directory may move between two names beneath.
++ */
++TEST_F(beneath, a_directory_does_not_change_sides)
++{
++	char outdir[160], moved[160], outside[160];
++	int fd = self->dirfd, sub, other;
++
++	snprintf(outdir, sizeof(outdir), "%s/outdir", self->top);
++	snprintf(moved, sizeof(moved), "%s/moved", self->top);
++	snprintf(outside, sizeof(outside), "%s/outside", self->top);
++	ASSERT_EQ(0, mkdir(outdir, 0755));
++
++	/* Both ways work while there is no seal. */
++	ASSERT_EQ(0, renameat(AT_FDCWD, outdir, fd, "came"));
++	ASSERT_EQ(0, renameat(fd, "came", AT_FDCWD, outdir));
++
++	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, renameat(AT_FDCWD, outdir, fd, "came"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, renameat(fd, "a/b", AT_FDCWD, moved));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, syscall(SYS_renameat2, fd, "a", AT_FDCWD, outdir,
++			      RENAME_EXCHANGE));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, syscall(SYS_renameat2, fd, "file", AT_FDCWD, outdir,
++			      RENAME_EXCHANGE));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, syscall(SYS_renameat2, AT_FDCWD, outside, fd, "a",
++			      RENAME_EXCHANGE));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, access(outdir, F_OK));
++	EXPECT_EQ(0, try_at(fd, "a/b", O_RDONLY));
++
++	/* A file that is no directory may cross, both ways. */
++	EXPECT_EQ(0, renameat(AT_FDCWD, outside, fd, "inside"));
++	EXPECT_EQ(0, renameat(fd, "inside", AT_FDCWD, outside));
++	EXPECT_EQ(0, syscall(SYS_renameat2, fd, "file", AT_FDCWD, outside,
++			     RENAME_EXCHANGE));
++
++	/* Beneath, a directory moves as it always did. */
++	EXPECT_EQ(0, renameat(fd, "a/b", fd, "b2"));
++	EXPECT_EQ(0, renameat(fd, "b2", fd, "a/b"));
++	/*
++	 * A directory that was opened through the sealed one stays beneath
++	 * itself, so "a/b" is beneath it and "b2" is not. Both names go by
++	 * the start of each of the two walks.
++	 */
++	sub = openat(fd, "a", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_LE(0, sub);
++	EXPECT_EQ(0, renameat(sub, "b", sub, "b1"));
++	/* The two descriptors mix where both names are beneath both. */
++	EXPECT_EQ(0, renameat(fd, "a/b1", sub, "b"));
++	EXPECT_EQ(0, renameat(sub, "b", fd, "a/b1"));
++	EXPECT_EQ(-1, renameat(sub, "b1", fd, "b2"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, renameat(fd, "a/b1", fd, "b3"));
++	EXPECT_EQ(-1, renameat(fd, "b3", sub, "b"));
++	EXPECT_EQ(EXDEV, errno);
++	/* The outer descriptor does for both names. */
++	EXPECT_EQ(0, renameat(fd, "b3", fd, "a/b"));
++	close(sub);
++
++	/* Sealing another directory of one's own is no way around it. */
++	other = open(outdir, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_LE(0, other);
++	ASSERT_EQ(0, mkdirat(other, "x", 0755));
++	ASSERT_EQ(0, seal(other, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, renameat(other, "x", fd, "x"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, renameat(fd, "a/b", other, "b"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, unlinkat(other, "x", AT_REMOVEDIR));
++	close(other);
++
++	/* Nor is an ancestor that the holder opened and sealed itself. */
++	other = open(self->top, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_LE(0, other);
++	ASSERT_EQ(0, seal(other, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, renameat(other, "outdir", fd, "came"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, renameat(fd, "a/b", other, "outdir/b"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, syscall(SYS_renameat2, fd, "a", other, "outdir",
++			      RENAME_EXCHANGE));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, try_at(fd, "a/b", O_RDONLY));
++	close(other);
++}
++
++/*
++ * What is mounted beneath the sealed directory is beneath it: a directory
++ * moves within that mount through the sealed descriptor. This runs in a mount
++ * namespace of its own, so that the mount goes with the child.
++ */
++TEST_F(beneath, a_directory_moves_within_a_mount_beneath)
++{
++	pid_t pid;
++	int ret;
++
++	pid = fork();
++	ASSERT_LE(0, pid);
++	if (!pid) {
++		char p[160];
++		int dir;
++
++		if (unshare(CLONE_NEWNS) ||
++		    mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL))
++			_exit(77);
++		snprintf(p, sizeof(p), "%s/a", self->root);
++		if (mount("ofd_seals", p, "tmpfs", 0, NULL))
++			_exit(77);
++		/* An open file of the directory in this mount namespace. */
++		dir = open(self->root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++		if (dir < 0)
++			_exit(1);
++		if (mkdirat(dir, "a/x", 0755) || mkdirat(dir, "a/y", 0755))
++			_exit(2);
++		if (seal(dir, F_OFD_SEAL_BENEATH))
++			_exit(3);
++		if (renameat(dir, "a/x", dir, "a/y/x"))
++			_exit(4);
++		if (mkdirat(dir, "a/w", 0755) ||
++		    syscall(SYS_renameat2, dir, "a/y/x", dir, "a/w",
++			    RENAME_EXCHANGE))
++			_exit(5);
++		if (renameat(dir, "a/y/x", dir, "a/z"))
++			_exit(6);
++		/* Out of the mount is another filesystem, as it always was. */
++		if (renameat(dir, "a/z", dir, "z") != -1 || errno != EXDEV)
++			_exit(7);
++		_exit(0);
++	}
++	ret = wait_for(pid);
++	if (ret == 77)
++		SKIP(return, "may not mount here");
++	EXPECT_EQ(0, ret);
++}
++
++/* A layer of an overlay is a path too. */
++TEST_F(beneath, overlay_layer_by_descriptor)
++{
++	int fs, other;
++
++	fs = sys_fsopen("overlay", 0);
++	if (fs < 0)
++		SKIP(return, "no overlayfs, or may not mount here");
++	other = open(self->top, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_LE(0, other);
++	if (sys_fsconfig(fs, FSCONFIG_SET_FD, "lowerdir+", NULL,
++			 other)) {
++		close(other);
++		close(fs);
++		SKIP(return, "this overlayfs takes no layer by descriptor");
++	}
++	close(other);
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, sys_fsconfig(fs, FSCONFIG_SET_FD, "lowerdir+",
++				   NULL, self->dirfd));
++	EXPECT_EQ(EPERM, errno);
++	close(fs);
++}
++
++/* A decoded handle is a path of the mount of the descriptor. */
++TEST_F(beneath, open_by_handle_at)
++{
++	struct {
++		struct file_handle fh;
++		unsigned char bytes[MAX_HANDLE_SZ];
++	} h = { .fh.handle_bytes = MAX_HANDLE_SZ };
++	int mnt_id, fd;
++
++	if (name_to_handle_at(self->dirfd, "a", &h.fh, &mnt_id, 0))
++		SKIP(return, "no file handles on this filesystem");
++	fd = open_by_handle_at(self->dirfd, &h.fh, O_RDONLY | O_DIRECTORY);
++	if (fd < 0)
++		SKIP(return, "may not decode handles here");
++	close(fd);
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(-1, open_by_handle_at(self->dirfd, &h.fh,
++					O_RDONLY | O_DIRECTORY));
++	EXPECT_EQ(EPERM, errno);
++	/* Making a handle is a walk like any other. */
++	h.fh.handle_bytes = MAX_HANDLE_SZ;
++	EXPECT_EQ(0, name_to_handle_at(self->dirfd, "a/b", &h.fh, &mnt_id, 0));
++	h.fh.handle_bytes = MAX_HANDLE_SZ;
++	EXPECT_EQ(-1, name_to_handle_at(self->dirfd, "..", &h.fh, &mnt_id, 0));
++	EXPECT_EQ(EXDEV, errno);
++}
++
++/*
++ * The calls that take a directory descriptor and a name all walk the same
++ * way: a name beneath works, and a name that leaves fails with EXDEV.
++ */
++TEST_F(beneath, the_at_calls_stay_beneath)
++{
++	struct timespec now[2] = { { .tv_nsec = UTIME_NOW },
++				   { .tv_nsec = UTIME_NOW } };
++	struct statx stx;
++	struct stat st;
++	char buf[64];
++	int fd = self->dirfd;
++
++	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_BENEATH));
++
++	EXPECT_EQ(0, mkdirat(fd, "a/new", 0755));
++	EXPECT_EQ(-1, mkdirat(fd, "../new", 0755));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, mkdirat(fd, "up/new", 0755));
++	EXPECT_EQ(EXDEV, errno);
++
++	EXPECT_EQ(0, symlinkat("file", fd, "a/sym"));
++	EXPECT_EQ(-1, symlinkat("file", fd, "../sym"));
++	EXPECT_EQ(EXDEV, errno);
++
++	EXPECT_EQ(0, mknodat(fd, "a/fifo", S_IFIFO | 0600, 0));
++	EXPECT_EQ(-1, mknodat(fd, "../fifo", S_IFIFO | 0600, 0));
++	EXPECT_EQ(EXDEV, errno);
++
++	EXPECT_EQ(0, linkat(fd, "file", fd, "a/hard", 0));
++	EXPECT_EQ(-1, linkat(fd, "../outside", fd, "a/hard2", 0));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, linkat(fd, "file", fd, "../hard", 0));
++	EXPECT_EQ(EXDEV, errno);
++	/* Each descriptor is judged by its own seal. */
++	EXPECT_EQ(-1, linkat(AT_FDCWD, self->top, fd, "../hard", 0));
++	EXPECT_EQ(EXDEV, errno);
++
++	EXPECT_EQ(0, renameat(fd, "a/hard", fd, "a/b/moved"));
++	EXPECT_EQ(-1, renameat(fd, "a/b/moved", fd, "../moved"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, renameat(fd, "../outside", fd, "inside"));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(-1, syscall(SYS_renameat2, fd, "file", fd, "../outside",
++			      RENAME_EXCHANGE));
++	EXPECT_EQ(EXDEV, errno);
++
++	EXPECT_EQ(0, unlinkat(fd, "a/b/moved", 0));
++	EXPECT_EQ(-1, unlinkat(fd, "../outside", 0));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, unlinkat(fd, "a/new", AT_REMOVEDIR));
++	EXPECT_EQ(-1, unlinkat(fd, "../root", AT_REMOVEDIR));
++	EXPECT_EQ(EXDEV, errno);
++
++	EXPECT_EQ(0, fchmodat(fd, "file", 0600, 0));
++	EXPECT_EQ(-1, fchmodat(fd, "../outside", 0600, 0));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, fchownat(fd, "file", -1, -1, 0));
++	EXPECT_EQ(-1, fchownat(fd, "../outside", -1, -1, 0));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, utimensat(fd, "file", now, 0));
++	EXPECT_EQ(-1, utimensat(fd, "../outside", now, 0));
++	EXPECT_EQ(EXDEV, errno);
++
++	/* Looking is a walk too. */
++	EXPECT_EQ(0, fstatat(fd, "a", &st, 0));
++	EXPECT_EQ(-1, fstatat(fd, "..", &st, 0));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, statx(fd, "file", 0, STATX_BASIC_STATS, &stx));
++	EXPECT_EQ(-1, statx(fd, "../outside", 0, STATX_BASIC_STATS, &stx));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_EQ(0, faccessat(fd, "file", F_OK, 0));
++	EXPECT_EQ(-1, faccessat(fd, "../outside", F_OK, 0));
++	EXPECT_EQ(EXDEV, errno);
++	EXPECT_LT(0, readlinkat(fd, "up", buf, sizeof(buf)));
++	EXPECT_EQ(-1, readlinkat(fd, "../root/up", buf, sizeof(buf)));
++	EXPECT_EQ(EXDEV, errno);
++
++	/* The descriptor itself is as it was. */
++	EXPECT_EQ(0, fstat(fd, &st));
++	EXPECT_EQ(0, fstatat(fd, "", &st, AT_EMPTY_PATH));
++}
++
++TEST_F(beneath, execveat_stays_beneath)
++{
++	char *const argv[] = { "x", NULL }, *const envp[] = { NULL };
++	pid_t pid;
++	int status;
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	pid = fork();
++	ASSERT_LE(0, pid);
++	if (!pid) {
++		/* top/outside is no program, but the walk fails before that. */
++		syscall(SYS_execveat, self->dirfd, "../outside", argv, envp, 0);
++		_exit(errno == EXDEV ? 0 : 1);
++	}
++	ASSERT_EQ(pid, waitpid(pid, &status, 0));
++	EXPECT_TRUE(WIFEXITED(status));
++	EXPECT_EQ(0, WEXITSTATUS(status));
++}
++
++/* Copies the program at @from to @name in the directory @dfd. */
++static int copy_program(const char *from, int dfd, const char *name)
++{
++	char buf[65536];
++	int in, out, ret = -1;
++	ssize_t n;
++
++	in = open(from, O_RDONLY | O_CLOEXEC);
++	if (in < 0)
++		return -1;
++	out = openat(dfd, name, O_CREAT | O_WRONLY | O_CLOEXEC, 0755);
++	if (out < 0)
++		goto close_in;
++	while ((n = read(in, buf, sizeof(buf))) > 0)
++		if (write(out, buf, n) != n)
++			goto close_out;
++	ret = n;
++close_out:
++	close(out);
++close_in:
++	close(in);
++	return ret;
++}
++
++/* execveat(@dfd, @name) in a child: its exit status, 100 if it did not exec. */
++static int run_at(int dfd, const char *name, char *const argv[])
++{
++	char *const envp[] = { NULL };
++	pid_t pid = fork();
++
++	if (pid < 0)
++		return -1;
++	if (!pid) {
++		syscall(SYS_execveat, dfd, name, argv, envp, 0);
++		_exit(errno == ENOENT ? 101 : 100);
++	}
++	return wait_for(pid);
++}
++
++/*
++ * The interpreter of a "#!" script is given /dev/fd/N/script, which is not
++ * followed where N is the sealed directory. So execveat() says ENOENT before
++ * the caller is gone, as it does for a descriptor that is close-on-exec, and
++ * the caller can do something else.
++ */
++TEST_F(beneath, a_script_fails_before_the_exec)
++{
++	static const char script[] = "#!/bin/sh\nexit 0\n";
++	char *const argv[] = { "script", NULL };
++	int fd, plain;
++
++	fd = openat(self->dirfd, "script", O_CREAT | O_WRONLY | O_CLOEXEC, 0755);
++	ASSERT_LE(0, fd);
++	ASSERT_EQ((ssize_t)sizeof(script) - 1,
++		  write(fd, script, sizeof(script) - 1));
++	close(fd);
++	/* The descriptor must outlive the exec for the name to mean anything. */
++	plain = dup(self->dirfd);
++	ASSERT_LE(0, plain);
++
++	/* Without the seal the script runs, where there is a /bin/sh. */
++	if (run_at(plain, "script", argv)) {
++		close(plain);
++		SKIP(return, "a script does not run here without the seal either");
++	}
++
++	ASSERT_EQ(0, seal(plain, F_OFD_SEAL_BENEATH));
++	/* Still there, and told why. */
++	EXPECT_EQ(101, run_at(plain, "script", argv));
++	close(plain);
++}
++
++/* A binary needs no name for itself and runs through the sealed directory. */
++TEST_F(beneath, a_binary_still_runs)
++{
++	char *const argv[] = { "true", NULL };
++	int plain;
++
++	if (copy_program("/bin/true", self->dirfd, "true") &&
++	    copy_program("/usr/bin/true", self->dirfd, "true"))
++		SKIP(return, "no true(1) to copy");
++	plain = dup(self->dirfd);
++	ASSERT_LE(0, plain);
++	/* It may be a script, or go by a name that the copy has not got. */
++	if (run_at(self->dirfd, "true", argv)) {
++		close(plain);
++		SKIP(return, "the copy of true(1) does not run here");
++	}
++
++	ASSERT_EQ(0, seal(plain, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(0, run_at(plain, "true", argv));
++	close(plain);
++}
++
++TEST_F(beneath, io_uring_openat)
++{
++	const int flags = O_RDONLY | O_CLOEXEC;
++	struct ring r;
++	int res = 0, ret;
++
++	ret = ring_init(&r);
++	if (ret)
++		SKIP(return, "no io_uring here: %s", strerror(-ret));
++	ASSERT_EQ(0, uring_openat(&r, self->dirfd, "..", flags, &res));
++	ASSERT_LE(0, res);
++	close(res);
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	ASSERT_EQ(0, uring_openat(&r, self->dirfd, "..", flags, &res));
++	EXPECT_EQ(-EXDEV, res);
++	ASSERT_EQ(0, uring_openat(&r, self->dirfd, "a/out", flags, &res));
++	EXPECT_EQ(-EXDEV, res);
++	ASSERT_EQ(0, uring_openat(&r, self->dirfd, "a", flags, &res));
++	ASSERT_LE(0, res);
++	EXPECT_EQ(F_OFD_SEAL_BENEATH, seals_of(res));
++	EXPECT_EQ(EXDEV, try_at(res, "..", O_RDONLY));
++	close(res);
++	ring_exit(&r);
++}
++
++/* The seal is on the open file: every descriptor for it is bound. */
++TEST_F(beneath, every_holder)
++{
++	int sv[2], copy, got, status;
++	pid_t pid;
++
++	ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, sv));
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	copy = dup(self->dirfd);
++	ASSERT_LE(0, copy);
++
++	EXPECT_EQ(EXDEV, try_at(copy, "..", O_RDONLY));
++	EXPECT_EQ(0, try_at(copy, "a", O_RDONLY));
++
++	pid = fork();
++	ASSERT_LE(0, pid);
++	if (!pid)
++		_exit(try_at(self->dirfd, "..", O_RDONLY) == EXDEV &&
++		      !try_at(self->dirfd, "a", O_RDONLY) ? 0 : 1);
++	ASSERT_EQ(pid, waitpid(pid, &status, 0));
++	EXPECT_TRUE(WIFEXITED(status));
++	EXPECT_EQ(0, WEXITSTATUS(status));
++
++	ASSERT_EQ(0, send_fd(sv[0], self->dirfd));
++	got = recv_fd(sv[1]);
++	ASSERT_LE(0, got);
++	EXPECT_EQ(F_OFD_SEAL_BENEATH, seals_of(got));
++	EXPECT_EQ(EXDEV, try_at(got, "..", O_RDONLY));
++	close(got);
++	close(sv[0]);
++	close(sv[1]);
++	close(copy);
++}
++
++/* Whoever has a name for the directory opens it with no seal. */
++TEST_F(beneath, another_open_file_is_not_bound)
++{
++	int other;
++
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	other = open(self->root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_LE(0, other);
++	EXPECT_EQ(0, seals_of(other));
++	EXPECT_EQ(0, try_at(other, "..", O_RDONLY));
++	EXPECT_EQ(0, try_at(other, "up/outside", O_RDONLY));
++	close(other);
++}
++
++/*
++ * Nothing is walked from a file that is no directory, so it does not take the
++ * seal.
++ */
++TEST_F(beneath, on_a_file_that_is_no_directory)
++{
++	char p[160];
++	int fd;
++
++	snprintf(p, sizeof(p), "%s/file", self->root);
++	fd = open(p, O_RDWR | O_CLOEXEC);
++	ASSERT_LE(0, fd);
++	EXPECT_EQ(-1, seal(fd, F_OFD_SEAL_BENEATH));
++	EXPECT_EQ(EINVAL, errno);
++	EXPECT_EQ(0, seals_of(fd));
++	close(fd);
++}
++
++/*
++ * A child that renames @a to @b and back until it is killed. Any rename moves
++ * the counter that a walk beneath something looks at after "..".
++ */
++static pid_t rename_storm(const char *a, const char *b)
++{
++	pid_t pid = fork();
++
++	if (pid)
++		return pid;
++	for (;;) {
++		if (rename(a, b) || rename(b, a))
++			_exit(1);
++	}
++}
++
++/* Returns whether it went on until now. */
++static int end_storm(pid_t pid)
++{
++	int status;
++
++	kill(pid, SIGKILL);
++	return waitpid(pid, &status, 0) == pid && WIFSIGNALED(status);
++}
++
++/* Some thousands of rounds, or two seconds, whichever is over first. */
++#define STORM_ROUNDS	20000
++#define STORM_SECONDS	2
++
++static time_t seconds(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec;
++}
++
++static int storm_goes_on(int round, time_t began)
++{
++	return round < STORM_ROUNDS && seconds() - began <= STORM_SECONDS;
++}
++
++/*
++ * openat() and the other calls that take a directory descriptor have never
++ * said EAGAIN, and a seal that somebody else put on the directory does not
++ * make them. Whoever asks openat2() for RESOLVE_BENEATH itself is still told
++ * to try again, from a sealed directory too.
++ */
++TEST_F(beneath, no_eagain_under_a_rename_storm)
++{
++	struct open_how how = {
++		.flags = O_RDONLY | O_DIRECTORY | O_CLOEXEC,
++		.resolve = RESOLVE_BENEATH,
++	};
++	int again = 0, other = 0, asked_again = 0, asked_other = 0, round = 0;
++	char from[160], to[160];
++	time_t began;
++	struct stat st;
++	pid_t storm;
++	int plain, fd;
++
++	snprintf(from, sizeof(from), "%s/storm", self->top);
++	snprintf(to, sizeof(to), "%s/storm2", self->top);
++	ASSERT_EQ(0, mkdir(from, 0755));
++	plain = open(self->root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	ASSERT_LE(0, plain);
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	storm = rename_storm(from, to);
++	ASSERT_LT(0, storm);
++
++	began = seconds();
++	for (; storm_goes_on(round, began); round++) {
++		fd = openat(self->dirfd, "a/b/../../a",
++			    O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++		if (fd >= 0)
++			close(fd);
++		else if (errno == EAGAIN)
++			again++;
++		else
++			other++;
++		if (fstatat(self->dirfd, "a/../a/b", &st, 0)) {
++			if (errno == EAGAIN)
++				again++;
++			else
++				other++;
++		}
++		/* The link "a/back" is "..", and stays beneath. */
++		if (fstatat(self->dirfd, "a/back/file", &st, 0)) {
++			if (errno == EAGAIN)
++				again++;
++			else
++				other++;
++		}
++#ifdef __NR_openat2
++		fd = syscall(__NR_openat2, plain, "a/b/../../a", &how,
++			     sizeof(how));
++		if (fd >= 0)
++			close(fd);
++		else if (errno == EAGAIN)
++			asked_again++;
++		else
++			asked_other++;
++		fd = syscall(__NR_openat2, self->dirfd, "a/b/../../a", &how,
++			     sizeof(how));
++		if (fd >= 0)
++			close(fd);
++		else if (errno == EAGAIN)
++			asked_again++;
++		else
++			asked_other++;
++#endif
++	}
++	EXPECT_TRUE(end_storm(storm));
++	close(plain);
++
++	EXPECT_LT(0, round);
++	EXPECT_EQ(0, again);
++	EXPECT_EQ(0, other);
++	/* That one may be told to try again, and nothing else. */
++	EXPECT_EQ(0, asked_other);
++	TH_LOG("%d rounds; openat2(RESOLVE_BENEATH) was told to try again %d times",
++	       round, asked_again);
++}
++
++/*
++ * Somebody outside, who has the directory by name, moves "a/b" out of it and
++ * back in while a walk through the sealed descriptor goes "a/b/..". The walk
++ * gets "a", or it fails because "b" was not there or because the step led
++ * out. It never gets another directory, and it is not told to try again.
++ */
++TEST_F(beneath, a_storm_never_carries_a_walk_out)
++{
++	int got_a = 0, out = 0, gone = 0, again = 0, wrong = 0, round = 0;
++	char inside[160], away[160], outside[160];
++	struct stat a, st;
++	time_t began;
++	pid_t storm;
++	int fd;
++
++	snprintf(inside, sizeof(inside), "%s/a/b", self->root);
++	snprintf(away, sizeof(away), "%s/away", self->top);
++	snprintf(outside, sizeof(outside), "%s/away/b", self->top);
++	ASSERT_EQ(0, mkdir(away, 0755));
++	ASSERT_EQ(0, fstatat(self->dirfd, "a", &a, 0));
++	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
++	storm = rename_storm(inside, outside);
++	ASSERT_LT(0, storm);
++
++	began = seconds();
++	for (; storm_goes_on(round, began); round++) {
++		fd = openat(self->dirfd, "a/b/..",
++			    O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++		if (fd >= 0) {
++			if (!fstat(fd, &st) && st.st_ino == a.st_ino &&
++			    st.st_dev == a.st_dev)
++				got_a++;
++			else
++				wrong++;
++			close(fd);
++		} else if (errno == EXDEV) {
++			out++;
++		} else if (errno == ENOENT) {
++			gone++;
++		} else if (errno == EAGAIN) {
++			again++;
++		} else {
++			wrong++;
++		}
++	}
++	EXPECT_TRUE(end_storm(storm));
++
++	EXPECT_LT(0, round);
++	EXPECT_EQ(0, wrong);
++	EXPECT_EQ(0, again);
++	TH_LOG("%d rounds: %d got a, %d found no b, %d were led out and refused",
++	       round, got_a, gone, out);
++}
++
++TEST_HARNESS_MAIN
 
