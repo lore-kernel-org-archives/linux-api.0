@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595720;
-	b=b4UBb1qwherQ8gww9w5VLcbAifaqYBAGglRGgqI84Sz9Abrtn6fCuldCWMJoALUUmqkW
-	 P7IC5FfgwZtpQpVIMd7D/UqcxNxYTwJe8FCfDkEjtCtobdZoAeZIUn+CJgS8dE7SRAQLT
-	 a/ZjNm3+j6GVkCZvP7Vn2DxPS///LPn0HFUJD+oKwf3CH+bdjAVYFfIj2jfNDBS6c7UKe
-	 dpmu1uj9wH2g4K9G/sWwH/mUH3TvJNfKQFDXYkONadPX+QseTzYXz18dFI1jeHT3cdPUN
-	 te0EZidmvzJn8a0a3uMDP7YSZ0VzZJcxlvmm61lqKbJlBFvgOK1oHRhXLuIgSA6FVpw==
+	t=1797602280;
+	b=WV9qcwHpo1llVy3rhvt9Zs/LDPWOFsriD3D43egQVNsJuSGXIvygVQj4ltX9H+9GwIoO
+	 8bCL0H6gr4sadnioJTXuIJ9LqEIwIxQoiWeazHdJaoFTueNDVFZrfvDLin6XD9wOnjxUC
+	 0QNPPyajOUxFhqIirDz9pII4zcRTLZLBBOp/sxS5db6K6rt2l5fPl9NZ3TRT5J1b62QPv
+	 U5lOaJStomfwlTo7JPYCmf3/usVkMzufXIznDAfzckft3emDCHX8jLnrvyTKcpMwWEokm
+	 U1Sj3Ll6Fkqqya4hEe7ZFuc5nIhJ9E5mP9Geg0vCJBJO30TB8e9+Lzm9wGzGx3+bE+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zi3SImSPrApNJjUph+iIQpph3ButR8KyYRjtd7Bp1PE=;
-	b=didi/m+R0f9wCTWMcpgP53NES3UxhnfzlikHNkiipNb6hNhYA3LM8eRBOTDGEugbuLtY
-	 pE/Y0y5bptr3zaKm+tOKZmK+KI83N/jtBY69kxu6x6+x1Y/2+1jo1LVh0rcJnecZb4bUn
-	 FTsEGghnYJuqD2RLXsV57jO00nRjcEzIBpHPrPeqHCzaxIcfsrenlGyiAAhZaD7NI1cPN
-	 /D3Pwumg4hIj2g7Lnoryn4yYWrOJytJFQAosUJ8doluEk0KQw7VqVjs+Nzol0zB2DHuvD
-	 Tfl8kKxw0BULF0qix4Do02aSwYHAeFpwhf4dhaTos0UFgAxnnjV51dSmCm0PIbx66AA==
+	bh=Zgwh9PMZbplr1y2q+FKYZEdX/0zBlNy4uvV+seruUj4=;
+	b=FvSkBq3rPMI4vm8eU1J9dOHgpwF5xkQC+0ncNf0fQ0E8CoZ1+lDYY0vZg9FtRV14Vw9y
+	 EHYxszHGEWj4Y7KL8NTjtdCyvxx0Zx+J/ueMmp7BJAgQWCnwmcfND7yZosD41nqLEWT8j
+	 alVG7kMvHHRtfk2sqvr2HWD9mxSQjyWF01DK3jJnD7kganLMAd6I4nmNFVcxmmfsZZArD
+	 05kBY1BQf6NHxtCGiU5268jTGS33cCyoYtAOzQZNK13zUIoLcLHi9YVxVYNekGuA0rheY
+	 rtqS381x8eQn+yNmlvPOwkPtBpNpvdUcgo/pT3+9WgN5RUpiw8/hM3ZL5MrLDfhisaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=p2ETvxzV;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zzvXT8a3;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F7E606A32D
-	for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 12:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F7E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927A5606A32F
+	for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 13:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927A5606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=p2ETvxzV
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso3193750eec.0
-        for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 04:08:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zzvXT8a3
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso2661891c88.0
+        for <linux-api@vger.kernel.org>; Fri, 18 Dec 2026 05:57:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797595718; x=1798200518; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797602279; x=1798207079; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
+         :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zi3SImSPrApNJjUph+iIQpph3ButR8KyYRjtd7Bp1PE=;
-        b=p2ETvxzV+UO4eCHlAD3KSgex6dVMxTloOTxOcryT2l8w7VNvUL9tHYqt1Y78yTMGli
-         moXsgYPpIrcsydmfcqjGZA5n2pE2F3Wdyf6bd2mD+K1Kqlepsyo4DuinI+7Kb9yMhjXw
-         Q2ezkVCFiaxUeOvIbsAh8B8xN8rXzsPBKCWcbPCBP3pm3KDIu6OBwJ35BWNs6FXSipNC
-         Xb1aeUCGQLCj78HPgX6Z9cTlp5xkuyGFKhGjZC/6kaIFa8BnMRHUyM235c/yDJg4/hIQ
-         t2wUm8V5fGYxkMC9pLJXSTbQzDjubTxIioGg21EZE33yw+6gwSfDDKbvNjGhdE0afeKa
-         KyQQ==
+        bh=Zgwh9PMZbplr1y2q+FKYZEdX/0zBlNy4uvV+seruUj4=;
+        b=zzvXT8a3m6ISHS9byEcT2fehh2Sq1/csgq6SN5hBJ3bpJXDcWNo4gQkiSbHizNO7sF
+         zqdHA0wrKhao3Zw9kfnsFcDfnEn2mF/a1bZNXwZqUhhLQBb/P5laoAxyHL6HkBrjplMK
+         ZW9BLef4QehqxRJi+ptvVl8d0OrcDMXT24VzrUB6EVm8Zp4spk5O5PrXkqTJEEeQ4RxW
+         hrUeWBBkWtYoqeFqdkdTucEx7do2fKOnKyB7ZDEiBGtM36QJY8u671nh6HpVr3sIyYjb
+         50We9LvbZXs+05BiSZzxCkbHNfQEZRFfFHTTFMwtxtmmuinWynmZZD9zJFZgEHf4kJvQ
+         Hjog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595718; x=1798200518;
+        d=1e100.net; s=20260707; t=1797602279; x=1798207079;
         h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
+         :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zi3SImSPrApNJjUph+iIQpph3ButR8KyYRjtd7Bp1PE=;
-        b=Q+mhlLleiO0kiuBeVpHpN2jdl7ziC0MKHUV913hxkztjEyRiXlBCKEyIhBrBR0lkzq
-         NEa0s7rCwWQxn0S+R5LKHobXGdfUmz8nh/IlZYq8EMmoFIJvwotwPcADXLK0CYX8Q4+b
-         NMF9Q3WMJehXU3+kbgU89rdeE+30LK6Edh1UdOCzl5Vva+lP4Btxw1sPU9Mno43aFZar
-         9N/uIIgC5OWfOTlWlumMYWK1E0Xv6gasYSAC1gc3BkbgECbwyT/Iyl/W5m8QnZVHvrNY
-         +LcXpD/YZJLhpUJwC6uPk3MvNRyGdZjtUa4CJrY5WoIelBdl+nCJZ+Yh8IMxlM/TcUSL
-         LnRA==
-X-Forwarded-Encrypted: i=1; AL+hErFcTz+APmtRou9OcEgLuXtEOoYtLlzwdHG99driY61+w5cZV5JlekBtjMvclQfa4NRIPyjLWYR3Sb8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNXTCYtRwfj+1cbRN2yIdMnCbCPJVAwK4Kv6RyHZcoFuUDQD8Q
-	KXtB1A+EOVDYNJlrI/ax+Mm1gjleG5lMdnrZiE4iXYwZ6jCf83agIMwCtwy8kjIYKBw=
-X-Gm-Gg: AZFdTZdvil+xjsnOIfdBh8Mgw9ObxeyncVDh4KqgXThjJgD+XVDCnIaz4qI7mUKYqSN
-	PmsoYyDJrlAGHY62vnnBzrv2957ncSJ4KO2Bj8F4maJXYio3z4CVuYfRKeDl6PqMWY88Ua+WMmy
-	soF/WIIyc9pXn6Wp+Xqg5r7Xi9iv8ISConFapMDHsdJW/hJ8/YvfL3CJ9ACtOLuGfE1ZnzeG9ev
-	wB8e1JoVugK04iBl6Oc2jgH2mHJI+Xta2uaIS6SI1esGi8Cu0nh8vm4YtE9Gx09IEf8f47TS6L7
-	xj3CmNOIHN1pQ5zeRhU6w/jTCiCcoiJacDG/ZTlqo9PCMb1jKpU9M5nh/iaYSpxMybxyH37ahHA
-	crfFjY7rRwUqKpZc3YUjmgeiCTzWDAYNKM3ejJBTEl1Jf8paL/Evhwz4xuZZdFufrqigAWtsrFW
-	URSGatYNLIOHCWiQfD8ZFddwODihkMEKqtSmj+v9UFGRr9wPi9OJZDhEDLIVDzk9xojgPyDgKv2
-	jvc5U+gp08aLikGfmI3M+L5VR3O+yNOUMcbup4vmYIKFxg92Qzsm+2NRDZBFVGLaIJmPmbsOrn8
-	QbJMyabYPwSMe7Uk6t/eD+oVQhzL3aQ4w0k1tv20txWQ+k9XVxEDfz5wAHBOWpM7QsgDaTAWv+n
-	GGY8XoPCF0fNfx0r8CAAeFnXOLrpsWSYzs/DuqMcQ6jCC6i1onJLMtEw4/e1Y5XJXoWleGHIiQj
-	WGox7aPCbi+1ZtDGw=
-X-Received: by 2002:a05:7300:7306:b0:383:71a:2b14 with SMTP id 5a478bee46e88-38a84d4024fmr2683614eec.10.1797595718347;
-        Fri, 18 Dec 2026 04:08:38 -0800 (PST)
+        bh=Zgwh9PMZbplr1y2q+FKYZEdX/0zBlNy4uvV+seruUj4=;
+        b=Ow143GvGLZLLPOCd07fEU85h3RYNpPCpBzd/AxtAZ2TNf2ovmnC6GtsYMNbdYdF4+t
+         Eet6JzFKFjFj9BlTgxB2g1jIZ85HkrrEjf8rgxGN/BN25u3fLzxgfWuuTa4gix5mdg3c
+         niGzUubhwmYSEo0XonrTIoegI9/dnFySwnhBNzCZQaxNkYTw18dzqcw6M7ZmfernZZWK
+         BLNHelF8SrEhlZ4MA6JZW9azwPMsROSoJETw4yf2zEwE95j3RRbc79BThStkk5AX0/QP
+         khJP7OnTKhWPQxY/uUDMQ67wM1pdu+wUVMpVU/uCBdH0LL11gwgVI7X59JUVKWNcQA/F
+         6wuw==
+X-Forwarded-Encrypted: i=1; AL+hErHbo2bnevFX2Mrj2PCQcq2J1rZNeqN0AA7DW3iLAi2qZDGTlVZM3leu8HUzds6pGUo5nyns+CruwcA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8gAlZ7jYxCDchlg5wv+RdfP64roFqDTNEIjrjHpwsoycP2nco
+	HyIbJTSxiRWssc3cLBc2GEEHqfamQZwcmbnTsJpIInta4289iuP6Ozyy0RvypPD6onI=
+X-Gm-Gg: AZFdTZdUB1ryTifCHmPC2Q2kuDM0XQrDf4zAD8soA1MezsDk46WlinHffwrq85sS3yS
+	bFdvmzqoCq/LxLkHRUu65mFBM90indjZc3erCeSo4JaPrDBu0LvXO2jvmmntNkmtlUq7I4GLjKd
+	7S6XRCba3TEiPxUK+zPpEBUQ7YLKyU7yZp9+syRArfVxpjQwN42khFYMqiskLxM4UXWYqdq/1Pw
+	/s5c59AzRgA9YXQT7z5rt5kZm5qUn7ardqzJU6Exir8peMyJE0xT8jvt7ocT5qXrhasD3rn562k
+	Su9Jx7zy8gPJvAolvngCUyxwIXyUhUE7mzopqsX31ddoh68pTYFdO/T1GcrmWa/5/irtoCYbny1
+	0VUzUIkM0a5OdKs9VXWOEIcT7vjBkmrxAuKwv829f5HxqpONvccTZSjP4BUeoTKCMj7FkKA0Z3g
+	b9ZlR+pgL4hPvI09eLTMfsRY15Iy4i1QLdWmvdYXkwhoJ57poGgMZBxo7FZijmIDlgElzO2NDaZ
+	dDzqpLyfQ95dPAMA6zh7GtXbW9vsssI0qqCKT8AmZFqXcA/3VQ1rups0wCBMpjviw3S2mkW2s6Z
+	/k/tmZ2r/QONDURiA0Wh+CLUq32aRr/t3nbAnD0vuU4KS3GyAJw9QRJ1hLG9gSn2DN8GBihqLYR
+	0BbMEhlIwy9cEEb3L9uvSTSvHJ6cGq2YPZ3Qok/00vrV6uYxXRmW+PN8ubbYYbMK8uAYwAQ==
+X-Received: by 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id a92af1059eb24-1bc0acc866amr5030215c88.12.1797602278588;
+        Fri, 18 Dec 2026 05:57:58 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bc19604856sm11598405c88.15.2026.12.18.04.08.37
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1be1836f8a2sm7674738c88.2.2026.12.18.05.57.57
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 04:08:37 -0800 (PST)
-Message-ID: <2f8f99ee-18d8-45d1-8dc7-bdc65e31f779@kernel.dk>
-Date: Fri, 18 Dec 2026 05:08:37 -0700
+        Fri, 18 Dec 2026 05:57:58 -0800 (PST)
+Message-ID: <5e3a549e-22af-494f-8779-8cc1508fae89@kernel.dk>
+Date: Fri, 18 Dec 2026 06:57:57 -0700
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -95,37 +94,142 @@ List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
- Nested Activity
-To: Christian Brauner <brauner@kernel.org>
-Cc: Mateusz Guzik <mjguzik@gmail.com>,
- Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- oleg@redhat.com
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
- <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
- <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
- <20261215-eiern-banken-stark-433308821f35@brauner>
- <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
- <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
- <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
- <20261218-zunahm-golfclub-plauschen-a44f939a5e30@brauner>
+To: w1355457260@gmail.com
+Cc: io-uring@vger.kernel.org, asml.silence@gmail.com,
+ linux-api@vger.kernel.org, brauner@kernel.org, bpf@vger.kernel.org,
+ auxcorelabs@gmail.com
+References: <20261218-b4-io-uring-sendmsg-bind-v2-0-8846c0e6e83c@gmail.com>
+ <20261218-b4-io-uring-sendmsg-bind-v2-1-8846c0e6e83c@gmail.com>
+Subject: Re: [RFC PATCH v2 1/2] io_uring/net: add send sockaddr filter context
 Content-Language: en-US
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261218-zunahm-golfclub-plauschen-a44f939a5e30@brauner>
+In-Reply-To: <20261218-b4-io-uring-sendmsg-bind-v2-1-8846c0e6e83c@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/18/26 4:15 AM, Christian Brauner wrote:
->> This series has two parts. The first part removes tasklist_lock from
->> the wait path. The second part lets io_uring reap many children at a
->> time.
-> 
-> The whole prep-work around ptrace, exec, signal, exit, and pid should
-> please go out separately. I'd take that for v7.6 only.
+What follows below is an LLM review of the patch.
 
-Certainly, it's really 3 separate patchsets in there, just stashed
-in a single branch for testing purposes.
+> +static u16 io_sockaddr_bpf_family(struct io_kiocb *req, u16 *sock_type)
+> +{
+[ ... ]
+> +	if (req->flags & REQ_F_FIXED_FILE) {
+> +		struct io_rsrc_node *node;
+> +
+> +		node = io_rsrc_node_lookup(&req->ctx->file_table.data,
+> +					   req->cqe.fd);
+> +		if (!node)
+> +			return 0;
+[ ... ]
+> +	file = fget(req->cqe.fd);
+> +	if (!file)
+> +		return 0;
+
+The filter runs from io_submit_sqe(), right after prep. The request's
+file is resolved later, by io_assign_file() at issue time. So this
+looks up whatever sits at that fd or fixed slot when the SQE is
+submitted, and that need not be the socket the send ends up using.
+
+With a link it is fully deterministic:
+
+	SOCKET (AF_INET, SOCK_DGRAM, direct slot 0), IOSQE_IO_LINK
+	SENDMSG (fixed slot 0), msg_name = { AF_UNSPEC, 127.0.0.1:9001 }
+
+Both SQEs are prepped and filtered before SOCKET runs. Slot 0 is
+empty at that point, so sock_family is 0, and:
+
+> +	} else {
+> +		family = sock_family ? sock_family : addr_family;
+> +	}
+> +
+> +	if (!family)
+> +		return;
+
+the context stays all zeroes, ADDR_PRESENT clear. That is exactly
+what a send on a connected socket looks like. When the SENDMSG is
+issued, slot 0 holds a UDP/IPv4 socket and udp_sendmsg() takes
+AF_UNSPEC as AF_INET.
+
+I tried this with a filter that allows "ADDR_PRESENT clear, or
+AF_INET port 9000" on SEND and SENDMSG, as an unprivileged user:
+
+  1. plain fd, UDPv4 socket open at submit
+    SENDMSG AF_INET   127.0.0.1:9001 -> res -13
+    SENDMSG AF_UNSPEC 127.0.0.1:9001 -> res -13
+  2. SOCKET(direct slot 0) linked to SENDMSG on fixed slot 0
+    SENDMSG AF_UNSPEC 127.0.0.1:9001 -> res 1
+    datagrams received: port 9001 1
+  3. SOCKET linked to SEND on the fd number it will get
+    SEND    AF_UNSPEC 127.0.0.1:9001 -> res 1
+    datagrams received: port 9001 1
+
+Case 3 is the same thing for a normal fd: SOCKET returns the lowest
+free fd, so the linked SEND can name it before it exists and fget()
+fails at filter time.
+
+A link isn't needed either. Another thread can dup2() over the fd
+between submit and issue, or an earlier request can replace the fixed
+slot, e.g. swap an unconnected UDP/IPv6 socket (AF_UNSPEC means "no
+destination", context left zeroed) for a UDP/IPv4 one. I did not try
+those two.
+
+I don't see how this can be fixed while the filter runs before the
+file is assigned. It cannot know the socket, so "effective family"
+is a guess.
+
+> +		case AF_UNSPEC:
+> +			/*
+> +			 * UDPv6 treats AF_UNSPEC as no destination (uses the
+> +			 * connected peer), while rawv6 uses the sockaddr.
+> +			 */
+> +			if (sock_type != SOCK_RAW)
+> +				return;
+> +			family = AF_INET6;
+> +			break;
+
+This isn't true for every AF_INET6 SOCK_DGRAM socket, even when the
+right socket is looked up. l2tp_ip6_sendmsg() does:
+
+	if (lsa->l2tp_family && lsa->l2tp_family != AF_INET6)
+		return -EAFNOSUPPORT;
+
+	daddr = &lsa->l2tp_addr;
+
+so AF_UNSPEC there sends to the address in the sockaddr, and
+socket(AF_INET6, SOCK_DGRAM, IPPROTO_L2TP) needs no privilege. Same
+filter as above, plain fd, socket open at submit time:
+
+  5. plain fd, L2TP/IPv6 socket (SOCK_DGRAM) open at submit
+    SENDMSG AF_INET6  ::1 -> res -13
+    SENDMSG AF_UNSPEC ::1 -> res 1
+    L2TP packets received on ::1: 1
+
+This is the general problem with the approach. io_uring now carries
+a copy of each protocol's sockaddr parsing rules, keyed on sk_family
+and sk_type, and the filter fails open whenever that copy is
+incomplete or a protocol changes.
+
+I think the context should describe the request and nothing else:
+family as supplied in the sockaddr, ADDR_PRESENT, addr_len, and
+port/address for AF_INET and AF_INET6 when the length covers them.
+No socket lookup. ADDR_PRESENT, which v2 adds, is what was missing
+in v1. With it an allow-list filter is safe, since "AF_UNSPEC with
+an address" is distinct from "no address" and gets denied like any
+other family the filter doesn't know. The UAPI comment has to say
+that AF_UNSPEC with ADDR_PRESENT set may still carry a destination.
+That also drops the fget() per send and about 90 lines. With the
+populate helper reduced to that, all of the cases above are denied
+with the same send filter.
+
+> + * flags is a bitmask of IO_URING_BPF_SOCKADDR_F_* values. If
+> + * IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT is set, the request carried an
+> + * address and addr_len is its length (clamped to 255). If it is not set,
+> + * no destination/local address was provided (e.g. SENDMSG without
+> + * msg_name) and family, port and address are zero.
+
+With addr_len == 1 the code leaves ADDR_PRESENT clear but sets
+family (from the socket) and addr_len. ADDR_PRESENT should be set
+whenever addr_len > 0.
+
 
 -- 
 Jens Axboe
