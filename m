@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585644;
-	b=XZc6NW3deb8hWB0ISyh7cLw0QoF4N49vrbKfSSzKm3HEMKV+0FooOnHJI6BsEt7GOPqX
-	 bWRGcZkpLA5HBmMX2kae74wKQcLRclg1+zE+yFWeJBs1Pw/QH5hJ12wh8XQZIiuEWBZEk
-	 pgyQHy2U6H37VBAEWRUJR/a25wSWwUFslFpsU0hcA+yZpAetZCy083L2se5/EKTW2B8og
-	 LmFilThvdiDvHK5U+JmnJ4G7WNVgUQNOP2bDDUqSqmvLjuBTAxqBs0D2TlvAlHjSGKMN2
-	 89Hf0r4CkbyBHkX79UKY6n4v4mMI7jzn8ex1WzfCyUtch1RVam7q6tAC03Kc44eHxYg==
+	t=1797592511;
+	b=FZ44WuNGIw0dP+7AGeV6q4XV1uwNMCWOoaXIsdBH+kl4lqt2xY0qC0LppEcLhovqK037
+	 AymPPF7LvRuRf+1xnSWbctp4qKtvfhU70Y1uo/UJ6FzIGgMBueLUeFvjOezyzBXxK5UKu
+	 DPxUhWJXr2ywUE4F794W2B1J/IW1AObKYGErny90maUxufKvlOW9N8vQDfOqTvpt0MORh
+	 JPmo13sl5MiB57m08IF7tj6MUbnW7IN73/7nYqPoClZPSSjcllBYqmFEnSuXXA95apS27
+	 nYPio55kywtHyshVmzdCaMunWy4UnxpHhPpON9q6Rf3CVi2fab8h23+W0luDBkr2xhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592511;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
-	b=JBSjmESLEiAKDZ/BnJNHWC+awp2kFXQvq2csbH6zSX/bbtGwc15XgAkQtbaCKoPJ7C+R
-	 uraiwTDJOhcKH6on0PC/tIpNY1RucV6weaYgQooPFxGl4cMURZCfjbGF4HGA1KZrN5Ss5
-	 pQ9NeVOFx9QeuxWQFKUodNmnBGnAgbvWTY6vuiqAtjSJihz/9AWrxtrrLCVMmOnUHdlK5
-	 1EsRBz6gsBPbQqMDONToBmVrVOqJcPvVwCglMDbITdweNYIIXX5JeSWzYUnoYh9Aopjxl
-	 CD6eOe26gYfQH8sGjKgVCYH+UYX3VZSz5QSFX7i5CK5SqNgX4RZN5IdzYkURvc/j0dw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qTI65jEhvUTNhT+oZffis0tQnDHtPI0cpaEkZmFIu/s=;
+	b=dWpU9TMBQWfL2eff6GkZAGDRhL+ZGb6KJMLlsX2EKEKZKtotbKNS8CKfJn9yFQgi4nZc
+	 nG0AevN+C2jU7FTMkniFowIJoSqH4usW31niU+4hTqVyakVeQKLtx8/dyfsDLHIE8mg6T
+	 dhIRH5baN1SZT7JsOB5k6q3CEUPRfqDGfcRYpUW7UGRyZ3c4lI9Su2ogIdnajTfFztw+D
+	 r7by2BBwx3ViNQJGJHcT9H4iPbWmOIxbHidpK2WlnphzqlYWTCoEvUMDm3PXudVJ7UbEr
+	 UbbBzuy22IdZ7/yWpRKa3TjgJKFB+Tb6bamoHrHlXGDh+3UlMIt0keJpxO3JLt6+D4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5L5Z2no;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5E5606A32D;
-	Fri, 18 Dec 2026 09:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE962606A336;
+	Fri, 18 Dec 2026 11:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C29A1F000DC;
-	Fri, 18 Dec 2026 09:20:38 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5L5Z2no
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C66DB1F000D9;
+	Fri, 18 Dec 2026 11:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585644;
-	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	s=k20260515; t=1797592510;
+	bh=qTI65jEhvUTNhT+oZffis0tQnDHtPI0cpaEkZmFIu/s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oNovOyORmlFEsZXMzZU0FsLMv6Flss4a0vSbJO01fMmVyhTyIwExqXZf85Fgq+3PO
-	 azcSmD8JUtsNloQ2s2zupZNLwzhQeF2PC20Im1x7fUBS6GpDfEG87rpODQaIB+Rjgs
-	 vFXclmklfe+20A7HzEWk/ZBpjqPL/sc5pvQKTbKK1LytfpGci1rdEYgWDDOaisk6NC
-	 hoikpYRhl0aUBTfNebT5EN3znT4FTgK4munAOovv69lQzKkJxihRt/RF15dafeqKpa
-	 gf3jmztpQQOSByRdHVJwcZL9UKjSramB8mFE7M24wk+Nza6GzG06GN+U9MdmQ20Lh3
-	 mZyfJxXOjGXkw==
-Date: Fri, 18 Dec 2026 10:20:35 +0100
+	b=S5L5Z2no3rJrRi9qU3qcs61vW1WCWdk2V0X37cx5ByRLQDQBd7pwu/y7VMm+/Gz5T
+	 T65PdGXgmjKK6xPFJNd/xqffvT82zaRiIpokZL75rDq/IRuAH8VB1BW3IBGQvC3HkO
+	 uf2KVdO9fqw/TscMFCg7hasfqe3ypp/l3CjVvWuW2KSPkeoRLcVgc7TcdZy8eUHXKL
+	 8xdsQYo09fUv7rCK+KsJTbnqShu8RBnlKUN5WC53WYIc7+z8faJQQnE/yCOJihjQcs
+	 SoyrNePGPGNFe8tj0iAlwpDqVlRpijSUh0RRhNVA4IuCYKpEvTRkmq/BD37oH/shs+
+	 Pod+5y3suzhrA==
+Date: Fri, 18 Dec 2026 12:15:06 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>, 
-	Jann Horn <jannh@google.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Mateusz Guzik <mjguzik@gmail.com>, 
+	Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, oleg@redhat.com
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+Message-ID: <20261218-zunahm-golfclub-plauschen-a44f939a5e30@brauner>
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+ <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner>
+ <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+ <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -72,31 +66,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+In-Reply-To: <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
 
-On Thu, Dec 10, 2026 at 07:14:46AM -0800, Andy Lutomirski wrote:
-> 
-> 
-> > On Dec 10, 2026, at 6:27 AM, Christian Brauner <brauner@kernel.org> wrote:
-> > 
-> > ﻿On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
-> >> I'm thinking that this isn't a problem (except with LSMs, and I have
-> >> that covered).  So I actually suggest relaxing the rule so that
-> >> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
-> >> allowed, mostly for consistency.  (I'm less comfortable with it
-> >> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
-> >> least the way I've structured it.)
-> >> 
-> >> What do you think?
-> > 
-> > Yeah, that sounds totally fine. The caller owns the new user namespace.
-> > Which means they have CAP_KILL over everything. So they can already
-> > kill(2) whatever autokill would kill.
-> 
-> I feel silly :)  I came up with a far more elaborate argument that the
-> caller could still kill the target, but yours is much more
-> straightforward.  I’ll update the comments and such and send it out.
+> This series has two parts. The first part removes tasklist_lock from
+> the wait path. The second part lets io_uring reap many children at a
+> time.
 
-An LLM might be the only thing left able to understand all the reasons
-for why X holds privilege over Y. ;)
+The whole prep-work around ptrace, exec, signal, exit, and pid should
+please go out separately. I'd take that for v7.6 only.
