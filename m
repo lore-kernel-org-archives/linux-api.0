@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797705097;
-	b=gnE6AukRmk7UnYjWljTdDSzEYegG6L+anrytiRgX17He+7b59fTHZBO1h/8DzRiEp0JF
-	 nGV/IipjNzB1x59PBxhI0NKMFJexFX/AJXl85qhhwoC1GNdPWShBhz0RTXMeYLhReJpkd
-	 zwbylUzQbhF5CUY5a81hmZeCWNfgwXOYKNrhhSKHeUrqvc61KX0DV92rIKEiCPEEOEB2d
-	 S153UUWC9BWvSaCxPanCtaOtLRYJAmU1vyvGpOdx8qQpmOtcx7f0kYYutEUx3hFzseoCm
-	 W6y0q35qFt03aj5rnHX10y2XfQ+AWabjAOK90dRn6rx6IsJt7Ux/Z6LEXIOZSeXjMyQ==
+	t=1797705110;
+	b=fePVRv70dpo9suz5pgeMLgbCEnFKgvuABR2TrUKiuXnJLZ8IOBKMecgzYpZWYbDOnW9V
+	 cAggb9pQ250nX05zTZ1iL874isYSff7eE/S1l5CwAgXdynXFkI+WPr6eKIWU+yiE/VGbS
+	 DVkH9jCmtOTdiAVlOUEWyLwhPisq/w11+nZoqDsPa084yLxXS5ibA3QniM+g9D41O60zU
+	 FV9ofawNmQjq40wmb757tqaLwhVD8uG7P2i0hoOVqLOvn/vUL5gAzOdGNNLCFKN0JOIox
+	 +Isyqfu80s6dhX9X6ev5nOaaamc/ZF0L4YUYyBq+g6XA+S1lzyB9r+BbUyOUi7jq1ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797705097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797705110;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=D+rnkU1+t5PGaDhrYCBNdJAcYHIe1z/xPaAzYbwKUb4=;
-	b=n4fwtdlm4jHwNXbjtML68em0qyS+dkcciDDLiRMZuCO/ZOJNWqhEkYh29EoSTROgS3VR
-	 GYvQUxFo6egxkcDScn8ll6Rx37QQ1Etz9V43tn+Vm7fMqCuZJdCE6HwiuZBYty5ZAtEg5
-	 I+JXTLtlvysfjQg3GMECjlBwvaNi46lnq/Dm5ilYGByqQLcjTozmTFSOaoArdyHB52dIG
-	 7g7BZJ7NWnWSxU5XJ9mJA2jd01kK5MKc+SwpqCFE0JGwcSxBbnToiJlsl5202ZIh0/FPt
-	 g2JoVlQauGIVG3i77XovjotHQBpcwPjXOReMK4oeYrpXoWJSwGMd8q/M/9FUtnq81Vg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Jx1sZ+cf2crL52JVOJcKZyRi0o7Tuz4vr6Iw7S5nOEs=;
+	b=p88iIKW4qaY/Jacl1Hp8CvmgYDZjkbUAUN+1khlJkAa08DRB5V6lo8yZPXD1qggSxLCS
+	 Y1d6ixYCvSMh2twu3EwA4JjsVQnxnVm4hbINNmO3MGEHEGyEzZUXdm3nriQSvjjD8aVUy
+	 b49gfZPmiYztpaPRTfT3yWqaQYvN1J5jwFI28u7APOXkWJbNVCAUGJDzXLJNOxNXSIty3
+	 v8Ic6KN2DaD3n9KpAhaO76X9sRFIj5fZzGv7LRkI0YrUtHRZKw6U03uRnYla8B13S7/ON
+	 Eb2S2NXWRilvXeLtICiex1T0eAk9Wk0bSJOPgliwBAantaNq9ST+GYk/HSeKH+CGqdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtaR0dwp;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g171xej+;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36304606A32F
-	for <linux-api@vger.kernel.org>; Sat, 19 Dec 2026 18:31:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36304606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB904606A333
+	for <linux-api@vger.kernel.org>; Sat, 19 Dec 2026 18:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB904606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtaR0dwp
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso2400914a12.2
-        for <linux-api@vger.kernel.org>; Sat, 19 Dec 2026 10:31:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g171xej+
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so1027721a12.0
+        for <linux-api@vger.kernel.org>; Sat, 19 Dec 2026 10:31:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797705096; x=1798309896; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D+rnkU1+t5PGaDhrYCBNdJAcYHIe1z/xPaAzYbwKUb4=;
-        b=gtaR0dwp0rtatuDUWa34Gzcp8o8+dilhQG0AWHL4PyNcjIIIMBArxfptf1ezXxP7vO
-         Lcsipjwmg7U6TOQH+EmkFS7LYv5qKhSVVe5VxxJpg3BVWx/JRRhrje253FVbUOU6kOWA
-         bjVjNacg6vRRHxOL0I1zb9UKe7UYTDFmk9gCkp7Wyyo9qSPhIqgRqy457tg+4HRkHYSd
-         vWXueW7ElsJ7gnI7qVEFNwqCoywAWt7jRuSrdziEzsuVTWvw+RkkBak7uXqWB2ZOE1HW
-         es80xrQLCqUHI3a0eUTJbMBuD5T+AEcJabQbM2ggi+B/j8+OsqhOpfF/wO5BTI4R9a7/
-         i4Lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797705096; x=1798309896;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797705109; x=1798309909; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D+rnkU1+t5PGaDhrYCBNdJAcYHIe1z/xPaAzYbwKUb4=;
-        b=pRan5TW87EAOf9xi2/gzMlvUTaNWlpSnFmb4R5xar8xULFamA/XiXZoW+u1DBz/BpX
-         PB2ZuacpSNActbyjI5AQo669onuXHPj7ychmqXT3wx6V9T8ld05To3kgJ1P2KdG1xjHo
-         L4bWmnpgeqVI6nj2nhwdoWCYCmly3E7t2slH61SBXvY/QsB7tSFZrLDpmEDrIBOaZfDD
-         FWINLO6v66SWLTSLvMF/qybS8aq3TkjkMHnHUcMimPKr3bLmJDEaXKNtbjHk4kiQ3yP6
-         NQQEFoQjn2bWDVa1g3B2sVEWCOAyPi5+v2SvBljgNMaofKcwKSRsmAH4k9fEONSxl3Vz
-         J0Eg==
-X-Forwarded-Encrypted: i=1; AL+hErEYxRJmSL/ZiQwF2qTFOXwYYu/0Oi3XynlNyMt4nXwHqww3U/5xxVCx6xTQXKjG0RFNMEO+8hYmlTc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF38Yr3EenCXCxBZrTfC99H+GdudTBBTnm4dm9DweJHngcurnW1
-	BZ1VfK5iidGb83JfLgVhhpkeCS4nHGG7e6DmVckStip+s8BZOFrPHQOZ
-X-Gm-Gg: AZFdTZf4DJ/8+08buHIOSWwIPyoyK0rm11WEf/x019Z34RZ/58M6yAglyszUspeToA4
-	9W/apQ5+qO4kj9bfaHPUcmApzvvRsu3mTOJ4kmE8DBbtMpLhAQZTaGMkyM5YUHhMIA7slTEbWjX
-	AjseMv/xmlQsMwlniGoh5xKxdhGTOw3O9ryzcRfDBBp4MvMUglYjTOFDqQwxyUEpOxYIyEDy1fj
-	mEQfjbD9c9C7YkfgEOuYokFStYARnzfNhFCT8FASbtIlHuQVebU4vglibOfH+cll2Yi9nRb7SXY
-	MNPv99+VaUTo96E6ASw21iUa8Nu4eRr2Fwy1GVujhpXE0c5Vsuqvhc3AVP/xNP90A1Y6WOkPw5V
-	y5VtTik2qDwiz+rcnE9Q7HZTJO6l+gKDywvNyezVOqSjw4UOVJ8ywaIIpkTuNio+CcYhOF87opp
-	woAEPJigNvr3C8K/NWhKiRKwAYWGl/uZz5Q+W9AOXph/HK2JKVu1AOmld3yvV92D9X5Bekuz2bT
-	/QGp4YKf342tmn8EwVSd8aMmx72qO5dEnJ3q/p0DNTJ+BC+6P6OXn0ZsfkQmzJTSNa2+c3x01Ed
-	XAUUxkMdZHUEiUBhefqu2PZtWqsCTjYjrwCxsKOPgUx0WbwXmE5hD8QRfbU6VLTUOAz5YBHiBw=
+        bh=Jx1sZ+cf2crL52JVOJcKZyRi0o7Tuz4vr6Iw7S5nOEs=;
+        b=g171xej+oCqjKD5xeBVRpUQFUSpyyklhd7fXHl52nO5fobOVOmBpfEhOjaW29/eHhz
+         /QA0MRnIjbII5S+jXpO6ObgKpKZXTnbmbLtH8WwoffjsANSbfouMkfZP/T/SbT6qgI3Q
+         KhD7LfjhfxQiIaU1hfjv82xjNDnVh3B18z22n8yP7nadw8qTl78tJQ4x4v9EOJ8RJpub
+         0ORaOakr874Ryi8tyB6Fu+wAnu0NtlcLxqsz6gIFuMmYLmEftOhKV7IJ+p8Qog/YF8uG
+         XXbu3wZVlzUBbgdoqiMlXhLZFkjZyg5coo5dHKhanrRCLMQCb0EqJuyia0VKdz7YgzUs
+         tCPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797705109; x=1798309909;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Jx1sZ+cf2crL52JVOJcKZyRi0o7Tuz4vr6Iw7S5nOEs=;
+        b=B+TRCX8Z2wcopfpmQic69VNBLynoQ46yY8KVdrbPbUeK5iSR65SuOkCQUphE0qmWqa
+         G9S4+Az5OOty6Vz7QaRtSG9GNO3j6FMz10Sn/I6Tf4gF2WSYFF0uKifQ0RX05+3ad3WV
+         T1YlT1m4pW0hBHbcCevwl7okOv3mrpyeRowM3Cpq/UNHyTHyyFmZYEBlTiNIJiU3ve3A
+         saVqOGmhPTTlzMW0GVPdWrbCNEYl9ez2GzdqpCRzg/Mh4g3yRlsvUKeEWPlmdAJpSB2t
+         bzp4jPgnWiLlyFVgboeWp1u3CdkurHlj9hYcP3Y0KRl+TuumfzFe3VzNYW91s7hlYcNg
+         t56w==
+X-Forwarded-Encrypted: i=1; AL+hErENwVowsHN+gLkXrEYkUGGbC2uc1Fm/uZuhXkIh5gtziMrMCbITqIb2IosxMPjmrmW94mLBzY6Q024=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEUVHfIeev+lnQ44fasCu2E8B5a2RYc5D1s+EUVYgfeMvv4pCd
+	Xt4YfT5tbd+1ZjDObf9E/y8JVi7WhEtjMFP0m8hzE80yQmBFzKUgwfyz
+X-Gm-Gg: AZFdTZcIpZqsEQLUQ1ILNwTkkLHkG+HECayAUbeqG8kEkMp9j91VkcECPOT0NEqg80O
+	jejXypbdcz5waxdJd+yXLIYov7JWTWqvAnXO7114E1IxHoXTimVNaA+4OrEhor2c6pFwJoLX3yT
+	uFdpSNWiLfFX6LQtavTpuXHhepkapQolNnDQHeBy0MOKguejxXksLBHMjRdDgKx2A7oHvcfOCYw
+	Nl0GrLHY8EKTQYDTBTcyiFViT1yWpd2KMaXbswypnhfIzA2Sw7Zsw4ysMyOukJxTAV+MiZw6ZlW
+	cTvV0QN/8JfecD/j2lA0FWG1as0DyTkgpqyKYSRE273GhJu28q7MowyepAcd0xvAqqRb2i3f0UY
+	NMk82GE/tzKQYakqkcRETRDijaDMjL4cNlDycX3WXlmvbw5pzfC6S+KjiZPytV/64EqN16koUv4
+	rJSFJtFYpGNf3gjY2J2ELHyxqncTeU+o6ZDL7COOHuVDu48p3HMfYJ7YsopDCjAQc47Z5ciIMwd
+	mIeYuG1X12UauTCezSvHN1VN1roi5ejrzmmjBYj0rnxSOR7adhfHvXa0P+XFrcodkW3XtOM5uS7
+	a7kB9MnNwfKdw/Wk+EdBjlGn8dx4V6XezuGiE6PRuePriublExQhc/uLRC1AdNMqmWwGKY23ow=
 	=
-X-Received: by 2002:a17:90a:e7c5:b0:3b0:9162:948e with SMTP id 98e67ed59e1d1-3b9b3af31b7mr2082115a91.27.1797705096483;
-        Sat, 19 Dec 2026 10:31:36 -0800 (PST)
+X-Received: by 2002:a17:90b:52d0:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b9b41c84efmr1361952a91.27.1797705108730;
+        Sat, 19 Dec 2026 10:31:48 -0800 (PST)
 Received: from IdeaPad.tailceb3a3.ts.net ([2401:4900:1c52:7e2d:ae38:cc9:dee9:6aea])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9bd24664csm1524579a91.2.2026.12.19.10.31.33
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9bd24664csm1524579a91.2.2026.12.19.10.31.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 10:31:36 -0800 (PST)
+        Sat, 19 Dec 2026 10:31:48 -0800 (PST)
 From: Daksh Sahni <swizzguy76@gmail.com>
 To: karol.wachowski@linux.intel.com,
 	andrzej.kacprowski@linux.intel.com,
@@ -85,11 +86,14 @@ To: karol.wachowski@linux.intel.com,
 Cc: lizhi.hou@amd.com,
 	dri-devel@lists.freedesktop.org,
 	linux-api@vger.kernel.org,
-	Daksh Sahni <swizzguy76@gmail.com>
-Subject: [PATCH v2 0/3] accel/ivpu: Fix mmap of userptr and non-mappable BOs
-Date: Sun, 20 Dec 2026 00:00:12 +0530
-Message-ID: <20261219183015.155097-1-swizzguy76@gmail.com>
+	Daksh Sahni <swizzguy76@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] accel/ivpu: Fix WARN on mmap of userptr BOs
+Date: Sun, 20 Dec 2026 00:00:13 +0530
+Message-ID: <20261219183015.155097-2-swizzguy76@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261219183015.155097-1-swizzguy76@gmail.com>
+References: <20261219183015.155097-1-swizzguy76@gmail.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -101,57 +105,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1 fixes a WARN that any user with access to the device can
-trigger: userptr BOs are imported without obj->dma_buf, and mmap at
-the offset DRM_IOCTL_IVPU_BO_INFO reports for them ends up in
-dma_buf_mmap(NULL, ...). It is tagged for stable.
+ivpu_bo_create_from_userptr() wraps the user pages in a dma-buf and
+imports it with ivpu_gem_prime_import(). That path sets
+obj->import_attach but not obj->dma_buf, which is only set by
+drm_gem_prime_fd_to_handle(). The BO still gets an mmap offset from
+the shmem helpers, and DRM_IOCTL_IVPU_BO_INFO returns it.
 
-Patch 2 restores the documented DRM_IVPU_BO_MAPPABLE semantics, lost
-with the switch to the GEM shmem helpers in v6.8: BOs created without
-the flag can be mmapped again and BO_INFO never reports mmap_offset 0.
-The user-managed preemption buffer check relies on the flag. This is
-not a privilege boundary issue: the preemption buffer is mapped
-read-write in the submitter's own NPU context, so the submitter's jobs
-can write to it with VPU_CMD_MEMORY_FILL or VPU_CMD_COPY anyway.
+mmap() at that offset reaches drm_gem_shmem_mmap(), which treats the BO
+as imported and calls dma_buf_mmap(obj->dma_buf, ...) with a NULL
+dma-buf. An unprivileged user with access to the device can trigger:
 
-Patch 3 rejects imported BOs, which include userptr BOs, as preemption
-buffers, since they stay CPU accessible regardless of BO flags.
+  WARNING: drivers/dma-buf/dma-buf.c:1565 at dma_buf_mmap+0x117/0x150
+  Call Trace:
+   drm_gem_shmem_object_mmap+0x9/0x20 [intel_vpu]
+   drm_gem_mmap_obj+0x72/0x1a0
+   drm_gem_mmap+0x49/0xe0
+   __mmap_new_vma+0x119/0x420
+   do_mmap+0x4a8/0x680
+   vm_mmap_pgoff+0x129/0x210
 
-Tested on a Meteor Lake NPU (8086:7d1d, firmware vpu_37xx_v1.bin
-20261028) with the series applied to the v7.0 driver:
-- Before: mmap of a userptr BO hits the WARN above. After: BO_INFO
-  reports mmap_offset 0 for it, and mmap at the offset it occupies
-  fails with -EINVAL without a WARN.
-- Before: a BO created without DRM_IVPU_BO_MAPPABLE gets a non-zero
-  mmap_offset and can be mmapped and written. After: BO_INFO reports
-  mmap_offset 0, and mmap at the offset the BO would have had fails
-  with -EINVAL. BOs created with the flag still map.
-- Patch 3 is not runtime tested.
+The mmap then fails with -EINVAL, but on systems with panic_on_warn
+set the WARN takes the machine down.
 
-Changes in v2:
-- New patch 1 for the userptr mmap WARN.
-- Split the rest into patches 2 and 3 with separate Fixes tags. The
-  mmap regression comes from commit 8d88e4cdce4f ("accel/ivpu: Use GEM
-  shmem helper for all buffers"), not from the preemption buffer
-  commit.
-- Report mmap_offset 0 from BO_INFO for BOs that cannot be mmapped, as
-  documented (raised in review of v1).
-- Reword the changelogs: v1 implied a security impact that does not
-  exist.
+Refuse mmap of imported BOs without a dma-buf before reaching the shmem
+helper, and report mmap_offset 0 for them, which the uapi documents for
+BOs that are not mappable. Userptr memory is already mapped in the
+caller's address space, so nothing loses access.
 
-v1: https://lore.kernel.org/r/20261219174047.135371-1-swizzguy76@gmail.com
-
-Daksh Sahni (3):
-  accel/ivpu: Fix WARN on mmap of userptr BOs
-  accel/ivpu: Restore DRM_IVPU_BO_MAPPABLE enforcement for mmap
-  accel/ivpu: Reject imported BOs as preemption buffers
-
+Fixes: 57557964b582 ("accel/ivpu: Add support for userptr buffer objects")
+Cc: stable@vger.kernel.org # v6.19+
+Signed-off-by: Daksh Sahni <swizzguy76@gmail.com>
+---
  drivers/accel/ivpu/ivpu_gem.c | 27 +++++++++++++++++++++++++--
- drivers/accel/ivpu/ivpu_job.c |  5 +++++
- 2 files changed, 30 insertions(+), 2 deletions(-)
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
-
-base-commit: b8aedefa151e1ed1e9bfae116f751307173fa179
+diff --git a/drivers/accel/ivpu/ivpu_gem.c b/drivers/accel/ivpu/ivpu_gem.c
+index c521a53f89bb..b62c9dd00504 100644
+--- a/drivers/accel/ivpu/ivpu_gem.c
++++ b/drivers/accel/ivpu/ivpu_gem.c
+@@ -344,6 +344,26 @@ static enum drm_gem_object_status ivpu_gem_status(struct drm_gem_object *obj)
+ 	return status;
+ }
+ 
++static bool ivpu_gem_is_mmappable(struct drm_gem_object *obj)
++{
++	/*
++	 * Imported BOs are mapped through obj->dma_buf. Userptr BOs are imported
++	 * without one, so there is nothing to forward the mapping to.
++	 */
++	if (drm_gem_is_imported(obj))
++		return obj->dma_buf;
++
++	return true;
++}
++
++static int ivpu_gem_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma)
++{
++	if (!ivpu_gem_is_mmappable(obj))
++		return -EINVAL;
++
++	return drm_gem_shmem_object_mmap(obj, vma);
++}
++
+ static const struct drm_gem_object_funcs ivpu_gem_funcs = {
+ 	.free = ivpu_gem_bo_free,
+ 	.open = ivpu_gem_bo_open,
+@@ -353,7 +373,7 @@ static const struct drm_gem_object_funcs ivpu_gem_funcs = {
+ 	.get_sg_table = drm_gem_shmem_object_get_sg_table,
+ 	.vmap = drm_gem_shmem_object_vmap,
+ 	.vunmap = drm_gem_shmem_object_vunmap,
+-	.mmap = drm_gem_shmem_object_mmap,
++	.mmap = ivpu_gem_mmap,
+ 	.status = ivpu_gem_status,
+ 	.vm_ops = &drm_gem_shmem_vm_ops,
+ };
+@@ -500,7 +520,10 @@ int ivpu_bo_info_ioctl(struct drm_device *dev, void *data, struct drm_file *file
+ 
+ 	ivpu_bo_lock(bo);
+ 	args->flags = bo->flags;
+-	args->mmap_offset = drm_vma_node_offset_addr(&obj->vma_node);
++	if (ivpu_gem_is_mmappable(obj))
++		args->mmap_offset = drm_vma_node_offset_addr(&obj->vma_node);
++	else
++		args->mmap_offset = 0;
+ 	args->vpu_addr = bo->vpu_addr;
+ 	args->size = obj->size;
+ 	ivpu_bo_unlock(bo);
 -- 
 2.53.0
 
