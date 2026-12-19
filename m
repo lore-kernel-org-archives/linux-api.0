@@ -1,95 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702149;
-	b=WzONv1JK90CtqPxkzHipRWfWOdzU1aJGDBSjzqjT8ky4ENHngPwoVKuP2whQ6mT0hp3v
-	 9uK/IPJ13XYGTmvFqTt8kjhQX4q8hm4yAhdqUKdnkTCBJDpMiKOTpzyRJwKHuqIyM9Otq
-	 4vmzhyWG9DnFaw+Pdw5tB5Bbjum/7ze63kTyWSKn+vwpoUzN5TRmqMUwrBaFdegDea0vk
-	 wUfXPfj1xdlh+s64ao8GBaE5/fLM4DLtE5ssI1bwp8ZiqR4/8ZVpjn/M8gWr/CF6QUwCn
-	 NO66CJA24eSQZYGjZOP+dvjw9BRd86Bf6IvEA//oyUAJwRbOQjDmxNRqp2EA2R7j6sw==
+	t=1797702389;
+	b=Rk55C13IPkBPNTPVnpMKMBcx6YJiPnwcZVX5/X21gIyhytBvxHQRkIKvzBd4ZHHYz4S1
+	 ZmXi/REg1oGOuY0WdKY04HwIEq7w2K6rN6Hta2upjyRMw4z7QbHXhl4dB5QCqA+LxI4gZ
+	 bKz+gd/RfV7VXTK/1VKI73hwB9772Vs8WhcsahIYUzQHqzZDE1J0SfHHeMaWHrDWZQZLT
+	 K3MDX9M99QwIBg/cXTHt+fB1KOOAfKP3T+sDwDKFRdU8U9qNdDOllmc1U495xjXnOkFKk
+	 0BTYT5jCWrZbV6Ac8KigbNeaN+ZXfbbJhQMtclwAdSODz6HoOH/dOYGIXP5u+l/u3kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b1G/cArOSxyrq+fIxViXwLWA1Yo6KXdTrAIg8FA6YX0=;
-	b=czeSMOLz9ACYaZbaczPuAK4660m8kVVqZ4G+Yf8KqCEcJy+3+kTpcEgetyeZoc6SnHum
-	 MyhjwD3jGNJBbc5NShE74J4Mh0Y9nbtx5iCaFPebhUHq2zngf0hU7zNyIAB1/w/5x0j0J
-	 Ge862fh+cz9FcS4ZagOJskqsurugxNuM+0Nbj6LHmLyJ1r98b6xpZWdF6i/BBrmfyFJRB
-	 MmBBnWe+KEyyDm0gAlaQIgLOl4a2ZeaeioTABmP5bPZSTsJwcgyfjsCpdvYddu5/NSijc
-	 jwNpUrhNPWW7geyRcEA/rp/RO83+sFZ6/2gUlbpuBDcNjP5eYvBlJ6sqe75KQqiFTqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702389;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
+	b=hat+JUCSgfI4gJCSn2Rrjh7Nt1XPE3Ngv5zfJCashCSi4wKgTkZ4Stnoi8CCTcz/O6HQ
+	 PprJWzuJPFBa0jyIiqYAe/zeLp1hgEUY+XBeDSSGmEr6llMZMUVvXyo6PRSAK1UbvEoBX
+	 6bTznvfxHYQI5c9DLL9iZK3e2O5H9clS+6ukg0YaazUpPfJpkmqg2SafnB5yb8430/FYT
+	 qnOCkokU0Qp61P+abg73TIAVGPot8VyJYp5DBWJmpU8D2QSFRthBSyhDAx0jGWT8lUnzx
+	 gD/yRF5M8SC0+tXT680S+a8lYbstQXGMwGxgmumK4vGkJ/zdzPx0v6iVGnvU4LZCiVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FuQvZdV1;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D999606A32F
-	for <linux-api@vger.kernel.org>; Sat, 19 Dec 2026 17:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D999606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE5606A334;
+	Sat, 19 Dec 2026 17:46:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FuQvZdV1
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f05b465cd1so16311775ad.3
-        for <linux-api@vger.kernel.org>; Sat, 19 Dec 2026 09:42:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797702149; x=1798306949; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b1G/cArOSxyrq+fIxViXwLWA1Yo6KXdTrAIg8FA6YX0=;
-        b=FuQvZdV1wMsFqM45YnJjJvmLaYb+NHjzgKOZieqPBjwyi0l39eHRz1l89CGrO4DaW8
-         Ik64NyCz/EvnSuUckrUKBIYf6JMRt8O2xq5EG1NIagu7wDvb+g6jAGZdHExaR4c4qoSA
-         yx0ScE+2uqSXiRT1iNknM/FJeuXv1dh/5zuAqjWYboShjkBgZf5DQ61ZgJ6NA0bm1+Y8
-         AiNSCgA64MQqKdL+K1fhO7EJG3YKF8oseM9vGJiJIbKZYOOJhp2rWhUXbDwIaEq6YhnP
-         6iMTwwYVZ6LKSDKUm73Y1jZf+CZaEcoMGssV1EBnDNVrggkJXH8Ps97sdI/hZentgdfn
-         1aDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797702149; x=1798306949;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b1G/cArOSxyrq+fIxViXwLWA1Yo6KXdTrAIg8FA6YX0=;
-        b=FbfOC3ecyT9QlJ4S/4KtDbAhoRRJwRP6vpR3V/D7PwshlbOKfgUqTP2Q/wrL6iP7bC
-         Yod0eOGkbChNqLvmViH1I1zqtYTMvpDMPojomDwvFTS9hVrRRPh5VNIixNctkaUI6A7D
-         3ZH8Rs0LUM9/qw3XW89biygp7bsbWcBVVYHfXBzkgqzDDdi96h7G32ai0sYfn8nD5QdP
-         JyOi1gwP0+n2p+ghat/viipqkVb1rUY8XQDisonmjwHm+L31mCa9whYc2rdvr+Eoqv++
-         ZZ/VcQd+y07tzazrbTO/DRYTCh/Ts+zB0Q0ndpOZfYF4Vn6pYozXc2jcKpm8B7ou67Dx
-         /deg==
-X-Forwarded-Encrypted: i=1; AL+hErGw9U0gVYiyD8Jvc4sHqK1cUxlM4BRp3mBkfaUZL4AZZFwYEV9RaAIVWSSpFzJT+ZdrrcI+arC3rVg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKEu/HhiT0/5aMLaVaWT69IjntntpmFrRLfTOl2+75UlZAypfo
-	J1pgtqCtJVFtEM6Jjqsihk0S7BSaGjdsN/R432u6kn1e8CknqMfhzqH2
-X-Gm-Gg: AZFdTZedHiWt0d0Coolmypjq+dRrVle4tvjLb/3hgiv7qv+Jm3Gs1NkY5xHvQbSan9d
-	cvbEGBtu0BO0xOdyUdORuwKY8NmPijqduAuxvNoyrRNvnxYXLEFF1Z5hG8gEgMnBo2n1P39HAcx
-	0K0G7wD2fqNA79iGvSWjAbSuAyHRsk2P7TpAD1dsE1PqN9qkCfK7UmFk0XHB5u37KiDNW57L7MK
-	hDFjEq5mMprW27oqeo7WUwG3FOvE+4Z4vmFt1+mRl5BvVTfAFVoQ6PWOueZxNFrmtC1mK56oxYT
-	AZhpnUAn5pHXE3tkO8cPNSqLlGlHkV2kOJ3XtMRDrw8Gc6CiSEtGyPbW/+6oGqDbi5YoPmewAO5
-	4ascqVWDu1ftOqqCSaVF6WjTuVjRHpWxPMFTaDRBh3LTOwVUk4bpbuslAFMtdTCVSefh0MSfv7y
-	CVpTJJjmyBz4KzcuoXlTnXa5kkXyX7kf12XLt+nAcxtyS/P+x1oqgrYxrof7DVYgBxIggnaAzCN
-	8UJZA/Qn/fUl/cN8yacWBt06OrqJsdcKE5HNMuLKa52PWKtdKApMiR9U7wW70WI1LCAR7UVJGPW
-	gW9R+wnrbbmsTXZVpCL7C/GIrlw+6Kf3LEFZp9XHQ6UYkigt7THqlTtESjbyzf7oRsroF9FfzrM
-	=
-X-Received: by 2002:a17:90b:5107:b0:3b9:9dff:b5e8 with SMTP id 98e67ed59e1d1-3b9b3c23eecmr1658845a91.48.1797702148576;
-        Sat, 19 Dec 2026 09:42:28 -0800 (PST)
-Received: from IdeaPad.tailceb3a3.ts.net ([2401:4900:1c52:7e2d:ae38:cc9:dee9:6aea])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b2125730sm1667752a91.1.2026.12.19.09.42.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:42:28 -0800 (PST)
-From: Daksh Sahni <swizzguy76@gmail.com>
-To: karol.wachowski@linux.intel.com,
-	andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org
-Cc: lizhi.hou@amd.com,
-	dri-devel@lists.freedesktop.org,
-	linux-api@vger.kernel.org,
-	Daksh Sahni <swizzguy76@gmail.com>
-Subject: [PATCH] accel/ivpu: Enforce DRM_IVPU_BO_MAPPABLE on mmap and preemption buffers
-Date: Sat, 19 Dec 2026 23:10:47 +0530
-Message-ID: <20261219174047.135371-1-swizzguy76@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D56D1F000DA;
+	Sat, 19 Dec 2026 17:46:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797702389;
+	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lRwA6XwRskON3JH7D7IGr/xveFQ5g04Uh+9sZ6XBZO75ZXHVHUJmdLTJnlRKhHeY1
+	 xq/a9a4nIHRfajX9C4OORq28/jTXssb7dPq4N59+g//ZS8xU2mL5nC0mY1tPCPwYw6
+	 Hh+9G4WBRDfv8wzTzGpqoPcCr9+YXSISHjMVFzA3/uIcJ/Cm0B9BIlekTivYJJ8QLe
+	 hetw0kNgl7lLFYsPC6VsHPfo/NDycFQlI6TaADSqypY86PdgfzBWlY47g1PcIsqL8s
+	 xmloBwo7xQgN9b+dVsKe8J0BsezwEWAiUAOAb4fbSrgOF0y+ti6FPuDWMCplc5S5aK
+	 sVtpne7rIILPA==
+From: Christian Brauner <brauner@kernel.org>
+To: Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>,
+	Jann Horn <jannh@google.com>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>,
+	containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
+Date: Sat, 19 Dec 2026 18:46:16 +0100
+Message-ID: <20261219-eindimensional-ergoss-ruppig-027f4f06050e@brauner>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <1797613639.94342a57146408d7@kernel.org>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner> <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner> <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com> <1797613639.94342a57146408d7@kernel.org>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -99,101 +85,97 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4224; i=brauner@kernel.org; h=from:subject:message-id; bh=sqNZLdtsfj7wNhYyuIws423ruQA2SLkStYyVnEVh2K8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJsLpmt3oeealRkxOwaG1As01icaWc7xBrn4dv oQOjWWVJnGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaybC6QAKCRCOsFbVPuyx LYBpD/9RwG0M0Nf47nmiaoKQZa24UXgwKWDla6rNXX0IR7/6KIkqseL54TzKGAaSa2CN4N7HCke g6pDWGjh4KMCx0Y4J46IE8iEZ+HTAwgiLxrm/2/dGX6sJmj+6/5rqGMRGSusQVhlkF5IxdK8AIH XdBxRQ0/b+vSlPTbFobwURUI6XF6euljj9Vo7yKfYq0WGzyYWIVKOuXEem0wAaVEm4XTNlI6Gkt pVYwMm2GYsk+eY6bJFLzLtBrABi/vr502BxQhTVBpmyrEUVjlGPRCDH3kNUVX8Jsd4xa146J9I6 t2O7rrPg7E6C5y81wzoTbwsnWjZooor8czxuVb+/MAPJwVXZYtP+FYqfX9QtLmfiu3eT5wTCKVe Grjovxzm96CuSoeNewuYLVpE9BUDvcn2uUCddJ+uIgf1q2flgV8d0H/TfUiFnlLNNZKXnhDdXjy hJXAWlR/6tD6eHGCNJDZGjQQ7HVjA88a/JaJ+YpEZeEnJh5B8XKGJwkJer1Sv6IIZiF+B8tC/rs w48GdINA6sIyd1f8NW1cQAgDG/BBkhwQ70F+pIv2uZm4Hk/PnBYohjLzO9fvDkUfMxDKUKm8zbQ 7rEEzv63D8dMuKsylKZaBC/Ofvl0PCqC9De1iWaGjcvjsfGOLp9tO4moDiPei/VineN3CsTOMLi a4kugIU5/B
+ amWmQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-The uapi documents DRM_IVPU_BO_MAPPABLE as "Buffer object can be mapped
-using mmap()", but ivpu_gem_funcs.mmap is drm_gem_shmem_object_mmap(),
-which never looks at the flag. Any BO can be mmapped through the offset
-returned by DRM_IOCTL_IVPU_BO_INFO, or through a dma-buf exported from
-it.
+On Fri, Dec 18, 2026 at 09:26:24AM -0800, Kees Cook wrote:
+> I'd really like to do this without an escape hatch.
+>
+> I think we can avoid it because NNP doesn't have to be set on the entire
+> host. PID 1 and the container manager are root with all capabilities
+> anyway, so there's nothing they could gain by exec. It's enough if
+> everything else gets it when it's started, which is what CLONE_NNP does:
 
-Commit 0bf37f45d5c4 ("accel/ivpu: Add support for user-managed
-preemption buffer") relies on the flag to keep user-supplied preemption
-buffers out of CPU reach: ivpu_job_prepare_bos_for_submit() rejects a
-preemption buffer that has DRM_IVPU_BO_MAPPABLE set. Because mmap
-ignores the flag, the check is bypassed by creating the BO without
-DRM_IVPU_BO_MAPPABLE and mmapping it anyway. Userptr BOs bypass it too:
-DRM_IOCTL_IVPU_BO_CREATE_FROM_USERPTR does not accept the flag, yet the
-backing pages are the caller's own memory. In both cases user space can
-modify the state the firmware saves to and restores from the preemption
-buffer while the job is preempted.
+Opting out PID 1 from NNP makes no sense whatsoever. NNP on PID 1 isn't
+about what PID 1 could gain by exec. The whole point is that everything
+PID 1 starts inherits it. So nothing it starts can ever gain privileges
+by exec in the initial user namespace. And that doesn't depend on every
+unit and every drop-in getting it right.
 
-Make mmap of a native ivpu BO fail with -EINVAL unless the BO was
-created with DRM_IVPU_BO_MAPPABLE. Imported BOs keep going through the
-exporter's mmap, which owns their CPU access policy. Also reject
-imported BOs, which include userptr BOs, as preemption buffers.
+I went into this at length in the other thread. openSUSE is working on
+making _everything_ NNP by setting NoNewPrivileges= for PID 1, including
+MicroOS as a container host. I gave Andy a summary of where that effort
+is at in [1] and [2].
 
-User space that mmaps a BO created without DRM_IVPU_BO_MAPPABLE now
-gets -EINVAL. The Level Zero NPU driver only mmaps BOs it created with
-the flag, and allocates its preemption buffers without it.
+[1]: https://lore.kernel.org/r/20261118-stapeln-eckpunkte-lesbar-ee73537f474d@brauner
+[2]: https://lore.kernel.org/r/20261118-zufahrt-baubeginn-gutsbetrieb-c09004227e8f@brauner
 
-Fixes: 0bf37f45d5c4 ("accel/ivpu: Add support for user-managed preemption buffer")
-Signed-off-by: Daksh Sahni <swizzguy76@gmail.com>
----
+> systemd can do that today. The problem is only that NoNewPrivileges= in
+> system.conf sets NNP on PID 1 itself, so "Individual units cannot disable
+> this option".
 
-Notes:
-    Tested on a Meteor Lake NPU (8086:7d1d, firmware vpu_37xx_v1.bin
-    20261028) with the patch applied to the v7.0 driver: a BO created
-    without DRM_IVPU_BO_MAPPABLE could be mmapped and written before the
-    patch, and mmap fails with -EINVAL after it. BOs created with the flag
-    still map. The preemption buffer check in the submit path is not
-    runtime tested.
+That's not a problem. That's exactly what we want.
 
- drivers/accel/ivpu/ivpu_gem.c | 15 ++++++++++++++-
- drivers/accel/ivpu/ivpu_job.c |  5 +++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
+> As a default for all services, it can be turned off for the
+> one that needs it:
+>
+>   /etc/systemd/system/containerd.service.d/50-nnp.conf:
+>     [Service]
+>     NoNewPrivileges=no
 
-diff --git a/drivers/accel/ivpu/ivpu_gem.c b/drivers/accel/ivpu/ivpu_gem.c
-index c521a53f89bb..bdba23c3cc6b 100644
---- a/drivers/accel/ivpu/ivpu_gem.c
-+++ b/drivers/accel/ivpu/ivpu_gem.c
-@@ -344,6 +344,19 @@ static enum drm_gem_object_status ivpu_gem_status(struct drm_gem_object *obj)
- 	return status;
- }
- 
-+static int ivpu_gem_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma)
-+{
-+	struct ivpu_bo *bo = to_ivpu_bo(obj);
-+
-+	/* Imported BOs are mapped through the exporter, which owns CPU access policy */
-+	if (!drm_gem_is_imported(obj) && !ivpu_bo_is_mappable(bo)) {
-+		ivpu_dbg(ivpu_bo_to_vdev(bo), IOCTL, "BO %pe is not mappable\n", bo);
-+		return -EINVAL;
-+	}
-+
-+	return drm_gem_shmem_object_mmap(obj, vma);
-+}
-+
- static const struct drm_gem_object_funcs ivpu_gem_funcs = {
- 	.free = ivpu_gem_bo_free,
- 	.open = ivpu_gem_bo_open,
-@@ -353,7 +366,7 @@ static const struct drm_gem_object_funcs ivpu_gem_funcs = {
- 	.get_sg_table = drm_gem_shmem_object_get_sg_table,
- 	.vmap = drm_gem_shmem_object_vmap,
- 	.vunmap = drm_gem_shmem_object_vunmap,
--	.mmap = drm_gem_shmem_object_mmap,
-+	.mmap = ivpu_gem_mmap,
- 	.status = ivpu_gem_status,
- 	.vm_ops = &drm_gem_shmem_vm_ops,
- };
-diff --git a/drivers/accel/ivpu/ivpu_job.c b/drivers/accel/ivpu/ivpu_job.c
-index 3d1ba1aa7eea..8a866a5b9860 100644
---- a/drivers/accel/ivpu/ivpu_job.c
-+++ b/drivers/accel/ivpu/ivpu_job.c
-@@ -874,6 +874,11 @@ ivpu_job_prepare_bos_for_submit(struct drm_file *file, struct ivpu_job *job, u32
- 			ivpu_dbg(vdev, IOCTL, "Preemption buffer cannot be mappable\n");
- 			return -EINVAL;
- 		}
-+		/* Imported and userptr BOs stay CPU accessible regardless of BO flags */
-+		if (drm_gem_is_imported(&preempt_bo->base.base)) {
-+			ivpu_dbg(vdev, IOCTL, "Preemption buffer cannot be imported\n");
-+			return -EINVAL;
-+		}
- 		job->primary_preempt_buf = preempt_bo;
- 	}
- 
+That's an escape hatch as well. And it's a lot wider than
+CLONE_CLEAR_NNP. Every container that containerd starts without a user
+namespace can then exec setuid binaries. And a setuid-root binary in
+there runs as root on the host. Andy said that this is worse than his
+patches and I agree.
 
-base-commit: b8aedefa151e1ed1e9bfae116f751307173fa179
--- 
-2.53.0
+>                                 NNP on PID 1,      NNP on each service
+>                                 CLONE_CLEAR_NNP    but the manager
+>   container without a userns    no                 yes
+>   joining one, by setns()       no                 yes
+>
+> So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
+> use user namespaces unless they're asked to, and "docker exec" would need
+> a way to clear NNP in setns(), too.
 
+That's intended. The goal is to never honor setuid bits apart from user
+namespaces. So with NNP on PID 1 Docker and Kubernetes have to use user
+namespaces. And user namespace support after my idmapped mount work is
+now part of k8s by default. in For "docker exec" into such a container
+setns() could clear NNP as well. It already needs CAP_SYS_ADMIN in the
+target user namespace (see userns_install()).
+
+> If it turns out that we must have the flag, then Smack is
+> still missing.
+
+Yes, Smack needs the hook as well.
+
+> Is there a case that I've missed, and that only works with the flag? I
+> really really do not want to break the "never gets unset" contract.
+
+Yes, any container that needs setuid binaries on a system where PID 1
+has NNP. That's what's still missing on openSUSE (see [3]). E.g., sudo
+in toolbox and distrobox containers.
+
+I had the same worry when Andy suggested this (see [4]). But whoever
+creates a user namespace already has all capabilities in it. So a
+setuid binary in there can't grant anything new. bprm_fill_uid()
+ignores the s*id bits if the owner isn't mapped and an unprivileged
+caller can't map host root. And fscaps only grant capabilities in the
+caller's user namespace.
+
+Note that seccomp, Landlock and io_uring already accept CAP_SYS_ADMIN in
+the caller's user namespace instead of NNP. And LSMs can refuse to clear
+NNP through the new hook.
+
+[3]: https://www.thkukuk.de/blog/no_new_privs/
+[4]: https://lore.kernel.org/r/20261118-professionell-kondition-kerzen-5dd23c1ee490@brauner
+
+Any variant we come to agree must fundamentally honor the goal:
+NNP for _everything_ and non-NNP in user namespaces off.
+
+Oh, and I also want user mode helpers to honor global NNP. Right now they don't
+and I have reworked them just recently. Next is to make them honor NNP so they
+can't be used in attacks to circumvent it.
