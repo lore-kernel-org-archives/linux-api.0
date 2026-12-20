@@ -1,90 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768830;
-	b=ANfyc+EnmDqUX8W7FTDV/fvUjRroE7pHGH1/VcExvoEZQizpMiiVB8S5AZkEqlB5OKfd
-	 9EOwiK54nPkV0vZ+3ZBu8Z9PP7cSoYCJvNYdrOpm8VnR3D78oHt0hGLNzVyeUr7qjKSkJ
-	 jtLDvAOf+JIaUocm6SBSvocNm6u2a5qhV2JqMuD0LtvBQ3qWRMRou/fqJcfsxcs2HjJzT
-	 7h7sz/uuXoPBYtA4FPzzxLEN/+k2+HIpDAox0goMOHEeIb3yht9UAjMdfUM/Hpy+AhFW7
-	 3ywdurwgSLu3dRD5OEGveHoICRdvpOLRCXQ+vI+nr/87Kh6JKMCGcvQndZOefLpUpXw==
+	t=1797768842;
+	b=wRzjvZqWPOTjeXQ6GTjQl6d09V8Uvsn8HAWQZARIl5nAvlzNLjatEmQ+CoN3cbsetf4s
+	 mSGOcabX0W7Zhy8zpRImhv5IFhA54FiU8if36qN9BC/9aFCYfe8vkoBNdLzmUYmacOFId
+	 pA9cotdESGz2860C2NyW0NQdLbDOfP0r/xawj7nYJiP2WgTLoPRYuoZ9n9MtLY0BkYovU
+	 H0HbtfR96qniStLQkMVVrjKU2edAn8fhowLj4IASnhebqaM/ZKn5UBkXjikPZWZQqPBGD
+	 bpvFPByx7cePYjQECccQv324iLKH2HrlafbdnlulPW9HdyvO8FFdcxOO+JkYTCcEkkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797768842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id;
-	bh=/riDjKlX+lNNOyrmi66P3GH3ZsjylT05BievvUjo1l0=;
-	b=e9+jeI4vne345WkKUQWIdF/PVRzgFhjG8wriaRJDJz9P/k2knvnX5XB2G+jbeWBS8mzE
-	 U/zvzrKl5DYmIGvvwcEGyxTBuDO/lbY3XMt0jk2ayE4EWqlsDf847iXnuEWYBeEWjkFMe
-	 VvPPLfrawSjyWKhZLpo2oVds/hVtrR92nLbvaKdRm2JLqQ74If0jaxaaUOVBBU+Shiyzz
-	 Sp8TgxQrPRXZhIBBOa3IXdxlqOamhda6LqPPE3WvmfqYjxNKmqCWot2HB8gskhrpw2bVV
-	 Vq3uyQBoYC7R9P52112AxQu40NShBAKKeoDHgi59N9eX5EQa32qWm+a3P2m0yCuA/8g==
+	 From:Date:Subject:To:Cc:Message-Id:In-Reply-To:References;
+	bh=f8PBFigFFfDZAk3WI+Rryt1RKSKPWuIqXoSHhzRVZDE=;
+	b=wyFJ5kGgggZnldkmkZWbeKptf4+JmkW6/oKyozMmZTBXsHnTIdWqquVe3yU1B2NjdzfB
+	 6iaPMP6HYl2gDygWlkRrPwBtl06KhdYtjGriEf3q/oTauks+dsldshXTigNIDuyjl474q
+	 wYOKcg6h6IHQlrJbEWFhV7jJbkTv7M3c/p7ATT+hvvPw4YTqKpi+/KeEzw1DmuhWm+2Nc
+	 fP+9qxEzf64o2K/UfgigvtLVu4EMbjLMZTrcLy2zwPml2oxxsuY4JnufRWEHx88TuSw84
+	 H8faXWMfcPUdCpYcmELsmn+61GsKt6iHRoOr5R9LO+aEwIX/p3Zkeqouq92++xT+Zpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o4RLH8Zs;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNzcFSsI;
 	arc=none smtp.remote-ip=74.125.227.136
 Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F81606A325
-	for <linux-api@vger.kernel.org>; Sun, 20 Dec 2026 12:13:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F81606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286DE606A325
+	for <linux-api@vger.kernel.org>; Sun, 20 Dec 2026 12:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 286DE606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o4RLH8Zs
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f45440bab6so10398125ad.0
-        for <linux-api@vger.kernel.org>; Sun, 20 Dec 2026 04:13:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNzcFSsI
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f59d7671deso7064125ad.1
+        for <linux-api@vger.kernel.org>; Sun, 20 Dec 2026 04:14:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797768830; x=1798373630; darn=vger.kernel.org;
-        h=message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/riDjKlX+lNNOyrmi66P3GH3ZsjylT05BievvUjo1l0=;
-        b=o4RLH8Zs9SyOFSYAJF2F4IMh4+vuglYszmeqVnBtriDVEvEpUgemwJvcAaxs3vIRVB
-         n3FYRYEEdlFtfUCt0Ow7iim2aTnU7z+JP7Y2se/uvbxV1+BG4qOUZYba6NZzrMmbZSpJ
-         UYTMLrBms6yIWjrPZ0QCZ1ZK2jTAgH5q/geRUBVUuOtlQ9N8IDeXTNeIRzV2ALAFQJQM
-         /OkXKU49d3ef0tuuGd39H9v2UGJ6lo6HRq9GJzg1RuIYnoVV/7JNlsayMfP5eet472gz
-         QSDJ8wFSOVyHztbxIGVvzaOnxSdPh74kTTNAIAFw4nggf1MK4N9zY4cbIhjGCn9Js2V8
-         /q8Q==
+        d=gmail.com; s=20260707; t=1797768841; x=1798373641; darn=vger.kernel.org;
+        h=references:in-reply-to:message-id:cc:to:subject:date:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=f8PBFigFFfDZAk3WI+Rryt1RKSKPWuIqXoSHhzRVZDE=;
+        b=SNzcFSsIDCyr4Wu3OHlWUsE0ipJg68j1lEMOZApdYMY3p+G0t0NJeUiBxpYTHIKyb/
+         ct92iPJKSppw9IAH3otRt9nKs93ygK0piWCXoxP1Ap33eK9BUpvC3o9PPa59Huowj28P
+         knC+cjVSJaKqhkrpMeyNFlBZZTBD/RX+do+ba5LhC7/HUK55aiEfdK/VB8Qi5UiYFWNv
+         sm7hFvMyPfUAskQvFaWkQxesdLYuUuR5KZBxmNC87BYing8jK1RkPuNlqEfX1fG6HjU0
+         SVr/YArysMRU7mCyqJyIj9rtn974104zUtZr6udWaSsyzCBi6SwiZNEc8cEGQCdM6D1m
+         TPXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797768830; x=1798373630;
-        h=message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/riDjKlX+lNNOyrmi66P3GH3ZsjylT05BievvUjo1l0=;
-        b=JTWRsvQo/Rcma9XuFSyuLAZ17EG6F6MBZYE24H//yXzYUTgepu8oL82KgTcuylzaSp
-         8vrpsmLfaalfb3fdWNAdLEcvsgb9I046a6FaOJ0BDOvedbulq+KN4adMpAaPBgKmR/pf
-         uUNQbrTe5mbUse8iIvq/xO9tbb/mwkyvXyo7UyJGB9KxI4o1MBnsiC7/c88t4Z4BhdCV
-         A9veSY1jkrbjXbUjsuuYmlpM2T2Fvh5sUJPV9tigc5t4xRXda67ZABoBTLxxwEjyCcFE
-         QcunZiqL72l82WPVMOK6xcjzSHcj7L01ugofqhaWvvmri9YTUfm2iSlFmYDz8AaBTbLJ
-         uSfw==
-X-Forwarded-Encrypted: i=1; AL+hErGotWd2fQlogm3ljZ1Gax/l/0384KbCIs3AmNlwpqmqRCgJ0u2Q7HxIp7QgRgWFn4DBbKJ7v3jqelk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa0j/tkplJeDOwMS3uOEooFGUL4TFUEjg+x52c8QqA2/MNY/Ks
-	sCklQJV88EvhYyjKRS3Yen0Jov1SCLYZJPUdnQ248bIY39OsBbiTfeAFh+Y0y9ZlnPNpiYGj
-X-Gm-Gg: AZFdTZftgWn9YTjvRWBe2gov+FBQlH8wY0DxwuS+bLyCc5kd2IvDx2mVKuadce99a7t
-	96TJMwOlcQAjaktZyrhe8AHG9Tko7QJs5x+GSbn93OCXvf86AFeyWqGagqga1LvNNw74uNMAZAJ
-	8raS7Im4MoraDBNPWH0ctWhMw3AsXUMulveTSYQmj/Wq1RUqwMXh1G2vRJfWn0k2lR7ftC7WqIK
-	Rva3Aan+YtTa89wFC9GCLpet641a8CEs8RZjCIPTXzzBbsN6gDMBcnl3ypFME7XnkuJwq/krO8t
-	ulYs5elhST62zq2S2JIfPsBjGbDXLpviKO+L/MGqRfPW8VpD9xWP2eCGNKUAJO/5rcF05b2ZmLH
-	tFrdeQqd9/wvuhs2x6GKBN1T+rl84A0FQ9KMS/p9Awlrcvm7xfYyOFyatRZA4c1c0n4EpHF///H
-	shZQhyGNcjEP9TEOo/RpRlxOimHFCzkVBWN/tgEvjU2v4Yq+iMFj8euqU1MOSAhFE57k5oeAVup
-	Bsysl81HSrOFiNgbz/plSqoBkVFLkJ/1JlgLvnPGVU0zaK1TtwsaZwxIpPjS6Q1cnzjI8y5ujZe
-	JhbvDSfdElXNFDywR742fUEPGajj7ENtBKZrXHhAsCkAS+zpvtwsTmvi2na2qaSnuFI0oxbKX1q
-	uHwqHe3YAt066NwHNoRPaN/7NLD5kZAe2bNw3t834Uz2C+UOd03vRzP2SgEK0oC2CHTpG
-X-Received: by 2002:a17:902:d503:b0:2f0:20cc:32fd with SMTP id d9443c01a7336-2f58d0ffa51mr34343545ad.51.1797768829587;
-        Sun, 20 Dec 2026 04:13:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797768841; x=1798373641;
+        h=references:in-reply-to:message-id:cc:to:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f8PBFigFFfDZAk3WI+Rryt1RKSKPWuIqXoSHhzRVZDE=;
+        b=O92GbU3aO70gh+qATy5U5GMIJ+16YhUc2+j1TRL+VME1jfqfR6FH6tr3QLvamVx0PT
+         +KnKJoRGyJ9zHTUjMibIWJyYObp7cj+i4+Eq/ChrlR0iTf1wthz490SYuJfQjFXlzKUI
+         5hUFOONTKgUWBKUzMDggXPKNU8KiXAqu56mezEAWCGIsJmTT0ZhmcaQlRIUAy6DhvEtb
+         CT+67AgdV/VOhsXyNr9PejaVQ/ZoFTMG5Hso1zkoHKig3Qh0cpZNUewG0vCwm5ffPLFd
+         ibzZRkLj+P7+xwD2LLkN9pxnTncWF/y7hmhZrk/J1HQgWfEgpv1F0fgFcxNk0QJ5CBRY
+         pXXQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHcYtjkyX+05xZMC9+8HDw2YBZN65JEa6Sp8SnHZaaZ2n44Ig5wAFslAguNFyY7mNeGMOj473eL/k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGu/2D2Bzy8e8dYg83uVIFv3FAYob5XFEsJ+MPjvOy7cjoVq8Qi
+	d/oDr9tE1snxwqCRi9gGZJLmjCXS4n9nX3pNMhgWG0BYXFTXcKyPmOM9
+X-Gm-Gg: AZFdTZeSnMCCj4c522iieiD2zYKhDqV23C7DyqR92mdbkLjTWQUeplR392geqoluqMo
+	4/9vcaSepFFvny7lC0rhQ2D0DTgEq3oZvGH46FI2rcMO3hVaYSR00U9kdOyf7Cd/Fasx1Y9UZrE
+	TsS1TBBpCMLBMt+qE6ccdCM7475qOP/D9iLBLb0HW0CeNzqHPhpN4bumTJ9MZTAfBOYQaQZA9Sj
+	/clV97vHxEygoIHkzNYSpR4/JgE7D/ajGH9fA65EX7wkILNSSUUMXtsQbQjRXqyRVwCvZj6Hbzd
+	a6WJLiZ39aVeY4/zS7CZ0+YM20XW4oOlJoTxiEMAdHNuGXCRK3xKQsXVLxjGcjjKTb86yo76Xqj
+	lY61mIKRsYPY93oQ95y6RshHMtfu10krSh96yGNAqmPbOiGGBp7ZWvh8fCknuYhAUclPwH+TdnX
+	RxE52LZGq1YBc0gEefpE9arDmvD5RqqttkCYtjxJctOzJANIVOly5Yu7dm52XCiHxd49Faijz9r
+	kZiU5PT+g+i8Ph8DB4IWOQB1p0m4RB58fGZgO58DNL939tfa7azm2B7iQVP3zkOAOmNJyqsoeG5
+	2OSky+SIYP5+NOrjY7XPAI8CF7At656i8H4Q90EwyFNdpN+migSMZ/aQdt3b0IzoxIy2cMSh1AC
+	mY4yt4jNscO2oCawdntaWcnwXp4fzUnusj//wqppeKEKczzxJ73VXrOt95WDkZaWgGjoc9Qjw5m
+	bjwsybHmF0joOLSQ==
+X-Received: by 2002:a17:903:22c2:b0:2e9:a16b:c251 with SMTP id d9443c01a7336-2f58cb3d91emr32225735ad.3.1797768841394;
+        Sun, 20 Dec 2026 04:14:01 -0800 (PST)
 Received: from [127.0.1.1] (2001-b030-a81d-0a00-0000-0000-0082-0318.hinet-ip6.hinet.net. [2001:b030:a81d:a00::82:318])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7afsm24724275ad.35.2026.12.20.04.13.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7afsm24724275ad.35.2026.12.20.04.13.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:13:49 -0800 (PST)
+        Sun, 20 Dec 2026 04:13:59 -0800 (PST)
 From: Zixin Wang <w1355457260@gmail.com>
-To: io-uring@vger.kernel.org
-Cc: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>,
- linux-api@vger.kernel.org, Christian Brauner <brauner@kernel.org>,
- bpf@vger.kernel.org, Shouvik Kar <auxcorelabs@gmail.com>
-Subject: [RFC PATCH v3 0/2] io_uring/net: expose sockaddr filter context for
- send and BIND
 Date: Sun, 20 Dec 2026 04:13:26 -0800
-Message-Id: <179776880693.62062.447167484027149051@gmail.com>
+Subject: [RFC PATCH v3 1/2] io_uring/net: add send sockaddr filter context
+To: io-uring@vger.kernel.org
+Cc: Jens Axboe <axboe@kernel.dk>,
+    Pavel Begunkov <asml.silence@gmail.com>,
+    linux-api@vger.kernel.org,
+    Christian Brauner <brauner@kernel.org>,
+    bpf@vger.kernel.org,
+    Shouvik Kar <auxcorelabs@gmail.com>
+Message-Id: <179776880693.62062.10783734090680623098@gmail.com>
+In-Reply-To: <179776880693.62062.447167484027149051@gmail.com>
+References: <179776880693.62062.447167484027149051@gmail.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -94,80 +100,253 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 
-Hi everyone,
+Add BPF filter context for the destination address of all four send
+opcodes: SEND, SEND_ZC, SENDMSG and SENDMSG_ZC. They all keep an
+optional destination sockaddr in io_async_msghdr, either from msg_name
+or from sqe->addr2/addr_len.
 
-Thanks to Jens for the feedback on v2.
+The new struct io_uring_bpf_sockaddr describes the request's supplied
+sockaddr: family from the user sockaddr, an ADDR_PRESENT flag set
+whenever addr_len > 0, and the length of the kernel's sockaddr copy
+(at most 128 bytes). Port and address are populated only for AF_INET
+and AF_INET6 when addr_len covers the respective layout.
 
-This is v3 of the RFC. The cBPF admission filters expose a sockaddr
-context for CONNECT, open_how for OPENAT/OPENAT2, and socket creation
-fields for SOCKET. The send opcodes and BIND can carry a sockaddr that
-filters cannot see.
+This lets filters distinguish an omitted destination from an explicit
+AF_UNSPEC sockaddr and avoids protocol-specific family guessing in the
+kernel. Filters must reject families they do not understand; explicit
+AF_UNSPEC with ADDR_PRESENT set may still carry an address interpreted
+by the protocol.
 
-v1 exposed the SENDMSG/SENDMSG_ZC destination and BIND local address by
-reusing the CONNECT layout. Review identified that omitted msg_name and
-an explicit AF_UNSPEC sockaddr both produced an all-zero context, that
-some protocols interpret the sockaddr family differently, and that SEND
-and SEND_ZC also carry a destination via sqe->addr2/addr_len.
+The context does not expose the target socket's family, type or
+protocol.
 
-v2 added an extended sockaddr context with ADDR_PRESENT, but also looked
-up the socket family to derive an effective family. That lookup ran at
-submit time while the request file is assigned later at issue time, so
-linked SQEs or fd replacement could make the filter and the operation
-see different sockets. Protocol-specific family guesses could also fail
-open, for example IPv6 UDP vs L2TPv6 AF_UNSPEC or dual-stack SCTP BIND.
-
-v3 drops the socket lookup entirely. The context describes only what
-the request supplied:
-
-- family is the sockaddr family supplied by the user (zero-extended),
-  not an inferred socket or protocol family;
-- flags carries IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT and is set whenever
-  addr_len > 0, including addr_len == 1;
-- addr_len records the length of the sockaddr copy used by the request,
-  at most 128 bytes;
-- port and address are populated only for AF_INET (when addr_len covers
-  sockaddr_in) and AF_INET6 (when addr_len covers the 24 bytes through
-  sin6_addr), and are zero otherwise.
-
-This keeps an explicit AF_UNSPEC destination distinct from an omitted
-one. Because AF_UNSPEC can still carry an address that a protocol
-interprets (for example IPv4 bind or L2TPv6 send), filters must reject
-families and layouts they do not understand instead of treating zero
-port/address as a wildcard or connected send. The UAPI comment documents
-this; BIND has no valid address-less form, so filters should reject
-requests with ADDR_PRESENT clear and still reject AF_UNSPEC/unknown
-families when it is set.
-
-The context covers all four send opcodes (SEND, SEND_ZC, SENDMSG,
-SENDMSG_ZC) and BIND. CONNECT and the size/layout of the existing
-io_uring_bpf_ctx fields are unchanged.
-
-Known limitations: non-INET families are family-only; AF_UNIX paths and
-similar data are not exposed (unchanged from CONNECT). Because the
-context describes only the request-supplied sockaddr, filters cannot
-restrict SEND, SEND_ZC, SENDMSG, SENDMSG_ZC or BIND by the target
-socket's actual family, type or protocol; SOCKET opcode filters can
-restrict socket creation fields.
-
-The changes were tested in QEMU with updated local liburing tests
-covering SEND, SEND_ZC, SENDMSG, SENDMSG_ZC and BIND, including
-explicit AF_UNSPEC handling and short/long addr_len boundaries. The
-liburing patches are not included in this series.
-
-AI assistance: an AI coding assistant was used to analyze the v1/v2 RFC
-and the review feedback; the changes were modified and validated
-manually.
+struct io_uring_bpf_ctx layout and size are unchanged.
 
 Signed-off-by: Zixin Wang <w1355457260@gmail.com>
 ---
-Zixin Wang (2):
-      io_uring/net: add send sockaddr filter context
-      io_uring/net: allow filtering on BIND address
+ include/uapi/linux/io_uring/bpf_filter.h | 56 +++++++++++++++++++++++
+ io_uring/net.c                           | 58 ++++++++++++++++++++++++
+ io_uring/net.h                           |  6 +++
+ io_uring/opdef.c                         |  8 ++++
+ 4 files changed, 128 insertions(+)
 
- include/uapi/linux/io_uring/bpf_filter.h | 56 +++++++++++++++++++++++++++
- io_uring/net.c                           | 66 ++++++++++++++++++++++++++++++++
- io_uring/net.h                           | 12 ++++++
- io_uring/opdef.c                         | 10 +++++
- 4 files changed, 144 insertions(+)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/include/uapi/linux/io_uring/bpf_filter.h b/include/uapi/linux/io_uring/bpf_filter.h
+index ce7d78ab1..62330e7f2 100644
+--- a/include/uapi/linux/io_uring/bpf_filter.h
++++ b/include/uapi/linux/io_uring/bpf_filter.h
+@@ -7,6 +7,58 @@
+ 
+ #include <linux/types.h>
+ 
++/*
++ * Sockaddr context used by opcodes that pass a sockaddr to the kernel
++ * (SEND, SEND_ZC, SENDMSG, SENDMSG_ZC and BIND).
++ *
++ * family is the address family supplied in the user sockaddr, zero
++ * extended. It is not resolved against the socket and may differ from
++ * the family the protocol ultimately uses to interpret the sockaddr.
++ * The context does not expose the target socket's family, type or
++ * protocol.
++ *
++ * flags is a bitmask of IO_URING_BPF_SOCKADDR_F_* values. If
++ * IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT is set, the request supplied a
++ * non-empty sockaddr and addr_len is the length of the sockaddr copy
++ * used by the request (at most 128 bytes). family is meaningful only
++ * when addr_len is at least sizeof(sa_family_t). If ADDR_PRESENT is
++ * clear, no address was supplied (e.g. SENDMSG without msg_name or
++ * plain SEND) and family, port, addr_len and address are all zero.
++ *
++ * port and address fields are populated only for AF_INET (when
++ * addr_len covers sizeof(struct sockaddr_in)) and AF_INET6 (when
++ * addr_len covers the 24 bytes through sin6_addr); unpopulated fields
++ * are zero. Explicit AF_UNSPEC keeps ADDR_PRESENT set, so it is
++ * distinct from an omitted address. However, AF_UNSPEC with
++ * ADDR_PRESENT set may still carry a destination or local address that
++ * a protocol interprets (for example IPv4 bind accepts AF_UNSPEC and
++ * binds the supplied port, and L2TPv6 sends to the supplied IPv6
++ * address). Filters must reject AF_UNSPEC and any other family/layout
++ * they do not understand instead of treating zero port/address as a
++ * wildcard or connected send. BIND has no valid address-less form:
++ * addr_len == 0 leaves ADDR_PRESENT clear and should be rejected, and
++ * AF_UNSPEC with ADDR_PRESENT set must still be rejected as an unknown
++ * family.
++ *
++ * port and v4_addr are network byte order. Filters may only issue
++ * BPF_LD|BPF_W|BPF_ABS at 4-byte aligned offsets; load + mask for
++ * sub-word fields.
++ */
++struct io_uring_bpf_sockaddr {
++	__u32	family;
++	__be16	port;
++	__u8	flags;
++	__u8	addr_len;
++	union {
++		__be32	v4_addr;
++		__u8	v6_addr[16];
++	};
++};
++
++enum {
++	IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT	= 1 << 0,
++};
++
+ /*
+  * Struct passed to filters.
+  */
+@@ -43,6 +95,10 @@ struct io_uring_bpf_ctx {
+ 				__u8	v6_addr[16];
+ 			};
+ 		} connect;
++		/* SEND/SEND_ZC/SENDMSG/SENDMSG_ZC destination address */
++		struct io_uring_bpf_sockaddr send;
++		/* BIND local address */
++		struct io_uring_bpf_sockaddr bind;
+ 	};
+ };
+ 
+diff --git a/io_uring/net.c b/io_uring/net.c
+index b0d508b77..9eda136b6 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1797,6 +1797,64 @@ void io_connect_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req
+ 	}
+ }
+ 
++static void io_populate_sockaddr_bpf_ctx(struct io_uring_bpf_sockaddr *sctx,
++					 const struct sockaddr_storage *ss,
++					 int addr_len)
++{
++	u16 family;
++
++	/*
++	 * Callers pass the kernel-copied sockaddr length, already bounded
++	 * by sizeof(struct sockaddr_storage) (128 bytes).
++	 */
++	if (addr_len <= 0)
++		return;
++
++	/*
++	 * ADDR_PRESENT and addr_len describe the sockaddr copy used by
++	 * the request. AF_UNSPEC with a non-empty sockaddr still sets
++	 * ADDR_PRESENT, and filters must reject families they do not
++	 * understand rather than treating zero port/address as an
++	 * omitted address.
++	 */
++	sctx->flags = IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT;
++	sctx->addr_len = addr_len;
++	if (addr_len < (int)sizeof(sa_family_t))
++		return;
++
++	family = ss->ss_family;
++	sctx->family = family;
++
++	if (family == AF_INET) {
++		const struct sockaddr_in *sin = (const struct sockaddr_in *)ss;
++
++		if (addr_len >= (int)sizeof(*sin)) {
++			sctx->port = sin->sin_port;
++			sctx->v4_addr = sin->sin_addr.s_addr;
++		}
++	} else if (family == AF_INET6) {
++		const struct sockaddr_in6 *sin6 = (const struct sockaddr_in6 *)ss;
++
++		if (addr_len >= SIN6_LEN_RFC2133) {
++			sctx->port = sin6->sin6_port;
++			memcpy(sctx->v6_addr, &sin6->sin6_addr,
++			       sizeof(sctx->v6_addr));
++		}
++	}
++}
++
++void io_send_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req)
++{
++	struct io_async_msghdr *iomsg = req->async_data;
++
++	/* Plain SEND without sqe->addr2 has no destination address. */
++	if (!iomsg || !iomsg->msg.msg_name)
++		return;
++
++	io_populate_sockaddr_bpf_ctx(&bctx->send, &iomsg->addr,
++				     iomsg->msg.msg_namelen);
++}
++
+ int io_socket_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
+ {
+ 	struct io_socket *sock = io_kiocb_to_cmd(req, struct io_socket);
+diff --git a/io_uring/net.h b/io_uring/net.h
+index 51fda715d..5e9527109 100644
+--- a/io_uring/net.h
++++ b/io_uring/net.h
+@@ -47,6 +47,7 @@ int io_socket_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
+ int io_socket(struct io_kiocb *req, unsigned int issue_flags);
+ void io_socket_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
+ void io_connect_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
++void io_send_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
+ 
+ int io_connect_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
+ int io_connect(struct io_kiocb *req, unsigned int issue_flags);
+@@ -76,4 +77,9 @@ static inline void io_connect_bpf_populate(struct io_uring_bpf_ctx *bctx,
+ {
+ }
+ 
++static inline void io_send_bpf_populate(struct io_uring_bpf_ctx *bctx,
++					struct io_kiocb *req)
++{
++}
++
+ #endif
+diff --git a/io_uring/opdef.c b/io_uring/opdef.c
+index cf3aa2242..0d0bcda56 100644
+--- a/io_uring/opdef.c
++++ b/io_uring/opdef.c
+@@ -141,9 +141,11 @@ const struct io_issue_def io_issue_defs[] = {
+ 		.pollout		= 1,
+ 		.ioprio			= 1,
+ #if defined(CONFIG_NET)
++		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, send),
+ 		.async_size		= sizeof(struct io_async_msghdr),
+ 		.prep			= io_sendmsg_prep,
+ 		.issue			= io_sendmsg,
++		.filter_populate	= io_send_bpf_populate,
+ #else
+ 		.prep			= io_eopnotsupp_prep,
+ #endif
+@@ -284,9 +286,11 @@ const struct io_issue_def io_issue_defs[] = {
+ 		.ioprio			= 1,
+ 		.buffer_select		= 1,
+ #if defined(CONFIG_NET)
++		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, send),
+ 		.async_size		= sizeof(struct io_async_msghdr),
+ 		.prep			= io_sendmsg_prep,
+ 		.issue			= io_send,
++		.filter_populate	= io_send_bpf_populate,
+ #else
+ 		.prep			= io_eopnotsupp_prep,
+ #endif
+@@ -430,9 +434,11 @@ const struct io_issue_def io_issue_defs[] = {
+ 		.audit_skip		= 1,
+ 		.ioprio			= 1,
+ #if defined(CONFIG_NET)
++		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, send),
+ 		.async_size		= sizeof(struct io_async_msghdr),
+ 		.prep			= io_send_zc_prep,
+ 		.issue			= io_sendmsg_zc,
++		.filter_populate	= io_send_bpf_populate,
+ #else
+ 		.prep			= io_eopnotsupp_prep,
+ #endif
+@@ -443,9 +449,11 @@ const struct io_issue_def io_issue_defs[] = {
+ 		.pollout		= 1,
+ 		.ioprio			= 1,
+ #if defined(CONFIG_NET)
++		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, send),
+ 		.async_size		= sizeof(struct io_async_msghdr),
+ 		.prep			= io_send_zc_prep,
+ 		.issue			= io_sendmsg_zc,
++		.filter_populate	= io_send_bpf_populate,
+ #else
+ 		.prep			= io_eopnotsupp_prep,
+ #endif
+-- 
+2.56.1
+
