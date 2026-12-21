@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864809;
-	b=qDv5pHnieOjdxJI2CkeB4ZMig1WosBgDq5ga8Wl6RVCWln6YUSX4L92uiNp5usfqIDwr
-	 gCs5teLfHG/CPOjLZI5sn104tSFvIeonn2e4PI3tlvPKKgX2DfpC2JKmp1qGbE1kaD+Om
-	 LycZsgkoJUSa35JvASc2N2CuPUuw/wCAERp8Gli7S/u+iJgUa+CsIVw8htUf419rQqoiv
-	 Gaf1jP8mJMpFG3cxzBlmt9JoJKJ4LfXU6Egimd2I/pX56QeGIIhaToyn2vcKbkPMgnYnL
-	 eP9e5+OKT7LjP32PbEkxHe9hci2fCxVHLpujP975jtawX4Ibw0UxXCOMsRysDrzXECA==
+	t=1797864811;
+	b=f6TFIYonrzZ9IwYAADOclRVRBDo0A2nyU/Hq9sXnbgj3mQ4eyielvwJXM2YJ3d5CqM1p
+	 J1ZMib8oZfOabp58x6Ju2TOHRy6AbgOqLnlVxYfDLcAlYaWMPIDb9n6MYt4QX2TG6eOwR
+	 ljFPy93feoBkRvYQ9PS9UCtKRMhGa27VDQmZbu9BUdb9vV3Xa43blNSgco46YoSNVGM8l
+	 zWOK7F2aEH/IB/qzGPTSpc/lRIDsKo67HXXRAiH1EbjQvaFUgjqQ7JvB2MdcP++FQfplV
+	 ShhJmMZynJStntQGxxE2kbjcXjKN+XADT5vB/INlmI7YdJZPNAET0W8mNkmBfZrkQuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864811;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=yMMM+2HA3A4lswMHnuQ+5reFKe1uhmuj+EK1x57y3es=;
-	b=dsI2487EtzQDDGa3NnmGiT8tscZPc2KVMDu5ri9gzvfOqDkbJHq7a5caiUz5UPA99GyJ
-	 AhpH3fK94ifQjEJ+hkfcmxfyWsG41fyUGUh8iqkGX66FQA/2YEL1/b6FZy6xuj5Pb+d9n
-	 YCJEL5sCndJxmgezlNFRvjQI/sPbdh3if05a4kfK1yvNd1fBbgg3Wut8dlxuSTyeg0SaT
-	 VsGvlLXZrYx9elfuMzdd7nmLwcKFEUIpTtjfWE6yO/b1RZQxZpPlhEEUD523DHkPKZhLv
-	 HuU21LHPRZgAmQAxri58lwlGSKd9Q4hYN9T5zFfjPzvoultskQy9LZaUlYCxARoJLqA==
+	bh=nL0BmpgBotVgGLGC4QjU1jY2Xm4MDmEgrEpsAk0CJ5k=;
+	b=knrRfxBN0a9cWol0OU/pBZGmny97p4HO6rViOlWigsFQlTR6V2w4ojeHHG8zwnO7V32M
+	 5T/0zl1t3Xm1akTPcCrAF6P+DX4pG+Ewo/6ixghIlvTowD6cgTsu3uNwRwsGpu6SJFY+n
+	 fKv1C6qEFUb7A4lA9qgm1QFX5f7+wcvAvCsJPvWMNnEEA+ZZaIfeSRuQZiRhDD8b4TNg2
+	 9R3HI1shL98XcOlxaTMOARUP5iUTHwsQAhRkeqKnsk7iq7xcaf6e1sczB+6nP7wJNXgMk
+	 qNfDJsJxTDTbae5JRM++68jY6PGgx/rGC+bod8B18l3YVHj7WUXUByDfc/oIJ+nh7NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=maowtm.org;
 	spf=pass smtp.mailfrom=maowtm.org;
-	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=N5oA97UI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WAlvhnh1;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=hGCI0uJa;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O9hiCQ16;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D8C606A336
-	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 14:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D8C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A168A606A33F
+	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 14:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A168A606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=maowtm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maowtm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=N5oA97UI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WAlvhnh1
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 824901400212
-	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 09:53:27 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=hGCI0uJa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O9hiCQ16
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfout.phl.internal (Postfix) with ESMTP id 18359EC01DE
+	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 09:53:30 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 21 Dec 2026 09:53:27 -0500
+  by phl-compute-12.internal (MEProxy); Mon, 21 Dec 2026 09:53:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maowtm.org; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797864807; x=
-	1797951207; bh=yMMM+2HA3A4lswMHnuQ+5reFKe1uhmuj+EK1x57y3es=; b=N
-	5oA97UIDqoe+2EoBIvlpeX3y2upqnvSJ2NKWEBFHlONTYofo6qEklnaHCHJuvXm9
-	l0WXPz42B7UpV4/czCNPp8z/nRzxXHVlMgnzvva/5boMWjGlYvL4bO9JDNnBrvKD
-	j4cd1kz8BFmPGU1KhLjSDB8Nm6ZOr1yySzPG5pAHyqGz3f2O7a+KXWUHWpQTiYT8
-	ZIzZHeAfIKBkk72lwjF4ABVlAFFcgmm8rEX6T2HaO/+qj/ETNlVKLgzuhv4aPQ3n
-	m9cNzlEY59SIWVMCJjLvFuiGtTxG6II42pwhYF4RIeiukFWfPguxgoeCt8EvTI5M
-	PSyg0l5rZUJUHlaQ90vLQ==
+	:reply-to:subject:subject:to:to; s=fm1; t=1797864809; x=
+	1797951209; bh=nL0BmpgBotVgGLGC4QjU1jY2Xm4MDmEgrEpsAk0CJ5k=; b=h
+	GCI0uJaX5+x+BtJ999fNPB0qRF4uQiTKOUwYychGvu3FQ9mG/3COO5jdzYGDOt5B
+	P/klSx6IXmN7SmvdXiaVtS6hS0QMZDis3Ek0filE6KjSwLAyDvOzajWwbx2yivkj
+	a406z2IXhajmUiDSp6whzDawFwi73epESi5nU8YSQW5ezrpXLeOQYf5NutlybCD4
+	vASSyphfMBFyK9GfkAk1yY/arw90A95ajgZlTSloV7YkTgLntzad+WlDsIanXrrZ
+	2SlCN/XdrGZx7wyyNB2RHRdUpWcNSDvGHEXyBIqc2S4VBfCTym8cuiqKZ7WkjtEk
+	5vczCTQTKmykvLsSi1G5Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797864807; x=1797951207; bh=y
-	MMM+2HA3A4lswMHnuQ+5reFKe1uhmuj+EK1x57y3es=; b=WAlvhnh1c1UBV2sFp
-	Mu/LwxWVjo75CBrkWRhz25UThZduPjOrEhnvS6zc67unC5+179BvhiyLXmrA1kwV
-	vaj6/F+A8tSLqHsxkQjES+W73M/93L3BWSaIr22S4FR7ENZpng2P3b/B6idr9v6t
-	GtT4j3c1/M2eBFtP5k72MzlyRCmq5SfZX8SNiy69u2aG1Ip0FVrL+V0/vYFcOD/Z
-	EFm/fxOm6iDTX88JjyO2UeldsbiJEkyj8K+KsyCLXI4IEHdU5AhROlWdSRqweZzV
-	x5sNl0qCwMqn7IYqkc9OcUXbVgFQ8AQ3nmcXWaPXt0TREVTDj7fjkPtDdSfD5w/R
-	JsWbQ==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797864809; x=1797951209; bh=n
+	L0BmpgBotVgGLGC4QjU1jY2Xm4MDmEgrEpsAk0CJ5k=; b=O9hiCQ16q4M1k0dIC
+	1ckXHLTRb1AHYuspDvaKNPqSepKvdatmXEsELy68oGzwedDTCx68OGeqI45E9EPl
+	5aVilBsyXBIDFMvQQgoSFfHSMcpRPrB0Q3ANdUlRcdSpDcZFGCS8woHPGQ8tRcgy
+	jKVBIQ9+3aSHt/bYFeS/ilxc2XqT7duyT6+5/w1ac9oFMgQN4ActL5liMMxJYXTw
+	qCKfaha4I2SlPakA2ESMB8tv5I6n2nuyQETXHbFQc6Cmkg6KJH1BhQi2nS3UohWT
+	OR8Y6+R3OwMAgJkN4o+uI8SJ16ddBEhccSiQY9LYO41sUJ9r9IngcydWGVMUopZs
+	RBTcQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=maowtm.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797864807; d=maowtm.org;
+DKIM2-Signature: i=1; m=1; t=1797864809; d=maowtm.org;
 	mf=PG1AbWFvd3RtLm9yZz4=;
 	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Mj+inLshUtdGSMYJ8HuabsoOi+VgYePpbKjxb36E06NDwiS
-	sk5UheqWDFcxTdk+tYc+DuK2y3jSPLq3k6RbSGZsPkioRRRz0Kvf4KPJQrY+jQiC
-	KGWZmfTI+wEgK27YF3i6J9oX/BcoSiJJuGAe+Gqaud8yZUF3wSR7Q08WyT1PtdDQ
-	erTAvHZUNQetymgsQN+LFwpPbTJrhl7F/Bom7KMxt6Fxt5uFjJHBYJjCKiSo+kof
-	bwVonxh7+qEAvsCCCGD79mZ4cGesGe9H4+Udd8GvUR4rBX/mcsUBGf7cExQ8obJr
-	uto0Ld7cuyoNNfd5HF9VbvZD/OkNtiR1/BhzQ0Q==;
+	s=fm1:rsa-sha256:NFOpt4N32Ob03whxDt2H3OBRwY9wJsOV0tZwq5I+UJVGa88
+	r7VIRkS6z2t/FO97rORUiR7yN7c7YuGrkGF8CxlRz3NwvEnTDJU5q5bPrbE3cQBg
+	IVv85VUWZCVhLLXe0jmxhVGAD7qtFIzPmVj0k0LBeSKp8ExA0XpFuXh3MCdPT6K4
+	J3KKwzesGcwkMxjkoQRosFe2ryIIbanqXw+o477V24DkFVqsbDm45+7DPgR09VM2
+	fjNed0JdaDVeAquJ1pXQUXYyFLae5ciFFHdQwbbANmsH+JCm5PqfgOMuhuUv+sqD
+	e99+zb4U3JFUIlxuuFGc2OFzeV1NTxL/M56+ZKg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jj43jf/SYQH0AVr1jG9TWwbtu1xPweWvL7/GPUSJgyY=:sILQmyGA3rgiQoJNkiVLwt3hJWLZUNdLCCASvzGL3ec=;
-X-ME-Sender: <xms:Zz0pa_G3FsJ4Z4qx49xfrBxhQJAqGEbxqgr3VdacXpd7uJtLYYaX9g>
-    <xme:Zz0pa1sjgW4RQfHJplUct4ghFujW_2_i_rTWQ7qO39-Uji2XK-01UY-J3E_AQmjjL
-    vYvJzV49X8ZqUVXhygl3_AObAjExxSLqKWiMO3A57Pgujg7hjGocGWo>
-X-ME-Received: <xmr:Zz0pa5oNo2QRvtJGW2-jyu-outc80VV-Tuu9-lUsokOMg9UWtQqw2uS02lLFYWTAukkXeGP9jVlvx9wBE5mrLqSl>
-X-ME-Proxy-Cause: dmFkZTEejjPdsaSCZ7LZVNlVN3J8s3mlCdGvbIl1H90xV3zQogoEknkunPn9TjWjbbK5ud
-    ejlKREQroH3MG9qt0iFruhFJMSJC9HoDehbzGEoYyvw7jUJO3RQM29hXaYWNmdbxlujRj/
-    0rxkLS8QjVfmRJzZQsDQ2RPXKPKnjyqWprJNiayPATuK8eEDbqTEt1SWEapANfZnk3sE3o
-    zojIMhEhT/cdsEhcfgRVbQcDLYXaqIWybCRo3LbrIiLGclu+QD8O+HaGFKcj4aoebmNRJE
-    4GTtWtpfgQiXvC5QlXqfY/oMJ8+P79zuZ+pS88PJE1y3QoMn86+c9+kWxbqQKMq1hma1lt
-    7i/N0PXQQnBAb2jyTYndT/jyJ7ARaRjUVVYDkixV4X+G+24BA20WRtAkUT8HTs597NRiwf
-    nNIguZQQuK2UThSxQdMyx6SNidEM+uVbN6sQCwByVmmtGkOXy9+FrFFTGlvU/aQngnWDpT
-    E4zbkihWKkWeDpT64GNZSgu0VwQzFHsjLJtXmVXUe/w5VSvfULU1Wbr60aFmSMXD8vOEr7
-    zB+RlrFTnQXUDozuuzfhPF3sA3nMGzqbymDBcYt40sSZHOjz/70dnEZgcjlY1A2HcJcxw/
-    cmfgjTZHyDYCGebz+MrMHA2KQmIbQyXYhIsRJ0wpAN/uAFxLL4D/3esjQnVw
-X-ME-Proxy: <xmx:Zz0pa8mk1alVRoBuyTXj8ToI-CG5z3qfexidCdYgUkrWG84tLxtCBw>
-    <xmx:Zz0pa2jF_Fc-B3NFUSDpOUr0UGHaQ8poVnRmXY5BxcbQr7UWO-sTHQ>
-    <xmx:Zz0pazVHXWmlXmD0zsSN-X02bF0LPFz-vA1MJlsiaRIcgH5kUz_Qvg>
-    <xmx:Zz0pa_uRgv-yRtFKfQhnPTF9UvQ2LV6gzoBRtSHFRbmNPtY4eaBrCQ>
-    <xmx:Zz0pa47Ef62ecQpVoHWK_2UNoipNWD2LxMQUXt8XObWlokxlifg1BJnD>
+Message-Instance: m=1; h=sha256:if3/9jn6vFjioKOGv1kB/fgxZ3x2lYRbusd1ryIClBs=:R6o4/lWiISjlI9rBG+BwVTFBp7EumjgYLpOWZWCF1Cg=;
+X-ME-Sender: <xms:aT0pa9PE82em8dy-FUiaXmE-j07RZaKX5R32UH_xOaOaJDCoGzPh2g>
+    <xme:aT0pa5WrioMHqCYULd_50FrZTCtGDvB8RxygdpuBLsYeXpvSAWhi6xqMQz4uKos_a
+    zwmLisb1N7fJUs3DxQFsWVoybRdJzemV8mpagWTUba0QlJFR6slJj-_>
+X-ME-Received: <xmr:aT0pa0wqjstapmI_vuS9vEK3i8cE37K8RfcHBr-U8ntaf_wkXfEwuEHSDd7Mgiyy42tboNefnhWEPcIleWCYmqT9>
+X-ME-Proxy-Cause: dmFkZTFjMfgxwSj0GUpPfwHSdsoNK/h5dP2qFtsx4JjvHT1PMMQwYZgvDUaz2N5T0EMVQ9
+    F3UI37jkaZG/+yBxDoHKF5wnLkX8kFGLPmyQs8255X5BNGbTQQm3afvSXYRloP76gA3Rfw
+    jc0F1N+Qn+MbCRY+F80HWLMHCkPfiUSrSdyNZJbGn8Gv+heVB/fY66GaL+y2oTgmW9321I
+    8kKfJDqFXeYE3Sa9sJmWew8XAEENYLy/m3SAoqDudwZFMPhPOs78IlTJ6DJMeYwvv3a5rz
+    /ZAAud1MsShHFIe60EaF6k0I+/eWdn2LH2i8X992frl0cRozCMM0n18ryhgpvszrpX3mhG
+    IBcGP6tNrDXRdlDv4yW4Y/Z4z+7KIpru42GABc6rhEVTIKYal5IAgMmUSR1Xf9XjmbBihZ
+    AwTLMNlgFomiO+uNkgxY65oSIyFc4vc8IV4igxU3tSErJW+C7jSon0+U+55y1hOoJL5jo4
+    kqSaNXcNCVr+npuiTXvPYJ/EFIvTRuf57lC3Z1I0pKp8XuVOCqqeFyhAGQwNBOe9QOf3xx
+    E488+SDgxO4m6UDxqlioM4ytFV7zcX891Ic10kULc2SW+wu7Y00TYgK9k3ObHKgsI1zrTW
+    FRTkWxvHP/5F/YZIu95dUV1jDHrn//lZBPeXIKMEGHDCv/7XOBN2axY6LL6A
+X-ME-Proxy: <xmx:aT0pa5PI0Ic3Up23c6nJpUQUfXpRolEeDQfC1c7MxK_UIzJG3eOZeg>
+    <xmx:aT0pa2p-Sqgr6C8E__mZneurRiMcEfUgAdWsfJVK_WMVu3KkfGjkBQ>
+    <xmx:aT0paw_ZhLhBxK5OEtsbW2L3tLIr_jXrCKpqaeJVz3NaGrU6-ccvxw>
+    <xmx:aT0pa82HXcHZu5qWjfOvQRu0kTh9iz0bCH89vF620dLQRZtxJe-QBg>
+    <xmx:aT0pa-AWFd0OuPwj8Opl7BfQAlpxVw7a32GoEUtnEsYANMwpswRAvFNQ>
 Feedback-ID: i580e4893:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 09:53:25 -0500 (EST)
+ 21 Dec 2026 09:53:27 -0500 (EST)
 From: Tingmao Wang <m@maowtm.org>
 To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>
@@ -123,9 +123,9 @@ Cc: Tingmao Wang <m@maowtm.org>,
 	Stelian Stoian <stoianstelian33@gmail.com>,
 	=?UTF-8?q?Maxime=20B=C3=A9lair?= <maxime.belair@canonical.com>,
 	Juhee Kim <kimjuhi96@gmail.com>
-Subject: [RFC PATCH v1 12/19] landlock: Implement LANDLOCK_ADD_RULE_INTERSECT
-Date: Mon, 21 Dec 2026 14:51:46 +0000
-Message-ID: <20261221145202.843816-13-m@maowtm.org>
+Subject: [RFC PATCH v1 13/19] landlock: Add tracing for the intersect flag
+Date: Mon, 21 Dec 2026 14:51:47 +0000
+Message-ID: <20261221145202.843816-14-m@maowtm.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221145202.843816-1-m@maowtm.org>
 References: <20261221145202.843816-1-m@maowtm.org>
@@ -140,640 +140,339 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A landlock_add_rule() flag that allows removing previously added rules and
-access rights in existing rules.  This is intended to be used with the
-supervisor ruleset, in which dynamically taking away access is useful, but
-this API can also be used for "normal" rulesets too, for consistency.
-
-The API works by "intersecting" the user-provided allowed access bits with
-the one in the existing rule (if any), and updating the rule with the
-result.  If a rule becomes empty (i.e. no access and not quiet), it is then
-removed from the rbtree.
-
-The slightly involved KUnit test verifies that the intersect operation
-results in the correct rbtree.
+Also, add flags to the trace entry for landlock_add_rule_namespace and
+landlock_add_rule_capability now that these calls actually take at least
+one flag.
 
 Signed-off-by: Tingmao Wang <m@maowtm.org>
 ---
- Documentation/userspace-api/landlock.rst |   4 +-
- include/uapi/linux/landlock.h            |  11 +
- security/landlock/ruleset.c              | 370 ++++++++++++++++++++++-
- security/landlock/syscalls.c             |  74 +++--
- 4 files changed, 421 insertions(+), 38 deletions(-)
+ include/trace/events/landlock.h               | 19 +++++++++-----
+ tools/testing/selftests/landlock/cap_test.c   | 17 ++++++++++--
+ tools/testing/selftests/landlock/ns_test.c    | 17 ++++++++++--
+ tools/testing/selftests/landlock/trace.h      |  6 +++--
+ .../selftests/landlock/trace_fs_test.c        | 26 ++++++++++++++++---
+ tools/testing/selftests/landlock/trace_test.c | 23 +++++++++++++---
+ 6 files changed, 88 insertions(+), 20 deletions(-)
 
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 25c834f066d2..b1648a21e1a4 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -431,8 +431,8 @@ A supervisor ruleset is created with the
+diff --git a/include/trace/events/landlock.h b/include/trace/events/landlock.h
+index 5892fa384264..b5a391e7de18 100644
+--- a/include/trace/events/landlock.h
++++ b/include/trace/events/landlock.h
+@@ -201,8 +201,9 @@ static inline const char *__trace_landlock_print_layers(
+ #define _LANDLOCK_FS_BLOCKER_TYPE_NAMES \
+ 	{ LANDLOCK_REQUEST_FS_CHANGE_TOPOLOGY, "change_topology" }
  
- Rules are added to the supervisor ruleset using ``landlock_add_rule()``,
- and must be explicitly committed using the ``LANDLOCK_IOCTL_COMMIT`` ioctl.
--Any number of rules (including zero) may be added before a commit
--operation:
-+Any number of rules (including zero) may be added or removed (via
-+``LANDLOCK_ADD_RULE_INTERSECT``) before a commit operation:
- 
- .. code-block:: c
- 
-diff --git a/include/uapi/linux/landlock.h b/include/uapi/linux/landlock.h
-index a21c83dbf598..48de3d449805 100644
---- a/include/uapi/linux/landlock.h
-+++ b/include/uapi/linux/landlock.h
-@@ -145,10 +145,21 @@ struct landlock_ruleset_attr {
-  *     allowed_access in the passed in rule_attr.  When this flag is
-  *     present, the caller is also allowed to pass in an empty
-  *     allowed_access.
-+ *
-+ * %LANDLOCK_ADD_RULE_INTERSECT
-+ *     Instead of adding to the existing access rights or quiet flag for a
-+ *     rule, intersect the existing access rights or quiet flag with the
-+ *     values specified by the caller.  If the intersection results in an
-+ *     empty rule (i.e. no access rights and not quiet), the rule is
-+ *     removed.
-+ *
-+ *     This can be used to remove rules or reduce access rights on
-+ *     supervisor rulesets.
-  */
- 
- /* clang-format off */
- #define LANDLOCK_ADD_RULE_QUIET			(1U << 0)
-+#define LANDLOCK_ADD_RULE_INTERSECT		(1U << 1)
- /* clang-format on */
+-#define _LANDLOCK_ADD_RULE_FLAG_NAMES \
+-	{ LANDLOCK_ADD_RULE_QUIET, "quiet" }
++#define _LANDLOCK_ADD_RULE_FLAG_NAMES			\
++	{ LANDLOCK_ADD_RULE_QUIET,	"quiet" },	\
++	{ LANDLOCK_ADD_RULE_INTERSECT,	"intersect" }
  
  /**
-diff --git a/security/landlock/ruleset.c b/security/landlock/ruleset.c
-index 3f1d06620e78..99bb483b15d9 100644
---- a/security/landlock/ruleset.c
-+++ b/security/landlock/ruleset.c
-@@ -197,7 +197,7 @@ static void build_check_ruleset(void)
-  *
-  * When user space requests to add a new rule to a ruleset, @layers only
-  * contains one entry and this entry is not assigned to any level.  In this
-- * case, the new rule will extend @rules, similarly to a boolean OR between
-+ * case, the new rule will extend @rules, similar to a boolean OR between
-  * access rights.
-  *
-  * When merging a ruleset in a domain, or copying a domain, @layers will be
-@@ -241,7 +241,11 @@ int landlock_store_rule(struct landlock_rules *const rules,
- 			continue;
- 		}
+  * DOC: Landlock trace events
+@@ -547,6 +548,7 @@ TRACE_EVENT(landlock_add_rule_namespace,
+ 		__field(	access_mask_t,	permissions		)
+ 		__field(	u64,		allowed_namespace_types	)
+ 		__field(	u64,		quiet_namespace_types	)
++		__field(	u32,		flags			)
+ 	),
  
--		/* Only a single-level layer should match an existing rule. */
-+		/*
-+		 * If we match an existing rule, we either are extending a ruleset,
-+		 * or we are merging a ruleset into a domain.  Either case, we
-+		 * should only have a single layer to add.
-+		 */
- 		if (WARN_ON_ONCE(num_layers != 1))
- 			return -EINVAL;
+ 	TP_fast_assign(
+@@ -556,14 +558,16 @@ TRACE_EVENT(landlock_add_rule_namespace,
+ 		__entry->permissions		= permissions;
+ 		__entry->allowed_namespace_types = allowed_namespace_types;
+ 		__entry->quiet_namespace_types	= quiet_namespace_types;
++		__entry->flags			= flags;
+ 	),
  
-@@ -264,8 +268,9 @@ int landlock_store_rule(struct landlock_rules *const rules,
- 			return -EINVAL;
+-	TP_printk("ruleset=%llx.%llu permissions=%s allowed_namespace_types=0x%llx quiet_namespace_types=0x%llx",
++	TP_printk("ruleset=%llx.%llu permissions=%s allowed_namespace_types=0x%llx quiet_namespace_types=0x%llx flags=%s",
+ 		__entry->ruleset_id, __entry->ruleset_version,
+ 		__print_flags(__entry->permissions, "|",
+ 			      _LANDLOCK_PERMISSION_NAMES),
+ 		__entry->allowed_namespace_types,
+-		__entry->quiet_namespace_types)
++		__entry->quiet_namespace_types,
++		__print_flags(__entry->flags, "|", _LANDLOCK_ADD_RULE_FLAG_NAMES))
+ );
  
- 		/*
--		 * Intersects access rights when it is a merge between a
--		 * ruleset and a domain.
-+		 * Add the new layer to the existing rule (effectively intersects
-+		 * access rights) when it is a merge between a ruleset and a
-+		 * domain.
- 		 */
- 		new_rule = create_rule(id, &this->layers, this->num_layers,
- 				       &(*layers)[0]);
-@@ -343,27 +348,111 @@ static void build_check_layer(void)
- 	BUILD_BUG_ON(layer.access < LANDLOCK_MASK_ACCESS_FS);
+ /**
+@@ -595,6 +599,7 @@ TRACE_EVENT(landlock_add_rule_capability,
+ 		__field(	access_mask_t,	permissions		)
+ 		__field(	u64,		allowed_capabilities	)
+ 		__field(	u64,		quiet_capabilities	)
++		__field(	u32,		flags			)
+ 	),
+ 
+ 	TP_fast_assign(
+@@ -604,13 +609,15 @@ TRACE_EVENT(landlock_add_rule_capability,
+ 		__entry->permissions		= permissions;
+ 		__entry->allowed_capabilities	= allowed_capabilities;
+ 		__entry->quiet_capabilities	= quiet_capabilities;
++		__entry->flags			= flags;
+ 	),
+ 
+-	TP_printk("ruleset=%llx.%llu permissions=%s allowed_capabilities=0x%llx quiet_capabilities=0x%llx",
++	TP_printk("ruleset=%llx.%llu permissions=%s allowed_capabilities=0x%llx quiet_capabilities=0x%llx flags=%s",
+ 		__entry->ruleset_id, __entry->ruleset_version,
+ 		__print_flags(__entry->permissions, "|",
+ 			      _LANDLOCK_PERMISSION_NAMES),
+-		__entry->allowed_capabilities, __entry->quiet_capabilities)
++		__entry->allowed_capabilities, __entry->quiet_capabilities,
++		__print_flags(__entry->flags, "|", _LANDLOCK_ADD_RULE_FLAG_NAMES))
+ );
+ 
+ /**
+diff --git a/tools/testing/selftests/landlock/cap_test.c b/tools/testing/selftests/landlock/cap_test.c
+index 0bc248cab5f6..2f90bc436011 100644
+--- a/tools/testing/selftests/landlock/cap_test.c
++++ b/tools/testing/selftests/landlock/cap_test.c
+@@ -1527,6 +1527,8 @@ TEST_F(cap_trace, rule_events)
+ 		REGEX_ADD_RULE_CAPABILITY_VERSION(TRACE_TASK, "2");
+ 	const char *const version_3 =
+ 		REGEX_ADD_RULE_CAPABILITY_VERSION(TRACE_TASK, "3");
++	const char *const version_4 =
++		REGEX_ADD_RULE_CAPABILITY_VERSION(TRACE_TASK, "4");
+ 	const struct landlock_capability_attr valid_attr = {
+ 		.permissions = LANDLOCK_PERMISSION_CAPABILITY_USE,
+ 		.allowed_capabilities = 1ULL << CAP_SYS_ADMIN,
+@@ -1558,6 +1560,9 @@ TEST_F(cap_trace, rule_events)
+ 	ASSERT_EQ(0, add_cap_rule_full(ruleset_fd, 1ULL << CAP_SYS_ADMIN,
+ 				       1ULL << CAP_SYS_CHROOT));
+ 	ASSERT_EQ(0, add_cap_rule(ruleset_fd, 63));
++	ASSERT_EQ(0,
++		  landlock_add_rule(ruleset_fd, LANDLOCK_RULE_CAPABILITY,
++				    &valid_attr, LANDLOCK_ADD_RULE_INTERSECT));
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	buf = tracefs_read_buf();
+@@ -1570,14 +1575,18 @@ TEST_F(cap_trace, rule_events)
+ 			     "handled_permissions", field, sizeof(field)));
+ 	EXPECT_STREQ("capability.use", field);
+ 
+-	ASSERT_EQ(3,
++	ASSERT_EQ(4,
+ 		  tracefs_count_matches(buf, "landlock_add_rule_capability: "));
+-	ASSERT_EQ(3, tracefs_count_matches(
++	ASSERT_EQ(4, tracefs_count_matches(
+ 			     buf, REGEX_ADD_RULE_CAPABILITY(TRACE_TASK)));
+ 	EXPECT_EQ(1, tracefs_count_matches(buf, version_1));
+ 	EXPECT_EQ(1, tracefs_count_matches(buf, version_2));
+ 	EXPECT_EQ(1, tracefs_count_matches(buf, version_3));
++	EXPECT_EQ(1, tracefs_count_matches(buf, version_4));
+ 
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "flags", field,
++					   sizeof(field)));
++	EXPECT_STREQ("", field);
+ 	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "permissions", field,
+ 					   sizeof(field)));
+ 	EXPECT_STREQ("capability.use", field);
+@@ -1617,6 +1626,10 @@ TEST_F(cap_trace, rule_events)
+ 					   field, sizeof(field)));
+ 	EXPECT_STREQ("0x0", field);
+ 
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_4, "flags", field,
++					   sizeof(field)));
++	EXPECT_STREQ("intersect", field);
++
+ 	free(buf);
  }
  
-+/**
-+ * intersect_rule - Intersects with a stored rule in place, removing it if
-+ * it becomes empty.
-+ *
-+ * @ruleset: The ruleset to operate on.
-+ * @id: The target rule to intersect.
-+ * @access: Access mask to intersect with the existing rule.
-+ * @quiet: If false, clears the quiet flag on the rule.
-+ *
-+ * @ruleset must be locked by the caller.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+static int intersect_rule(struct landlock_ruleset *const ruleset,
-+			  const struct landlock_id id,
-+			  const access_mask_t access, const bool quiet)
-+{
-+	struct rb_root *root;
-+	struct landlock_rule *rule;
-+	access_mask_t handled;
-+
-+	might_sleep();
-+	lockdep_assert_held(&ruleset->lock);
-+
-+	if (is_object_pointer(id.type) && WARN_ON_ONCE(!id.key.object))
-+		return -ENOENT;
-+
-+	/*
-+	 * Get the handled access for this ruleset so that we can remove empty
-+	 * rules.  Empty rules do not necessarily have no access bits set,
-+	 * instead the only access left are unhandled accesses (excluding
-+	 * refer), because access masks in rules are absolute (i.e. ORed with
-+	 * unhandled accesses when inserting them).
-+	 */
-+	switch (id.type) {
-+	case LANDLOCK_KEY_INODE:
-+		/*
-+		 * No need to worry about refer here: If refer is unhandled, it is
-+		 * not possible to insert rules with refer access in the first
-+		 * place.
-+		 */
-+		handled = ruleset->layer.handled.fs;
-+		break;
-+#if IS_ENABLED(CONFIG_INET)
-+	case LANDLOCK_KEY_NET_PORT:
-+		handled = ruleset->layer.handled.net;
-+		break;
-+#endif /* IS_ENABLED(CONFIG_INET) */
-+	default:
-+		WARN_ON_ONCE(1);
-+		return -EINVAL;
-+	}
-+
-+	root = landlock_get_rule_root(&ruleset->rules, id.type);
-+	if (IS_ERR(root))
-+		return PTR_ERR(root);
-+
-+	/* We're going to modify *rule, so need a pointer to non-const */
-+	rule = find_rule_in_tree(root, id);
-+	if (!rule)
-+		return 0;
-+
-+	if (WARN_ON_ONCE(rule->num_layers != 1 || rule->layers[0].level != 0))
-+		return -EINVAL;
-+
-+	rule->layers[0].access &= access;
-+	rule->layers[0].flags.quiet &= quiet;
-+	if (!(rule->layers[0].access & handled) &&
-+	    !rule->layers[0].flags.quiet) {
-+		rb_erase(&rule->node, root);
-+		free_rule(rule, id.type);
-+		WARN_ON_ONCE(!ruleset->rules.num_rules);
-+		ruleset->rules.num_rules--;
-+	}
-+	return 0;
-+}
-+
- /* @ruleset must be locked by the caller. */
- int landlock_insert_rule(struct landlock_ruleset *const ruleset,
- 			 const struct landlock_id id,
- 			 const access_mask_t access, const u32 flags)
- {
--	struct landlock_layer layers[] = { {
--		.access = access,
--		/*
--		 * When @level is zero, landlock_store_rule() extends @ruleset.
--		 */
--		.level = 0,
--		.flags = {
--			.quiet = !!(flags & LANDLOCK_ADD_RULE_QUIET),
--		},
--	} };
-+	const bool quiet = !!(flags & LANDLOCK_ADD_RULE_QUIET);
- 	int err;
+diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+index e9963a464fce..973e3ad263d0 100644
+--- a/tools/testing/selftests/landlock/ns_test.c
++++ b/tools/testing/selftests/landlock/ns_test.c
+@@ -2374,6 +2374,8 @@ TEST_F(ns_trace, rule_events)
+ 		REGEX_ADD_RULE_NAMESPACE_VERSION(TRACE_TASK, "2");
+ 	const char *const version_3 =
+ 		REGEX_ADD_RULE_NAMESPACE_VERSION(TRACE_TASK, "3");
++	const char *const version_4 =
++		REGEX_ADD_RULE_NAMESPACE_VERSION(TRACE_TASK, "4");
+ 	const struct landlock_namespace_attr valid_attr = {
+ 		.permissions = LANDLOCK_PERMISSION_NAMESPACE_USE,
+ 		.allowed_namespace_types = CLONE_NEWUTS,
+@@ -2403,6 +2405,9 @@ TEST_F(ns_trace, rule_events)
+ 	ASSERT_EQ(EINVAL, errno);
+ 	ASSERT_EQ(0, add_ns_rule_full(ruleset_fd, CLONE_NEWUTS, CLONE_NEWNET));
+ 	ASSERT_EQ(0, add_ns_rule(ruleset_fd, 1ULL << 63));
++	ASSERT_EQ(0,
++		  landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NAMESPACE,
++				    &valid_attr, LANDLOCK_ADD_RULE_INTERSECT));
+ 	EXPECT_EQ(0, close(ruleset_fd));
  
- 	build_check_layer();
- 	lockdep_assert_held(&ruleset->lock);
--	err = landlock_store_rule(&ruleset->rules, id, &layers,
--				  ARRAY_SIZE(layers));
-+	if (flags & LANDLOCK_ADD_RULE_INTERSECT) {
-+		err = intersect_rule(ruleset, id, access, quiet);
-+	} else {
-+		struct landlock_layer layers[] = { {
-+			.access = access,
-+			/*
-+			 * When @level is zero, landlock_store_rule() extends
-+			 * @ruleset.
-+			 */
-+			.level = 0,
-+			.flags = {
-+				.quiet = quiet,
-+			},
-+		} };
-+
-+		err = landlock_store_rule(&ruleset->rules, id, &layers,
-+					  ARRAY_SIZE(layers));
-+	}
+ 	buf = tracefs_read_buf();
+@@ -2415,14 +2420,18 @@ TEST_F(ns_trace, rule_events)
+ 			     "handled_permissions", field, sizeof(field)));
+ 	EXPECT_STREQ("namespace.use", field);
  
- #ifdef CONFIG_TRACEPOINTS
- 	if (!err)
-@@ -470,3 +559,252 @@ void landlock_put_ruleset(struct landlock_ruleset *const ruleset)
- 	if (ruleset && refcount_dec_and_test(&ruleset->usage))
- 		free_ruleset(ruleset);
+-	ASSERT_EQ(3,
++	ASSERT_EQ(4,
+ 		  tracefs_count_matches(buf, "landlock_add_rule_namespace: "));
+-	ASSERT_EQ(3, tracefs_count_matches(
++	ASSERT_EQ(4, tracefs_count_matches(
+ 			     buf, REGEX_ADD_RULE_NAMESPACE(TRACE_TASK)));
+ 	EXPECT_EQ(1, tracefs_count_matches(buf, version_1));
+ 	EXPECT_EQ(1, tracefs_count_matches(buf, version_2));
+ 	EXPECT_EQ(1, tracefs_count_matches(buf, version_3));
++	EXPECT_EQ(1, tracefs_count_matches(buf, version_4));
+ 
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "flags", field,
++					   sizeof(field)));
++	EXPECT_STREQ("", field);
+ 	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "permissions", field,
+ 					   sizeof(field)));
+ 	EXPECT_STREQ("namespace.use", field);
+@@ -2470,6 +2479,10 @@ TEST_F(ns_trace, rule_events)
+ 					field, sizeof(field)));
+ 	EXPECT_STREQ("0x0", field);
+ 
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_4, "flags", field,
++					   sizeof(field)));
++	EXPECT_STREQ("intersect", field);
++
+ 	free(buf);
  }
-+
-+#ifdef CONFIG_SECURITY_LANDLOCK_KUNIT_TEST
-+
-+#include <kunit/test.h>
-+
-+static void release_test_object(struct landlock_object *const object)
-+	__releases(object->lock)
-+{
-+	spin_unlock(&object->lock);
-+}
-+
-+static const struct landlock_object_underops test_underops = {
-+	.release = release_test_object,
-+};
-+
-+static void put_test_object(void *object)
-+{
-+	landlock_put_object(object);
-+}
-+
-+static void put_test_ruleset(void *ruleset)
-+{
-+	landlock_put_ruleset(ruleset);
-+}
-+
-+#define TEST_HANDLED_FS \
-+	(LANDLOCK_ACCESS_FS_READ_FILE | LANDLOCK_ACCESS_FS_WRITE_FILE)
-+#define TEST_UNHANDLED_FS          \
-+	(LANDLOCK_MASK_ACCESS_FS & \
-+	 ~(TEST_HANDLED_FS | _LANDLOCK_ACCESS_FS_INITIALLY_DENIED))
-+
-+struct intersect_fixture {
-+	struct landlock_ruleset *ruleset;
-+	struct landlock_object *obj1;
-+	struct landlock_object *obj2;
-+};
-+
-+static int intersect_test_init(struct kunit *const test)
-+{
-+	struct intersect_fixture *fix;
-+
-+	fix = kunit_kzalloc(test, sizeof(*fix), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fix);
-+
-+	fix->obj1 = landlock_create_object(&test_underops, test);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, fix->obj1);
-+	KUNIT_ASSERT_EQ(test, 0,
-+			kunit_add_action_or_reset(test, put_test_object,
-+						  fix->obj1));
-+
-+	fix->obj2 = landlock_create_object(&test_underops, test);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, fix->obj2);
-+	KUNIT_ASSERT_EQ(test, 0,
-+			kunit_add_action_or_reset(test, put_test_object,
-+						  fix->obj2));
-+
-+	fix->ruleset = landlock_create_ruleset(TEST_HANDLED_FS, 0, 0, 0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, fix->ruleset);
-+	KUNIT_ASSERT_EQ(test, 0,
-+			kunit_add_action_or_reset(test, put_test_ruleset,
-+						  fix->ruleset));
-+
-+	test->priv = fix;
-+	return 0;
-+}
-+
-+struct intersect_test_case {
-+	const char *name;
-+	access_mask_t initial_access;
-+	bool initial_quiet;
-+	bool intersect_existing_rule;
-+	access_mask_t intersect_access;
-+	bool intersect_quiet;
-+	bool expect_deleted;
-+	access_mask_t expect_access;
-+	bool expect_quiet;
-+};
-+
-+static const struct intersect_test_case intersect_cases[] = {
-+	{
-+		.name = "no_access_removed",
-+		.initial_access = TEST_HANDLED_FS,
-+		.intersect_existing_rule = true,
-+		.intersect_access = TEST_HANDLED_FS,
-+		.expect_deleted = false,
-+		.expect_access = TEST_HANDLED_FS,
-+	},
-+	{
-+		.name = "some_access_removed",
-+		.initial_access = TEST_HANDLED_FS,
-+		.intersect_existing_rule = true,
-+		.intersect_access = LANDLOCK_ACCESS_FS_READ_FILE,
-+		.expect_deleted = false,
-+		.expect_access = LANDLOCK_ACCESS_FS_READ_FILE,
-+	},
-+	{
-+		.name = "all_access_removed",
-+		.initial_access = TEST_HANDLED_FS,
-+		.intersect_existing_rule = true,
-+		.intersect_access = 0,
-+		.expect_deleted = true,
-+	},
-+	{
-+		.name = "disjoint_access_removed",
-+		.initial_access = LANDLOCK_ACCESS_FS_WRITE_FILE,
-+		.intersect_existing_rule = true,
-+		.intersect_access = LANDLOCK_ACCESS_FS_READ_FILE,
-+		.expect_deleted = true,
-+	},
-+	{
-+		.name = "disjoint_access_keep_quiet",
-+		.initial_access = LANDLOCK_ACCESS_FS_WRITE_FILE,
-+		.initial_quiet = true,
-+		.intersect_existing_rule = true,
-+		.intersect_access = LANDLOCK_ACCESS_FS_READ_FILE,
-+		.intersect_quiet = true,
-+		.expect_access = 0,
-+		.expect_deleted = false,
-+		.expect_quiet = true,
-+	},
-+	{
-+		.name = "all_access_removed_keeps_quiet",
-+		.initial_access = TEST_HANDLED_FS,
-+		.initial_quiet = true,
-+		.intersect_existing_rule = true,
-+		.intersect_access = 0,
-+		.intersect_quiet = true,
-+		.expect_deleted = false,
-+		.expect_access = 0,
-+		.expect_quiet = true,
-+	},
-+	{
-+		.name = "all_access_and_quiet_removed",
-+		.initial_access = TEST_HANDLED_FS,
-+		.initial_quiet = true,
-+		.intersect_existing_rule = true,
-+		.intersect_access = 0,
-+		.intersect_quiet = false,
-+		.expect_deleted = true,
-+	},
-+	{
-+		.name = "intersect_non_quiet_keep_access",
-+		.initial_access = TEST_HANDLED_FS,
-+		.initial_quiet = false,
-+		.intersect_existing_rule = true,
-+		.intersect_access = TEST_HANDLED_FS,
-+		.intersect_quiet = true,
-+		.expect_deleted = false,
-+		.expect_access = TEST_HANDLED_FS,
-+	},
-+	{
-+		.name = "intersect_non_quiet_no_access",
-+		.initial_access = TEST_HANDLED_FS,
-+		.initial_quiet = false,
-+		.intersect_existing_rule = true,
-+		.intersect_access = 0,
-+		.intersect_quiet = true,
-+		.expect_deleted = true,
-+	},
-+	{
-+		.name = "no_matching_rule",
-+		.initial_access = TEST_HANDLED_FS,
-+		.intersect_existing_rule = false,
-+		.intersect_access = LANDLOCK_ACCESS_FS_READ_FILE,
-+		.expect_deleted = false,
-+		.expect_access = TEST_HANDLED_FS,
-+	},
-+};
-+
-+KUNIT_ARRAY_PARAM_DESC(intersect, intersect_cases, name);
-+
-+static void test_intersect_rule(struct kunit *const test)
-+{
-+	const struct intersect_test_case *const tc = test->param_value;
-+	struct intersect_fixture *const fix = test->priv;
-+	const struct landlock_id id1 = {
-+		.type = LANDLOCK_KEY_INODE,
-+		.key.object = fix->obj1,
-+	};
-+	const struct landlock_id id2 = {
-+		.type = LANDLOCK_KEY_INODE,
-+		.key.object = fix->obj2,
-+	};
-+	const struct landlock_rule *rule;
-+	const u32 init_flags = tc->initial_quiet ? LANDLOCK_ADD_RULE_QUIET : 0;
-+	const u32 int_flags =
-+		LANDLOCK_ADD_RULE_INTERSECT |
-+		(tc->intersect_quiet ? LANDLOCK_ADD_RULE_QUIET : 0);
-+
-+	/*
-+	 * Insert rule on obj1 using absolute access masks (including unhandled
-+	 * bits), matching landlock_append_fs_rule().
-+	 */
-+	scoped_guard(mutex, &fix->ruleset->lock) {
-+		KUNIT_ASSERT_EQ(test, 0,
-+				landlock_insert_rule(fix->ruleset, id1,
-+						     tc->initial_access |
-+							     TEST_UNHANDLED_FS,
-+						     init_flags));
-+		KUNIT_ASSERT_EQ(test, 1, fix->ruleset->rules.num_rules);
-+		KUNIT_ASSERT_EQ(test, 2, refcount_read(&fix->obj1->usage));
-+
-+		KUNIT_ASSERT_EQ(test, 0,
-+				landlock_insert_rule(
-+					fix->ruleset,
-+					tc->intersect_existing_rule ? id1 : id2,
-+					tc->intersect_access |
-+						TEST_UNHANDLED_FS,
-+					int_flags));
-+	}
-+
-+	KUNIT_EXPECT_PTR_EQ(test, NULL,
-+			    landlock_find_rule(&fix->ruleset->rules, id2));
-+	KUNIT_EXPECT_EQ(test, 1, refcount_read(&fix->obj2->usage));
-+
-+	rule = landlock_find_rule(&fix->ruleset->rules, id1);
-+	if (tc->expect_deleted) {
-+		KUNIT_EXPECT_PTR_EQ(test, NULL, rule);
-+		KUNIT_EXPECT_TRUE(
-+			test, RB_EMPTY_ROOT(&fix->ruleset->rules.root_inode));
-+		KUNIT_EXPECT_EQ(test, 0, fix->ruleset->rules.num_rules);
-+		KUNIT_EXPECT_EQ(test, 1, refcount_read(&fix->obj1->usage));
-+	} else {
-+		KUNIT_ASSERT_NOT_NULL(test, rule);
-+		KUNIT_EXPECT_FALSE(
-+			test, RB_EMPTY_ROOT(&fix->ruleset->rules.root_inode));
-+		KUNIT_EXPECT_EQ(test, 1, fix->ruleset->rules.num_rules);
-+		KUNIT_EXPECT_EQ(test, tc->expect_access | TEST_UNHANDLED_FS,
-+				rule->layers[0].access);
-+		KUNIT_EXPECT_EQ(test, tc->expect_quiet,
-+				(bool)rule->layers[0].flags.quiet);
-+		KUNIT_EXPECT_EQ(test, 2, refcount_read(&fix->obj1->usage));
-+	}
-+}
-+
-+static struct kunit_case ruleset_test_cases[] = {
-+	KUNIT_CASE_PARAM(test_intersect_rule, intersect_gen_params),
-+	{}
-+};
-+
-+static struct kunit_suite ruleset_test_suite = {
-+	.name = "landlock_ruleset",
-+	.init = intersect_test_init,
-+	.test_cases = ruleset_test_cases,
-+};
-+
-+kunit_test_suite(ruleset_test_suite);
-+
-+#endif /* CONFIG_SECURITY_LANDLOCK_KUNIT_TEST */
-diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
-index d6ee8b2f46ff..07393aa4e4b7 100644
---- a/security/landlock/syscalls.c
-+++ b/security/landlock/syscalls.c
-@@ -643,13 +643,14 @@ static int add_rule_namespace(struct landlock_ruleset *const ruleset,
- 	struct landlock_namespace_attr ns_attr;
- 	access_mask_t mask;
- 	u64 allowed_types, quiet_types;
-+	const bool intersect = !!(flags & LANDLOCK_ADD_RULE_INTERSECT);
- 	int ret;
+ 
+diff --git a/tools/testing/selftests/landlock/trace.h b/tools/testing/selftests/landlock/trace.h
+index 0e2ec2eb36d6..bf24fbbf4c9f 100644
+--- a/tools/testing/selftests/landlock/trace.h
++++ b/tools/testing/selftests/landlock/trace.h
+@@ -117,7 +117,8 @@
+ 	"ruleset=[0-9a-f]\\+\\." version " "            \
+ 	"permissions=[a-z._|]* "                        \
+ 	"allowed_namespace_types=0x[0-9a-f]\\+ "        \
+-	"quiet_namespace_types=0x[0-9a-f]\\+$"
++	"quiet_namespace_types=0x[0-9a-f]\\+ "          \
++	"flags=[a-z_|]*$"
+ 
+ #define REGEX_ADD_RULE_NAMESPACE(task) \
+ 	REGEX_ADD_RULE_NAMESPACE_VERSION(task, "[0-9]\\+")
+@@ -128,7 +129,8 @@
+ 	"ruleset=[0-9a-f]\\+\\." version " "             \
+ 	"permissions=[a-z._|]* "                         \
+ 	"allowed_capabilities=0x[0-9a-f]\\+ "            \
+-	"quiet_capabilities=0x[0-9a-f]\\+$"
++	"quiet_capabilities=0x[0-9a-f]\\+ "              \
++	"flags=[a-z_|]*$"
+ 
+ #define REGEX_ADD_RULE_CAPABILITY(task) \
+ 	REGEX_ADD_RULE_CAPABILITY_VERSION(task, "[0-9]\\+")
+diff --git a/tools/testing/selftests/landlock/trace_fs_test.c b/tools/testing/selftests/landlock/trace_fs_test.c
+index e4e9f76ef47b..f2dcd4996368 100644
+--- a/tools/testing/selftests/landlock/trace_fs_test.c
++++ b/tools/testing/selftests/landlock/trace_fs_test.c
+@@ -260,8 +260,12 @@ TEST_F(trace_fs, add_rule_path_beneath_flags)
+ 	};
+ 	char *buf, field_buf[256];
+ 	int ruleset_fd, count;
+-	const char *version_1 =
++	const char *const version_1 =
+ 		REGEX_ADD_RULE_PATH_BENEATH_VERSION(TRACE_TASK, "1");
++	const char *const version_2 =
++		REGEX_ADD_RULE_PATH_BENEATH_VERSION(TRACE_TASK, "2");
++	const char *const version_3 =
++		REGEX_ADD_RULE_PATH_BENEATH_VERSION(TRACE_TASK, "3");
+ 
+ 	ruleset_fd =
+ 		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
+@@ -272,16 +276,24 @@ TEST_F(trace_fs, add_rule_path_beneath_flags)
+ 
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
+ 				       &path_beneath, LANDLOCK_ADD_RULE_QUIET));
++	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
++				       &path_beneath,
++				       LANDLOCK_ADD_RULE_QUIET |
++					       LANDLOCK_ADD_RULE_INTERSECT));
++	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
++				       &path_beneath,
++				       LANDLOCK_ADD_RULE_INTERSECT));
+ 	ASSERT_EQ(0, close(path_beneath.parent_fd));
+ 	ASSERT_EQ(0, close(ruleset_fd));
+ 
+ 	buf = tracefs_read_buf();
+ 	ASSERT_NE(NULL, buf);
+ 
+-	count = tracefs_count_matches(buf, version_1);
+-	ASSERT_EQ(1, count)
++	count = tracefs_count_matches(buf,
++				      REGEX_ADD_RULE_PATH_BENEATH(TRACE_TASK));
++	ASSERT_EQ(3, count)
+ 	{
+-		TH_LOG("Expected 1 add_rule_path_beneath event, got %d\n%s",
++		TH_LOG("Expected 3 add_rule_path_beneath events, got %d\n%s",
+ 		       count, buf);
+ 	}
+ 
+@@ -301,6 +313,12 @@ TEST_F(trace_fs, add_rule_path_beneath_flags)
+ 	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "flags", field_buf,
+ 					   sizeof(field_buf)));
+ 	EXPECT_STREQ("quiet", field_buf);
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_2, "flags", field_buf,
++					   sizeof(field_buf)));
++	EXPECT_STREQ("quiet|intersect", field_buf);
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_3, "flags", field_buf,
++					   sizeof(field_buf)));
++	EXPECT_STREQ("intersect", field_buf);
+ 
+ 	/* Path should be /usr. */
+ 	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "path", field_buf,
+diff --git a/tools/testing/selftests/landlock/trace_test.c b/tools/testing/selftests/landlock/trace_test.c
+index 2ad4c457fca4..3cc146acab46 100644
+--- a/tools/testing/selftests/landlock/trace_test.c
++++ b/tools/testing/selftests/landlock/trace_test.c
+@@ -931,10 +931,12 @@ TEST_F(trace, add_rule_net_port_fields)
+ 	int ruleset_fd;
+ 	char *buf;
+ 	char field[64];
+-	const char *version_1 =
++	const char *const version_1 =
+ 		REGEX_ADD_RULE_NET_PORT_VERSION(TRACE_TASK, "1");
+-	const char *version_2 =
++	const char *const version_2 =
+ 		REGEX_ADD_RULE_NET_PORT_VERSION(TRACE_TASK, "2");
++	const char *const version_3 =
++		REGEX_ADD_RULE_NET_PORT_VERSION(TRACE_TASK, "3");
+ 
+ 	ruleset_fd =
+ 		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
+@@ -947,15 +949,19 @@ TEST_F(trace, add_rule_net_port_fields)
+ 				       &net_port, 0));
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 				       &net_port, LANDLOCK_ADD_RULE_QUIET));
++	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
++				       &net_port,
++				       LANDLOCK_ADD_RULE_QUIET |
++					       LANDLOCK_ADD_RULE_INTERSECT));
+ 	close(ruleset_fd);
+ 
+ 	buf = tracefs_read_buf();
+ 	ASSERT_NE(NULL, buf);
+ 
+-	EXPECT_EQ(2, tracefs_count_matches(buf,
++	EXPECT_EQ(3, tracefs_count_matches(buf,
+ 					   REGEX_ADD_RULE_NET_PORT(TRACE_TASK)))
+ 	{
+-		TH_LOG("Expected 2 add_rule_net_port events\n%s", buf);
++		TH_LOG("Expected 3 add_rule_net_port events\n%s", buf);
+ 	}
  
  	/*
--	 * Namespace rules support no add-rule flags.  In particular,
--	 * LANDLOCK_ADD_RULE_QUIET is filesystem/network only.
-+	 * LANDLOCK_ADD_RULE_QUIET is filesystem/network only; namespace rules
-+	 * carry quiet_namespace_types in struct landlock_namespace_attr.
- 	 */
--	if (flags)
-+	if (flags & ~LANDLOCK_ADD_RULE_INTERSECT)
- 		return -EINVAL;
+@@ -989,6 +995,15 @@ TEST_F(trace, add_rule_net_port_fields)
+ 					   sizeof(field)));
+ 	EXPECT_STREQ("quiet", field);
  
- 	/* Copies raw user space buffer. */
-@@ -680,9 +681,11 @@ static int add_rule_namespace(struct landlock_ruleset *const ruleset,
- 
- 	/*
- 	 * Informs about useless rule: neither allows nor quiets anything.  A
--	 * quiet-only rule (empty allowed set) is legal.
-+	 * quiet-only rule (empty allowed set) or an intersect rule (which can
-+	 * clear all bits) is legal.
- 	 */
--	if (!ns_attr.allowed_namespace_types && !ns_attr.quiet_namespace_types)
-+	if (!intersect && !ns_attr.allowed_namespace_types &&
-+	    !ns_attr.quiet_namespace_types)
- 		return -ENOMSG;
- 
- 	/*
-@@ -697,12 +700,21 @@ static int add_rule_namespace(struct landlock_ruleset *const ruleset,
- 	quiet_types = ns_attr.quiet_namespace_types & CLONE_NS_ALL;
- 
- 	mutex_lock(&ruleset->lock);
--	ruleset->layer.allowed.ns_types |=
--		landlock_ns_types_to_bits(allowed_types);
-+	if (intersect) {
-+		ruleset->layer.allowed.ns_types &=
-+			landlock_ns_types_to_bits(allowed_types);
- #ifdef CONFIG_SECURITY_LANDLOCK_LOG
--	ruleset->quiet_permission.ns_types |=
--		landlock_ns_types_to_bits(quiet_types);
-+		ruleset->quiet_permission.ns_types &=
-+			landlock_ns_types_to_bits(quiet_types);
- #endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	} else {
-+		ruleset->layer.allowed.ns_types |=
-+			landlock_ns_types_to_bits(allowed_types);
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+		ruleset->quiet_permission.ns_types |=
-+			landlock_ns_types_to_bits(quiet_types);
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	}
- #ifdef CONFIG_TRACEPOINTS
- 	ruleset->version++;
- #endif /* CONFIG_TRACEPOINTS */
-@@ -719,13 +731,14 @@ static int add_rule_capability(struct landlock_ruleset *const ruleset,
- 	struct landlock_capability_attr cap_attr;
- 	access_mask_t mask;
- 	u64 allowed_caps, quiet_caps;
-+	const bool intersect = !!(flags & LANDLOCK_ADD_RULE_INTERSECT);
- 	int ret;
- 
- 	/*
--	 * Capability rules support no add-rule flags.  In particular,
--	 * LANDLOCK_ADD_RULE_QUIET is filesystem/network only.
-+	 * LANDLOCK_ADD_RULE_QUIET is filesystem/network only; capability rules
-+	 * carry quiet_capabilities in struct landlock_capability_attr.
- 	 */
--	if (flags)
-+	if (flags & ~LANDLOCK_ADD_RULE_INTERSECT)
- 		return -EINVAL;
- 
- 	/* Copies raw user space buffer. */
-@@ -756,9 +769,11 @@ static int add_rule_capability(struct landlock_ruleset *const ruleset,
- 
- 	/*
- 	 * Informs about useless rule: neither allows nor quiets anything.  A
--	 * quiet-only rule (empty allowed set) is legal.
-+	 * quiet-only rule (empty allowed set) or an intersect rule (which can
-+	 * clear all bits) is legal.
- 	 */
--	if (!cap_attr.allowed_capabilities && !cap_attr.quiet_capabilities)
-+	if (!intersect && !cap_attr.allowed_capabilities &&
-+	    !cap_attr.quiet_capabilities)
- 		return -ENOMSG;
- 
- 	/*
-@@ -773,10 +788,21 @@ static int add_rule_capability(struct landlock_ruleset *const ruleset,
- 	quiet_caps = cap_attr.quiet_capabilities & CAP_VALID_MASK;
- 
- 	mutex_lock(&ruleset->lock);
--	ruleset->layer.allowed.caps |= landlock_caps_to_bits(allowed_caps);
-+	if (intersect) {
-+		ruleset->layer.allowed.caps &=
-+			landlock_caps_to_bits(allowed_caps);
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+		ruleset->quiet_permission.caps &=
-+			landlock_caps_to_bits(quiet_caps);
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	} else {
-+		ruleset->layer.allowed.caps |=
-+			landlock_caps_to_bits(allowed_caps);
- #ifdef CONFIG_SECURITY_LANDLOCK_LOG
--	ruleset->quiet_permission.caps |= landlock_caps_to_bits(quiet_caps);
-+		ruleset->quiet_permission.caps |=
-+			landlock_caps_to_bits(quiet_caps);
- #endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	}
- #ifdef CONFIG_TRACEPOINTS
- 	ruleset->version++;
- #endif /* CONFIG_TRACEPOINTS */
-@@ -795,7 +821,10 @@ static int add_rule_capability(struct landlock_ruleset *const ruleset,
-  *             %LANDLOCK_RULE_PATH_BENEATH, %LANDLOCK_RULE_NET_PORT,
-  *             %LANDLOCK_RULE_NAMESPACE, or %LANDLOCK_RULE_CAPABILITY.
-  * @rule_attr: Pointer to a rule (matching the @rule_type).
-- * @flags: Must be 0 or %LANDLOCK_ADD_RULE_QUIET.
-+ * @flags: Must be 0 or a combination of:
-+ *
-+ *         - %LANDLOCK_ADD_RULE_QUIET
-+ *         - %LANDLOCK_ADD_RULE_INTERSECT
-  *
-  * This system call enables to define a new rule and add it to an existing
-  * ruleset.
-@@ -822,10 +851,12 @@ static int add_rule_capability(struct landlock_ruleset *const ruleset,
-  *   0) and no flags;
-  * - %ENOMSG: &landlock_namespace_attr.permissions is 0, or both
-  *   &landlock_namespace_attr.allowed_namespace_types and
-- *   &landlock_namespace_attr.quiet_namespace_types are 0;
-+ *   &landlock_namespace_attr.quiet_namespace_types are 0 without
-+ *   %LANDLOCK_ADD_RULE_INTERSECT;
-  * - %ENOMSG: &landlock_capability_attr.permissions is 0, or both
-  *   &landlock_capability_attr.allowed_capabilities and
-- *   &landlock_capability_attr.quiet_capabilities are 0;
-+ *   &landlock_capability_attr.quiet_capabilities are 0 without
-+ *   %LANDLOCK_ADD_RULE_INTERSECT;
-  * - %EBADF: @ruleset_fd is not a file descriptor for the current thread, or a
-  *   member of @rule_attr is not a file descriptor as expected;
-  * - %EBADFD: @ruleset_fd is not a ruleset file descriptor, or a member of
-@@ -848,7 +879,10 @@ SYSCALL_DEFINE4(landlock_add_rule, const int, ruleset_fd,
- 	if (!is_initialized())
- 		return -EOPNOTSUPP;
- 
--	if (flags && flags != LANDLOCK_ADD_RULE_QUIET)
-+	const u32 valid_flags = LANDLOCK_ADD_RULE_QUIET |
-+				LANDLOCK_ADD_RULE_INTERSECT;
++	/* Third add has correct access rights and flags. */
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_3, "access_rights",
++					   field, sizeof(field)));
++	EXPECT_STREQ("bind_tcp|connect_tcp|bind_udp|connect_send_udp", field);
 +
-+	if (flags & ~valid_flags)
- 		return -EINVAL;
++	ASSERT_EQ(0, tracefs_extract_field(buf, version_3, "flags", field,
++					   sizeof(field)));
++	EXPECT_STREQ("quiet|intersect", field);
++
+ 	free(buf);
+ }
  
- 	/* Gets and checks the ruleset. */
 -- 
 2.56.1
 
