@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864821;
-	b=V3iXztIONnLNtlRPmohv55CfZXonJR2cOtmm3s/hfN8wAOowA0cqjsVqZT+aqJVG11wu
-	 vgxkPfzgf/kqzs1elfw09HkISY/cox2A/nJDS8XHmKhVG+eFCD9SPGm5ADvJ2f2Ash66j
-	 fDiPB80Jy9fJgad9V+p+iHeHjWGCL1WSBRiERcy03PlqiD1cTXgqFtk63Vmpm3Eg24EaF
-	 5HrgQ3PTw84sHCOWjAqGaOSTj3mWAFDgwH+dJd7MNRvLpVqfWTpB0ygFtyEoWSHElnZ9A
-	 FhrTWF+4eNDhuuAfLf6jjXFwgBemF+a1fucIe5XrTDVjz35HUgnbNT1ewRKsqobf0cg==
+	t=1797864824;
+	b=zRYSAx1k9I9Zn7pp1HXxH/sXfuRWQ5hlwwtUYea4kWksTAdg9NLuzJQ2L+NEXrgcYbYk
+	 KiqDrNF8gH+14yaCBWwg6xsGScZhy2q/wU9sDgqzRlfsaBkojaWrezdoY2P+kCTzpUvV8
+	 RvjvXDnCQfArbJrO7OZExbmoi+KHKo3/UhVLpOc9uJBNGEuhbB/Aog7+hLbk9w+lDni1u
+	 0OF2o0xTJn7Mg8i1nf7JNleNarUcOAMdFNVFwxBj9s+lzdEibdDUvNVoI9Jhm/IhrdB73
+	 82vqtMgJEkp4h+pykduwVi7synMOr+D/abr/iKzjkULLwkH+FEKnsQP2WWsmpsnYC7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864824;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=kGLYhPLCveToy6Ge9++mG4yNMqHcGxysXuzGGuPDiss=;
-	b=gOEgTfb5cpuiFUfbtgtZQ1tctdGg0AaW7RzgyuUiAFof/9i11pcMjO3t8ffGFzeFU0Cq
-	 9mg1Vd3E666lHIyPnWab3CMgTjDwRwt+WNr4Fs7j6CUcGp74wCt6Ji6eCfXAygRW+KMss
-	 VIkqIL7OOY+ZE2GmRKUZyX/JPlaxqe1QYvo0ktgCFs5w8OihXV0qHBhtpdIClJOxplzgo
-	 1sh8sndltkvP9k0IzaBXGC29v7M7+Js8RvhryFctaI9BPDq5K8lveixYh0dpowBBbtV30
-	 8BgoClt+o2lTS93pWG0yNEMutKUwK0a/CJDjw0X2gXkifF54wlFIOMO4hI5M+ZTRIww==
+	bh=6TTmk9aajFiHAwUNnqJGBK9rIoVkJcm8rfA1gm4JtKU=;
+	b=1eazajprmUb5bFlQvYweRNpscRp3Ggws4Uw/a8h/+P4KkzimfJ2tOlLyxGUrGv/QxKPT
+	 +GkyXXP/HqjYMxDgmNbNneLS4OGtj3+m2skANJq3WX0Qs6I5rfV1MQ0zofhlgXolEEDQ+
+	 NXswim609UjN3W3oR5m3pKZIx2cvrtcmZ9diRiz+3S5/HhCsmfrqVlg1zk0pbyIZp53GE
+	 qheS7zXAia18hoduYfMwAx9HVVwmooreNgBcjuXGRY4RmSWzXTG5pp7YQhKUkYrCjYruz
+	 +pECA3Fv6u9BfrOTJ+lwW4wgQtTJ76zg5Ejtled+rsFnc4+TNDkMDmqRTBAfkzj9b9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=maowtm.org;
 	spf=pass smtp.mailfrom=maowtm.org;
-	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=dZDe9s+g;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fgBaD2Xx;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=FMoNpiJx;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BpV3veJw;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F030F606A68F
-	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 14:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F030F606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1DF606A681
+	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 14:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F1DF606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=maowtm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maowtm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=dZDe9s+g;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fgBaD2Xx
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 46EF81400215
-	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 09:53:40 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=FMoNpiJx;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BpV3veJw
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.phl.internal (Postfix) with ESMTP id CF6ACEC0249
+	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 09:53:42 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Mon, 21 Dec 2026 09:53:40 -0500
+  by phl-compute-08.internal (MEProxy); Mon, 21 Dec 2026 09:53:42 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maowtm.org; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797864820; x=
-	1797951220; bh=kGLYhPLCveToy6Ge9++mG4yNMqHcGxysXuzGGuPDiss=; b=d
-	ZDe9s+gIBt5b4i+s0zGnRD8MR4MrMrLtAHPjQEZ4JIawe/iCcW9s/0SHwI0+D0uj
-	tFKAH166+wRdUFp2uhmMFY9YXt4H8ch+vVEbGWf4Fsh1drZjw3kTzvm5W8ULdhl3
-	2422TIUqP3JbOQmFU61j/06JOjf6NwFcyBRCWzChSgaA5Mjxo/GkuPa9B3AVON4+
-	O3WBF2L9skFThRCcCCe1A2ZP5kwTS0hmxTwOWJiCoEkdlb7eHxuyjQTeKbkbkLCa
-	UxWXPoEI4qkmRvqQJMg/Ij8rphpdpi4vr46876UQjWnLtvcfL6L8zRI+DlguMVES
-	mDo/1DjvSrYJNf2oaRjZA==
+	:reply-to:subject:subject:to:to; s=fm1; t=1797864822; x=
+	1797951222; bh=6TTmk9aajFiHAwUNnqJGBK9rIoVkJcm8rfA1gm4JtKU=; b=F
+	MoNpiJxib7Ky84yZqocr41U1MlPhBRbjG9QoRp1iteR6fkZKIf+GjzFhrZVl/Kg3
+	3ZOak/SpWSasTr8vRzIunYZqXxkm8Pttoj47HhIt8IdeZ9r4nR/uPcOsnSzMVsEG
+	89TvbqpeTjAt9E/UhjRzK5VuqG7+LAIUvEiduwNsdW8+m7xiXJVPWA/JRSivaAMP
+	3byyzEYzrY/ookhARQG3j3MS99OytsZEW42203jG1chYahTkwu+2iePF5TfRtGAI
+	90qiM1gw0UpkpqPNnPz4dPUKrt4Bd/KiXY3QRZfWsPgPqLLc53lpdCKI8+8WRilL
+	/nGU0MUgKipq1uR4E09vw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797864820; x=1797951220; bh=k
-	GLYhPLCveToy6Ge9++mG4yNMqHcGxysXuzGGuPDiss=; b=fgBaD2Xx4QCugWbCK
-	sY8/cuLygiuJ5CVpA4acXMfNNvRxo/cNIylWiPuG2EwpEMqkufLMqxHhNxjom6o8
-	Et8G+4EGFAZjCndAYdPIvCvuRWZQyY3LpovtbyBhIvzB9fCgOYW4RJ+WSH5NQh/F
-	IINq9pg3XfNTs+ywcXdYI1Qn9HB7pvKB0l3FN0JJWvquWjtRENcsJg57asrxJJSW
-	PIWvI+UGIxyb2y9oWLdpW99DTRP+rNElzc3GnLSpyGi5nq3obbEzeHs0qRlTDre7
-	BkfQrWf1bvKvTLQflF3606uc/5x5+IsTwf5PKT+duIQ1sDh9u4+5wWwtzd8cgRxB
-	5CHeg==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797864822; x=1797951222; bh=6
+	TTmk9aajFiHAwUNnqJGBK9rIoVkJcm8rfA1gm4JtKU=; b=BpV3veJwZXzhfr1+7
+	QQ9g409XsguaZdG4SwCp/vU/QiuiVXoFdQTjxrw2v8bioUT+tGfms15R6C1owpmV
+	NDFVRsJdEpff/OTWcynxZEWoBzCWi/jyyaRJ7MwnpfZWsN9kNadgrdhvUb+p6J4s
+	m1N4e6Tx3v5bTU+9zJWqoOv8zhaBf5YN5Evm43wHZuTNx2wATZBRsU/UMlxbueAQ
+	nFLYllmzQKK+GquYQHMAsoYw6b6zRnj5cOIIyCN1jK0QxtBlyCS7cos7UW0ruKqe
+	0EQwYi+wOAViW+Z/P1QMmzl6YFiIrM6fsAY8FEo2OAFz+Mp0nhqgl9dItIAu5qg+
+	U6u6Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=maowtm.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797864820; d=maowtm.org;
+DKIM2-Signature: i=1; m=1; t=1797864822; d=maowtm.org;
 	mf=PG1AbWFvd3RtLm9yZz4=;
 	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Ercc/5FtssEjTW58JMYk5DnTSh/nSXOuDik23isU8CRkAGe
-	LRwfe5T9sld2Ry8J6XhRNsOTmliXK0lypxFDIBSpeeae1KToKdiyilppm/Jxjgtl
-	K1kYVzMkNn1wJ6ZacEmpBeZARDdJwo9o8EM6iwvJ33skt01VBWhGbCaFYVsuQJmd
-	iTLkr5bQMaPVUAP7QnK3BOMwkTMZoT1r/O6ihf6SPA99fAGvsNrXMIxGY9NMA8qb
-	UBHMHEuaIXhBTlZe0YYuGFtd/KB8Lo5LTnlPyACyUGPoknD1mj1y51Agv+Imz9XW
-	wMn+i40MXcjfechWL5Y4Eb4NmhfEdIVjClQok3A==;
+	s=fm1:rsa-sha256:TMZ+kLdAl0tOF/OF6SAYMQd6HCSTARLxnF4bvYZEXn7o3pD
+	pyjC+wRjFgRMgkYN2PAZjvIweeuRYg8CB+7fcYe41DYGLWX3PzpDpjIp0m3uqc87
+	Fs6oSL3lIK4Cwnlm1AhUAl9+BClFiWEeKdzrP2+eN/VZNbzh4fpgPapMaJRexvXI
+	kODHaBfKHgJ3ye2u+HC1zC5hE+TRGVsP2037U5vOuPF0OGpoaHaVKrQZj/2ExejO
+	eVVK0MGwaVkSMINViFz+m0Tu/6drls/iyCVDgWXnW/n1zCBIf9B7RAJhDOUfvgqO
+	L+t59WIgw/DerC9GdatYvj82AWEJzlOP+hEPo1Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:O+8ljIrCILnaXjiYXLBLItlYDkGcpKibX4jKw4Ssr34=:5v7/VFCyoRVEfoz8lXAkybgbpi7SkXfkaoA+eVtd6nw=;
-X-ME-Sender: <xms:dD0payuaRBixcyrJQO_zwKYzLYVNBaZeMLnWxNz0Pc9Tcpx--T82zQ>
-    <xme:dD0paw2SwjLsrWkC7vcGFkfsr7A1l1Wq0UdgOoyiFbv95cpsI8yXw293YOLNKFUev
-    7vYTB0P0XRz4mRgwPWd8iwZN-lIUI1X_8A4Kkub5a61rvwFQ5SSDg>
-X-ME-Received: <xmr:dD0pa2QbCyaOEcwqFUgWaoHPKnns7HesihV_bUn5jQnkWQf-W3E_5iloDDSl-6xxzZf4l9E2d5YQmLw376TysXtr>
-X-ME-Proxy-Cause: dmFkZTE6ByCEYxunaySfRMB3pARY6C9zWNPXrFSPjZiOLGA+2jemeQmHYJxuwpMq3x6/uj
-    E9xNnoxhenJYK3nI0j58xW/uljNWylFYfU0wRdfmcRpJP5dbuPz8qHE3UG+9wiHeYnbDYU
-    h322Y8Dep5TQmJGp6sB/CW45uURzxRu0U0Jvssb1+j7ZwMYmNYrkfU8CoHkleyfv7atOVd
-    iNp1pxhU2HOyjuNiJLtrFAOTMS1XHbj02rbCN03bo2bzKmxaC5+wgpuHjCur7S8qb/H0Mb
-    vcMvZp+WpgwYu36Vi06rhlDBBY1fkIqCZ06JXh8xR2eJWE1oV8GVB5pJIycMHFArsbWneI
-    XvF8Pi3IXrBozlhS4y6i8TlwxU6wLKHA+hp3jdLXUelx6pXM49KGdaTKrmaSK7n5fu9SNY
-    bocRuI8nlIWtOaYA2tK486gg2ehfSvgK+hbraKzaO/bvc2GbsEuKYXaeLN8Gb5VcmLENV/
-    8gukK/g1Oo0F5TDOHnJNgy4jf8paRvtoJ2g1C2pmcPEtS+L5PJdSuPXnfwSYhCZPAwEj8/
-    jFYsl46V6VplQF+/n9S5FFoHx47EbrLhFjGP40ySKCCZJnDEoJrPYo7U+MTolPlQlbIUzl
-    AX7C0jN/ZINnIVUQpGh+cn+mLEY2z/T0iGjTKDbXQyPmvPM4Q8/590o2u7QQ
-X-ME-Proxy: <xmx:dD0pa8v_vmHTX4i0x75KtlH6K1iorpx7ozQO2Kd_c4FcxBiQFWUkwA>
-    <xmx:dD0pa0JR9O9OSkqnxKONQjzGbsTO9jKAJIKwnaaEzuCRapNaKs5ONQ>
-    <xmx:dD0pawevYX4x2olmIclwIm5HPl-U7e7BIZtB7YLlsf7KumNIFLfSEA>
-    <xmx:dD0pa2VyQbmjclL2nP89z-r00maOVpT9oA6iOhrCCja34Wj0V4S1Rw>
-    <xmx:dD0pa3iHXd760qWD35A-SBq9UWldIl4w0jluJGiHWCfdBNFt_wWkX5Fm>
+Message-Instance: m=1; h=sha256:j5XUPlu5hUkBwY8H2Vf3A33T/5mESm5O9Rcnjw2TKZk=:B+NGIBP0KyCEKS23PBSDyB2ry49oh9FM9HFRbxC4aLU=;
+X-ME-Sender: <xms:dj0pa800OLb7mWwXexGeeiu_BuByilKzyYlUAf323ar7JN8UL7ifrQ>
+    <xme:dj0pawf1wFn4aM3c2uW-dWdmprn9Pnq7-yCBd96VA1Qzdo2EHmK21j5bBKFwCC3fq
+    _tHO5LYV0ehtzhH_aNZF1doTcIQbbiBUFuRRAkGaTDoog2dZaLltjs6>
+X-ME-Received: <xmr:dj0pa9bbv1cM3wn1OetAiWqWzlzT-9wrha6w170hFp3SwrjFkK27mAvz8QCmy-3EZmVq8MyioVPV5csw1fPzkDME>
+X-ME-Proxy-Cause: dmFkZTE2dwOrADxX/2AjvjcSxnjdvcG0hk3v75dIyvUQMC2Pq9sDskcEgliafU6ycmCp27
+    yendlXYGEtZ63vWpUo4WTZyPdOHna4dEBT2oEsqeRsX2FDOZ2dudwF3dpVU/uXRy6PPhq9
+    yNmoPgKIn5Adg6WizhjZi8WHn+tpX0aye7EBdBSgGL3q+obzPeon6JG870gKkkTVn8O5jU
+    ATrd77+CcqMM2ko3GTvBXxiQVcBcH85J+xBNXu7mlNpWcyrGl9295DElD3td+rUbr9K6gF
+    l7Vo5y2FJvGvm22qgSau9JlGTLeK8ZZp9p6/yncrvvQCdc7jQNz1/Bhy2i/YK9rrO2tFhN
+    FilGQVFFGKst3wpjS1Aqsf03AcG4TgA55MIU+MDZNNOXNuXYbc7nWs1jdY75mIWjFaflAx
+    RoHwt1p2Y4r93G5TAUV20SY6piegtpWBfzSnsuy/KRzI11SatILq+ly8dpVx9cO3auNMyH
+    YoVhsROhuH7A5jvmVKJ4FbScAJsY5NDfI+hPrQrGoMldFXL95hW5mIG2x5xJSDNxiB8jtK
+    3be6k09nMUzb0j/8YFT58o8VVF7Li8cB/6xzzZF0UWdHTFQdPDJwNghCKXQGST4ETEi7+a
+    enGuj1yhaASuc7OYCZvlmr1crdQ691Z5rSEozr8MKUK4LYPD1cDwmJyydlLA
+X-ME-Proxy: <xmx:dj0pa1VcszVBsIeq_a9htLM-3dDNCjxJWvaqc5yQBS68mZnn4N8pMQ>
+    <xmx:dj0pawS0W7XiUP0kTyr4LqLYioUErcNk43fNaWxFkv_Jtm8Ca3a6uw>
+    <xmx:dj0pa6EH-bQjW9QyXBVcoGVMTt1h3SZDWLANKBikhE3qw7SWjWUVrQ>
+    <xmx:dj0pa_eHRCtr7ci_H_fVdsUo2AKtWIutaUGca081k7_t1G5bWA5EgQ>
+    <xmx:dj0pa4rpDUwTNpPh4Pux5VnoRt_v8EkSmdA4LaRQse6_sYLfRRtKjLgp>
 Feedback-ID: i580e4893:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 09:53:38 -0500 (EST)
+ 21 Dec 2026 09:53:40 -0500 (EST)
 From: Tingmao Wang <m@maowtm.org>
 To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>
@@ -123,9 +123,9 @@ Cc: Tingmao Wang <m@maowtm.org>,
 	Stelian Stoian <stoianstelian33@gmail.com>,
 	=?UTF-8?q?Maxime=20B=C3=A9lair?= <maxime.belair@canonical.com>,
 	Juhee Kim <kimjuhi96@gmail.com>
-Subject: [RFC PATCH v1 17/19] selftests/landlock: Add supervisor tests for net rules
-Date: Mon, 21 Dec 2026 14:51:51 +0000
-Message-ID: <20261221145202.843816-18-m@maowtm.org>
+Subject: [RFC PATCH v1 18/19] selftests/landlock: Add supervisor tests for permission rules
+Date: Mon, 21 Dec 2026 14:51:52 +0000
+Message-ID: <20261221145202.843816-19-m@maowtm.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221145202.843816-1-m@maowtm.org>
 References: <20261221145202.843816-1-m@maowtm.org>
@@ -140,354 +140,222 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Test that bind and connect for TCP and UDP ports work with supervisor
-rulesets.
-
-Test behaviour using either one or two supervisor nested in the same domain
-(in the case of two, both have to allow the access in their supervisor
-rules).
-
-The effect of LANDLOCK_ADD_RULE_INTERSECT is also tested.
+Test that permission rules work with supervisor rulesets, with one or two
+(nested) supervisors, and LANDLOCK_ADD_RULE_INTERSECT with allowed and
+quiet permissions also works as expected.
 
 Assisted-by: LLM
 Signed-off-by: Tingmao Wang <m@maowtm.org>
 ---
- tools/testing/selftests/landlock/net_test.c | 385 ++++++++++++++++++++
- 1 file changed, 385 insertions(+)
+ tools/testing/selftests/landlock/cap_test.c | 282 ++++++++++++++++++++
+ tools/testing/selftests/landlock/ns_test.c  | 244 +++++++++++++++++
+ 2 files changed, 526 insertions(+)
 
-diff --git a/tools/testing/selftests/landlock/net_test.c b/tools/testing/selftests/landlock/net_test.c
-index c1b6e288c965..523fa378023f 100644
---- a/tools/testing/selftests/landlock/net_test.c
-+++ b/tools/testing/selftests/landlock/net_test.c
-@@ -15,6 +15,7 @@
- #include <sched.h>
- #include <stdint.h>
+diff --git a/tools/testing/selftests/landlock/cap_test.c b/tools/testing/selftests/landlock/cap_test.c
+index 2f90bc436011..0c13ebc26233 100644
+--- a/tools/testing/selftests/landlock/cap_test.c
++++ b/tools/testing/selftests/landlock/cap_test.c
+@@ -14,6 +14,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
  #include <string.h>
 +#include <sys/ioctl.h>
+ #include <sys/mman.h>
  #include <sys/mount.h>
- #include <sys/prctl.h>
- #include <sys/socket.h>
-@@ -3894,4 +3895,388 @@ TEST_F(trace_net_check_rule, check_rule_net_fields)
- 	free(buf);
+ #include <sys/wait.h>
+@@ -1468,6 +1469,287 @@ TEST_F(cap_audit, noaudit_probe_not_logged)
+ 	EXPECT_EQ(0, records.domain);
  }
  
-+FIXTURE(supervisor_net)
++static int add_cap_rule_flags(int ruleset_fd, __u64 allowed, __u64 quiet,
++			      __u32 flags)
 +{
-+	struct service_fixture srv0, srv1;
++	const struct landlock_capability_attr attr = {
++		.permissions = LANDLOCK_PERMISSION_CAPABILITY_USE,
++		.allowed_capabilities = allowed,
++		.quiet_capabilities = quiet,
++	};
++
++	return landlock_add_rule(ruleset_fd, LANDLOCK_RULE_CAPABILITY, &attr,
++				 flags);
++}
++
++FIXTURE(supervisor_cap)
++{
++	int sup1_fd;
++	int sup2_fd;
 +};
 +
-+FIXTURE_VARIANT(supervisor_net)
++FIXTURE_VARIANT(supervisor_cap)
 +{
 +	const bool nested_supervisor;
-+	const int domain;
-+	const int type;
 +};
 +
-+FIXTURE_SETUP(supervisor_net)
-+{
-+	const struct protocol_variant prot = {
-+		.domain = variant->domain,
-+		.type = variant->type,
-+	};
-+
-+	disable_caps(_metadata);
-+
-+	ASSERT_EQ(0, set_service(&self->srv0, prot, 0));
-+	ASSERT_EQ(0, set_service(&self->srv1, prot, 1));
-+
-+	setup_loopback(_metadata);
-+}
-+
-+FIXTURE_TEARDOWN(supervisor_net)
-+{
-+}
-+
 +/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net, single_supervisor_ipv4_tcp) {
++FIXTURE_VARIANT_ADD(supervisor_cap, single_supervisor) {
 +	/* clang-format on */
 +	.nested_supervisor = false,
-+	.domain = AF_INET,
-+	.type = SOCK_STREAM,
 +};
 +
 +/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net, nested_supervisor_ipv4_tcp) {
++FIXTURE_VARIANT_ADD(supervisor_cap, nested_supervisor) {
 +	/* clang-format on */
 +	.nested_supervisor = true,
-+	.domain = AF_INET,
-+	.type = SOCK_STREAM,
 +};
 +
-+/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net, nested_supervisor_ipv6_tcp) {
-+	/* clang-format on */
-+	.nested_supervisor = true,
-+	.domain = AF_INET6,
-+	.type = SOCK_STREAM,
-+};
-+
-+/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net, nested_supervisor_ipv4_udp) {
-+	/* clang-format on */
-+	.nested_supervisor = true,
-+	.domain = AF_INET,
-+	.type = SOCK_DGRAM,
-+};
-+
-+static int try_bind_service(struct __test_metadata *const _metadata,
-+			    const struct service_fixture *const srv)
++FIXTURE_SETUP(supervisor_cap)
 +{
-+	int fd, ret;
-+
-+	fd = socket_variant(srv);
-+	EXPECT_LE(0, fd);
-+	if (fd < 0)
-+		return fd;
-+	ret = bind_variant(fd, srv);
-+	EXPECT_EQ(0, close(fd));
-+	return ret;
-+}
-+
-+static int try_connect_service(struct __test_metadata *const _metadata,
-+			       const struct service_fixture *const srv)
-+{
-+	int fd, ret;
-+
-+	fd = socket_variant(srv);
-+	EXPECT_LE(0, fd);
-+	if (fd < 0)
-+		return fd;
-+	ret = connect_variant(fd, srv);
-+	EXPECT_EQ(0, close(fd));
-+	return ret;
-+}
-+
-+TEST_F(supervisor_net, dynamic_bind)
-+{
-+	const __u64 bind_access = variant->type == SOCK_STREAM ?
-+					  LANDLOCK_ACCESS_NET_BIND_TCP :
-+					  LANDLOCK_ACCESS_NET_BIND_UDP;
 +	const struct landlock_ruleset_attr attr = {
-+		.handled_access_net = bind_access,
++		.handled_permissions = LANDLOCK_PERMISSION_CAPABILITY_USE,
 +	};
-+	const struct landlock_net_port_attr port_rule = {
-+		.allowed_access = bind_access,
-+		.port = self->srv0.port,
-+	};
-+	const size_t num_layers = variant->nested_supervisor ? 2 : 1;
-+	int supervisor_fds[2] = { -1, -1 };
-+	size_t i;
-+
-+	for (i = 0; i < num_layers; i++) {
-+		int supervisee_fd;
-+
-+		supervisor_fds[i] = landlock_create_ruleset(
-+			&attr, sizeof(attr),
-+			LANDLOCK_CREATE_RULESET_SUPERVISOR);
-+		if (supervisor_fds[i] < 0 && errno == EOPNOTSUPP)
-+			SKIP(return, "Supervisor support is disabled");
-+		ASSERT_LE(0, supervisor_fds[i]);
-+
-+		supervisee_fd = ioctl(supervisor_fds[i],
-+				      LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
-+		ASSERT_LE(0, supervisee_fd);
-+		enforce_ruleset(_metadata, supervisee_fd);
-+		ASSERT_EQ(0, close(supervisee_fd));
-+	}
-+
-+	/* Denied before any supervisor commits. */
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->srv0));
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->srv1));
-+
-+	/* Rule added without commit must not take effect yet. */
-+	ASSERT_EQ(0, landlock_add_rule(supervisor_fds[0],
-+				       LANDLOCK_RULE_NET_PORT, &port_rule, 0));
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->srv0));
-+
-+	/* Commit to the first supervisor. */
-+	ASSERT_EQ(0, ioctl(supervisor_fds[0], LANDLOCK_IOCTL_COMMIT, 0));
-+	if (!variant->nested_supervisor) {
-+		EXPECT_EQ(0, try_bind_service(_metadata, &self->srv0));
-+	} else {
-+		/* Second supervised layer still denies until it commits too. */
-+		EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->srv0));
-+
-+		ASSERT_EQ(0, landlock_add_rule(supervisor_fds[1],
-+					       LANDLOCK_RULE_NET_PORT,
-+					       &port_rule, 0));
-+		ASSERT_EQ(0,
-+			  ioctl(supervisor_fds[1], LANDLOCK_IOCTL_COMMIT, 0));
-+		EXPECT_EQ(0, try_bind_service(_metadata, &self->srv0));
-+	}
-+
-+	/* Unrelated port remains denied. */
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->srv1));
-+
-+	for (i = 0; i < num_layers; i++)
-+		ASSERT_EQ(0, close(supervisor_fds[i]));
-+}
-+
-+TEST_F(supervisor_net, dynamic_connect)
-+{
-+	const __u64 connect_access =
-+		variant->type == SOCK_STREAM ?
-+			LANDLOCK_ACCESS_NET_CONNECT_TCP :
-+			LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP;
-+	const struct landlock_ruleset_attr attr = {
-+		.handled_access_net = connect_access,
-+	};
-+	const struct landlock_net_port_attr port_rule = {
-+		.allowed_access = connect_access,
-+		.port = self->srv0.port,
-+	};
-+	const size_t num_layers = variant->nested_supervisor ? 2 : 1;
-+	int supervisor_fds[2] = { -1, -1 };
-+	int srv_fd;
-+	size_t i;
-+
-+	/* Start a local peer before enforcing restrictions. */
-+	srv_fd = socket_variant(&self->srv0);
-+	ASSERT_LE(0, srv_fd);
-+	ASSERT_EQ(0, bind_variant(srv_fd, &self->srv0));
-+	if (variant->type == SOCK_STREAM)
-+		ASSERT_EQ(0, listen(srv_fd, backlog));
-+
-+	for (i = 0; i < num_layers; i++) {
-+		int supervisee_fd;
-+
-+		supervisor_fds[i] = landlock_create_ruleset(
-+			&attr, sizeof(attr),
-+			LANDLOCK_CREATE_RULESET_SUPERVISOR);
-+		if (supervisor_fds[i] < 0 && errno == EOPNOTSUPP) {
-+			EXPECT_EQ(0, close(srv_fd));
-+			SKIP(return, "Supervisor support is disabled");
-+		}
-+		ASSERT_LE(0, supervisor_fds[i]);
-+
-+		supervisee_fd = ioctl(supervisor_fds[i],
-+				      LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
-+		ASSERT_LE(0, supervisee_fd);
-+		enforce_ruleset(_metadata, supervisee_fd);
-+		ASSERT_EQ(0, close(supervisee_fd));
-+	}
-+
-+	EXPECT_EQ(-EACCES, try_connect_service(_metadata, &self->srv0));
-+
-+	/* Commit to the first supervisor. */
-+	ASSERT_EQ(0, landlock_add_rule(supervisor_fds[0],
-+				       LANDLOCK_RULE_NET_PORT, &port_rule, 0));
-+	ASSERT_EQ(0, ioctl(supervisor_fds[0], LANDLOCK_IOCTL_COMMIT, 0));
-+	if (!variant->nested_supervisor) {
-+		EXPECT_EQ(0, try_connect_service(_metadata, &self->srv0));
-+	} else {
-+		EXPECT_EQ(-EACCES, try_connect_service(_metadata, &self->srv0));
-+
-+		ASSERT_EQ(0, landlock_add_rule(supervisor_fds[1],
-+					       LANDLOCK_RULE_NET_PORT,
-+					       &port_rule, 0));
-+		ASSERT_EQ(0,
-+			  ioctl(supervisor_fds[1], LANDLOCK_IOCTL_COMMIT, 0));
-+		EXPECT_EQ(0, try_connect_service(_metadata, &self->srv0));
-+	}
-+
-+	for (i = 0; i < num_layers; i++)
-+		ASSERT_EQ(0, close(supervisor_fds[i]));
-+	ASSERT_EQ(0, close(srv_fd));
-+}
-+
-+FIXTURE(supervisor_net_intersect)
-+{
-+	struct service_fixture tcp_srv0, tcp_srv1, udp_srv0;
-+};
-+
-+FIXTURE_VARIANT(supervisor_net_intersect)
-+{
-+	const __u64 intersect_access;
-+	const int expect_bind;
-+	const int expect_connect;
-+};
-+
-+/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net_intersect, keep_bind) {
-+	/* clang-format on */
-+	.intersect_access = LANDLOCK_ACCESS_NET_BIND_TCP,
-+	.expect_bind = 0,
-+	.expect_connect = -EACCES,
-+};
-+
-+/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net_intersect, intersect_with_ungranted) {
-+	/* clang-format on */
-+	.intersect_access = LANDLOCK_ACCESS_NET_BIND_TCP |
-+			    LANDLOCK_ACCESS_NET_BIND_UDP,
-+	.expect_bind = 0,
-+	.expect_connect = -EACCES,
-+};
-+
-+/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net_intersect, disjoint_ungranted) {
-+	/* clang-format on */
-+	.intersect_access = LANDLOCK_ACCESS_NET_BIND_UDP,
-+	.expect_bind = -EACCES,
-+	.expect_connect = -EACCES,
-+};
-+
-+/* clang-format off */
-+FIXTURE_VARIANT_ADD(supervisor_net_intersect, remove_all) {
-+	/* clang-format on */
-+	.intersect_access = 0,
-+	.expect_bind = -EACCES,
-+	.expect_connect = -EACCES,
-+};
-+
-+FIXTURE_SETUP(supervisor_net_intersect)
-+{
-+	const struct protocol_variant tcp_prot = {
-+		.domain = AF_INET,
-+		.type = SOCK_STREAM,
-+	};
-+	const struct protocol_variant udp_prot = {
-+		.domain = AF_INET,
-+		.type = SOCK_DGRAM,
-+	};
++	int supervisee_fd;
 +
 +	disable_caps(_metadata);
++	self->sup1_fd = -1;
++	self->sup2_fd = -1;
 +
-+	ASSERT_EQ(0, set_service(&self->tcp_srv0, tcp_prot, 0));
-+	ASSERT_EQ(0, set_service(&self->tcp_srv1, tcp_prot, 1));
-+	ASSERT_EQ(0, set_service(&self->udp_srv0, udp_prot, 0));
++	/* Isolate successful sethostname() calls. */
++	set_cap(_metadata, CAP_SYS_ADMIN);
++	ASSERT_EQ(0, unshare(CLONE_NEWUTS));
++	clear_cap(_metadata, CAP_SYS_ADMIN);
 +
-+	setup_loopback(_metadata);
++	self->sup1_fd = landlock_create_ruleset(
++		&attr, sizeof(attr), LANDLOCK_CREATE_RULESET_SUPERVISOR);
++	if (self->sup1_fd < 0 && errno == EOPNOTSUPP)
++		SKIP(return, "Supervisor support is disabled");
++	ASSERT_LE(0, self->sup1_fd);
++
++	supervisee_fd =
++		ioctl(self->sup1_fd, LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
++	ASSERT_LE(0, supervisee_fd);
++	ASSERT_EQ(0, add_cap_rule(supervisee_fd, CAP_SETPCAP));
++	enforce_ruleset(_metadata, supervisee_fd);
++	ASSERT_EQ(0, close(supervisee_fd));
++
++	if (variant->nested_supervisor) {
++		int plain_fd;
++
++		/* Unsupervised middle layer allowing all tested caps. */
++		plain_fd = create_cap_ruleset();
++		ASSERT_LE(0, plain_fd);
++		ASSERT_EQ(0,
++			  add_cap_rule_full(plain_fd,
++					    (1ULL << CAP_SETPCAP) |
++						    (1ULL << CAP_SYS_CHROOT) |
++						    (1ULL << CAP_SYS_ADMIN),
++					    0));
++		enforce_ruleset(_metadata, plain_fd);
++		ASSERT_EQ(0, close(plain_fd));
++
++		self->sup2_fd = landlock_create_ruleset(
++			&attr, sizeof(attr),
++			LANDLOCK_CREATE_RULESET_SUPERVISOR);
++		ASSERT_LE(0, self->sup2_fd);
++
++		supervisee_fd = ioctl(self->sup2_fd,
++				      LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
++		ASSERT_LE(0, supervisee_fd);
++		ASSERT_EQ(0, add_cap_rule(supervisee_fd, CAP_SETPCAP));
++		enforce_ruleset(_metadata, supervisee_fd);
++		ASSERT_EQ(0, close(supervisee_fd));
++	}
 +}
 +
-+FIXTURE_TEARDOWN(supervisor_net_intersect)
++FIXTURE_TEARDOWN(supervisor_cap)
 +{
++	if (self->sup2_fd >= 0)
++		EXPECT_EQ(0, close(self->sup2_fd));
++	if (self->sup1_fd >= 0)
++		EXPECT_EQ(0, close(self->sup1_fd));
 +}
 +
-+TEST_F(supervisor_net_intersect, intersect_rules)
++TEST_F(supervisor_cap, dynamic_and_intersect)
++{
++	const __u64 dynamic_caps = (1ULL << CAP_SYS_CHROOT) |
++				   (1ULL << CAP_SYS_ADMIN);
++
++	/* Dynamic capabilities start denied. */
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++
++	set_cap(_metadata, CAP_SYS_ADMIN);
++	EXPECT_EQ(-1, sethostname("test", 4));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_ADMIN);
++
++	/* Adding to sup1 without commit must not take effect yet. */
++	ASSERT_EQ(0, add_cap_rule_full(self->sup1_fd, dynamic_caps, 0));
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++
++	/* Commit sup1. */
++	ASSERT_EQ(0, ioctl(self->sup1_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	if (variant->nested_supervisor) {
++		/* sup2 has not granted the caps yet. */
++		set_cap(_metadata, CAP_SYS_CHROOT);
++		EXPECT_EQ(-1, chroot("/"));
++		EXPECT_EQ(EPERM, errno);
++		clear_cap(_metadata, CAP_SYS_CHROOT);
++
++		ASSERT_EQ(0, add_cap_rule_full(self->sup2_fd, dynamic_caps, 0));
++		set_cap(_metadata, CAP_SYS_CHROOT);
++		EXPECT_EQ(-1, chroot("/"));
++		EXPECT_EQ(EPERM, errno);
++		clear_cap(_metadata, CAP_SYS_CHROOT);
++
++		ASSERT_EQ(0, ioctl(self->sup2_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	}
++
++	/* Both dynamic capabilities are now allowed. */
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(0, chroot("/"));
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++
++	set_cap(_metadata, CAP_SYS_ADMIN);
++	EXPECT_EQ(0, sethostname("test", 4));
++	clear_cap(_metadata, CAP_SYS_ADMIN);
++
++	/* Intersect sup1 to keep only CAP_SYS_CHROOT; takes effect on commit. */
++	ASSERT_EQ(0, add_cap_rule_flags(self->sup1_fd, 1ULL << CAP_SYS_CHROOT,
++					0, LANDLOCK_ADD_RULE_INTERSECT));
++	set_cap(_metadata, CAP_SYS_ADMIN);
++	EXPECT_EQ(0, sethostname("test", 4));
++	clear_cap(_metadata, CAP_SYS_ADMIN);
++
++	ASSERT_EQ(0, ioctl(self->sup1_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(0, chroot("/"));
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++
++	set_cap(_metadata, CAP_SYS_ADMIN);
++	EXPECT_EQ(-1, sethostname("test", 4));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_ADMIN);
++
++	/* Intersect sup1 to empty clears all dynamic grants; static stays. */
++	ASSERT_EQ(0, add_cap_rule_flags(self->sup1_fd, 0, 0,
++					LANDLOCK_ADD_RULE_INTERSECT));
++	ASSERT_EQ(0, ioctl(self->sup1_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++
++	set_cap(_metadata, CAP_SETPCAP);
++	EXPECT_EQ(0, add_inheritable_cap(CAP_NET_RAW));
++	clear_cap(_metadata, CAP_SETPCAP);
++}
++
++TEST_F(cap_audit, supervisor_quiet)
 +{
 +	const struct landlock_ruleset_attr attr = {
-+		.handled_access_net = LANDLOCK_ACCESS_NET_BIND_TCP |
-+				      LANDLOCK_ACCESS_NET_CONNECT_TCP |
-+				      LANDLOCK_ACCESS_NET_BIND_UDP,
++		.handled_permissions = LANDLOCK_PERMISSION_CAPABILITY_USE,
 +	};
-+	const struct landlock_net_port_attr initial_rule = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_BIND_TCP |
-+				  LANDLOCK_ACCESS_NET_CONNECT_TCP,
-+		.port = self->tcp_srv0.port,
-+	};
-+	const struct landlock_net_port_attr unhandled_rule = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP,
-+		.port = self->tcp_srv0.port,
-+	};
-+	const struct landlock_net_port_attr nonexistent_rule = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_BIND_TCP,
-+		.port = self->tcp_srv1.port,
-+	};
-+	const struct landlock_net_port_attr intersect_rule = {
-+		.allowed_access = variant->intersect_access,
-+		.port = self->tcp_srv0.port,
-+	};
++	struct audit_records records = {};
 +	int supervisor_fd, supervisee_fd;
 +
 +	supervisor_fd = landlock_create_ruleset(
@@ -499,63 +367,345 @@ index c1b6e288c965..523fa378023f 100644
 +	supervisee_fd =
 +		ioctl(supervisor_fd, LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
 +	ASSERT_LE(0, supervisee_fd);
-+
-+	/* Add BIND_TCP | CONNECT_TCP on port 0 (BIND_UDP not granted). */
-+	ASSERT_EQ(0, landlock_add_rule(supervisor_fd, LANDLOCK_RULE_NET_PORT,
-+				       &initial_rule, 0));
++	/* Allow CAP_AUDIT_CONTROL for teardown; quiet CAP_SETPCAP statically. */
++	ASSERT_EQ(0, add_cap_rule_full(supervisee_fd, 1ULL << CAP_AUDIT_CONTROL,
++				       1ULL << CAP_SETPCAP));
 +	enforce_ruleset(_metadata, supervisee_fd);
 +	ASSERT_EQ(0, close(supervisee_fd));
 +
-+	/* Before commit: all handled accesses denied. */
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->tcp_srv0));
-+	EXPECT_EQ(-EACCES, try_connect_service(_metadata, &self->tcp_srv0));
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->udp_srv0));
++	/* Supervisee quiet suppresses CAP_SETPCAP immediately. */
++	set_cap(_metadata, CAP_SETPCAP);
++	EXPECT_EQ(-1, add_inheritable_cap(CAP_NET_RAW));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SETPCAP);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
 +
-+	/* After first commit: TCP bind/connect allowed, UDP bind still denied. */
++	/* Unquieted CAP_SYS_CHROOT denial is logged. */
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_CHROOT));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* Adding supervisor quiet rule without commit must not quiet yet. */
++	ASSERT_EQ(0,
++		  add_cap_rule_full(supervisor_fd, 0, 1ULL << CAP_SYS_CHROOT));
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_CHROOT));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* After commit, CAP_SYS_CHROOT is quieted while CAP_SYS_ADMIN is logged. */
 +	ASSERT_EQ(0, ioctl(supervisor_fd, LANDLOCK_IOCTL_COMMIT, 0));
-+	EXPECT_EQ(0, try_bind_service(_metadata, &self->tcp_srv0));
-+	EXPECT_EQ(-ECONNREFUSED,
-+		  try_connect_service(_metadata, &self->tcp_srv0));
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->udp_srv0));
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->tcp_srv1));
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
 +
-+	/* Intersecting with an unhandled access right must fail with EINVAL. */
-+	EXPECT_EQ(-1, landlock_add_rule(supervisor_fd, LANDLOCK_RULE_NET_PORT,
-+					&unhandled_rule,
++	set_cap(_metadata, CAP_SYS_ADMIN);
++	EXPECT_EQ(-1, sethostname("test", 4));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_ADMIN);
++	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_ADMIN));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* Intersect without quiet clears supervisor quiet on commit. */
++	ASSERT_EQ(0, add_cap_rule_flags(supervisor_fd, 0, 0,
 +					LANDLOCK_ADD_RULE_INTERSECT));
-+	EXPECT_EQ(EINVAL, errno);
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
 +
-+	/*
-+	 * Intersecting a port with no existing rule must succeed without
-+	 * granting access.
-+	 */
-+	ASSERT_EQ(0, landlock_add_rule(supervisor_fd, LANDLOCK_RULE_NET_PORT,
-+				       &nonexistent_rule,
-+				       LANDLOCK_ADD_RULE_INTERSECT));
-+
-+	/* Intersect tcp_srv0 with the variant's access mask. */
-+	ASSERT_EQ(0, landlock_add_rule(supervisor_fd, LANDLOCK_RULE_NET_PORT,
-+				       &intersect_rule,
-+				       LANDLOCK_ADD_RULE_INTERSECT));
-+
-+	/* Before commit: previous grants still apply. */
-+	EXPECT_EQ(0, try_bind_service(_metadata, &self->tcp_srv0));
-+	EXPECT_EQ(-ECONNREFUSED,
-+		  try_connect_service(_metadata, &self->tcp_srv0));
-+
-+	/* After commit: intersected access rights take effect. */
 +	ASSERT_EQ(0, ioctl(supervisor_fd, LANDLOCK_IOCTL_COMMIT, 0));
-+	EXPECT_EQ(variant->expect_bind,
-+		  try_bind_service(_metadata, &self->tcp_srv0));
-+	EXPECT_EQ(variant->expect_connect,
-+		  try_connect_service(_metadata, &self->tcp_srv0));
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->udp_srv0));
-+	EXPECT_EQ(-EACCES, try_bind_service(_metadata, &self->tcp_srv1));
++	set_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(-1, chroot("/"));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SYS_CHROOT);
++	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_CHROOT));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* Supervisee quiet for CAP_SETPCAP still applies. */
++	set_cap(_metadata, CAP_SETPCAP);
++	EXPECT_EQ(-1, add_inheritable_cap(CAP_NET_RAW));
++	EXPECT_EQ(EPERM, errno);
++	clear_cap(_metadata, CAP_SETPCAP);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
 +
 +	ASSERT_EQ(0, close(supervisor_fd));
 +}
 +
- TEST_HARNESS_MAIN
+ /* Trace tests */
+ 
+ /* clang-format off */
+diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+index 973e3ad263d0..1a2e3e1458b7 100644
+--- a/tools/testing/selftests/landlock/ns_test.c
++++ b/tools/testing/selftests/landlock/ns_test.c
+@@ -2315,6 +2315,250 @@ TEST_F(ns_audit, quiet_parent_only_denying_layer)
+ 	EXPECT_EQ(0, records.access);
+ }
+ 
++static int add_ns_rule_flags(int ruleset_fd, __u64 allowed, __u64 quiet,
++			     __u32 flags)
++{
++	const struct landlock_namespace_attr attr = {
++		.permissions = LANDLOCK_PERMISSION_NAMESPACE_USE,
++		.allowed_namespace_types = allowed,
++		.quiet_namespace_types = quiet,
++	};
++
++	return landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NAMESPACE, &attr,
++				 flags);
++}
++
++FIXTURE(supervisor_ns)
++{
++	int sup1_fd;
++	int sup2_fd;
++};
++
++FIXTURE_VARIANT(supervisor_ns)
++{
++	const bool nested_supervisor;
++};
++
++/* clang-format off */
++FIXTURE_VARIANT_ADD(supervisor_ns, single_supervisor) {
++	/* clang-format on */
++	.nested_supervisor = false,
++};
++
++/* clang-format off */
++FIXTURE_VARIANT_ADD(supervisor_ns, nested_supervisor) {
++	/* clang-format on */
++	.nested_supervisor = true,
++};
++
++FIXTURE_SETUP(supervisor_ns)
++{
++	const struct landlock_ruleset_attr attr = {
++		.handled_permissions = LANDLOCK_PERMISSION_NAMESPACE_USE,
++	};
++	int supervisee_fd;
++
++	disable_caps(_metadata);
++	self->sup1_fd = -1;
++	self->sup2_fd = -1;
++
++	self->sup1_fd = landlock_create_ruleset(
++		&attr, sizeof(attr), LANDLOCK_CREATE_RULESET_SUPERVISOR);
++	if (self->sup1_fd < 0 && errno == EOPNOTSUPP)
++		SKIP(return, "Supervisor support is disabled");
++	ASSERT_LE(0, self->sup1_fd);
++
++	supervisee_fd =
++		ioctl(self->sup1_fd, LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
++	ASSERT_LE(0, supervisee_fd);
++	ASSERT_EQ(0, add_ns_rule(supervisee_fd, CLONE_NEWIPC));
++	enforce_ruleset(_metadata, supervisee_fd);
++	ASSERT_EQ(0, close(supervisee_fd));
++
++	if (variant->nested_supervisor) {
++		int plain_fd;
++
++		/* Unsupervised middle layer allowing all tested types. */
++		plain_fd = create_ns_ruleset();
++		ASSERT_LE(0, plain_fd);
++		ASSERT_EQ(0, add_ns_rule(plain_fd, CLONE_NEWIPC | CLONE_NEWUTS |
++							   CLONE_NEWNET));
++		enforce_ruleset(_metadata, plain_fd);
++		ASSERT_EQ(0, close(plain_fd));
++
++		self->sup2_fd = landlock_create_ruleset(
++			&attr, sizeof(attr),
++			LANDLOCK_CREATE_RULESET_SUPERVISOR);
++		ASSERT_LE(0, self->sup2_fd);
++
++		supervisee_fd = ioctl(self->sup2_fd,
++				      LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
++		ASSERT_LE(0, supervisee_fd);
++		ASSERT_EQ(0, add_ns_rule(supervisee_fd, CLONE_NEWIPC));
++		enforce_ruleset(_metadata, supervisee_fd);
++		ASSERT_EQ(0, close(supervisee_fd));
++	}
++}
++
++FIXTURE_TEARDOWN(supervisor_ns)
++{
++	if (self->sup2_fd >= 0)
++		EXPECT_EQ(0, close(self->sup2_fd));
++	if (self->sup1_fd >= 0)
++		EXPECT_EQ(0, close(self->sup1_fd));
++}
++
++TEST_F(supervisor_ns, dynamic_and_intersect)
++{
++	int uts_fd;
++
++	uts_fd = open("/proc/self/ns/uts", O_RDONLY | O_CLOEXEC);
++	ASSERT_LE(0, uts_fd);
++
++	set_cap(_metadata, CAP_SYS_ADMIN);
++
++	/* Statically allowed on supervisee(s); dynamic types still denied. */
++	EXPECT_EQ(0, unshare(CLONE_NEWIPC));
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, setns(uts_fd, CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, unshare(CLONE_NEWNET));
++	EXPECT_EQ(EPERM, errno);
++
++	/* Adding to sup1 without commit must not take effect yet. */
++	ASSERT_EQ(0, add_ns_rule(self->sup1_fd, CLONE_NEWUTS | CLONE_NEWNET));
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++
++	/* Commit sup1. */
++	ASSERT_EQ(0, ioctl(self->sup1_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	if (variant->nested_supervisor) {
++		/* sup2 has not granted UTS/NET yet. */
++		EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++		EXPECT_EQ(EPERM, errno);
++		EXPECT_EQ(-1, setns(uts_fd, CLONE_NEWUTS));
++		EXPECT_EQ(EPERM, errno);
++
++		ASSERT_EQ(0, add_ns_rule(self->sup2_fd,
++					 CLONE_NEWUTS | CLONE_NEWNET));
++		EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++		EXPECT_EQ(EPERM, errno);
++		ASSERT_EQ(0, ioctl(self->sup2_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	}
++
++	/* Both UTS (create + enter) and NET are now allowed. */
++	EXPECT_EQ(0, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(0, setns(uts_fd, CLONE_NEWUTS));
++	EXPECT_EQ(0, unshare(CLONE_NEWNET));
++
++	/* Intersect sup1 to keep only UTS; takes effect only after commit. */
++	ASSERT_EQ(0, add_ns_rule_flags(self->sup1_fd, CLONE_NEWUTS, 0,
++				       LANDLOCK_ADD_RULE_INTERSECT));
++	EXPECT_EQ(0, unshare(CLONE_NEWNET));
++
++	ASSERT_EQ(0, ioctl(self->sup1_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	EXPECT_EQ(0, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(0, setns(uts_fd, CLONE_NEWUTS));
++	EXPECT_EQ(-1, unshare(CLONE_NEWNET));
++	EXPECT_EQ(EPERM, errno);
++
++	/* Intersect sup1 to empty clears all dynamic grants; static stays. */
++	ASSERT_EQ(0, add_ns_rule_flags(self->sup1_fd, 0, 0,
++				       LANDLOCK_ADD_RULE_INTERSECT));
++	ASSERT_EQ(0, ioctl(self->sup1_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(-1, setns(uts_fd, CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, unshare(CLONE_NEWIPC));
++
++	clear_cap(_metadata, CAP_SYS_ADMIN);
++	EXPECT_EQ(0, close(uts_fd));
++}
++
++TEST_F(ns_audit, supervisor_quiet)
++{
++	const struct landlock_ruleset_attr attr = {
++		.handled_permissions = LANDLOCK_PERMISSION_NAMESPACE_USE,
++	};
++	struct audit_records records = {};
++	int supervisor_fd, supervisee_fd;
++
++	supervisor_fd = landlock_create_ruleset(
++		&attr, sizeof(attr), LANDLOCK_CREATE_RULESET_SUPERVISOR);
++	if (supervisor_fd < 0 && errno == EOPNOTSUPP)
++		SKIP(return, "Supervisor support is disabled");
++	ASSERT_LE(0, supervisor_fd);
++
++	supervisee_fd =
++		ioctl(supervisor_fd, LANDLOCK_IOCTL_GET_SUPERVISEE_RULESET, 0);
++	ASSERT_LE(0, supervisee_fd);
++	ASSERT_EQ(0, add_ns_rule_full(supervisee_fd, 0, CLONE_NEWIPC));
++	enforce_ruleset(_metadata, supervisee_fd);
++	ASSERT_EQ(0, close(supervisee_fd));
++
++	set_cap(_metadata, CAP_SYS_ADMIN);
++
++	/* Supervisee quiet suppresses CLONE_NEWIPC immediately. */
++	EXPECT_EQ(-1, unshare(CLONE_NEWIPC));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* Unquieted CLONE_NEWUTS denial is logged. */
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, matches_log_ns_create(self->audit_fd, CLONE_NEWUTS));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* Adding supervisor quiet rule without commit must not quiet yet. */
++	ASSERT_EQ(0, add_ns_rule_full(supervisor_fd, 0, CLONE_NEWUTS));
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, matches_log_ns_create(self->audit_fd, CLONE_NEWUTS));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* After commit, CLONE_NEWUTS is quieted while CLONE_NEWNET is logged. */
++	ASSERT_EQ(0, ioctl(supervisor_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	EXPECT_EQ(-1, unshare(CLONE_NEWNET));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, matches_log_ns_create(self->audit_fd, CLONE_NEWNET));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* Intersect without quiet clears supervisor quiet on commit. */
++	ASSERT_EQ(0, add_ns_rule_flags(supervisor_fd, 0, 0,
++				       LANDLOCK_ADD_RULE_INTERSECT));
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	ASSERT_EQ(0, ioctl(supervisor_fd, LANDLOCK_IOCTL_COMMIT, 0));
++	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, matches_log_ns_create(self->audit_fd, CLONE_NEWUTS));
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	/* Supervisee quiet for CLONE_NEWIPC still applies. */
++	EXPECT_EQ(-1, unshare(CLONE_NEWIPC));
++	EXPECT_EQ(EPERM, errno);
++	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
++	EXPECT_EQ(0, records.access);
++
++	clear_cap(_metadata, CAP_SYS_ADMIN);
++	ASSERT_EQ(0, close(supervisor_fd));
++}
++
+ /* Trace tests */
+ 
+ /* clang-format off */
 -- 
 2.56.1
 
