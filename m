@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864793;
-	b=Rnmemy2lrID6Uc+ye/pFYlyW88ZTCdQ22ErMn4q8Yp6Ya1xrvggsT4qtUVMPgKh1i4hv
-	 h4HpLQR9t/OIR4Ko3bSKnQPxCEnAtXT+idXwRtPftcsZCJLm7syjSus4GN5tVwk/frqxy
-	 57jz1HqNWcRy7lwoZR5kvwFK8NgmYJQKzpQ09SW13UcF7OTnLOznoiryHHo8H3MJGVvap
-	 IYJltI5zuRC+fVWrt1D+cvj2xrJnGLXYfRe7eRzJrRhaEtrgrQ+p9lFL/Bd6Ky5S7s7t7
-	 bD5xh1RMyYTtrl8rDAhEC4CDk6qZwdcNrtjHntMjM1/9TX0SG+PZLa4dDrQ26sI7CEw==
+	t=1797864795;
+	b=W9lnZSX+kIU0syJk3Vr+ndbEPwDFw6TqPSkgBtpoQbxMYV6evnMGfgtyGdHz4o2z+4CN
+	 wo3bvvXS9+jFkriCkACaG4x2VilefkDae1ep4/bxZh8p3KSsH45HSojSK4dphR1dPetuS
+	 3poF0USo+CXbaVM9g+RCkzMyPxNnZReGKNAGyP6VxhcTw8mp07Hma5cru2HnHMn1kpO4z
+	 yef8RmGszmtwcCMhSQWBD24DdJLnVFPgWhYH5PKI7tWn3mqbHp8pB87bcs3AUxJZX4H67
+	 BszeGSvhFFfeNOpIp1TQq7rmoNHfX8ASwiM96imWmMD0cNIxdyZwHgFY3RHRkqDTKKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864795;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=E+u1Vv/uy8WMml7kPOVuaisDL4IjAfk+XafJLtV26S0=;
-	b=PsEcZaOcuRLAzjGfPkrWvfFFOpJEG/OJ2YLW9SCnK+CGCPxbxaw76EE2dBiaZfT5w1Zu
-	 JCAPtuKGBOPWtmY3HPDv3DbrHFwJJN4pyvPOz1L5inh33e3F8k/miiugNSRQkrDyGP+SL
-	 3lxgDFjjJgiRkg6kv2Dq7RQZTEu3nQWyL/ynEgEbpcEpm+Tul3O7qYI2otl6DzcZkE0z+
-	 I7f+o9K9ApJLWfJA+4FsCvlYGU1OhnFDj27oIPnzdbhx8MQZyCjsNFGfJ0d2wW5QmjwhX
-	 RwL7Bj4ymufVzV2T5gVWll7YtfTF5X8X4dXjueliVFhd0XO741w2u2L3vFD4lp1JJoQ==
+	bh=8rb3I/YuOapPvjljhTpn8poizTIqZdy377ZZhQnUyuk=;
+	b=WuQZFfX50X87z5bAYuLdMYT1nS4//v28lFqMcyzYaBAwQjcMiXtC3kUdO282rwqOJSyL
+	 0H1THHvTqM0J+Sw6Vh6ReJKyHAL51HjDmEHxU4K04YKxDHRHYbqivzBlyV6g1wv502qAn
+	 tuvX62NkdDR5nIExDhmWCjiarSJRsh6InT1PJCJ+nVKb9Oc3tGk6nWeBaBK0IkPcatuUr
+	 A+6vUvzucmZRdqPiF+gta7ZJ/MM9oLcjJoFQNwu/q5S7ciTRlRmn61ORS5kO411SGIOBx
+	 UUfPYWvbvE6whHSLbY0dElouZVzhOwrAI8pP4sSUTCi31CYJT8HdV40ztPpvXqYUjPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=maowtm.org;
 	spf=pass smtp.mailfrom=maowtm.org;
-	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=qdugovHd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vaoY4WsX;
+	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=kRqQ+0xB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NuWf5Ylk;
 	arc=none smtp.remote-ip=103.168.172.147
 Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E9D606A336
-	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 14:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E9D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B3A606A33D
+	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 14:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B3A606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=maowtm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maowtm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=qdugovHd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vaoY4WsX
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 01066EC01C7
-	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 09:53:12 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=kRqQ+0xB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NuWf5Ylk
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9A0D1EC0249
+	for <linux-api@vger.kernel.org>; Mon, 21 Dec 2026 09:53:14 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 21 Dec 2026 09:53:12 -0500
+  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 09:53:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maowtm.org; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797864791; x=
-	1797951191; bh=E+u1Vv/uy8WMml7kPOVuaisDL4IjAfk+XafJLtV26S0=; b=q
-	dugovHdM1tRa2kHOy1VwFhVypjk4v+UIs7aq3DMd/ltWedmRK6kf0WRAD55lXWRB
-	U8WxNKW4YGiKaXHJCJFf93ojf1NIHk8aWKqZFzNPB818QwgY9GQnGM8sPaZSWzRP
-	9EMz9/O3BBNBRa6V4FlUK75ODoTUyc9Ra3a/GjH+GvSQM9fsg5/2/93TETih7Eq+
-	1hoYKQiWNkh5MeCv1e4zbXsOSDQftiRvueYWAOsdSfukaTd9vuyQRcSksmtk0quJ
-	V7ffzzlZjzIuWx5q49juFbMrMf/cD81+R32E/RxcXDMuDfAukDZa0be91jdCA/jr
-	FBpQlVNeVIGlusabn0YWQ==
+	:reply-to:subject:subject:to:to; s=fm1; t=1797864794; x=
+	1797951194; bh=8rb3I/YuOapPvjljhTpn8poizTIqZdy377ZZhQnUyuk=; b=k
+	RqQ+0xBmTRtxkCQRVuQVa8VthUt6McMahIvva5nMBiQtetZa5D/PsYuGNAtkaPda
+	gGAcSUyNfBc3w0a1HOwhXRGxQooy5hVkzPnChMHxgdmttjeoEsZpV+6EBmpMd+Tz
+	lS1EnAuW9GAoFnHjxUCWsdtJtEEvKI9hh4o/uQlyYGFlflROHBAnghdEZ20qqaUS
+	0PWw0Ug22BucOjLl81UFNPvZ231pzfOoMkEY2LjXI44gST2SnIgKrE6Z0upzpcfO
+	G8Y59QduEaizLlOgKk6irLI6fIngWe7Nxm8wdBV+ly9foheCLq3UYoDJO9h1jDaK
+	ijcV/BtMuUKlY0V0GyBow==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797864791; x=1797951191; bh=E
-	+u1Vv/uy8WMml7kPOVuaisDL4IjAfk+XafJLtV26S0=; b=vaoY4WsXWeLwXr/j+
-	oLO5tlm2ZaYgdXj3e3NkvHsBhc0wPAzEV00buwnMeVBpcSHaFTgGBZrYslhTIoed
-	kt8S0n0zKTFqxa/qGIFcHHFi/j8+OZ6nZnZ2iF6jLX9RVgH7WdyHjraLbzgJZFrf
-	PZkNFon7WJ9p8xsj6pa5JK8lOSM3Z8v2HV3E+IuH5amiL05D1zKvquvsFGDj+wmE
-	BFPmVqm9JDJ2zT4K2cNhpEMTO+EixevliFyldAqDeFycwSjdSShGud+GMp79MKIN
-	7tq7ewN3WrNTW23nvJ1UCtmOnlVFnIhrSGNUqKkSjh+a9jw52bqC9vO1p8HZzXLf
-	wmn7Q==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797864794; x=1797951194; bh=8
+	rb3I/YuOapPvjljhTpn8poizTIqZdy377ZZhQnUyuk=; b=NuWf5Ylkd13Cp0niC
+	C26dVKQn2aJjTOlkRSnMIiIvXQgYzfJ5j8n1XbDrTqcapCorg2FsOhcW+HCtZHeZ
+	ndu7zT6Ehf7OMCV1jCQDt1I7a8LJXi83hqeNIbvApWeke3doJ8qKEIkCM90ZZ3jB
+	OwekPdxgl+wiJAFIgWDB5mqocl2Bco9m5AGl7+VM/JavfnfjaNH/4p/0aEzN6D3Q
+	WH++myrYQ+bjtg7ONDYqiCJgEfJLhfM2xwimUo27bNplRDh+agVdQxenBqyfmVB6
+	LtSdQ0w+1+oJlI/52aVtCkdqW9/qhJCXl5k822PC+lfzgW1Bi8EG8TyPgK38S2k7
+	+lnNA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=maowtm.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797864791; d=maowtm.org;
+DKIM2-Signature: i=1; m=1; t=1797864794; d=maowtm.org;
 	mf=PG1AbWFvd3RtLm9yZz4=;
 	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:MB24jSBy8+cFKGXp8dlZbUVr9h6LgpR8QLuOG0e2k7CXimi
-	+YZDL4mLfZGCItXuQOEulCKU/WYUksIDZ7tfFNcGU0BH7MVaCTQ0Sn66rno0JZ3j
-	Aq+zyqzWDNh7Io7aWMnt8dOScTOKCgsRaEoNWoRC9KKKvVfsrxSOaR2lF/fTjhMB
-	po00RpbM7q0GfeGVQrUktRX7Q4GcdumrFaOZXTb6HvjHJLm5sZB3/kEkufUyOKlU
-	oellrMcRzDzD48lblgwNrXMz2pd98C8UwUNVp6kjq38Xj5I1K8PJ4xA2ky1TFOlr
-	r6mq2pfg7bVGIIUKNq7o6oFN0vS0Js2JaywEUOA==;
+	s=fm1:rsa-sha256:lAH6RmVTqtEevGyED1Aj+uv56ncJwLJmhXFX3SZrv09ueIe
+	ISEJsaZTj8tVhLKHtkLDdhbvIeeCtFbN23O7NtYyNXPiLPxQdzDFKolLTuetSlbz
+	VQN4BZHLAu7uT4l+tCkUFp1FC/p/764qNMZ2VVdqxLt+cVdnfLCORJlH92WL8F/g
+	GAjXQfJX/RxcSDilzGTbFVSsR63uLbFsZOZpi9Yjro/QHBU1ztDVt/jNDNMcHnPT
+	4tQc9GZQ7yxXSQdnzXjdQ7eCGvm7ccJr2oifJu1CyEmPiYZ7QCjChKT12Hxzr4G3
+	VYtRGK8+ePX0Istvfit5Skxk8NR01NDzr6kwJrg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:th/Ty+g3ZGK8K3rmvJoqxZc3lquZpB/ExLckLWLPjeY=:qSUScM3p5EkeUeOn0PCTo3mTTgfTGh/BbVB9hHW4p70=;
-X-ME-Sender: <xms:Vz0pa1mUdllHJIS6P40qhTDH7LkMttstHxB-4U2vlP4H4Kb1WBvsqg>
-    <xme:Vz0pa8Bd0GCpZJPGPNhlKP_w2T3xK2MHV3xyQPkOOGxnzhTIUGXtoNfxmkl5hEwxh
-    hqLFEpjlD-F5r2etz4D--db4Cq93VlbR2IDNvma1u-FMd6l_L7Dg_8>
-X-ME-Received: <xmr:Vz0pa_foKpaiDaL2RFSYBk_W13xdyTi3uz1CgzwDA986i5TPoACPpyMO0k_6bpN6t-He_lTpebYeQPzGe4O2oH2X>
-X-ME-Proxy-Cause: dmFkZTEnuHCbYqDx7r41j3MFwthc1x2vnEbK9aQRAU4SQXwDnFDTNYy23kWOCn1tj7zuZk
-    Hx3YSvhGo9d0nY38R8nkPoC51zeZImc7WD3hA15qDYYzhkGT6BBtPbsxaz7BJf1EXRkEKI
-    qv55VPFiDC6nZmmO0YEe68yQMdP7zC7hbu+3z+JVzWn1QFQpxaq3SnoI6nYEB+x2uB4VjC
-    YExmvcsR68aUGpE4fuAIqa5BUeGGL6sVqDR8YwRR4eeu0SJSU1FNw/bI5VgQw7ke6SXKz1
-    8XoxRHfgvHh9OPI58aFj7h3nbvFRf7AaCLQKiz3nqj7s9ksR0WPcnGi853zwrDNAo+GzWE
-    RUXNcSKK69CJ4dyjz7DZt6xinq2WBrogScJgQkwTy8+9voEH+lho5fDWxCwvFBl5vBQv8a
-    A22cLgRcqP7BmkL2zIZzY6OqvoXoRNgbm7TZtee/ZVBqqOsuKExNgka/wi0Qo64jd1R7bz
-    fJe6xTc6yxtYFpoWYQFQTognvtmlO3mCBPrF0mJ//HfIyp/iUiXr5XLDpDnBAUhkaO++ox
-    tKTACKG0qviC/KkKnF2sqW/88Pq3MIAfycnTxElUqGlYO4eAFEpYUdwgxENc0iXqdxsRUL
-    9V+y/TWGvn3MPOiHGYtFvIZdT/bWYCLhuIWe4V1Ap+RgKy7KgnLp2XBGpMgw
-X-ME-Proxy: <xmx:Vz0pa_4g9FGD9hGFYyphyv-yvQLsXX6ne4D-AZDsbgt5oCRiwlUerg>
-    <xmx:Vz0paxMKQJZCrSngEvytk-YDTdy_vSG1c00wbZqF2PqGCmFN2FkqDA>
-    <xmx:Vz0pa4H-yv9LFw8kL8rs0oevoD3tgStZf2gkdxZVxitvwcbvrc7SyA>
-    <xmx:Vz0pa9QBRxAKByP9nWifssJKmVIAWu1MswMl-edrGYkZlyDGMUSBGg>
-    <xmx:Vz0pa1Xulf9AZU658EJ34hYyqFEU9cXnCBZapv6T0WMWyhYN-TX0_Wvu>
+Message-Instance: m=1; h=sha256:TMpM3l4b8RJwRswM1Jn9GmHF5fq/O1KEipiDWlOO5b4=:cCPz4Ca8DDPXaEz7iPXzLakOBz2VBgqg3ffQIt5HISQ=;
+X-ME-Sender: <xms:Wj0pa2Td0QXlt0zwUpr6bejgjClLpUYHZOxExWpayfAu6fuwYkeRmw>
+    <xme:Wj0pa1Jn2ai1LgEaufqxk-aZnjZPQbPLqZif4jgUfQMk2Xn58MjC4zi-vSa6eAcun
+    52JBiaYvonmkIzwUgCWvN3c84C6dcuxiTmQ9hnw2PAwI5k62STpnXoZ>
+X-ME-Received: <xmr:Wj0pa8Xn-2LZgYne72opTf3HBAbuXVt6nHzUNFwTDh_B8dH0nddcv4nZKE47NLoIiTahq4mtUYpi70L5wgM2T8NB>
+X-ME-Proxy-Cause: dmFkZTGlVlsIUcDkCqaMX6TNNGtLi1PrlAhOwRMAz6PQcgWGxTtSlEFdhhpvMfYOud2bp1
+    JOnFxDJI9bVQ5eB0WRS9PTsienK48mXRvKiIgoAdDp9Wpi9k6rC9yclc6+Zu3EnT9ljIiQ
+    OPL1/wGLpR/3J1irIFRE63K+mSvTOEwbEcG1rHGSIAWXyL5O4SKE2UoM68buOIvpJLyBka
+    0YT8sM8rr30fCVCNUJGUHd/nE/fGfRjPyM/72dcZ7swdlMRGCT8vJ93rr9mcScovzesdf3
+    EnWes715fCav8NIN/aQQ7wR8+Q1viUsqrw0Dip0KzSmNZgEBPEqswdKIpo0oyz/3o9GJa5
+    OfU975Jt+h73550jS7Jl7L5UoskolM84PlZsHc9kyw7tsinncjq08QHTyP4871KeExlNjG
+    KTaoKP2GdIZNbqYaz8ObsbzlX8zolJZP5zjcN3n+5oh6tRfekIvtyvNBhxOCaejXP9Npza
+    eD6FD3HAGs80zY21C2W3n0kdshw8ECUPjT3vk0SKZ0CBs6fR+wwZl6Z9c0sIM/WF07gZAE
+    gPEwptoBtDYFalLnFpejKT3Mdrr+K97uwQ42mt7BjYattcfX3abiWa72OaULqQNUJ222c7
+    v/B10IXXR3mSfihuT7bSAn6DIKuO5nFMDmhIPIRZ0DHuklfxWxLbiLjJ4l5Q
+X-ME-Proxy: <xmx:Wj0paxgrUTNaAuax7Q9FCmVmgsOHlX_xXLfYJzMqxXMLpHBwe4ivfQ>
+    <xmx:Wj0pawvvEy85NuIDJaZ7wMFk4oc6eBVbqxaCPQU_eW3HJ-RV0gABqQ>
+    <xmx:Wj0pa5xz5okp2_F3VjRvI60HH2lrjI_jYM4i1LrVvsDz20NpvcEy7g>
+    <xmx:Wj0pa9YDw1jT5qYrR1DMzhPg1Z1MKfNIpyhNEYtHszy4-f8jnTnniQ>
+    <xmx:Wj0pa_8fimM2x7NOwd2Df-pzvbNhT72f9sy1oNObvUkYeHcjKDQnXj6c>
 Feedback-ID: i580e4893:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 09:53:09 -0500 (EST)
+ 21 Dec 2026 09:53:12 -0500 (EST)
 From: Tingmao Wang <m@maowtm.org>
 To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>
@@ -123,9 +123,9 @@ Cc: Tingmao Wang <m@maowtm.org>,
 	Stelian Stoian <stoianstelian33@gmail.com>,
 	=?UTF-8?q?Maxime=20B=C3=A9lair?= <maxime.belair@canonical.com>,
 	Juhee Kim <kimjuhi96@gmail.com>
-Subject: [RFC PATCH v1 06/19] landlock: move arguments for is_access_to_paths_allowed() into a struct
-Date: Mon, 21 Dec 2026 14:51:40 +0000
-Message-ID: <20261221145202.843816-7-m@maowtm.org>
+Subject: [RFC PATCH v1 07/19] landlock: Refactor find_rule(domain) as landlock_find_rule(landlock_rules)
+Date: Mon, 21 Dec 2026 14:51:41 +0000
+Message-ID: <20261221145202.843816-8-m@maowtm.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221145202.843816-1-m@maowtm.org>
 References: <20261221145202.843816-1-m@maowtm.org>
@@ -140,575 +140,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Move the arguments of is_access_to_paths_allowed() into struct
-path_access_check_data, keeping the masks and log requests caller-owned.
-This prepares for a supervisor-check wrapper without forwarding ten
-individual arguments.
+This refactor out the RB tree searching code for reuse later on the
+committed supervisor ruleset during access checks, and also in the
+implementation of LANDLOCK_ADD_RULE_INTERSECT.
 
-With GCC 16.2.1 on x86-64, -fstack-usage reports 40-48 bytes of additional
-caller stack usage for various callers, while the frame for
-is_access_to_paths_allowed() shrinks from 312 to 264 bytes. Combined caller
-and callee frame sizes therefore remain unchanged or decrease:
-
-Command:
-    scripts/config --disable KASAN && \
-    make KCFLAGS=-fstack-usage security/landlock/fs.o
-
-Stack size of each function + is_access_to_paths_allowed()
-                              Before  After / bytes
-  current_check_access_path()   520    520 (+0)
-  current_check_refer_path()    720    712 (-8)
-  hook_unix_find()              544    536 (-8)
-  hook_file_open()              560    552 (-8)
-
-The original parameter docs has been moved as-is to document each struct
-fields.
+Deliberately creates a private find_rule_in_tree() function which returns
+non-const pointer for use later for LANDLOCK_ADD_RULE_INTERSECT.
 
 Signed-off-by: Tingmao Wang <m@maowtm.org>
 ---
+ security/landlock/domain.c  | 30 +---------------------------
+ security/landlock/ruleset.c | 39 +++++++++++++++++++++++++++++++++++++
+ security/landlock/ruleset.h |  4 ++++
+ 3 files changed, 44 insertions(+), 29 deletions(-)
 
-Declaration and definition for any `struct path_access_check_data data`
-variables are done right before they are used to call the function, rather
-than forcing the declaration at the top of the caller function, for
-convenience.  scripts/checkpatch.pl is clean on this patch.
-
- security/landlock/fs.c | 318 ++++++++++++++++++++++++++---------------
- 1 file changed, 204 insertions(+), 114 deletions(-)
-
-diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-index 2ab67bcad198..3653ecf7ccaf 100644
---- a/security/landlock/fs.c
-+++ b/security/landlock/fs.c
-@@ -751,37 +751,81 @@ static void test_is_eacces_with_write(struct kunit *const test)
- #undef IE_TRUE
- #undef IE_FALSE
+diff --git a/security/landlock/domain.c b/security/landlock/domain.c
+index 58cce37eb126..54c71330ef2b 100644
+--- a/security/landlock/domain.c
++++ b/security/landlock/domain.c
+@@ -97,34 +97,6 @@ void landlock_put_domain_deferred(struct landlock_domain *const domain)
+ 	}
+ }
  
-+/**
-+ * struct path_access_check_data - Requests with a common path to check
-+ */
-+struct path_access_check_data {
-+	/**
-+	 * @domain: Domain to check against.
-+	 */
-+	const struct landlock_domain *domain;
-+	/**
-+	 * @path: File hierarchy to walk through.  For refer checks, this would
-+	 * be the common mountpoint.
-+	 */
-+	const struct path *path;
-+	/**
-+	 * @access_request_parent1: Accesses to check, once
-+	 * @layer_masks_parent1 is equal to @layer_masks_parent2 (if any).
-+	 * This is tied to the unique requested path for most actions, or the
-+	 * source in case of a refer action (i.e. rename or link), or the
-+	 * source and destination in case of RENAME_EXCHANGE.
-+	 */
-+	access_mask_t access_request_parent1;
-+	/**
-+	 * @access_request_parent2: Similar to @access_request_parent1 but for
-+	 * a request involving a source and a destination.  This refers to the
-+	 * destination, except in case of RENAME_EXCHANGE where it also refers
-+	 * to the source.  Must be set to 0 when using a simple path request.
-+	 */
-+	access_mask_t access_request_parent2;
-+	/**
-+	 * @layer_masks_parent1: Pointer to a matrix of layer masks per access
-+	 * masks, identifying the layers that forbid a specific access.  Bits
-+	 * from this matrix can be unset according to the @path walk.  An empty
-+	 * matrix means that @domain allows all possible Landlock accesses
-+	 * (i.e. not only those identified by @access_request_parent1).  This
-+	 * matrix can initially refer to domain layer masks and, when the
-+	 * accesses for the destination and source are the same, to requested
-+	 * layer masks.
-+	 */
-+	struct layer_masks *layer_masks_parent1;
-+	/**
-+	 * @layer_masks_parent2: Similar to @layer_masks_parent1 but for a
-+	 * refer action.  This must be NULL otherwise.
-+	 */
-+	struct layer_masks *layer_masks_parent2;
-+	/**
-+	 * @dentry_child1: Dentry to the initial child of the parent1 path.
-+	 * This pointer must be NULL for non-refer actions (i.e. not link nor
-+	 * rename).
-+	 */
-+	struct dentry *dentry_child1;
-+	/**
-+	 * @dentry_child2: Dentry to the initial child of the parent2 path.
-+	 * This pointer is only set for RENAME_EXCHANGE actions and must be
-+	 * NULL
-+	 * otherwise.
-+	 */
-+	struct dentry *dentry_child2;
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+	/**
-+	 * @log_request_parent1: Audit request to fill if the related access is
-+	 * denied.
-+	 */
-+	struct landlock_request *log_request_parent1;
-+	/**
-+	 * @log_request_parent2: Audit request to fill if the related access is
-+	 * denied.
-+	 */
-+	struct landlock_request *log_request_parent2;
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+};
-+
+-/* The returned access has the same lifetime as the domain. */
+-static const struct landlock_rule *
+-find_rule(const struct landlock_domain *const domain,
+-	  const struct landlock_id id)
+-{
+-	const struct rb_root *root;
+-	const struct rb_node *node;
+-
+-	root = landlock_get_rule_root((struct landlock_rules *)&domain->rules,
+-				      id.type);
+-	if (IS_ERR(root))
+-		return NULL;
+-	node = root->rb_node;
+-
+-	while (node) {
+-		struct landlock_rule *this =
+-			rb_entry(node, struct landlock_rule, node);
+-
+-		if (this->key.data == id.key.data)
+-			return this;
+-		if (this->key.data < id.key.data)
+-			node = node->rb_right;
+-		else
+-			node = node->rb_left;
+-	}
+-	return NULL;
+-}
+-
  /**
-  * is_access_to_paths_allowed - Check accesses for requests with a common path
-  *
-- * @domain: Domain to check against.
-- * @path: File hierarchy to walk through.  For refer checks, this would be
-- *     the common mountpoint.
-- * @access_request_parent1: Accesses to check, once @layer_masks_parent1 is
-- *     equal to @layer_masks_parent2 (if any).  This is tied to the unique
-- *     requested path for most actions, or the source in case of a refer action
-- *     (i.e. rename or link), or the source and destination in case of
-- *     RENAME_EXCHANGE.
-- * @layer_masks_parent1: Pointer to a matrix of layer masks per access
-- *     masks, identifying the layers that forbid a specific access.  Bits from
-- *     this matrix can be unset according to the @path walk.  An empty matrix
-- *     means that @domain allows all possible Landlock accesses (i.e. not only
-- *     those identified by @access_request_parent1).  This matrix can
-- *     initially refer to domain layer masks and, when the accesses for the
-- *     destination and source are the same, to requested layer masks.
-- * @log_request_parent1: Audit request to fill if the related access is denied.
-- * @dentry_child1: Dentry to the initial child of the parent1 path.  This
-- *     pointer must be NULL for non-refer actions (i.e. not link nor rename).
-- * @access_request_parent2: Similar to @access_request_parent1 but for a
-- *     request involving a source and a destination.  This refers to the
-- *     destination, except in case of RENAME_EXCHANGE where it also refers to
-- *     the source.  Must be set to 0 when using a simple path request.
-- * @layer_masks_parent2: Similar to @layer_masks_parent1 but for a refer
-- *     action.  This must be NULL otherwise.
-- * @log_request_parent2: Audit request to fill if the related access is denied.
-- * @dentry_child2: Dentry to the initial child of the parent2 path.  This
-- *     pointer is only set for RENAME_EXCHANGE actions and must be NULL
-- *     otherwise.
-+ * @data: Check parameters and pointers to caller-owned masks and log requests.
-  *
-  * This helper first checks that the destination has a superset of restrictions
-  * compared to the source (if any) for a common path.  Because of
-@@ -792,16 +836,7 @@ static void test_is_eacces_with_write(struct kunit *const test)
-  * Return: True if the access request is granted, false otherwise.
-  */
- static bool
--is_access_to_paths_allowed(const struct landlock_domain *const domain,
--			   const struct path *const path,
--			   const access_mask_t access_request_parent1,
--			   struct layer_masks *layer_masks_parent1,
--			   struct landlock_request *const log_request_parent1,
--			   struct dentry *const dentry_child1,
--			   const access_mask_t access_request_parent2,
--			   struct layer_masks *layer_masks_parent2,
--			   struct landlock_request *const log_request_parent2,
--			   struct dentry *const dentry_child2)
-+is_access_to_paths_allowed(const struct path_access_check_data *const data)
- {
- 	bool allowed_parent1 = false, allowed_parent2 = false, is_dom_check,
- 	     child1_is_directory = true, child2_is_directory = true;
-@@ -814,25 +849,26 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 	struct layer_masks *layer_masks_child1 = NULL,
- 			   *layer_masks_child2 = NULL;
- 
--	if (!access_request_parent1 && !access_request_parent2)
-+	if (!data->access_request_parent1 && !data->access_request_parent2)
+  * landlock_unmask_layers - Remove the access rights in @masks which are
+  *                          granted by a matching rule
+@@ -152,7 +124,7 @@ bool landlock_unmask_layers(const struct landlock_domain *const domain,
+ 	if (!masks)
  		return true;
  
--	if (WARN_ON_ONCE(!path))
-+	if (WARN_ON_ONCE(!data->path))
- 		return true;
- 
--	if (is_nouser_or_private(path->dentry))
-+	if (is_nouser_or_private(data->path->dentry))
- 		return true;
- 
--	if (WARN_ON_ONCE(!layer_masks_parent1))
-+	if (WARN_ON_ONCE(!data->layer_masks_parent1))
+-	rule = find_rule(domain, id);
++	rule = landlock_find_rule(&domain->rules, id);
+ 	if (!rule)
  		return false;
  
--	allowed_parent1 = is_layer_masks_allowed(layer_masks_parent1);
-+	allowed_parent1 = is_layer_masks_allowed(data->layer_masks_parent1);
- 
--	if (unlikely(layer_masks_parent2)) {
--		if (WARN_ON_ONCE(!dentry_child1))
-+	if (unlikely(data->layer_masks_parent2)) {
-+		if (WARN_ON_ONCE(!data->dentry_child1))
- 			return false;
- 
--		allowed_parent2 = is_layer_masks_allowed(layer_masks_parent2);
-+		allowed_parent2 =
-+			is_layer_masks_allowed(data->layer_masks_parent2);
- 
- 		/*
- 		 * For a double request, first check for potential privilege
-@@ -840,14 +876,14 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 		 * a superset of the meaningful requested accesses).
- 		 */
- 		access_masked_parent1 = access_masked_parent2 =
--			landlock_union_access_masks(domain).fs;
-+			landlock_union_access_masks(data->domain).fs;
- 		is_dom_check = true;
- 	} else {
--		if (WARN_ON_ONCE(dentry_child1 || dentry_child2))
-+		if (WARN_ON_ONCE(data->dentry_child1 || data->dentry_child2))
- 			return false;
- 		/* For a simple request, only check for requested accesses. */
--		access_masked_parent1 = access_request_parent1;
--		access_masked_parent2 = access_request_parent2;
-+		access_masked_parent1 = data->access_request_parent1;
-+		access_masked_parent2 = data->access_request_parent2;
- 		/*
- 		 * Simple requests have no parent2 to check, so parent2 is
- 		 * trivially allowed.  This must be set explicitly because the
-@@ -859,40 +895,42 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 		is_dom_check = false;
- 	}
- 
--	if (unlikely(dentry_child1)) {
-+	if (unlikely(data->dentry_child1)) {
- 		struct landlock_id id = {
- 			.type = LANDLOCK_KEY_INODE,
- 		};
- 		access_mask_t handled;
- 
--		handled = landlock_init_layer_masks(domain,
-+		handled = landlock_init_layer_masks(data->domain,
- 						    LANDLOCK_MASK_ACCESS_FS,
- 						    &_layer_masks_child1,
- 						    LANDLOCK_KEY_INODE);
--		if (handled && get_inode_id(dentry_child1, &id))
--			unmask_layers_fs(domain, id, handled,
--					 &_layer_masks_child1, dentry_child1);
-+		if (handled && get_inode_id(data->dentry_child1, &id))
-+			unmask_layers_fs(data->domain, id, handled,
-+					 &_layer_masks_child1,
-+					 data->dentry_child1);
- 		layer_masks_child1 = &_layer_masks_child1;
--		child1_is_directory = d_is_dir(dentry_child1);
-+		child1_is_directory = d_is_dir(data->dentry_child1);
- 	}
--	if (unlikely(dentry_child2)) {
-+	if (unlikely(data->dentry_child2)) {
- 		struct landlock_id id = {
- 			.type = LANDLOCK_KEY_INODE,
- 		};
- 		access_mask_t handled;
- 
--		handled = landlock_init_layer_masks(domain,
-+		handled = landlock_init_layer_masks(data->domain,
- 						    LANDLOCK_MASK_ACCESS_FS,
- 						    &_layer_masks_child2,
- 						    LANDLOCK_KEY_INODE);
--		if (handled && get_inode_id(dentry_child2, &id))
--			unmask_layers_fs(domain, id, handled,
--					 &_layer_masks_child2, dentry_child2);
-+		if (handled && get_inode_id(data->dentry_child2, &id))
-+			unmask_layers_fs(data->domain, id, handled,
-+					 &_layer_masks_child2,
-+					 data->dentry_child2);
- 		layer_masks_child2 = &_layer_masks_child2;
--		child2_is_directory = d_is_dir(dentry_child2);
-+		child2_is_directory = d_is_dir(data->dentry_child2);
- 	}
- 
--	walker_path = *path;
-+	walker_path = *data->path;
- 	path_get(&walker_path);
- 	/*
- 	 * We need to walk through all the hierarchy to not miss any relevant
-@@ -912,27 +950,28 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 		 * foot.
- 		 */
- 		if (unlikely(is_dom_check &&
--			     no_more_access(
--				     layer_masks_parent1, layer_masks_child1,
--				     child1_is_directory, layer_masks_parent2,
--				     layer_masks_child2,
--				     child2_is_directory))) {
-+			     no_more_access(data->layer_masks_parent1,
-+					    layer_masks_child1,
-+					    child1_is_directory,
-+					    data->layer_masks_parent2,
-+					    layer_masks_child2,
-+					    child2_is_directory))) {
- 			/*
- 			 * Now, downgrades the remaining checks from domain
- 			 * handled accesses to requested accesses.
- 			 */
- 			is_dom_check = false;
--			access_masked_parent1 = access_request_parent1;
--			access_masked_parent2 = access_request_parent2;
-+			access_masked_parent1 = data->access_request_parent1;
-+			access_masked_parent2 = data->access_request_parent2;
- 
- 			allowed_parent1 =
- 				allowed_parent1 ||
- 				scope_to_request(access_masked_parent1,
--						 layer_masks_parent1);
-+						 data->layer_masks_parent1);
- 			allowed_parent2 =
- 				allowed_parent2 ||
- 				scope_to_request(access_masked_parent2,
--						 layer_masks_parent2);
-+						 data->layer_masks_parent2);
- 
- 			/* Stops when all accesses are granted. */
- 			if (allowed_parent1 && allowed_parent2)
-@@ -942,15 +981,15 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 		if (get_inode_id(walker_path.dentry, &id)) {
- 			allowed_parent1 =
- 				allowed_parent1 ||
--				unmask_layers_fs(domain, id,
-+				unmask_layers_fs(data->domain, id,
- 						 access_masked_parent1,
--						 layer_masks_parent1,
-+						 data->layer_masks_parent1,
- 						 walker_path.dentry);
- 			allowed_parent2 =
- 				allowed_parent2 ||
--				unmask_layers_fs(domain, id,
-+				unmask_layers_fs(data->domain, id,
- 						 access_masked_parent2,
--						 layer_masks_parent2,
-+						 data->layer_masks_parent2,
- 						 walker_path.dentry);
- 		}
- 
-@@ -1001,26 +1040,23 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 	}
- 	path_put(&walker_path);
- 
--	/*
--	 * Check CONFIG_SECURITY_LANDLOCK_LOG to enable elision of
--	 * log_request_parent* and associated caller's stack variables thanks to
--	 * dead code elimination.
--	 */
- #ifdef CONFIG_SECURITY_LANDLOCK_LOG
--	if (!allowed_parent1 && log_request_parent1) {
--		log_request_parent1->type = LANDLOCK_REQUEST_FS_ACCESS;
--		log_request_parent1->audit.type = LSM_AUDIT_DATA_PATH;
--		log_request_parent1->audit.u.path = *path;
--		log_request_parent1->access = access_masked_parent1;
--		log_request_parent1->layer_masks = layer_masks_parent1;
-+	if (!allowed_parent1 && data->log_request_parent1) {
-+		data->log_request_parent1->type = LANDLOCK_REQUEST_FS_ACCESS;
-+		data->log_request_parent1->audit.type = LSM_AUDIT_DATA_PATH;
-+		data->log_request_parent1->audit.u.path = *data->path;
-+		data->log_request_parent1->access = access_masked_parent1;
-+		data->log_request_parent1->layer_masks =
-+			data->layer_masks_parent1;
- 	}
- 
--	if (!allowed_parent2 && log_request_parent2) {
--		log_request_parent2->type = LANDLOCK_REQUEST_FS_ACCESS;
--		log_request_parent2->audit.type = LSM_AUDIT_DATA_PATH;
--		log_request_parent2->audit.u.path = *path;
--		log_request_parent2->access = access_masked_parent2;
--		log_request_parent2->layer_masks = layer_masks_parent2;
-+	if (!allowed_parent2 && data->log_request_parent2) {
-+		data->log_request_parent2->type = LANDLOCK_REQUEST_FS_ACCESS;
-+		data->log_request_parent2->audit.type = LSM_AUDIT_DATA_PATH;
-+		data->log_request_parent2->audit.u.path = *data->path;
-+		data->log_request_parent2->access = access_masked_parent2;
-+		data->log_request_parent2->layer_masks =
-+			data->layer_masks_parent2;
- 	}
- #endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 
-@@ -1036,7 +1072,9 @@ static int current_check_access_path(const struct path *const path,
- 	const struct landlock_cred_security *const subject =
- 		landlock_get_applicable_subject(current_cred(), masks, NULL);
- 	struct layer_masks layer_masks;
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	struct landlock_request request = {};
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 
- 	if (!subject)
- 		return 0;
-@@ -1044,12 +1082,21 @@ static int current_check_access_path(const struct path *const path,
- 	access_request = landlock_init_layer_masks(subject->domain,
- 						   access_request, &layer_masks,
- 						   LANDLOCK_KEY_INODE);
--	if (is_access_to_paths_allowed(subject->domain, path, access_request,
--				       &layer_masks, &request, NULL, 0, NULL,
--				       NULL, NULL))
-+	struct path_access_check_data data = {
-+		.domain = subject->domain,
-+		.path = path,
-+		.access_request_parent1 = access_request,
-+		.layer_masks_parent1 = &layer_masks,
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+		.log_request_parent1 = &request,
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	};
-+	if (is_access_to_paths_allowed(&data))
- 		return 0;
- 
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	landlock_log_denial(subject, &request);
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 	return -EACCES;
+diff --git a/security/landlock/ruleset.c b/security/landlock/ruleset.c
+index 6dea3456b4b4..3f1d06620e78 100644
+--- a/security/landlock/ruleset.c
++++ b/security/landlock/ruleset.c
+@@ -289,6 +289,45 @@ int landlock_store_rule(struct landlock_rules *const rules,
+ 	return 0;
  }
  
-@@ -1239,7 +1286,9 @@ static int current_check_refer_path(struct dentry *const old_dentry,
- 	struct path mnt_dir;
- 	struct dentry *old_parent;
- 	struct layer_masks layer_masks_parent1 = {}, layer_masks_parent2 = {};
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	struct landlock_request request1 = {}, request2 = {};
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
++static struct landlock_rule *find_rule_in_tree(const struct rb_root *const root,
++					       const struct landlock_id id)
++{
++	struct rb_node *node = root->rb_node;
++
++	while (node) {
++		struct landlock_rule *this =
++			rb_entry(node, struct landlock_rule, node);
++
++		if (this->key.data == id.key.data)
++			return this;
++		if (this->key.data < id.key.data)
++			node = node->rb_right;
++		else
++			node = node->rb_left;
++	}
++	return NULL;
++}
++
++/**
++ * landlock_find_rule - Look up a rule in stable rule storage
++ *
++ * @rules: Storage kept alive and unchanged by the caller.
++ * @id: Rule identifier to look up.
++ *
++ * Return: A matching rule with the lifetime of @rules, or NULL.
++ */
++const struct landlock_rule *
++landlock_find_rule(const struct landlock_rules *const rules,
++		   const struct landlock_id id)
++{
++	const struct rb_root *root;
++
++	root = landlock_get_rule_root((struct landlock_rules *)rules, id.type);
++	if (IS_ERR(root))
++		return NULL;
++	return find_rule_in_tree(root, id);
++}
++
+ static void build_check_layer(void)
+ {
+ 	const struct landlock_layer layer = {
+diff --git a/security/landlock/ruleset.h b/security/landlock/ruleset.h
+index c7d1eaaf8fe3..231e638f6509 100644
+--- a/security/landlock/ruleset.h
++++ b/security/landlock/ruleset.h
+@@ -235,6 +235,10 @@ int landlock_copy_rules(struct landlock_rules *const dst,
  
- 	if (!subject)
- 		return 0;
-@@ -1278,13 +1327,21 @@ static int current_check_refer_path(struct dentry *const old_dentry,
- 			subject->domain,
- 			access_request_parent1 | access_request_parent2,
- 			&layer_masks_parent1, LANDLOCK_KEY_INODE);
--		if (is_access_to_paths_allowed(subject->domain, new_dir,
--					       access_request_parent1,
--					       &layer_masks_parent1, &request1,
--					       NULL, 0, NULL, NULL, NULL))
-+		struct path_access_check_data data = {
-+			.domain = subject->domain,
-+			.path = new_dir,
-+			.access_request_parent1 = access_request_parent1,
-+			.layer_masks_parent1 = &layer_masks_parent1,
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+			.log_request_parent1 = &request1,
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+		};
-+		if (is_access_to_paths_allowed(&data))
- 			return 0;
+ void landlock_free_rules(struct landlock_rules *const rules);
  
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 		landlock_log_denial(subject, &request1);
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 		return -EACCES;
- 	}
- 
-@@ -1323,15 +1380,26 @@ static int current_check_refer_path(struct dentry *const old_dentry,
- 	 * parent access rights.  This will be useful to compare with the
- 	 * destination parent access rights.
- 	 */
--	if (is_access_to_paths_allowed(
--		    subject->domain, &mnt_dir, access_request_parent1,
--		    &layer_masks_parent1, &request1, old_dentry,
--		    access_request_parent2, &layer_masks_parent2, &request2,
--		    exchange ? new_dentry : NULL)) {
-+	struct path_access_check_data data = {
-+		.domain = subject->domain,
-+		.path = &mnt_dir,
-+		.access_request_parent1 = access_request_parent1,
-+		.access_request_parent2 = access_request_parent2,
-+		.layer_masks_parent1 = &layer_masks_parent1,
-+		.layer_masks_parent2 = &layer_masks_parent2,
-+		.dentry_child1 = old_dentry,
-+		.dentry_child2 = exchange ? new_dentry : NULL,
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+		.log_request_parent1 = &request1,
-+		.log_request_parent2 = &request2,
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	};
-+	if (is_access_to_paths_allowed(&data)) {
- 		dput(old_parent);
- 		return 0;
- 	}
- 
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	if (request1.access) {
- 		request1.audit.u.path.dentry = old_parent;
- 		landlock_log_denial(subject, &request1);
-@@ -1340,6 +1408,7 @@ static int current_check_refer_path(struct dentry *const old_dentry,
- 		request2.audit.u.path.dentry = new_dir->dentry;
- 		landlock_log_denial(subject, &request2);
- 	}
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 	dput(old_parent);
- 
- 	/*
-@@ -1752,7 +1821,9 @@ static int hook_unix_find(const struct path *const path, struct sock *other,
- 	const struct landlock_domain *dom_other;
- 	const struct landlock_cred_security *subject;
- 	struct layer_masks layer_masks;
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	struct landlock_request request = {};
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 	static const struct access_masks fs_resolve_unix = {
- 		.fs = LANDLOCK_ACCESS_FS_RESOLVE_UNIX,
- 	};
-@@ -1794,12 +1865,21 @@ static int hook_unix_find(const struct path *const path, struct sock *other,
- 	unix_state_unlock(other);
- 
- 	/* Checks the connections to allow-listed paths. */
--	if (is_access_to_paths_allowed(subject->domain, path,
--				       fs_resolve_unix.fs, &layer_masks,
--				       &request, NULL, 0, NULL, NULL, NULL))
-+	struct path_access_check_data data = {
-+		.domain = subject->domain,
-+		.path = path,
-+		.access_request_parent1 = fs_resolve_unix.fs,
-+		.layer_masks_parent1 = &layer_masks,
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+		.log_request_parent1 = &request,
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	};
-+	if (is_access_to_paths_allowed(&data))
- 		return 0;
- 
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	landlock_log_denial(subject, &request);
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 	return -EACCES;
- }
- 
-@@ -1860,7 +1940,9 @@ static int hook_file_open(struct file *const file)
- 		optional_access;
- 	const struct landlock_cred_security *const subject =
- 		landlock_get_applicable_subject(file->f_cred, any_fs, NULL);
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	struct landlock_request request = {};
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 
- 	if (!subject)
- 		return 0;
-@@ -1882,12 +1964,18 @@ static int hook_file_open(struct file *const file)
- 
- 	full_access_request = open_access_request | optional_access;
- 
--	if (is_access_to_paths_allowed(
--		    subject->domain, &file->f_path,
--		    landlock_init_layer_masks(subject->domain,
--					      full_access_request, &layer_masks,
--					      LANDLOCK_KEY_INODE),
--		    &layer_masks, &request, NULL, 0, NULL, NULL, NULL)) {
-+	struct path_access_check_data data = {
-+		.domain = subject->domain,
-+		.path = &file->f_path,
-+		.access_request_parent1 = landlock_init_layer_masks(
-+			subject->domain, full_access_request, &layer_masks,
-+			LANDLOCK_KEY_INODE),
-+		.layer_masks_parent1 = &layer_masks,
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
-+		.log_request_parent1 = &request,
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
-+	};
-+	if (is_access_to_paths_allowed(&data)) {
- 		allowed_access = full_access_request;
- 	} else {
- 		/*
-@@ -1919,9 +2007,11 @@ static int hook_file_open(struct file *const file)
- 	if (access_mask_subset(open_access_request, allowed_access))
- 		return 0;
- 
-+#ifdef CONFIG_SECURITY_LANDLOCK_LOG
- 	/* Sets access to reflect the actual request. */
- 	request.access = open_access_request;
- 	landlock_log_denial(subject, &request);
-+#endif /* CONFIG_SECURITY_LANDLOCK_LOG */
- 	return -EACCES;
- }
- 
++const struct landlock_rule *
++landlock_find_rule(const struct landlock_rules *const rules,
++		   const struct landlock_id id);
++
+ /**
+  * landlock_get_rule_root - Get the root of a rule tree by key type
+  *
 -- 
 2.56.1
 
