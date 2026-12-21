@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778038;
-	b=sRv+kTC5G1Mm4m6L8ekJgDuZ/fxpT53F/S6ut3dN0Sj1doWuNnUqzOziZ3la7VOpNZ7g
-	 ewVhyMUfdVvvXSwQnqYajJQBRRa1cmUTJVne7q81+jDgNDmK4Y2pg8G6eAXjRjPgRNVri
-	 iPlF40fWy6CWpIddieCOdZIvX6+4XC63YAr9n20f3+8NNqXCg0900Xtu6kVXwKW9orCia
-	 IznzWeEL5NTnMex0PGuq27GZG1s4wBZOUNACeUIu/ZcQjY6Wr0la8H8K0zG46uNJce/8O
-	 rEhnLmV+xgVcyB/krt/TtewQqGHh4sBEvO4gKJExwUlHXPL4SHDAO91ytegL5QyiJoA==
+	t=1797818851;
+	b=0YGUXCI1SPW6Lygo0T/LInByVwM6aZSa/LofSutnP3pz68WNfFic7Rz09h1weLcbNjqg
+	 BQYm6ZsEgKDzivo70MUc43bNLLuuabp4GF5+m0Ha+GcnDYnuNRpt+h9ZA4vRb1DaGHhCH
+	 xeLp+qmCv6XoqObSxN4hAaS/PmqqTRwrhflYrh8OXEKlTz0D1Ql9I0UZTRlOW2SpvcUD7
+	 qQG0h8v2/w+AXOw+/b1jbXcFCaZzz09yaRkVT0jC/ldBzkOUEY1d95RbFbh+8vxmLMj9t
+	 Gj2F1n1XKqcW3YfqVoxYD+eL+RY/t1eEWK9WnC0v37UaAGS+slD0n4CVZFm9zhjaBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778038;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PlRRr2vzGMkc4O/ieXfmmNxG68OeE0Rl/kP3vVYfdLQ=;
-	b=hLC3ZP62ON/g1T0L/UBE88wPBluiz+lyB+sBifUsdTLDMunPpfHWdWmcWNkUnEtOXpFW
-	 6e1aFX2OD0Hxo6gXdZPUDb1+t0VjLUBiVECUMmP4NChICC+T+0srlmEnlDe2CDiTvBlUS
-	 WxJAZqyJJLrdzHQn0XoGIlPXuhQ6wFZcu0Vyleh2cMa45DbGMHaTj6f0NuGo9Vm3k44HG
-	 bWljxAMUNCFXrFrBkNBs0nnoKsYx3ecXncLD4eeQpczdxiMdhkP1TxpjXQPdDF0LRIUhv
-	 hK8Atmm746nUDkeBNREG3V7U5D16wj4voBH5UZT9B311nUfjHviouPzcMbqNKwE7ONw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818851;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qwjrbffKkj2qyqJTArIJ7K9DOELRc417PS7U2P7a+qM=;
+	b=wPiHGQg7gxPXx/S+iI41nGaWWlOgHjh5MDOou4Mg3wGM49anCujdLqR9G4OYPQVI0gEh
+	 +8jyj7/cvVeiAonpj3N8LJksm6y5aSWAOCs/X8rGaBygY3K/p5MsEhjI2OqZcLawvlZVU
+	 YaDXJ1n1200MlvAiXQ548Ve7z9OyV5sLtFw/cf7t5hCor+kt8PEN79ucHc2PMwiDnVCzn
+	 PZczCGpmJvtFuMx+z8gEFmZx0D/ZTgmJzDeKJGJq8a+ZF244XpqkI1f8tTzPyuf2VI0z2
+	 zMA2CfbtzZoLx8gSnLEfi+xXHKTZr7cwQ39F/V/rua40N4mYTtYJ+dZxS2SSqnCjlrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Al9sJ8x4;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E63606A6A2;
-	Sun, 20 Dec 2026 14:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6E63606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26188606A31A;
+	Mon, 21 Dec 2026 02:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26188606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Al9sJ8x4
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797778027; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=PlRRr2vzGMkc4O/ieXfmmNxG68OeE0Rl/kP3vVYfdLQ=;
-	b=Al9sJ8x47FueFtkUqciKuNjkcRcTCpg4BKKpGY8BXmiUSx4o4foiX82Bkf2ZkC/ZxH0ec6oQv32eFMoCdiG9hARy4xX62qXglp2WOEnovZmj7tFq5ugfvb15KNpkOQLc6ueAteUFggR6GkXfj6HdCagRTN3fKDBWUsZRFZiyj78=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R571e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi8W_1797778023;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi8W_1797778023 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 22:47:05 +0800
-From: fangyu.yu@linux.alibaba.com
-To: anup@brainfault.org,
-	atish.patra@linux.dev,
-	andrew.jones@linux.dev,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr
-Cc: corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	fangyu.yu@linux.alibaba.com,
-	guoren@kernel.org,
-	kvm-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797818841; bh=gJaSLBTNGDp4xps86Lc4jni7TeAWXlujMDunZAu8Np8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=TQOq8wSmUTBIuStygr6PDCMkah7vKgfZ2C0AGVCkFJGPj38be3gcgT1QN+LYdrtSV
+	 aTqtkwhN8iPH7ZqK21QMIT306p2VBsIE+PDWzbOPvB4qXnAfEhEEyJmHPpGf+dyGS6
+	 IhJKDRWietGIopV4Npfw6O4OSrAxHP4jt1nnXwDul2o+xVMhsdy592WBWEfwMpUgl/
+	 6lJDmlL7oAW66whOVh0BNuhPJ6xVU45sO243tZI/n16DZJLHAY4oBZXIXjws0gQjmk
+	 dPSYJzvQgokcmToxbgw+UzAppFBEVUnS1nUvhRsHxgjIBkQ2ka1fTUM+bhgy4ZjC0T
+	 fhRIsM188QZyQ==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id E8C489C4; Sun, 20 Dec 2026 20:07:21 -0600 (CST)
+Date: Sun, 20 Dec 2026 20:07:21 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
 	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 6/7] KVM: riscv: selftests: Add SBI PMU state to get-reg-list test
-Date: Sun, 20 Dec 2026 22:46:33 +0800
-Message-Id: <20261220144634.46306-7-fangyu.yu@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
-References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <ayiJ2TSMqSwcV6EK@hallyn.com>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org>
+ <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -79,83 +91,56 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 
-From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
+> >
+> > I think you're right about the hooks. NNP needs them because an LSM policy
+> > may rely on it, but nobody can rely on a new flag that's documented to
+> > go away with the next user namespace.
+> >
+> > I'd want two things from it:
+> >
+> > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> >   would keep reporting only NNP.
+> > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+> >   and io_uring.
+> 
+> I think this latter one may almost completely defeat the purpose.
+> 
+> I thought about all this yesterday and overnight, and here's a sort of
+> philosophical answer in the form of a counterfactual scenario:
+> 
+> Suppose we we back in time (or had enormous staffing or, um, enormous
+> LLM resources) and we designed a spiritually Linux-like system from
+> scratch.  And we wanted to get the security model right, remembering
+> all the lessons from the last few decades.  I bet we would settle on
+> something where exec (or spawn) just starts a process and does nothing
+> that that a process couldn't do itself.  The evolution of a task's
 
-The number of PMU hardware slots depends on the virtual PMU layout.
-Read the global state after enabling the extension and build the
-expected counter register list from the reported number of slots.
-Exclude the time CSR and print symbolic names for the PMU registers.
+I haven't read this thread in enough detail, but felt I should point out
+that this idea flies in the face of "type enforcement" in systems like
+selinux, a well thought out and studied system where the new execution
+domain very much is dependant on what is being executed.  Exec is in
+fact the main place where auto transitions happen.
 
-Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
----
- .../selftests/kvm/riscv/get-reg-list.c        | 31 ++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+Can you be a bit more precise about what you do propose as the
+credential or privilege switching mechanism?  It sounds like you are
+suggesting that new privilege only comes in a VM or a container?  So
+once init launches something, it can never change privilege again?
 
-diff --git a/tools/testing/selftests/kvm/riscv/get-reg-list.c b/tools/testing/selftests/kvm/riscv/get-reg-list.c
-index 71e5969142b3..8ff5e284134f 100644
---- a/tools/testing/selftests/kvm/riscv/get-reg-list.c
-+++ b/tools/testing/selftests/kvm/riscv/get-reg-list.c
-@@ -281,6 +281,19 @@ void finalize_vcpu(struct kvm_vcpu *vcpu, struct vcpu_reg_list *c)
- 
- 		/* Try to enable the desired extension */
- 		__vcpu_set_reg(vcpu, feature, 1);
-+		if (s->feature_type == VCPU_FEATURE_SBI_EXT &&
-+		    s->feature == KVM_RISCV_SBI_EXT_PMU) {
-+			struct kvm_riscv_sbi_pmu_state pmu;
-+
-+			rc = __vcpu_get_reg(vcpu, KVM_REG_RISCV_SBI_PMU_GLOBAL, &pmu);
-+			__TEST_REQUIRE(!rc, "No SBI PMU migration state");
-+			TEST_ASSERT(pmu.num_hw_ctrs <= KVM_RISCV_PMU_MAX_HW_CTRS,
-+				    "Invalid PMU counter count");
-+			s->regs_n = 2;
-+			for (int j = 0; j < pmu.num_hw_ctrs; j++)
-+				if (j != 1)
-+					s->regs[s->regs_n++] = KVM_REG_RISCV_SBI_PMU_COUNTER(j);
-+		}
- 
- skip:
- 		/* Double check whether the desired extension was enabled */
-@@ -812,6 +825,16 @@ void print_reg(const char *prefix, __u64 id)
- 	TEST_ASSERT((id & KVM_REG_ARCH_MASK) == KVM_REG_RISCV,
- 		    "%s: KVM_REG_RISCV missing in reg id: 0x%llx", prefix, id);
- 
-+	if (id == KVM_REG_RISCV_SBI_PMU_GLOBAL) {
-+		printf("\tKVM_REG_RISCV_SBI_PMU_GLOBAL,\n");
-+		return;
-+	}
-+
-+	if ((id & ~0xffffULL) == KVM_REG_RISCV_SBI_PMU_COUNTER(0)) {
-+		printf("\tKVM_REG_RISCV_SBI_PMU_COUNTER(%llu),\n", id & 0xffffULL);
-+		return;
-+	}
-+
- 	switch (id & KVM_REG_SIZE_MASK) {
- 	case KVM_REG_SIZE_U32:
- 		reg_size = "KVM_REG_SIZE_U32";
-@@ -961,6 +984,12 @@ static __u64 sbi_base_regs[] = {
- 	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_EXT | KVM_REG_RISCV_SBI_SINGLE | KVM_RISCV_SBI_EXT_VENDOR,
- };
- 
-+static __u64 sbi_pmu_regs[1 + KVM_RISCV_PMU_MAX_HW_CTRS] = {
-+	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_EXT |
-+		KVM_REG_RISCV_SBI_SINGLE | KVM_RISCV_SBI_EXT_PMU,
-+	KVM_REG_RISCV_SBI_PMU_GLOBAL,
-+};
-+
- static __u64 sbi_sta_regs[] = {
- 	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_EXT | KVM_REG_RISCV_SBI_SINGLE | KVM_RISCV_SBI_EXT_STA,
- 	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_STATE | KVM_REG_RISCV_SBI_STA | KVM_REG_RISCV_SBI_STA_REG(shmem_lo),
-@@ -1225,7 +1254,7 @@ static struct vcpu_reg_list config_sbi_##ext = {		\
- 
- KVM_SBI_EXT_SUBLIST_CONFIG(base, V01);
- KVM_SBI_EXT_SUBLIST_CONFIG(sta, STA);
--KVM_SBI_EXT_SIMPLE_CONFIG(pmu, PMU);
-+KVM_SBI_EXT_SUBLIST_CONFIG(pmu, PMU);
- KVM_SBI_EXT_SIMPLE_CONFIG(dbcn, DBCN);
- KVM_SBI_EXT_SIMPLE_CONFIG(susp, SUSP);
- KVM_SBI_EXT_SIMPLE_CONFIG(mpxy, MPXY);
--- 
-2.50.1
+There's a strong push right now to use large centralized network
+services to hand out credentials and resources (like user namespace
+ranges) and ban setuid (or filecap) executables entirely.  I've also
+previously submitted p9auth patches, but centralized services have
+their downsides (for instance challenge in providing separation that
+TE provides) and completely lose their advantage when they become
+large, complicated, consolidated, and frequently updated.  So I'm
+curious what you're envisioning.
 
+-serge
