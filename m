@@ -1,116 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926254;
-	b=ea/7Egxg3+9bt12JGFnuG7yZc4247qWpTwjSQnbFfF+QfVqafIThMQDAeipSUEXCfDNb
-	 SQohQlHjid80fCtz+dU2Cvqy5aDHOybv4su005+8/eNPo1+CF0+5psBENzG7OzO7a691N
-	 2mdBN5oCz11osYfu1B4UWgPCaRKVFBRd3adwx2daDC/s15YdVlS9FGGzjmuTqcsY1soiJ
-	 hobNRanC3FfGqk8Lh0SBi+jTi8MusYVYU4XQjB81AGzR5fNPIjm6oZv1rBW4aM4W/v9Hq
-	 voAWhpmVc8Q539K1epYd2ofnF8mALGF0JvTpBiS2gZP0SEu+cUd8rNdbQLSPOnATQQg==
+	t=1797926261;
+	b=ovLUS7RKd39b9g6MMVcZM29lw9g42LwyRh46x8xYGSK7G9J6kA6XeS65r8xLt7u/E7PS
+	 JzhYwfaeb8CGWDFdQfeB3Mg37wZNndUp6JBatuKdVjdKPG7uIV74+tZoPikXsaZy+NI1z
+	 ChGQqmDbGeKibZo63fna9tPiafrMNLRz3iRxGGcmNXWHAOSH8qNzswoVlpMLr5JSd8bmS
+	 CHU6xh0bKwQ7KIcCTiQ6dJ7xhWMoXAvknyVQ8s1nn49Hl0a5yrNa7DM0Dj2Stehkldgnv
+	 N+fox+TXZ83UN1bgvQNIP1mqzooJsqq0d9H6FwFAlxEqhxSpm/rku7vHscpMeILLZmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926261;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7OK/FJjdq71vfpDluR9l6WEe13IJ4iHHkytVJQgfBO0=;
-	b=HufRyVse+sTHo2FD2Lks67u9Y/kA2hx8S/2rLhbanLsoBVZ9Xoo7K71MZ2ZWaKp8jrHb
-	 nnWhofq2AhwJP+vW9iuPhpbNUl14/1cpoobTorckIl14DF/bjZFIGWfU9wHferLBAi52v
-	 WLELHgJVWGhh6kyxlnaZigttApt2nxG7neD4cm8gX9PZ9IJAyhXgJQymLJLslaY1Twhup
-	 CQFCmGm057vPo44f6jZQZfsEFE0zsMPqGR+Zpp30EapdUtAGHJMAf5fzhgLE81TRULt7e
-	 cDabiXXdLh6TuvecvLFyBUArLRm9zFTE/UVnd/qzxHFRAfYzmSczqiiYvz3sXYPS34g==
+	bh=2fY/UhSELVejSq/6ckZ/aJk1EsrnvzyvjLaKd3J63Uk=;
+	b=gCWh/00XfmhUYEFpxsOIeIvE8+2n2U+O0QQJa2YPFfjqus1vAN1OQLNBCV9IOY6ppA9i
+	 dNuBz0TtxHYtkRTDtRxNZS+cUKjhffSZPMYdJ0n2nDcIksWJW7OSVndaHPnM6ZRMffg8n
+	 TF3rfnRkVE0IFS2CKALBJVfvaPbzLK65ng9wgP+UlThSlvIY2ntWbDf1YJVgxkHIuPwf9
+	 uX/fVxjl+5qjjyWuJZu2KoaNwvOxHFrVb0ulpvrj0gLc4O/GGAlS4331KeI40hl8D89qs
+	 OEq8+5HjVd6k7ZIDRHmvUjm0ehSq797+l6vHJMpju8DUYBnHtw/TXFWjjzOuK9ATWgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=JohnEricson.me;
 	spf=pass smtp.mailfrom=JohnEricson.me;
-	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Ye7qAYe1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Tm3MRxVS;
+	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=HswcBHdF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=J2GEwFcQ;
 	arc=none smtp.remote-ip=202.12.124.158
 Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7235C606A336
-	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 07:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7235C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B48606A684
+	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 07:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B48606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Ye7qAYe1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Tm3MRxVS
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B9A937A0193
-	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 02:57:33 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=HswcBHdF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=J2GEwFcQ
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id D64377A016D
+	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 02:57:39 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 02:57:33 -0500
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 02:57:39 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
 	 h=cc:cc:content-transfer-encoding:content-type:content-type
 	:date:date:from:from:in-reply-to:in-reply-to:message-id
 	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1797926252; x=1798012652; bh=7OK/FJjdq71vfpDluR9l6WEe13IJ4iHH
-	kytVJQgfBO0=; b=Ye7qAYe1m8VrvEsoZfnkj+eyr/E+S2KcVlopjtv4X4PBZUYT
-	xbnpcIII2S+ucI6VLv6Hl+1XzPw3qZHAi9fJapRLTX8KullIhIu39ds/gBWrxPOj
-	hS9AbtkTeRNUhQmSIATjfZjPSWe9lfOvaZYqGdeqhgApKIui3l8hIMC441SVXRg9
-	gt/8QzeBmmRM2X0we+cPhwZS364dJ2ocXUsWOtnqPfqZqDb+0iJEz9RQm9H1FyMm
-	gElb/3xVpE+gDBKQKXqLo61OySHwQaFgm9QRZfaxBEiVnCQ3zlb5z4a1gUi8qfeA
-	givtd3sn2Tq9G2XwgmSBt1w0bu3qL1c9yvw0iA==
+	 t=1797926258; x=1798012658; bh=2fY/UhSELVejSq/6ckZ/aJk1Esrnvzyv
+	jLaKd3J63Uk=; b=HswcBHdFs97md/+lTR9TB6mRDeowZVHZwBeZYCLaqu6iekFD
+	+SBNSlreP2ptnADdYzxKlSSmyrElNObINsoYv1avtNUOzsn1d8hsuKXd1O36gIho
+	Q2csIOsQ4slQmA9X2ywdnHvtp6voNeAhbTIuVfgprc3I1C57aafv8+jlL6KZXMDe
+	aZ/DYm7JoP9oU4nbYUR6jOwTBDNZ91lHY6Fcus9nG44VOaJ2EOEHcJdcQFnoowwA
+	i0+IQGCSJzAaY/VhNlHCp06//4CB2s+YmyuaJtdnPyKqqDKOxmMDjJxW9y22MMSp
+	w1E8HVV6P03UYvkMEPtttKA5mRYpSUUj2SX6Jg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797926252; x=
-	1798012652; bh=7OK/FJjdq71vfpDluR9l6WEe13IJ4iHHkytVJQgfBO0=; b=T
-	m3MRxVSHx8QL3BjJVXrf3ihSsqZVaHKHdg6XDUpoF+ZvBmAp3Amnoi8MR+bH3wNY
-	ChIy15AooKn5hTBh1TnvN7QMJ0J4/0gzmZOLVPv85p/+2ITKegYyxIU7b3siX5xv
-	VXQKFn3jzFz0nWbIGpCGSiXyV6G6NGfydxdZ2OlXWDIiwrlmrHfcwo2JsIYzvGlT
-	SLSQM4p5IMGHcVPyiP0Yc36jXc996AbyDW/hu7oLo/rFIjbX/8OGXCZu0xSaK7zl
-	kk9in5pBZ7DlrXcLJRfWu2MUrPUG3WNFMoEp2dPrOwBMhJMxQGTN2jYoGoBSFxxX
-	ErvpzxTTI6qmCmnGXq3/Q==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797926258; x=
+	1798012658; bh=2fY/UhSELVejSq/6ckZ/aJk1EsrnvzyvjLaKd3J63Uk=; b=J
+	2GEwFcQ2MfIqVTAAg7/ePr3ZO1OVEJ6HrHP/b/YPw4e3387fBwZ79yfc26Y4rZHw
+	xpA3Hq6iXo6BW0k19vog4nZ5LJZ360Cl3itWe6ydBzTh5DCwm6P5TOfqKocrHkmo
+	kDAtZS4lAUEGME7GaKqim2okkAB7Cp5KWz/7Mr03WxGC67B58V7/X3T4pqG8Tvzx
+	4UX1H7M++5nrjdAeAFjeMefWVbeZbYBR3PGO1xeD2em0rE42zVKwhJhY9xhspYiU
+	+xlyzI4z2JknwAHhJApl6cnbQznd4ngrKYQ3z+upaRBG57RpAAPbIe6015IVtdYh
+	Msp86B9uCIuzcW5Sqh0tg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=johnericson.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797926252; d=johnericson.me;
+DKIM2-Signature: i=1; m=1; t=1797926258; d=johnericson.me;
 	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
 	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ZWlu3NpkmzZ7wrjApNhTHPJi0gPuQ9CSf47BMCOwUbBJjvA
-	+lfjpdwAXOLoqcnO354BQhR/A7AvHFuMJEL5c1xWpr3hAEYK9Z2lcitTkoopCp4F
-	MrUhFbFH8qDCT3SS+Rv9N/b9nuj9v0jRqZC7rsFGICYdxG4XEelSn6IhOltjAnHT
-	pHS2RDal2NR86+qOBghODaoZ8dPqiPI7fQvIwiUO/8KKUDHy0EqiDYT3XaFwaI4f
-	e5uuizxJOsDebMTrR20zX9vqjqzAWaYRxFnGG94lJj1HzfxDOsm4vOVkP3S0/7RW
-	9uuH3pwvRG5fonasJSMI0MLwt2iHJEazDnm/eqQ==;
+	s=fm3:rsa-sha256:NDTHOBH9WkpMGhC/HeTbhSZTF+yrCklujHGcdgfX2z9+luk
+	diRbaWIzyOs4l1PXNi6I71K+hS5YTECslfKCJ0/rkuDkASMcdXct12gTkFNc2prj
+	PfXyyetYGRfTbMpWjmrvdHD0Yr6pBPXuT8KdoTXvztBeJ/k82DpE1bZU3IxfNLDT
+	/6AbCax1iSSMgM1ZJmmjaqn0DXEPk/ogR8uYOw699+d3EuDzjmOUNpflaohRl8tL
+	pNLO8YTMukahr2EblF+FZAr2VwcQFwILRnQlG1OeJjGqWevsVK6UpZm05LJS1Pam
+	20BMEnh7RCxYaFbvES4rS4wbToZARv1UVw9A3Qg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:2aXWPepeDz2n3movVd6OGv17d8IzgX5P80nF0eI5E7I=:K2EvQGLW2iiahccKXLO/5W50Cl+QzyMLg0KrCFDGwlc=;
-X-ME-Sender: <xms:bC0qay50ZzuePTnNMsFSKhj4k30McGse8ADg49fO6xeRqtaaKXwUXA>
-    <xme:bC0qa-1hYxl-PdrNYJQMQbsVFp-t1bflSWej4M4mEnJ4UURQPw-XouggZKN4Z9DZc
-    bBvWGTPt-3dhsrCEU8_zp6Ap3cS5SujwRhKUdO3aw-MeuWZZJFuH26c>
-X-ME-Received: <xmr:bC0qa1pryf3E8QiBHFZeUIB8pul4Frsyda-1SzaHD-YXIpYljPsPg-66ul0P>
+Message-Instance: m=1; h=sha256:DiT15LfCJOiAF3l+NgbWsoXuFJUPEwWd/SN+iEN/qB0=:O6KTUoIoWuDK9AcRsv+3fS7c1Xow/DK9KSfPRkLdgXI=;
+X-ME-Sender: <xms:ci0qawF3hwOaxyo1IW6RxsMncwYpw2GaeCVXygZQQlCBtJC2Z9aiiQ>
+    <xme:ci0qawL3pGylBhizbprfJJMCSG0ySCQiJxltTCYaOBC8CePicPeixo-xmLYwg1M5E
+    kyuwAybG6eVlL5XAgN3mcrtaL2o6lItP_QxQbKxOhmOyBPTa_qfgXFf>
+X-ME-Received: <xmr:ci0qazGOjsdyfELPns1tBDqIUYZBLsb6IghRxrXI4nvYNkx58DufJ-ohmyLE>
 X-ME-Proxy-Cause: dmFkZTEOGw8qj7a8okKxs9lzCkgqyiPcpXdljshiaotfmCDPWArPEb9pFkHXTwACuh5Xwz
     4G2n2x/09AwfhYx93w72Qj/GSOj46iQ8F+Lo8y2nHAIJXxJAFs38MiTzlzlSKP17azeb4F
     rGj9O2DEf4YWATIp0S2q2lKs+KhLDeb/hh+oc0Di1oWqBoPp7WLbTZZw4l2NtFgOflsckz
     Eamfv/vfTZhpHfFWCK/Fbwh/1T1Fuf+TqTd4Ay4Q23peUDY+HDNeHNo/QKGNiuOGA94Pbt
-    lQldSjnwdDi5DY8nyCLvvtKklT+/tZ6qAhYx+D3Rvlp6M3Fq4XlPTucud6SBR6e61WygXb
-    XYt/F2xUMEU16NqEr7ZX6mZjbOG7s6gIKq2r8wvR8Pc4KovgqF12ymY8FBUG1S6g/uARUG
-    7cjavf7A/fRJTkwbmnLkQ3l5xdGk/dKxqZzbl12af/L6vG7tBjJYjIpRYpACUWKoaYYw2/
-    rl5s2TxmmfrjEL8dmfInonPXuralb+D3hWPdc2hBPj/qC2mIWvEa9EPciw7F0g3S7kSJi1
-    YHjcjNyP30xGhCG8vi8QwIkfColEr4isn+Mnrxylcw0M5CXJzyejfqGuK3hxkhFcoY1y3H
-    QVZY8IrqUqm41ygaDUFN0lkQLsE+pbGUVxM/OXd0JDvXYIgJWQuHblQAAGOg
-X-ME-Proxy: <xmx:bC0qa8UU3iezwyKgAOfHLYVEKC5CTTyhVBDBN7dGsc7mPVlwh7tgCw>
-    <xmx:bC0qayc-wt7141xV-W14ih8CJvB3rccF06cmQr6TPJ78M1j1nDWtag>
-    <xmx:bC0qa1C9P4WjE9y82zvPqYx-rbW3qsE0cinUt4ga57-LEmiObE8ykQ>
-    <xmx:bC0qa53DYnm0kasNoolq-_QjYcc0h9Bx_t1fDJ_jn_ymn3cS_Pakaw>
-    <xmx:bC0qa_6oSOHrxl5PyVwNf3DcWUcIaCHTRxYqxwgfDTwpRp655IMnvE1q>
+    lQldSjnwdDi5DY8nyCLvvtKklT+/tZ6qAhYx+D3Rvlp6M3Fq4XlPTucud6SBR6e61WygkF
+    0TjynNB6s0gn8ynckEp+lg6p23PRoK99sS4e+qhDdfl38Lc+NExxHxBHERc2+gMM1B+4bK
+    wmEo3ecS7A5Qlzx5cC/SxZE8G8Et+g6iq4DpDGV0K8dWokX+HpCpv0N6N1yxn326tGtQaj
+    Yb3Stjs9ANKTB6gPrWV0T3qju3EzHAKyUgder4TzbEn6AqKWL2JtvUVCY5xpadPSdBlhcZ
+    rRddoCafvI4tIdyMLZEV4LbYq4BGCdJet3CH0myz5pBeC52R6w2YKXzDrYR3iSCgXN+XMI
+    2cZnCLLWb060rgjigv5563qtVP1sMEA9NnDFwO5Xj/5jVpMvPjKAFqpOgwcQ
+X-ME-Proxy: <xmx:ci0qa05coLbo1QulzjhW3jZoYSbggtlthv1x1dtusHzySjmhXDX9cQ>
+    <xmx:ci0qa6nkzbC7PGjMVoeAVCNwzBBVo-VqMmOCOfqtwSmKsI8KCfM1LA>
+    <xmx:ci0qazua1P8WyW8Ts7uWpNzc-Z6q2tHoDH_ErboPdqGPRNMeBxyRew>
+    <xmx:ci0qa9TpOlPPxNSQfSknKrx52mXS3IoLdkGykLJS_Cata8WzN8h0bA>
+    <xmx:ci0qa-NsjOXz0UKGat6HEVCvbIc6XifBl6-X9kustg8r5cJ4-iA8KoWQ>
 Feedback-ID: ieb4144f1:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 02:57:31 -0500 (EST)
+ 22 Dec 2026 02:57:38 -0500 (EST)
 From: John Ericson <mail@JohnEricson.me>
-Date: Tue, 22 Dec 2026 02:56:51 -0500
-Subject: [PATCH RFC 3/4] nsproxy: let setns() enter the null mount
- namespace
+Date: Tue, 22 Dec 2026 02:56:52 -0500
+Subject: [PATCH RFC 4/4] selftests: add null mount namespace tests
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -122,7 +121,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-null-mount-namespace-v1-3-72d42cfeb1f9@Obsidian.Systems>
+Message-Id: <20261222-null-mount-namespace-v1-4-72d42cfeb1f9@Obsidian.Systems>
 References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 In-Reply-To: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 To: Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
@@ -147,288 +146,896 @@ Cc: autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
  John Ericson <mail@JohnEricson.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=9836;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=24813;
  i=mail@JohnEricson.me; h=from:subject:message-id;
- bh=K2EvQGLW2iiahccKXLO/5W50Cl+QzyMLg0KrCFDGwlc=;
+ bh=O6KTUoIoWuDK9AcRsv+3fS7c1Xow/DK9KSfPRkLdgXI=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghiSsK0HJNL8ArLkD8hZpDncaYj5ig
  cCfQK5OKb7cUQEAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QLkgSotyDbryVWOYADynzG4gDtzrWsi0WAPskcSe2XRV6D97FZKoE51DphnBt/jDEfbVYtrrbG1
- gJlrBTCtpCgI=
+ QKCWYSt4pIlDGd/k4nb482Ul9bvOXMlTt4mTfwIezcv1yud80LOog5X1ow/cp9tNtrcPIzFkAJk
+ crMpF5vZetA4=
 X-Developer-Key: i=mail@JohnEricson.me; a=openssh;
  fpr=SHA256:WOrtYhAGdLAWP8AigfIoVlLxWFnjbXf85XbhR8MKtZM
 
-First, add an FD_NULL_NS sentinel.
+Cover setns(FD_NULL_NS, CLONE_NEWNS):
 
-setns(FD_NULL_NS, CLONE_NEWNS) moves the caller into the null mount
-namespace, and also points its root and cwd at failfs. This matches how
-joining any (non-null) mount namespace resets those directories to the
-mount namespace's root. (This is only for regularity, not an invariant:
-fchroot() and fchdir() may set them elsewhere later.)
+- nstype validation
 
-There is no namespace to infer a type from, so nstype 0 fails with
--EINVAL. Other (explicit) nstypes besides CLONE_NEWNS also fail, because
-mount namespaces are the only type of null namespace supported at this
-time. (It is expected that others might be supported in the future.)
+- the no_new_privs requirement, and that CAP_SYS_CHROOT in a user
+  namespace joined by the same setns() call replaces it
 
-setns() with CLONE_NEWNS and a pidfd targeting a task that is not in any
-mount namespace (null namespace) makes the caller leave its own to
-match.
+- the move of root and cwd to failfs (and that this is not an invariant:
+  they can be changed afterwards)
 
-Leaving a real mount namespace for the null one only drops access, so
-no_new_privs stands in for CAP_SYS_CHROOT under the same condition as
-fchroot(FD_FAILFS_ROOT): the caller must not be chrooted, unless its
-root is already failfs as after a previous call. As when joining any
-mount namespace, CAP_SYS_CHROOT is checked in the user namespace the
-caller ends up in, which a pidfd may change in the same call, and its
-fs_struct must not be shared.
+- the missing /proc/self/ns/mnt, and the same for
+  PIDFD_GET_MNT_NAMESPACE
+
+- statmount and listmount without a namespace to default to
+
+- inheritance across fork
+
+- CLONE_NEWNS leaving the caller without a mount namespace, and
+  UNSHARE_EMPTY_MNTNS being refused
+
+- refusal of CLONE_NEWUSER
+
+- mount changes refused even when privileged (including through an
+  inherited fscontext or detached mount fd, or by rmdir on a mountpoint)
+
+- setuid bits being ignored on a mount that lost its mount namespace
+
+- leaving again with setns()
+
+- Landlock restricting it like joining a mount namespace
 
 Signed-off-by: John Ericson <mail@JohnEricson.me>
 ---
- Documentation/filesystems/failfs.rst | 28 +++++++++++++++--
- fs/namespace.c                       | 59 ++++++++++++++++++++++++++++++++++++
- include/linux/mnt_namespace.h        |  2 ++
- include/uapi/linux/fcntl.h           |  1 +
- kernel/nsproxy.c                     | 51 ++++++++++++++++++++++++++++++-
- 5 files changed, 138 insertions(+), 3 deletions(-)
+ tools/testing/selftests/Makefile                   |   1 +
+ .../selftests/filesystems/null_mntns/.gitignore    |   2 +
+ .../selftests/filesystems/null_mntns/Makefile      |   5 +
+ .../filesystems/null_mntns/null_mntns_test.c       | 719 +++++++++++++++++++++
+ tools/testing/selftests/landlock/ns_test.c         |  73 +++
+ 5 files changed, 800 insertions(+)
 
-diff --git a/Documentation/filesystems/failfs.rst b/Documentation/filesystems/failfs.rst
-index 21ff2db7941d..110964071786 100644
---- a/Documentation/filesystems/failfs.rst
-+++ b/Documentation/filesystems/failfs.rst
-@@ -10,8 +10,10 @@ nullfs is permanently empty, failfs means "nothing is supported here".
- It cannot be mounted from userspace, nothing can be mounted on top of
- it. It cannot be cloned.
- 
--The only way into it is the ``FD_FAILFS_ROOT`` file descriptor sentinel which
--is understood by ``fchdir(2)`` and ``fchroot(2)``.
-+There are two ways into it. The ``FD_FAILFS_ROOT`` file descriptor sentinel is
-+understood by :manpage:`fchdir(2)` and ``fchroot(2)``. :manpage:`setns(2)` moves
-+both the root and the working directory of a process there when it leaves its
-+mount namespace without joining another one, see `Null mount namespace`_.
- 
- Semantics
- =========
-@@ -57,6 +59,28 @@ may enter if all of the following hold:
-   1``, the same restriction ``setns(2)`` applies for the mount and user
-   namespaces.
- 
-+Null mount namespace
-+====================
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
+index be50f45e7429..6c3c3f0268e7 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -48,6 +48,7 @@ TARGETS += filesystems/statmount
+ TARGETS += filesystems/mount-notify
+ TARGETS += filesystems/mount_cycle
+ TARGETS += filesystems/nsfs
++TARGETS += filesystems/null_mntns
+ TARGETS += filesystems/fuse
+ TARGETS += filesystems/move_mount
+ TARGETS += filesystems/empty_mntns
+diff --git a/tools/testing/selftests/filesystems/null_mntns/.gitignore b/tools/testing/selftests/filesystems/null_mntns/.gitignore
+new file mode 100644
+index 000000000000..454bb636345e
+--- /dev/null
++++ b/tools/testing/selftests/filesystems/null_mntns/.gitignore
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++null_mntns_test
+diff --git a/tools/testing/selftests/filesystems/null_mntns/Makefile b/tools/testing/selftests/filesystems/null_mntns/Makefile
+new file mode 100644
+index 000000000000..5d545678f5d1
+--- /dev/null
++++ b/tools/testing/selftests/filesystems/null_mntns/Makefile
+@@ -0,0 +1,5 @@
++# SPDX-License-Identifier: GPL-2.0
++CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
++TEST_GEN_PROGS := null_mntns_test
 +
-+``setns(FD_NULL_NS, CLONE_NEWNS)`` leaves the caller without any mount
-+namespace, and moves its root and working directory to failfs. So does
-+:manpage:`setns(2)` with ``CLONE_NEWNS`` and a pidfd, see
-+:manpage:`pidfd_open(2)`, of a process that isn't in any mount namespace. See
-+:manpage:`mount_namespaces(7)` for what mount namespaces are otherwise.
++include ../../lib.mk
+diff --git a/tools/testing/selftests/filesystems/null_mntns/null_mntns_test.c b/tools/testing/selftests/filesystems/null_mntns/null_mntns_test.c
+new file mode 100644
+index 000000000000..549d183760fe
+--- /dev/null
++++ b/tools/testing/selftests/filesystems/null_mntns/null_mntns_test.c
+@@ -0,0 +1,719 @@
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <sched.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/mount.h>
++#include <sys/prctl.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <unistd.h>
 +
-+It requires ``CAP_SYS_CHROOT``, or else the conditions listed above, except that
-+a caller whose root is already in failfs isn't considered chrooted. Privileged
-+callers must not share their ``fs_struct`` either.
++#include "../../kselftest_harness.h"
++#include "../statmount/statmount.h"
 +
-+Such a process can't create or change mounts, no matter its capabilities. It can
-+still use the file descriptors it holds. :manpage:`execve(2)` ignores setuid and
-+setgid bits and file capabilities, as for any mount outside the caller's mount
-+namespace.
++#ifndef __NR_fchroot
++#define __NR_fchroot 472
++#endif
 +
-+The failfs root is where :manpage:`setns(2)` puts the process, not a property of
-+the null mount namespace. With ``CAP_SYS_CHROOT``, :manpage:`chroot(2)` and
-+``fchroot(2)`` can set another root.
++#ifndef FD_NULL_NS
++#define FD_NULL_NS -10005
++#endif
 +
- Leaving
- =======
- 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index a1b3fd5d51bd..2760b1385bd1 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -6999,6 +6999,65 @@ static int mntns_install(struct nsset *nsset, struct ns_common *ns)
- 	return 0;
- }
- 
-+/*
-+ * setns(FD_NULL_NS, CLONE_NEWNS): leave the mount namespace for none at
-+ * all, with root and cwd moved to failfs. That is only for regularity
-+ * with joining a mount namespace, not an invariant: fchroot() and
-+ * fchdir() may set them elsewhere later. This only drops access, so
-+ * no_new_privs suffices in place of CAP_SYS_CHROOT, under the same
-+ * conditions as fchroot(FD_FAILFS_ROOT).
-+ *
-+ * As in mntns_install(), CAP_SYS_CHROOT is needed in the user namespace the
-+ * caller ends up in: a pidfd may name a user namespace to join as well.
-+ */
-+int mntns_install_null(struct nsset *nsset)
++#ifndef FSCONFIG_CMD_CREATE
++#define FSCONFIG_CMD_CREATE 6
++#endif
++
++#ifndef FSMOUNT_NAMESPACE
++#define FSMOUNT_NAMESPACE 0x00000002
++#endif
++
++#ifndef OPEN_TREE_NAMESPACE
++#define OPEN_TREE_NAMESPACE (1 << 1)
++#endif
++
++#ifndef UNSHARE_EMPTY_MNTNS
++#define UNSHARE_EMPTY_MNTNS 0x00100000
++#endif
++
++#ifndef PIDFD_GET_MNT_NAMESPACE
++#define PIDFD_GET_MNT_NAMESPACE _IO(0xFF, 3)
++#endif
++
++#define NOBODY_UID 65534
++
++/* Makes a copy of this binary report its effective uid, see below. */
++#define REPORT_EUID_ARG "--report-euid"
++#define REPORT_EUID_ROOT 10
++#define REPORT_EUID_OTHER 11
++
++/* Stack for the CLONE_FS helper in setns_null_shared_fs_struct. */
++#define NULL_MNTNS_CLONE_STACK (64 * 1024)
++
++static int sys_fchroot(int fd, unsigned int flags)
 +{
-+	struct nsproxy *nsproxy = nsset->nsproxy;
-+	struct fs_struct *fs = nsset->fs;
-+	struct path root;
-+	int err;
++	return syscall(__NR_fchroot, fd, flags);
++}
 +
-+	if (!ns_capable(nsset->cred->user_ns, CAP_SYS_CHROOT)) {
-+		struct path cur_root __free(path_put) = {};
++static int sys_fsopen(const char *fsname, unsigned int flags)
++{
++	return syscall(__NR_fsopen, fsname, flags);
++}
 +
-+		if (!task_no_new_privs(current))
-+			return -EPERM;
-+		/*
-+		 * Moving the root to failfs lifts the old root's ".." barrier,
-+		 * unless the root is already failfs, e.g. when the mount
-+		 * namespace was already left.
-+		 */
-+		get_fs_root(current->fs, &cur_root);
-+		if (!failfs_mnt(cur_root.mnt) && current_chrooted())
-+			return -EPERM;
++static int sys_fsconfig(int fd, unsigned int cmd, const char *key,
++			const void *value, int aux)
++{
++	return syscall(__NR_fsconfig, fd, cmd, key, value, aux);
++}
++
++static int sys_open_tree(int dfd, const char *path, unsigned int flags)
++{
++	return syscall(__NR_open_tree, dfd, path, flags);
++}
++
++static int sys_fsmount(int fd, unsigned int flags, unsigned int attr_flags)
++{
++	return syscall(__NR_fsmount, fd, flags, attr_flags);
++}
++
++static int sys_mount_setattr(int dfd, const char *path, unsigned int flags,
++			     struct mount_attr *attr)
++{
++	return syscall(__NR_mount_setattr, dfd, path, flags, attr,
++		       sizeof(*attr));
++}
++
++/*
++ * Raw syscall: glibc's getcwd() rejects the kernel's "(unreachable)"
++ * result and falls back to a generic implementation.
++ */
++static long sys_getcwd(char *buf, size_t size)
++{
++	return syscall(__NR_getcwd, buf, size);
++}
++
++static int drop_to_nobody(void)
++{
++	return setresuid(NOBODY_UID, NOBODY_UID, NOBODY_UID);
++}
++
++static int enter_null_mntns(void)
++{
++	return setns(FD_NULL_NS, CLONE_NEWNS);
++}
++
++/*
++ * Runs before the test harness gets to see the arguments, in the setuid copy
++ * of this binary that exec_reports_root() executes.
++ */
++__attribute__((constructor))
++static void report_euid(int argc, char **argv)
++{
++	if (argc == 2 && !strcmp(argv[1], REPORT_EUID_ARG))
++		_exit(geteuid() == 0 ? REPORT_EUID_ROOT : REPORT_EUID_OTHER);
++}
++
++/*
++ * Execute the setuid root binary @fd as nobody. Returns 1 if the setuid bit
++ * was honoured, 0 if it was ignored, and -1 on failure.
++ */
++static int exec_reports_root(int fd)
++{
++	char *argv[] = { "null_mntns_test", REPORT_EUID_ARG, NULL };
++	char *envp[] = { NULL };
++	int status;
++	pid_t pid;
++
++	pid = fork();
++	if (pid < 0)
++		return -1;
++	if (pid == 0) {
++		if (drop_to_nobody())
++			_exit(1);
++		syscall(__NR_execveat, fd, "", argv, envp, AT_EMPTY_PATH);
++		_exit(1);
 +	}
-+
-+	/*
-+	 * As for joining any mount namespace: a CLONE_FS sibling would be
-+	 * moved onto failfs too, while staying in its mount namespace and
-+	 * possibly without no_new_privs.
-+	 */
-+	if (current->fs->users != 1)
-+		return -EINVAL;
-+
-+	failfs_get_root(&root);
-+
-+	err = security_path_chroot(&root);
-+	if (err) {
-+		path_put(&root);
-+		return err;
++	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
++		return -1;
++	switch (WEXITSTATUS(status)) {
++	case REPORT_EUID_ROOT:
++		return 1;
++	case REPORT_EUID_OTHER:
++		return 0;
++	default:
++		return -1;
 +	}
++}
 +
-+	put_mnt_ns(nsproxy->mnt_ns);
-+	nsproxy->mnt_ns = NULL;
++/* Copy this binary to @path as a setuid executable. */
++static int copy_self_setuid(const char *path)
++{
++	char buf[65536];
++	int in, out, ret = -1;
++	ssize_t n;
 +
-+	set_fs_pwd(fs, &root);
-+	set_fs_root(fs, &root);
++	in = open("/proc/self/exe", O_RDONLY);
++	if (in < 0)
++		return -1;
++	out = open(path, O_WRONLY | O_CREAT | O_EXCL, 0755);
++	if (out < 0)
++		goto out_in;
++	while ((n = read(in, buf, sizeof(buf))) > 0) {
++		if (write(out, buf, n) != n)
++			goto out_out;
++	}
++	if (n == 0)
++		ret = fchmod(out, 04755);
++out_out:
++	close(out);
++out_in:
++	close(in);
++	return ret;
++}
 +
-+	path_put(&root);
++/* Parked CLONE_FS child; dies with its parent so it never leaks. */
++static int null_mntns_park(void *arg)
++{
++	pid_t parent = (pid_t)(long)arg;
++
++	prctl(PR_SET_PDEATHSIG, SIGKILL);
++	/* The parent may have died before the death signal was armed. */
++	if (getppid() != parent)
++		_exit(0);
++	pause();
 +	return 0;
 +}
 +
- static struct user_namespace *mntns_owner(struct ns_common *ns)
- {
- 	return to_mnt_ns(ns)->user_ns;
-diff --git a/include/linux/mnt_namespace.h b/include/linux/mnt_namespace.h
-index 0acd1089d149..ccc7a54c55ce 100644
---- a/include/linux/mnt_namespace.h
-+++ b/include/linux/mnt_namespace.h
-@@ -10,6 +10,7 @@ struct mnt_namespace;
- struct fs_struct;
- struct user_namespace;
- struct ns_common;
-+struct nsset;
- 
- extern struct mnt_namespace init_mnt_ns;
- 
-@@ -18,6 +19,7 @@ extern struct mnt_namespace *copy_mnt_ns(u64, struct mnt_namespace *,
- extern void put_mnt_ns(struct mnt_namespace *ns);
- DEFINE_FREE(put_mnt_ns, struct mnt_namespace *, if (!IS_ERR_OR_NULL(_T)) put_mnt_ns(_T))
- extern struct ns_common *from_mnt_ns(struct mnt_namespace *);
-+extern int mntns_install_null(struct nsset *nsset);
- 
- extern const struct file_operations proc_mounts_operations;
- extern const struct file_operations proc_mountinfo_operations;
-diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-index faa63d0b60d2..3d43b52273ee 100644
---- a/include/uapi/linux/fcntl.h
-+++ b/include/uapi/linux/fcntl.h
-@@ -125,6 +125,7 @@ struct delegation {
- #define FD_PIDFS_ROOT			-10002 /* Root of the pidfs filesystem */
- #define FD_NSFS_ROOT			-10003 /* Root of the nsfs filesystem */
- #define FD_FAILFS_ROOT			-10004 /* Root of the failfs filesystem */
-+#define FD_NULL_NS			-10005 /* No namespace, for setns(2) */
- #define FD_INVALID			-10009 /* Invalid file descriptor: -10000 - EBADF = -10009 */
- 
- /* Generic flags for the *at(2) family of syscalls. */
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105e8ee2..f3c694c6fffc 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -20,6 +20,7 @@
- #include <net/net_namespace.h>
- #include <linux/ipc_namespace.h>
- #include <linux/time_namespace.h>
-+#include <linux/fcntl.h>
- #include <linux/fs_struct.h>
- #include <linux/proc_fs.h>
- #include <linux/proc_ns.h>
-@@ -394,6 +395,18 @@ static inline int validate_ns(struct nsset *nsset, struct ns_common *ns)
- 	return ns->ops->install(nsset, ns);
- }
- 
-+/* The validate_ns() of leaving the mount namespace without joining another. */
-+static int validate_null_mnt_ns(struct nsset *nsset)
++TEST(setns_null_nstype)
 +{
-+	int ret;
++	if (geteuid() != 0)
++		ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
 +
-+	ret = security_namespace_install_null(nsset, CLONE_NEWNS);
-+	if (ret)
-+		return ret;
++	/* There is no namespace to infer the type from. */
++	ASSERT_EQ(setns(FD_NULL_NS, 0), -1);
++	ASSERT_EQ(errno, EINVAL);
 +
-+	return mntns_install_null(nsset);
++	/* Only the mount namespace can be null so far. */
++	ASSERT_EQ(setns(FD_NULL_NS, CLONE_NEWNET), -1);
++	ASSERT_EQ(errno, EINVAL);
++	ASSERT_EQ(setns(FD_NULL_NS, CLONE_NEWNS | CLONE_NEWNET), -1);
++	ASSERT_EQ(errno, EINVAL);
 +}
 +
- /*
-  * This is the inverse operation to unshare().
-  * Ordering is equivalent to the standard ordering used everywhere else
-@@ -466,7 +479,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- #endif
- 
- 	if (flags & CLONE_NEWNS) {
--		ret = validate_ns(nsset, from_mnt_ns(nsp->mnt_ns));
-+		/*
-+		 * Joining the mount namespace of a task that is not in any
-+		 * means leaving the caller's own, as setns(FD_NULL_NS) does.
-+		 */
-+		if (nsp->mnt_ns)
-+			ret = validate_ns(nsset, from_mnt_ns(nsp->mnt_ns));
-+		else
-+			ret = validate_null_mnt_ns(nsset);
- 		if (ret)
- 			goto out;
- 	}
-@@ -572,6 +592,32 @@ static void commit_nsset(struct nsset *nsset)
- 	nsset->nsproxy = NULL;
- }
- 
-+/*
-+ * setns(FD_NULL_NS, flags): enter the null namespace of each type in
-+ * @flags. There is no fd to infer the type from, so @flags must name it.
-+ * Only the mount namespace can be null so far.
-+ */
-+static int setns_null(int flags)
++TEST(setns_null_unprivileged)
 +{
-+	struct nsset nsset = {};
-+	int err;
++	if (geteuid() == 0)
++		ASSERT_EQ(drop_to_nobody(), 0);
 +
-+	if (flags != CLONE_NEWNS)
-+		return -EINVAL;
++	/* Without no_new_privs entering is not allowed... */
++	ASSERT_EQ(enter_null_mntns(), -1);
++	ASSERT_EQ(errno, EPERM);
 +
-+	err = prepare_nsset(flags, &nsset);
-+	if (err)
-+		return err;
++	/* ... with no_new_privs set it is allowed. */
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++	ASSERT_EQ(enter_null_mntns(), 0);
++}
 +
-+	err = validate_null_mnt_ns(&nsset);
-+	if (!err) {
-+		commit_nsset(&nsset);
-+		perf_event_namespaces(current);
++TEST(setns_null_root_and_cwd)
++{
++	char buf[PATH_MAX];
++	int rootfd, fd;
++
++	rootfd = open("/", O_PATH | O_DIRECTORY);
++	ASSERT_GE(rootfd, 0);
++
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/* Like any mount namespace switch, root and cwd move: to failfs. */
++	ASSERT_EQ(open("/etc/passwd", O_RDONLY), -1);
++	ASSERT_EQ(errno, EOPNOTSUPP);
++	ASSERT_EQ(open("etc/passwd", O_RDONLY), -1);
++	ASSERT_EQ(errno, EOPNOTSUPP);
++	ASSERT_GT(sys_getcwd(buf, sizeof(buf)), 0);
++	ASSERT_EQ(strcmp(buf, "/"), 0);
++
++	/* Descriptors held from before keep working. */
++	fd = openat(rootfd, "etc/passwd", O_RDONLY);
++	ASSERT_GE(fd, 0);
++	close(fd);
++	close(rootfd);
++}
++
++TEST(setns_null_ns_link)
++{
++	int procfd;
++
++	procfd = open("/proc", O_PATH | O_DIRECTORY);
++	ASSERT_GE(procfd, 0);
++
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/* There is no mount namespace to name. */
++	ASSERT_EQ(openat(procfd, "self/ns/mnt", O_RDONLY), -1);
++	ASSERT_EQ(errno, ENOENT);
++
++	/* The other namespaces are untouched. */
++	ASSERT_EQ(faccessat(procfd, "self/ns/net", F_OK, 0), 0);
++	close(procfd);
++}
++
++TEST(setns_null_fork_and_unshare)
++{
++	int procfd, status;
++	pid_t pid;
++
++	procfd = open("/proc", O_PATH | O_DIRECTORY);
++	ASSERT_GE(procfd, 0);
++
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/*
++	 * Not being in any mount namespace is trivially cloned, so CLONE_NEWNS
++	 * leaves the caller without one. The usual privilege check applies.
++	 */
++	if (geteuid() == 0) {
++		ASSERT_EQ(unshare(CLONE_NEWNS), 0);
++		ASSERT_EQ(openat(procfd, "self/ns/mnt", O_RDONLY), -1);
++		ASSERT_EQ(errno, ENOENT);
++	} else {
++		ASSERT_EQ(unshare(CLONE_NEWNS), -1);
++		ASSERT_EQ(errno, EPERM);
 +	}
-+	put_nsset(&nsset);
-+	return err;
++
++	/* A failfs root counts as chrooted: no user namespaces either. */
++	ASSERT_EQ(unshare(CLONE_NEWUSER), -1);
++	ASSERT_EQ(errno, EPERM);
++
++	/* Children are not in any mount namespace either. */
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (pid == 0) {
++		if (openat(procfd, "self/ns/mnt", O_RDONLY) >= 0 ||
++		    errno != ENOENT)
++			_exit(1);
++		_exit(0);
++	}
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status));
++	ASSERT_EQ(WEXITSTATUS(status), 0);
++	close(procfd);
 +}
 +
- SYSCALL_DEFINE2(setns, int, fd, int, flags)
- {
- 	CLASS(fd, f)(fd);
-@@ -579,6 +625,9 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
- 	struct nsset nsset = {};
- 	int err = 0;
- 
-+	if (fd == FD_NULL_NS)
-+		return setns_null(flags);
++TEST(setns_null_no_mount_changes)
++{
++	struct mount_attr attr = { .attr_set = MOUNT_ATTR_RDONLY };
++	int rootfd, fsfd, readyfd, treefd;
 +
- 	if (fd_empty(f))
- 		return -EBADF;
++	if (geteuid() != 0)
++		SKIP(return, "checking that privilege does not help requires root");
++
++	rootfd = open("/", O_PATH | O_DIRECTORY);
++	ASSERT_GE(rootfd, 0);
++	/* An fscontext opened before, as if inherited from an ancestor. */
++	fsfd = sys_fsopen("tmpfs", 0);
++	ASSERT_GE(fsfd, 0);
++	/* Likewise one that is ready to be mounted, and a detached mount. */
++	readyfd = sys_fsopen("tmpfs", 0);
++	ASSERT_GE(readyfd, 0);
++	ASSERT_EQ(sys_fsconfig(readyfd, FSCONFIG_CMD_CREATE, NULL, NULL, 0), 0);
++	treefd = sys_open_tree(rootfd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
++	ASSERT_GE(treefd, 0);
++
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/* No mount state can change, however privileged the caller. */
++	ASSERT_EQ(sys_fsopen("tmpfs", 0), -1);
++	ASSERT_EQ(errno, EPERM);
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_CMD_CREATE, NULL, NULL, 0), -1);
++	ASSERT_EQ(errno, EPERM);
++	ASSERT_EQ(sys_open_tree(rootfd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH), -1);
++	ASSERT_EQ(errno, EPERM);
++	ASSERT_EQ(sys_open_tree(rootfd, "", OPEN_TREE_NAMESPACE | AT_EMPTY_PATH), -1);
++	ASSERT_EQ(errno, EPERM);
++	ASSERT_EQ(sys_fsmount(readyfd, 0, 0), -1);
++	ASSERT_EQ(errno, EPERM);
++	ASSERT_EQ(sys_fsmount(readyfd, FSMOUNT_NAMESPACE, 0), -1);
++	ASSERT_EQ(errno, EPERM);
++	ASSERT_EQ(sys_mount_setattr(treefd, "", AT_EMPTY_PATH, &attr), -1);
++	ASSERT_EQ(errno, EPERM);
++
++	close(treefd);
++	close(readyfd);
++	close(fsfd);
++	close(rootfd);
++}
++
++TEST(setns_null_empty_mntns)
++{
++	char buf[PATH_MAX];
++	int rootfd;
++
++	if (geteuid() != 0)
++		SKIP(return, "unshare() of a mount namespace requires CAP_SYS_ADMIN");
++
++	rootfd = open("/", O_PATH | O_DIRECTORY);
++	ASSERT_GE(rootfd, 0);
++
++	ASSERT_EQ(enter_null_mntns(), 0);
++	ASSERT_EQ(sys_fchroot(rootfd, 0), 0);
++	ASSERT_EQ(fchdir(rootfd), 0);
++
++	/*
++	 * Unlike for CLONE_NEWNS there is no trivial way to do this: it asks
++	 * for a root mount, with root and cwd reset to it.
++	 */
++	ASSERT_EQ(unshare(UNSHARE_EMPTY_MNTNS), -1);
++	ASSERT_EQ(errno, EPERM);
++	ASSERT_GT(sys_getcwd(buf, sizeof(buf)), 0);
++	ASSERT_EQ(access("/proc/self", F_OK), 0);
++	close(rootfd);
++}
++
++TEST(setns_null_statmount)
++{
++	struct statmount sm;
++	uint64_t ids[4];
++	int rootfd;
++
++	rootfd = open("/", O_PATH | O_DIRECTORY);
++	ASSERT_GE(rootfd, 0);
++	ASSERT_GT(listmount(LSMT_ROOT, 0, 0, ids, 4, 0), 0);
++
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/* Without a namespace id these are about the caller's own. */
++	ASSERT_EQ(listmount(LSMT_ROOT, 0, 0, ids, 4, 0), -1);
++	ASSERT_EQ(errno, ENOENT);
++	ASSERT_EQ(statmount(ids[0], 0, 0, STATMOUNT_MNT_BASIC, &sm, sizeof(sm), 0), -1);
++	ASSERT_EQ(errno, ENOENT);
++
++	/* A file descriptor names the mount without any namespace. */
++	ASSERT_EQ(statmount(0, 0, rootfd, STATMOUNT_SB_BASIC, &sm, sizeof(sm),
++			    STATMOUNT_BY_FD), 0);
++	close(rootfd);
++}
++
++TEST(setns_null_ignores_setuid)
++{
++	char template[] = "/tmp/null_mntns_test.XXXXXX";
++	char path[sizeof(template) + sizeof("/suid")];
++	int rootfd, suidfd;
++
++	if (geteuid() != 0)
++		SKIP(return, "creating a setuid root binary requires root");
++
++	/*
++	 * From the original mount namespace, which stays alive: the setuid
++	 * binary needs a root where its interpreter can be found.
++	 */
++	rootfd = open("/", O_PATH | O_DIRECTORY);
++	ASSERT_GE(rootfd, 0);
++
++	ASSERT_EQ(unshare(CLONE_NEWNS), 0);
++	ASSERT_EQ(mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL), 0);
++	ASSERT_NE(mkdtemp(template), NULL);
++	ASSERT_EQ(mount("tmpfs", template, "tmpfs", 0, "mode=0755"), 0);
++	snprintf(path, sizeof(path), "%s/suid", template);
++	ASSERT_EQ(copy_self_setuid(path), 0);
++	suidfd = open(path, O_PATH);
++	ASSERT_GE(suidfd, 0);
++
++	/* The setuid bit works on a mount in the caller's namespace. */
++	ASSERT_EQ(exec_reports_root(suidfd), 1);
++
++	/*
++	 * Nothing else is in the mount namespace, so leaving it unmounts the
++	 * tmpfs. A mount without a namespace must not be taken for one of a
++	 * caller without a namespace.
++	 */
++	ASSERT_EQ(enter_null_mntns(), 0);
++	ASSERT_EQ(sys_fchroot(rootfd, 0), 0);
++	ASSERT_EQ(exec_reports_root(suidfd), 0);
++
++	ASSERT_EQ(fchdir(rootfd), 0);
++	rmdir(template);
++	close(suidfd);
++	close(rootfd);
++}
++
++TEST(setns_null_rmdir_mountpoint)
++{
++	char template[] = "/tmp/null_mntns_test.XXXXXX";
++	const char *name = template + strlen("/tmp/");
++	int tmpfd, nsfd;
++
++	if (geteuid() != 0)
++		SKIP(return, "mounting tmpfs requires CAP_SYS_ADMIN");
++
++	/* A private mount namespace so the test mount never leaks. */
++	ASSERT_EQ(unshare(CLONE_NEWNS), 0);
++	ASSERT_EQ(mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL), 0);
++
++	tmpfd = open("/tmp", O_PATH | O_DIRECTORY);
++	ASSERT_GE(tmpfd, 0);
++	ASSERT_NE(mkdtemp(template), NULL);
++	ASSERT_EQ(mount("tmpfs", template, "tmpfs", 0, NULL), 0);
++	/* Pin the namespace, or leaving it would take the mount with it. */
++	nsfd = open("/proc/self/ns/mnt", O_RDONLY);
++	ASSERT_GE(nsfd, 0);
++
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/*
++	 * A mount in another namespace would be detached by rmdir; without
++	 * a mount namespace the mountpoint counts as local and stays.
++	 */
++	ASSERT_EQ(unlinkat(tmpfd, name, AT_REMOVEDIR), -1);
++	ASSERT_EQ(errno, EBUSY);
++	close(nsfd);
++	close(tmpfd);
++}
++
++TEST(setns_null_and_back)
++{
++	int nsfd, fd;
++
++	if (geteuid() != 0)
++		SKIP(return, "joining a mount namespace requires CAP_SYS_ADMIN");
++
++	nsfd = open("/proc/self/ns/mnt", O_RDONLY);
++	ASSERT_GE(nsfd, 0);
++
++	ASSERT_EQ(enter_null_mntns(), 0);
++	ASSERT_EQ(open("/etc/passwd", O_RDONLY), -1);
++
++	/* setns() into a real mount namespace is the way out. */
++	ASSERT_EQ(setns(nsfd, CLONE_NEWNS), 0);
++	fd = open("/etc/passwd", O_RDONLY);
++	ASSERT_GE(fd, 0);
++	close(fd);
++	close(nsfd);
++}
++
++TEST(setns_null_twice)
++{
++	char buf[PATH_MAX];
++	int tmpfd;
++
++	tmpfd = open("/tmp", O_PATH | O_DIRECTORY);
++	ASSERT_GE(tmpfd, 0);
++
++	if (geteuid() == 0)
++		ASSERT_EQ(drop_to_nobody(), 0);
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/* Move cwd back onto a real directory in between. */
++	ASSERT_EQ(fchdir(tmpfd), 0);
++	ASSERT_GT(sys_getcwd(buf, sizeof(buf)), 0);
++	ASSERT_NE(strcmp(buf, "/"), 0);
++
++	/*
++	 * Leaving again succeeds and resets root and cwd as usual: with the
++	 * root already on failfs there is no ".." barrier to lift.
++	 */
++	ASSERT_EQ(enter_null_mntns(), 0);
++	ASSERT_GT(sys_getcwd(buf, sizeof(buf)), 0);
++	ASSERT_EQ(strcmp(buf, "/"), 0);
++	close(tmpfd);
++}
++
++TEST(setns_pidfd_target_without_mntns)
++{
++	int procfd, pidfd, pipefd[2];
++	char c;
++	pid_t pid;
++
++	procfd = open("/proc", O_PATH | O_DIRECTORY);
++	ASSERT_GE(procfd, 0);
++	ASSERT_EQ(pipe(pipefd), 0);
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (pid == 0) {
++		close(pipefd[0]);
++		prctl(PR_SET_PDEATHSIG, SIGKILL);
++		if (enter_null_mntns())
++			_exit(1);
++		if (write(pipefd[1], "x", 1) != 1)
++			_exit(1);
++		pause();
++		_exit(0);
++	}
++	close(pipefd[1]);
++	ASSERT_EQ(read(pipefd[0], &c, 1), 1);
++
++	pidfd = syscall(__NR_pidfd_open, pid, 0);
++	ASSERT_GE(pidfd, 0);
++
++	/* There is no mount namespace to get, as with /proc/PID/ns/mnt. */
++	ASSERT_EQ(ioctl(pidfd, PIDFD_GET_MNT_NAMESPACE, 0), -1);
++	ASSERT_EQ(errno, ENOENT);
++
++	/*
++	 * Joining the mount namespace of a task that is not in any leaves
++	 * the caller's own, as setns(FD_NULL_NS) would.
++	 */
++	ASSERT_EQ(setns(pidfd, CLONE_NEWNS), 0);
++	ASSERT_EQ(openat(procfd, "self/ns/mnt", O_RDONLY), -1);
++	ASSERT_EQ(errno, ENOENT);
++	ASSERT_EQ(open("/etc/passwd", O_RDONLY), -1);
++	ASSERT_EQ(errno, EOPNOTSUPP);
++
++	ASSERT_EQ(kill(pid, SIGKILL), 0);
++	ASSERT_EQ(waitpid(pid, NULL, 0), pid);
++	close(pidfd);
++	close(procfd);
++}
++
++TEST(setns_pidfd_userns_target_without_mntns)
++{
++	int procfd, pidfd, pipefd[2];
++	char c;
++	pid_t pid;
++
++	procfd = open("/proc", O_PATH | O_DIRECTORY);
++	ASSERT_GE(procfd, 0);
++	ASSERT_EQ(pipe(pipefd), 0);
++
++	if (geteuid() == 0)
++		ASSERT_EQ(drop_to_nobody(), 0);
++	/* Changing the uid cleared this, but the child has to be accessible. */
++	ASSERT_EQ(prctl(PR_SET_DUMPABLE, 1, 0, 0, 0), 0);
++
++	/* A child privileged in a user namespace of its own. */
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (pid == 0) {
++		close(pipefd[0]);
++		prctl(PR_SET_PDEATHSIG, SIGKILL);
++		if (unshare(CLONE_NEWUSER))
++			c = 's';
++		else if (enter_null_mntns())
++			c = 'f';
++		else
++			c = 'x';
++		if (write(pipefd[1], &c, 1) != 1)
++			_exit(1);
++		pause();
++		_exit(0);
++	}
++	close(pipefd[1]);
++	ASSERT_EQ(read(pipefd[0], &c, 1), 1);
++	if (c == 's') {
++		kill(pid, SIGKILL);
++		waitpid(pid, NULL, 0);
++		SKIP(return, "unprivileged user namespaces are not available");
++	}
++	ASSERT_EQ(c, 'x');
++
++	pidfd = syscall(__NR_pidfd_open, pid, 0);
++	ASSERT_GE(pidfd, 0);
++
++	/*
++	 * The caller has CAP_SYS_CHROOT in the user namespace it joins along
++	 * the way. That is enough, as it is when the target has a mount
++	 * namespace: no_new_privs is not needed.
++	 */
++	ASSERT_EQ(setns(pidfd, CLONE_NEWUSER | CLONE_NEWNS), 0);
++	ASSERT_EQ(openat(procfd, "self/ns/mnt", O_RDONLY), -1);
++	ASSERT_EQ(errno, ENOENT);
++
++	ASSERT_EQ(kill(pid, SIGKILL), 0);
++	ASSERT_EQ(waitpid(pid, NULL, 0), pid);
++	close(pidfd);
++	close(procfd);
++}
++
++TEST(setns_null_root_not_invariant)
++{
++	int rootfd, fd;
++
++	if (geteuid() != 0)
++		SKIP(return, "fchroot() to a real directory requires CAP_SYS_CHROOT");
++
++	rootfd = open("/", O_PATH | O_DIRECTORY);
++	ASSERT_GE(rootfd, 0);
++
++	ASSERT_EQ(enter_null_mntns(), 0);
++
++	/*
++	 * The failfs root is only where setns() leaves the task, not an
++	 * invariant of the null mount namespace: root and cwd can be set
++	 * to real directories again.
++	 */
++	ASSERT_EQ(sys_fchroot(rootfd, 0), 0);
++	ASSERT_EQ(fchdir(rootfd), 0);
++	fd = open("/etc/passwd", O_RDONLY);
++	ASSERT_GE(fd, 0);
++	close(fd);
++
++	/* Still without a mount namespace. */
++	ASSERT_EQ(open("/proc/self/ns/mnt", O_RDONLY), -1);
++	ASSERT_EQ(errno, ENOENT);
++	close(rootfd);
++}
++
++TEST(setns_null_rejected_when_chrooted)
++{
++	char template[] = "/tmp/null_mntns_test.XXXXXX";
++	int tmpfd;
++
++	if (geteuid() != 0)
++		SKIP(return, "chroot() requires CAP_SYS_CHROOT");
++
++	tmpfd = open("/tmp", O_PATH | O_DIRECTORY);
++	ASSERT_GE(tmpfd, 0);
++	ASSERT_NE(mkdtemp(template), NULL);
++	ASSERT_EQ(chroot(template), 0);
++	ASSERT_EQ(chdir("/"), 0);
++
++	/* Remove the jail while still privileged; sticky /tmp blocks nobody. */
++	unlinkat(tmpfd, template + strlen("/tmp/"), AT_REMOVEDIR);
++
++	ASSERT_EQ(drop_to_nobody(), 0);
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++
++	/* Moving to the failfs root must not lift the ".." barrier. */
++	ASSERT_EQ(enter_null_mntns(), -1);
++	ASSERT_EQ(errno, EPERM);
++}
++
++TEST(setns_null_shared_fs_struct)
++{
++	char stack[NULL_MNTNS_CLONE_STACK];
++	pid_t pid;
++
++	if (geteuid() == 0)
++		ASSERT_EQ(drop_to_nobody(), 0);
++
++	/* A CLONE_FS sibling shares the fs_struct: bump fs->users to 2. */
++	pid = clone(null_mntns_park, stack + sizeof(stack), CLONE_FS | SIGCHLD,
++		    (void *)(long)getpid());
++	ASSERT_GE(pid, 0);
++
++	ASSERT_EQ(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), 0);
++
++	/* The sibling would be left behind on the old root. */
++	ASSERT_EQ(enter_null_mntns(), -1);
++	ASSERT_EQ(errno, EINVAL);
++
++	ASSERT_EQ(kill(pid, SIGKILL), 0);
++	ASSERT_EQ(waitpid(pid, NULL, 0), pid);
++}
++
++TEST_HARNESS_MAIN
+diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+index 52206ad94eca..0880bd4cf327 100644
+--- a/tools/testing/selftests/landlock/ns_test.c
++++ b/tools/testing/selftests/landlock/ns_test.c
+@@ -836,6 +836,79 @@ TEST_F(ns_create, setns)
+ 	EXPECT_EQ(0, close(ns_fd));
+ }
  
++/* Entering no namespace at all */
++
++/* clang-format off */
++FIXTURE(setns_null) {};
++/* clang-format on */
++
++FIXTURE_VARIANT(setns_null)
++{
++	const bool is_sandboxed;
++	const __u64 allowed_types;
++	const int expected_errno;
++};
++
++/* clang-format off */
++FIXTURE_VARIANT_ADD(setns_null, unsandboxed) {
++	/* clang-format on */
++	.is_sandboxed = false,
++	.expected_errno = 0,
++};
++
++/* clang-format off */
++FIXTURE_VARIANT_ADD(setns_null, denied) {
++	/* clang-format on */
++	.is_sandboxed = true,
++	.allowed_types = CLONE_NEWUTS,
++	.expected_errno = EPERM,
++};
++
++/* clang-format off */
++FIXTURE_VARIANT_ADD(setns_null, allowed) {
++	/* clang-format on */
++	.is_sandboxed = true,
++	.allowed_types = CLONE_NEWNS,
++	.expected_errno = 0,
++};
++
++FIXTURE_SETUP(setns_null)
++{
++	disable_caps(_metadata);
++	/* Lets the caller leave its mount namespace without capabilities. */
++	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
++
++	if (variant->is_sandboxed) {
++		int ruleset_fd = create_ns_ruleset();
++
++		ASSERT_LE(0, ruleset_fd);
++		ASSERT_EQ(0, add_ns_rule(ruleset_fd, variant->allowed_types));
++		enforce_ruleset(_metadata, ruleset_fd);
++		EXPECT_EQ(0, close(ruleset_fd));
++	}
++}
++
++FIXTURE_TEARDOWN(setns_null)
++{
++}
++
++/*
++ * Leaving the mount namespace without joining another one is subject to the
++ * same restriction as joining one.  There is no namespace to pass to
++ * security_namespace_install(), so this goes through hook_namespace_install_null().
++ */
++TEST_F(setns_null, enter)
++{
++	const int err = setns(FD_NULL_NS, CLONE_NEWNS);
++
++	if (variant->expected_errno) {
++		EXPECT_EQ(-1, err);
++		EXPECT_EQ(variant->expected_errno, errno);
++	} else {
++		EXPECT_EQ(0, err);
++	}
++}
++
+ /* Additional namespace creation tests */
+ 
+ /*
 
 -- 
 2.56.1
