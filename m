@@ -1,116 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926247;
-	b=qbnyMzuezg09cNhHrWugb89wFGRBRb6Ym6RD1x4cd7mU9rtnDZyO4ZxfNXLaNJk4LzzA
-	 kgeDBN9eJYCSC1quB7337MpeMc8ujkGfCTOP4XynlS8tuXvqgp5nrq8kgdktEv5yj9Ej9
-	 SyQ7+Ga55VE+Ipwce/hqKUDbA+LHcM4UcJf4xYB6WbA+OpsAQGrox613lSJR056aRzgAI
-	 kgP0FeB02nyE2ePKptwdl51rGc8cnfAJg3anpt+v31VhAO75373O39zO4pNoK50JFUJOI
-	 jx0ULucvbKPc3umeFdVgqKVESyY/GJDtCavyJybTvnLVcByRerxUCYqXf/+sRZb4joA==
+	t=1797926254;
+	b=ea/7Egxg3+9bt12JGFnuG7yZc4247qWpTwjSQnbFfF+QfVqafIThMQDAeipSUEXCfDNb
+	 SQohQlHjid80fCtz+dU2Cvqy5aDHOybv4su005+8/eNPo1+CF0+5psBENzG7OzO7a691N
+	 2mdBN5oCz11osYfu1B4UWgPCaRKVFBRd3adwx2daDC/s15YdVlS9FGGzjmuTqcsY1soiJ
+	 hobNRanC3FfGqk8Lh0SBi+jTi8MusYVYU4XQjB81AGzR5fNPIjm6oZv1rBW4aM4W/v9Hq
+	 voAWhpmVc8Q539K1epYd2ofnF8mALGF0JvTpBiS2gZP0SEu+cUd8rNdbQLSPOnATQQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926254;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dUx9dfePjhQZN7FRJRHzpaRH4ofBz7y7YPTsGGkuvCo=;
-	b=N+aImh/qcJQJUoLL9R6yo2r/f3rZ1/ma4GQb8og6n6+7x+cMmDQsx9vG0iBzBeoYcKAv
-	 XzcY1Eu4uIpl/8x8bhBQmXd6D9h1UasqFDMNjX2Nhx+ZJjJpUO46WNvL8eJXit2/hdQMc
-	 jt/T0shEJA4UNng4VRE1W1U8MmBeRp4oIzRlBKmheNuSRY3QKo3MB+aWE50AzRy9zNhsv
-	 aXKYiFH1NGNy0fsERsO+CsNkNKNz3QeQPnRv/brRRYjewJnRk065/gBy12hlQHKvGdSOd
-	 g4IZJOuJzS8MaoveCDVZ/jQ8jEAebAU+914bcrX5RP+/XgQr7kwLaRPEBLREWpV3Sig==
+	bh=7OK/FJjdq71vfpDluR9l6WEe13IJ4iHHkytVJQgfBO0=;
+	b=HufRyVse+sTHo2FD2Lks67u9Y/kA2hx8S/2rLhbanLsoBVZ9Xoo7K71MZ2ZWaKp8jrHb
+	 nnWhofq2AhwJP+vW9iuPhpbNUl14/1cpoobTorckIl14DF/bjZFIGWfU9wHferLBAi52v
+	 WLELHgJVWGhh6kyxlnaZigttApt2nxG7neD4cm8gX9PZ9IJAyhXgJQymLJLslaY1Twhup
+	 CQFCmGm057vPo44f6jZQZfsEFE0zsMPqGR+Zpp30EapdUtAGHJMAf5fzhgLE81TRULt7e
+	 cDabiXXdLh6TuvecvLFyBUArLRm9zFTE/UVnd/qzxHFRAfYzmSczqiiYvz3sXYPS34g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=JohnEricson.me;
 	spf=pass smtp.mailfrom=JohnEricson.me;
-	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=ai81MKyc;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Vdelj88i;
+	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Ye7qAYe1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Tm3MRxVS;
 	arc=none smtp.remote-ip=202.12.124.158
 Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D61606A339
-	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 07:57:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D61606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7235C606A336
+	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 07:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7235C606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=ai81MKyc;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Vdelj88i
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id A6AC47A018E
-	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 02:57:26 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Ye7qAYe1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Tm3MRxVS
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B9A937A0193
+	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 02:57:33 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Tue, 22 Dec 2026 02:57:26 -0500
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 02:57:33 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
 	 h=cc:cc:content-transfer-encoding:content-type:content-type
 	:date:date:from:from:in-reply-to:in-reply-to:message-id
 	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1797926245; x=1798012645; bh=dUx9dfePjhQZN7FRJRHzpaRH4ofBz7y7
-	YPTsGGkuvCo=; b=ai81MKycw47hEa5ZyRJOMH6+pL6qdnRZYxJIgAi0nQpSDbTR
-	F5d+5mbSzhVlVQA7HIxcxCvfT+QW3PTRzS9VW4cCrYjRV5WljdXFPGLYE7BN5Ich
-	LYmUYwOLOFd6OodddGRTRBkOkvCmmeKlwXcHA6ql7MasQFVA1nmJBj2Q0TUiqfZr
-	9jDDwz+qVpaCbycmtTaQqGFAiECBzVIPrY6UTOzMvhDmnn6hsfS48XVnDVdtfbVg
-	0Gp9AYMAclKd2/NBJ0FJn7V1G9RtiaRbHOO+6tkolqrHNNRwZJGRguUA1K+ii6Wp
-	+P981Ol3ntmxnnxcvLMPzvEWXCKML5mzuIcdLw==
+	 t=1797926252; x=1798012652; bh=7OK/FJjdq71vfpDluR9l6WEe13IJ4iHH
+	kytVJQgfBO0=; b=Ye7qAYe1m8VrvEsoZfnkj+eyr/E+S2KcVlopjtv4X4PBZUYT
+	xbnpcIII2S+ucI6VLv6Hl+1XzPw3qZHAi9fJapRLTX8KullIhIu39ds/gBWrxPOj
+	hS9AbtkTeRNUhQmSIATjfZjPSWe9lfOvaZYqGdeqhgApKIui3l8hIMC441SVXRg9
+	gt/8QzeBmmRM2X0we+cPhwZS364dJ2ocXUsWOtnqPfqZqDb+0iJEz9RQm9H1FyMm
+	gElb/3xVpE+gDBKQKXqLo61OySHwQaFgm9QRZfaxBEiVnCQ3zlb5z4a1gUi8qfeA
+	givtd3sn2Tq9G2XwgmSBt1w0bu3qL1c9yvw0iA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797926245; x=
-	1798012645; bh=dUx9dfePjhQZN7FRJRHzpaRH4ofBz7y7YPTsGGkuvCo=; b=V
-	delj88i6BDLRDAGKsKJ1vblNzLbx/XzZUD5LKWlih6jom+ecHf+9ggpoIchQb0Wi
-	U+CPxdgaih2rBlrgkCkRUpy/Um3lfDnTPx2XRE27fQgK/gn7zCMJdzFgWrU46eUa
-	1OoM/Y7imGaAzaIBi8qJXmY1YeV/yoA7PKe/zOJuVB2Se1bmD4Htydu26q0dtdzJ
-	MTHtor29Mj7wT7W0qCIkbm8rK7YfkSaWKqmeE+Dh3YHV3kcEhWzyXNXsQaeXR81d
-	6G2qpxdeWDyoGq1D+KzqmO3/mDZ+6vuT4tvL7I9X08XfZHUHTbYiAzzuElFZ4IC9
-	E9WoTDl1gxX+gWFTZsVWw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797926252; x=
+	1798012652; bh=7OK/FJjdq71vfpDluR9l6WEe13IJ4iHHkytVJQgfBO0=; b=T
+	m3MRxVSHx8QL3BjJVXrf3ihSsqZVaHKHdg6XDUpoF+ZvBmAp3Amnoi8MR+bH3wNY
+	ChIy15AooKn5hTBh1TnvN7QMJ0J4/0gzmZOLVPv85p/+2ITKegYyxIU7b3siX5xv
+	VXQKFn3jzFz0nWbIGpCGSiXyV6G6NGfydxdZ2OlXWDIiwrlmrHfcwo2JsIYzvGlT
+	SLSQM4p5IMGHcVPyiP0Yc36jXc996AbyDW/hu7oLo/rFIjbX/8OGXCZu0xSaK7zl
+	kk9in5pBZ7DlrXcLJRfWu2MUrPUG3WNFMoEp2dPrOwBMhJMxQGTN2jYoGoBSFxxX
+	ErvpzxTTI6qmCmnGXq3/Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=johnericson.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797926245; d=johnericson.me;
+DKIM2-Signature: i=1; m=1; t=1797926252; d=johnericson.me;
 	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
 	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:UMzVHVkVMM0DVpX2ZJN3ocbrPAkpyCIt1drdOgJv9G6MlQ0
-	HSdtQ5NS8WilUv5pXM8e4bqfQUIytjbaA2UK0BoMQEZYZYJor7INTxXyHvNZ0bmY
-	v9+Hql6cT50e87I1o7IGOSOJhYvTxTuHWBtVvr0FW6N2eVHPKeBle5pw0WBPnhnb
-	KV/qWXOiEDsfMp7OMXuqNRom/wtIv5KaA4Ak3MD35ZcJS9+kGUXKDW4IMpM0aVXa
-	qT3dhkL3lb6atlsc1H8do1JdkYkSPFYR097MWMrALZMPz74CycDcm6kvr5CRhPem
-	p0fCYB3t3HQM50sGaDLGimOZr625dkTq/LF2yyQ==;
+	s=fm3:rsa-sha256:ZWlu3NpkmzZ7wrjApNhTHPJi0gPuQ9CSf47BMCOwUbBJjvA
+	+lfjpdwAXOLoqcnO354BQhR/A7AvHFuMJEL5c1xWpr3hAEYK9Z2lcitTkoopCp4F
+	MrUhFbFH8qDCT3SS+Rv9N/b9nuj9v0jRqZC7rsFGICYdxG4XEelSn6IhOltjAnHT
+	pHS2RDal2NR86+qOBghODaoZ8dPqiPI7fQvIwiUO/8KKUDHy0EqiDYT3XaFwaI4f
+	e5uuizxJOsDebMTrR20zX9vqjqzAWaYRxFnGG94lJj1HzfxDOsm4vOVkP3S0/7RW
+	9uuH3pwvRG5fonasJSMI0MLwt2iHJEazDnm/eqQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:zq5WiOl/M1geBGx8Xd7lNOKDE1d3VbFWtRqMwEtQsig=:KOXq43gdDY5hg6paXXXobKROZ7qzIeHJ1Cr7hvRb85k=;
-X-ME-Sender: <xms:ZS0qa-nFCUJsN33BK97Oq4aKIJcdhVNQjBooeK0XH9nVOTHB0WpQZg>
-    <xme:ZS0qa8r_5Aq9HJMjaEWveOtBAj6v9DqDE0ZXMIZRc0lq6beORMCMdg0jxKxEtNYAw
-    -IT1A5UeCOLm4xsOKUXYHEggWF_y5hJE9ISlGMYgpFndiQn0rxZNIc>
-X-ME-Received: <xmr:ZS0qa1n7FTk9rG71hSN9idkYmk3fWpdoNePrqONtRPfpfrdlUiRXnXMb4GjQ>
-X-ME-Proxy-Cause: dmFkZTEeu5H9pBYaEOZPKQBV08e9a3sCpfoDYFzsIPB1daeBA3LUPa/Lzi0aPLWgiLcFUN
-    lLpNnx1ipQMITdMiYCpIDLTzbvPdf2vNltJMIUMwJ0BOhlEqJjbWy0s0vYFKSEdAEvYrBm
-    tw10IXbkyvhtq1C/G6HiMHqssvQDGLyzeOtc6NeoaahmQA4wQZHjPkHcrj6xyfy0wwSB5D
-    yqvlXqBmJAGq2QZ9j4ZIsuYsfR1tp9JGRjXrkzpTvKEdvtH8TJJ41GUkseThjnLfLtwlWM
-    EN2RiCnuaz4FB6UPR/liXH32NUuJ/1wZlNjA9avbDeNjMWTaWwQ+xn30jbD/8dmRM2R9AA
-    UQWde2vAfQIwyYG2C8fcMWi02efPfNZDhKh7yBD1KVKTSH0H4Of+bPxZ7wP0XzKauA5h/I
-    zoMdsbBGH8wZhxWPFK87HF5ep0QUgi4Mz+MHoIMECP3P+SEUviSL7UGuvXt5CC24lFZ2/i
-    teRfag2Y9iHvE863s+5b/aXyl+rbOH6rXcx9ogPtL1GCtzRZwWOL8x04h7dQU91TJqSx4+
-    zqEabVQFKMx6elwhDNW1mfZG7fBopAcgnalPBCiW8GEYv9vHjEu0It4AmGualLcsAvKuG6
-    gnEBvdBYxO4lrlEbjzZ6PL0AuR5ICFVQLM31Jna8S9le4f6g7Rzjful6MMhg
-X-ME-Proxy: <xmx:ZS0qa1bGOwrp-6UjSeyvf2lhCIIJYGRsw1yxueYaeP1VWs-2P_Oe4Q>
-    <xmx:ZS0qaxE6nZpQWclc2Rz27BE639g-qIFS5YsyxCwV39wT4QG0inveBw>
-    <xmx:ZS0qa4Nnt796ndWuSO-95lz8bPdrJatWk7wsga_Rz-5yVPxFUvP-Vw>
-    <xmx:ZS0qa3wBm3kfqHQAOpyMo0fnjfcRZhwVxxeTbLmH0r_Af1A0oEAa3Q>
-    <xmx:ZS0qa0tg_rptUFQcMoxSyCUlsfGW42lzrChQumQ3SwIiI7M0wkR3j2Ek>
+Message-Instance: m=1; h=sha256:2aXWPepeDz2n3movVd6OGv17d8IzgX5P80nF0eI5E7I=:K2EvQGLW2iiahccKXLO/5W50Cl+QzyMLg0KrCFDGwlc=;
+X-ME-Sender: <xms:bC0qay50ZzuePTnNMsFSKhj4k30McGse8ADg49fO6xeRqtaaKXwUXA>
+    <xme:bC0qa-1hYxl-PdrNYJQMQbsVFp-t1bflSWej4M4mEnJ4UURQPw-XouggZKN4Z9DZc
+    bBvWGTPt-3dhsrCEU8_zp6Ap3cS5SujwRhKUdO3aw-MeuWZZJFuH26c>
+X-ME-Received: <xmr:bC0qa1pryf3E8QiBHFZeUIB8pul4Frsyda-1SzaHD-YXIpYljPsPg-66ul0P>
+X-ME-Proxy-Cause: dmFkZTEOGw8qj7a8okKxs9lzCkgqyiPcpXdljshiaotfmCDPWArPEb9pFkHXTwACuh5Xwz
+    4G2n2x/09AwfhYx93w72Qj/GSOj46iQ8F+Lo8y2nHAIJXxJAFs38MiTzlzlSKP17azeb4F
+    rGj9O2DEf4YWATIp0S2q2lKs+KhLDeb/hh+oc0Di1oWqBoPp7WLbTZZw4l2NtFgOflsckz
+    Eamfv/vfTZhpHfFWCK/Fbwh/1T1Fuf+TqTd4Ay4Q23peUDY+HDNeHNo/QKGNiuOGA94Pbt
+    lQldSjnwdDi5DY8nyCLvvtKklT+/tZ6qAhYx+D3Rvlp6M3Fq4XlPTucud6SBR6e61WygXb
+    XYt/F2xUMEU16NqEr7ZX6mZjbOG7s6gIKq2r8wvR8Pc4KovgqF12ymY8FBUG1S6g/uARUG
+    7cjavf7A/fRJTkwbmnLkQ3l5xdGk/dKxqZzbl12af/L6vG7tBjJYjIpRYpACUWKoaYYw2/
+    rl5s2TxmmfrjEL8dmfInonPXuralb+D3hWPdc2hBPj/qC2mIWvEa9EPciw7F0g3S7kSJi1
+    YHjcjNyP30xGhCG8vi8QwIkfColEr4isn+Mnrxylcw0M5CXJzyejfqGuK3hxkhFcoY1y3H
+    QVZY8IrqUqm41ygaDUFN0lkQLsE+pbGUVxM/OXd0JDvXYIgJWQuHblQAAGOg
+X-ME-Proxy: <xmx:bC0qa8UU3iezwyKgAOfHLYVEKC5CTTyhVBDBN7dGsc7mPVlwh7tgCw>
+    <xmx:bC0qayc-wt7141xV-W14ih8CJvB3rccF06cmQr6TPJ78M1j1nDWtag>
+    <xmx:bC0qa1C9P4WjE9y82zvPqYx-rbW3qsE0cinUt4ga57-LEmiObE8ykQ>
+    <xmx:bC0qa53DYnm0kasNoolq-_QjYcc0h9Bx_t1fDJ_jn_ymn3cS_Pakaw>
+    <xmx:bC0qa_6oSOHrxl5PyVwNf3DcWUcIaCHTRxYqxwgfDTwpRp655IMnvE1q>
 Feedback-ID: ieb4144f1:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 02:57:24 -0500 (EST)
+ 22 Dec 2026 02:57:31 -0500 (EST)
 From: John Ericson <mail@JohnEricson.me>
-Date: Tue, 22 Dec 2026 02:56:50 -0500
-Subject: [PATCH RFC 2/4] lsm,landlock: add a hook for leaving a namespace
- without joining another
+Date: Tue, 22 Dec 2026 02:56:51 -0500
+Subject: [PATCH RFC 3/4] nsproxy: let setns() enter the null mount
+ namespace
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -122,7 +122,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-null-mount-namespace-v1-2-72d42cfeb1f9@Obsidian.Systems>
+Message-Id: <20261222-null-mount-namespace-v1-3-72d42cfeb1f9@Obsidian.Systems>
 References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 In-Reply-To: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 To: Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
@@ -147,221 +147,288 @@ Cc: autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
  John Ericson <mail@JohnEricson.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=9508;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=9836;
  i=mail@JohnEricson.me; h=from:subject:message-id;
- bh=KOXq43gdDY5hg6paXXXobKROZ7qzIeHJ1Cr7hvRb85k=;
+ bh=K2EvQGLW2iiahccKXLO/5W50Cl+QzyMLg0KrCFDGwlc=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghiSsK0HJNL8ArLkD8hZpDncaYj5ig
  cCfQK5OKb7cUQEAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QP5Id9PIbGVv9ILYG0xeItlLvVS7o2GNlRmCnZx8pGmKMgHfzAF7ibwAO5DL9gTecLqr+X4oCBs
- zd1WT6QeVPAs=
+ QLkgSotyDbryVWOYADynzG4gDtzrWsi0WAPskcSe2XRV6D97FZKoE51DphnBt/jDEfbVYtrrbG1
+ gJlrBTCtpCgI=
 X-Developer-Key: i=mail@JohnEricson.me; a=openssh;
  fpr=SHA256:WOrtYhAGdLAWP8AigfIoVlLxWFnjbXf85XbhR8MKtZM
 
-In the next commit, setns() will learn to leave the caller without any
-mount namespace. security_namespace_install() mediates setns(), but it
-takes the namespace to install, and here there is none.
+First, add an FD_NULL_NS sentinel.
 
-Passing NULL to the existing hook is a risky option: existing BPF LSM
-programs attached to it may dereference the namespace without checking
-it, since until now that was fine. Instead, add a separate
-namespace_install_null hook that gets the type of the namespace being
-left.
+setns(FD_NULL_NS, CLONE_NEWNS) moves the caller into the null mount
+namespace, and also points its root and cwd at failfs. This matches how
+joining any (non-null) mount namespace resets those directories to the
+mount namespace's root. (This is only for regularity, not an invariant:
+fchroot() and fchdir() may set them elsewhere later.)
 
-Implement it in Landlock. A domain that handles
-LANDLOCK_PERMISSION_NAMESPACE_USE and doesn't allow a namespace type
-denies every setns() of that type, and this one should be no exception.
-Denials are logged like those for joining a namespace, but with 0 for
-the namespace id.
+There is no namespace to infer a type from, so nstype 0 fails with
+-EINVAL. Other (explicit) nstypes besides CLONE_NEWNS also fail, because
+mount namespaces are the only type of null namespace supported at this
+time. (It is expected that others might be supported in the future.)
 
-Leaving a namespace only drops access, so one could argue that Landlock
-should allow it regardless. For now, deny it, though. This is the
-conservative choice, and it can be relaxed later, whereas tightening it
-could not be done later without breaking users.
+setns() with CLONE_NEWNS and a pidfd targeting a task that is not in any
+mount namespace (null namespace) makes the caller leave its own to
+match.
+
+Leaving a real mount namespace for the null one only drops access, so
+no_new_privs stands in for CAP_SYS_CHROOT under the same condition as
+fchroot(FD_FAILFS_ROOT): the caller must not be chrooted, unless its
+root is already failfs as after a previous call. As when joining any
+mount namespace, CAP_SYS_CHROOT is checked in the user namespace the
+caller ends up in, which a pidfd may change in the same call, and its
+fs_struct must not be shared.
 
 Signed-off-by: John Ericson <mail@JohnEricson.me>
 ---
- Documentation/admin-guide/LSM/landlock.rst |  3 ++-
- Documentation/userspace-api/landlock.rst   |  3 ++-
- include/linux/lsm_hook_defs.h              |  1 +
- include/linux/security.h                   |  7 ++++++
- security/landlock/ns.c                     | 34 ++++++++++++++++++++----------
- security/security.c                        | 16 ++++++++++++++
- 6 files changed, 51 insertions(+), 13 deletions(-)
+ Documentation/filesystems/failfs.rst | 28 +++++++++++++++--
+ fs/namespace.c                       | 59 ++++++++++++++++++++++++++++++++++++
+ include/linux/mnt_namespace.h        |  2 ++
+ include/uapi/linux/fcntl.h           |  1 +
+ kernel/nsproxy.c                     | 51 ++++++++++++++++++++++++++++++-
+ 5 files changed, 138 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/admin-guide/LSM/landlock.rst b/Documentation/admin-guide/LSM/landlock.rst
-index a79912e8a684..bf12d5405300 100644
---- a/Documentation/admin-guide/LSM/landlock.rst
-+++ b/Documentation/admin-guide/LSM/landlock.rst
-@@ -78,7 +78,8 @@ AUDIT_LANDLOCK_ACCESS
-           ``CLONE_NEW*`` bitmask), and ``namespace_id`` identifies the namespace
-           object.  For a denied creation, the new namespace never becomes
-           reachable, so its ID is not directly visible from user space.  For a
--          denied entry, this is the exact existing target ID.
-+          denied entry, this is the exact existing target ID, or 0 if the
-+          caller tried to leave its namespace without joining another one.
+diff --git a/Documentation/filesystems/failfs.rst b/Documentation/filesystems/failfs.rst
+index 21ff2db7941d..110964071786 100644
+--- a/Documentation/filesystems/failfs.rst
++++ b/Documentation/filesystems/failfs.rst
+@@ -10,8 +10,10 @@ nullfs is permanently empty, failfs means "nothing is supported here".
+ It cannot be mounted from userspace, nothing can be mounted on top of
+ it. It cannot be cloned.
  
-     **capability.*** - Capability restrictions (ABI 12+):
-         - capability.use - Capability use was denied;
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 7cc5fde48262..a93ab611d5a4 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -589,7 +589,8 @@ that references it.  The covered syscall paths are:
- * :manpage:`clone(2)` (or :manpage:`clone3(2)`) with ``CLONE_NEW*``: the
-   child becomes a member of a newly-created namespace.
- * :manpage:`setns(2)`: the caller becomes a member of an existing namespace
--  referenced by file descriptor.
-+  referenced by file descriptor, or leaves its namespace of a controlled type
-+  without joining another one.
- * :manpage:`open_tree(2)` with ``OPEN_TREE_NAMESPACE``: the caller obtains a
-   file descriptor referring to a newly-created mount namespace.
- * :manpage:`open_tree(2)` with ``OPEN_TREE_CLONE``: the caller obtains a file
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 87d9d06710cb..fef742fbc884 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -269,6 +269,7 @@ LSM_HOOK(int, 0, userns_create, const struct cred *cred)
- LSM_HOOK(int, 0, namespace_init, struct ns_common *ns)
- LSM_HOOK(void, LSM_RET_VOID, namespace_free, struct ns_common *ns)
- LSM_HOOK(int, 0, namespace_install, const struct nsset *nsset, struct ns_common *ns)
-+LSM_HOOK(int, 0, namespace_install_null, const struct nsset *nsset, u32 ns_type)
- LSM_HOOK(int, 0, ipc_permission, struct kern_ipc_perm *ipcp, short flag)
- LSM_HOOK(void, LSM_RET_VOID, ipc_getlsmprop, struct kern_ipc_perm *ipcp,
- 	 struct lsm_prop *prop)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 0f6ef39e2074..845397ad45c9 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -551,6 +551,7 @@ int security_create_user_ns(const struct cred *cred);
- int security_namespace_init(struct ns_common *ns);
- void security_namespace_free(struct ns_common *ns);
- int security_namespace_install(const struct nsset *nsset, struct ns_common *ns);
-+int security_namespace_install_null(const struct nsset *nsset, u32 ns_type);
- int security_ipc_permission(struct kern_ipc_perm *ipcp, short flag);
- void security_ipc_getlsmprop(struct kern_ipc_perm *ipcp, struct lsm_prop *prop);
- int security_msg_msg_alloc(struct msg_msg *msg);
-@@ -1463,6 +1464,12 @@ static inline int security_namespace_install(const struct nsset *nsset,
+-The only way into it is the ``FD_FAILFS_ROOT`` file descriptor sentinel which
+-is understood by ``fchdir(2)`` and ``fchroot(2)``.
++There are two ways into it. The ``FD_FAILFS_ROOT`` file descriptor sentinel is
++understood by :manpage:`fchdir(2)` and ``fchroot(2)``. :manpage:`setns(2)` moves
++both the root and the working directory of a process there when it leaves its
++mount namespace without joining another one, see `Null mount namespace`_.
+ 
+ Semantics
+ =========
+@@ -57,6 +59,28 @@ may enter if all of the following hold:
+   1``, the same restriction ``setns(2)`` applies for the mount and user
+   namespaces.
+ 
++Null mount namespace
++====================
++
++``setns(FD_NULL_NS, CLONE_NEWNS)`` leaves the caller without any mount
++namespace, and moves its root and working directory to failfs. So does
++:manpage:`setns(2)` with ``CLONE_NEWNS`` and a pidfd, see
++:manpage:`pidfd_open(2)`, of a process that isn't in any mount namespace. See
++:manpage:`mount_namespaces(7)` for what mount namespaces are otherwise.
++
++It requires ``CAP_SYS_CHROOT``, or else the conditions listed above, except that
++a caller whose root is already in failfs isn't considered chrooted. Privileged
++callers must not share their ``fs_struct`` either.
++
++Such a process can't create or change mounts, no matter its capabilities. It can
++still use the file descriptors it holds. :manpage:`execve(2)` ignores setuid and
++setgid bits and file capabilities, as for any mount outside the caller's mount
++namespace.
++
++The failfs root is where :manpage:`setns(2)` puts the process, not a property of
++the null mount namespace. With ``CAP_SYS_CHROOT``, :manpage:`chroot(2)` and
++``fchroot(2)`` can set another root.
++
+ Leaving
+ =======
+ 
+diff --git a/fs/namespace.c b/fs/namespace.c
+index a1b3fd5d51bd..2760b1385bd1 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -6999,6 +6999,65 @@ static int mntns_install(struct nsset *nsset, struct ns_common *ns)
  	return 0;
  }
  
-+static inline int security_namespace_install_null(const struct nsset *nsset,
-+						  u32 ns_type)
++/*
++ * setns(FD_NULL_NS, CLONE_NEWNS): leave the mount namespace for none at
++ * all, with root and cwd moved to failfs. That is only for regularity
++ * with joining a mount namespace, not an invariant: fchroot() and
++ * fchdir() may set them elsewhere later. This only drops access, so
++ * no_new_privs suffices in place of CAP_SYS_CHROOT, under the same
++ * conditions as fchroot(FD_FAILFS_ROOT).
++ *
++ * As in mntns_install(), CAP_SYS_CHROOT is needed in the user namespace the
++ * caller ends up in: a pidfd may name a user namespace to join as well.
++ */
++int mntns_install_null(struct nsset *nsset)
 +{
++	struct nsproxy *nsproxy = nsset->nsproxy;
++	struct fs_struct *fs = nsset->fs;
++	struct path root;
++	int err;
++
++	if (!ns_capable(nsset->cred->user_ns, CAP_SYS_CHROOT)) {
++		struct path cur_root __free(path_put) = {};
++
++		if (!task_no_new_privs(current))
++			return -EPERM;
++		/*
++		 * Moving the root to failfs lifts the old root's ".." barrier,
++		 * unless the root is already failfs, e.g. when the mount
++		 * namespace was already left.
++		 */
++		get_fs_root(current->fs, &cur_root);
++		if (!failfs_mnt(cur_root.mnt) && current_chrooted())
++			return -EPERM;
++	}
++
++	/*
++	 * As for joining any mount namespace: a CLONE_FS sibling would be
++	 * moved onto failfs too, while staying in its mount namespace and
++	 * possibly without no_new_privs.
++	 */
++	if (current->fs->users != 1)
++		return -EINVAL;
++
++	failfs_get_root(&root);
++
++	err = security_path_chroot(&root);
++	if (err) {
++		path_put(&root);
++		return err;
++	}
++
++	put_mnt_ns(nsproxy->mnt_ns);
++	nsproxy->mnt_ns = NULL;
++
++	set_fs_pwd(fs, &root);
++	set_fs_root(fs, &root);
++
++	path_put(&root);
 +	return 0;
 +}
 +
- static inline int security_ipc_permission(struct kern_ipc_perm *ipcp,
- 					  short flag)
+ static struct user_namespace *mntns_owner(struct ns_common *ns)
  {
-diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-index 3d443599b16f..aaf3408ed5ca 100644
---- a/security/landlock/ns.c
-+++ b/security/landlock/ns.c
-@@ -89,18 +89,21 @@ static const struct access_masks ns_permission = {
- /**
-  * check_ns_type - Check namespace use permission
-  *
-- * @ns: The namespace being allocated or installed.
-+ * @ns_type: Type of the namespace being allocated, installed, or left
-+ *           (``CLONE_NEW*``).
-+ * @ns_id: ID of that namespace, or 0 if there is none.
-  * @request_type: Namespace operation reported on denial.
-  *
-  * Shared check for namespace_init (creation via clone(2), unshare(2),
-- * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-- * when the namespace type is not in the domain's allowed set.  At allocation
-- * time @ns->ns_id is already set even though the namespace is not reachable
-- * from user space yet.
-+ * open_tree(2), or fsmount(2)), namespace_install (use via setns(2)), and
-+ * namespace_install_null (setns(2) to no namespace at all): denies when the
-+ * namespace type is not in the domain's allowed set.  At allocation time the
-+ * namespace ID is already set even though the namespace is not reachable from
-+ * user space yet.
-  *
-  * Return: 0 if allowed, -EPERM if denied.
-  */
--static int check_ns_type(struct ns_common *const ns,
-+static int check_ns_type(const u32 ns_type, const u64 ns_id,
- 			 const enum landlock_request_type request_type)
- {
- 	const struct landlock_cred_security *subject;
-@@ -113,7 +116,7 @@ static int check_ns_type(struct ns_common *const ns,
+ 	return to_mnt_ns(ns)->user_ns;
+diff --git a/include/linux/mnt_namespace.h b/include/linux/mnt_namespace.h
+index 0acd1089d149..ccc7a54c55ce 100644
+--- a/include/linux/mnt_namespace.h
++++ b/include/linux/mnt_namespace.h
+@@ -10,6 +10,7 @@ struct mnt_namespace;
+ struct fs_struct;
+ struct user_namespace;
+ struct ns_common;
++struct nsset;
  
- 	denied_layer = landlock_permission_is_denied(
- 		subject->domain, LANDLOCK_PERMISSION_NAMESPACE_USE,
--		landlock_ns_type_to_bit(ns->ns_type));
-+		landlock_ns_type_to_bit(ns_type));
- 	if (!denied_layer)
- 		return 0;
+ extern struct mnt_namespace init_mnt_ns;
  
-@@ -123,8 +126,8 @@ static int check_ns_type(struct ns_common *const ns,
- 				    .audit.type = LSM_AUDIT_DATA_NS,
- 				    .permission =
- 					    LANDLOCK_PERMISSION_NAMESPACE_USE,
--				    .audit.u.ns.ns_type = ns->ns_type,
--				    .audit.u.ns.ns_id = ns->ns_id,
-+				    .audit.u.ns.ns_type = ns_type,
-+				    .audit.u.ns.ns_id = ns_id,
- 				    .layer_plus_one = denied_layer,
- 			    });
- 	return -EPERM;
-@@ -132,18 +135,27 @@ static int check_ns_type(struct ns_common *const ns,
+@@ -18,6 +19,7 @@ extern struct mnt_namespace *copy_mnt_ns(u64, struct mnt_namespace *,
+ extern void put_mnt_ns(struct mnt_namespace *ns);
+ DEFINE_FREE(put_mnt_ns, struct mnt_namespace *, if (!IS_ERR_OR_NULL(_T)) put_mnt_ns(_T))
+ extern struct ns_common *from_mnt_ns(struct mnt_namespace *);
++extern int mntns_install_null(struct nsset *nsset);
  
- static int hook_namespace_init(struct ns_common *const ns)
- {
--	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
-+	return check_ns_type(ns->ns_type, ns->ns_id,
-+			     LANDLOCK_REQUEST_NAMESPACE_CREATE);
+ extern const struct file_operations proc_mounts_operations;
+ extern const struct file_operations proc_mountinfo_operations;
+diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
+index faa63d0b60d2..3d43b52273ee 100644
+--- a/include/uapi/linux/fcntl.h
++++ b/include/uapi/linux/fcntl.h
+@@ -125,6 +125,7 @@ struct delegation {
+ #define FD_PIDFS_ROOT			-10002 /* Root of the pidfs filesystem */
+ #define FD_NSFS_ROOT			-10003 /* Root of the nsfs filesystem */
+ #define FD_FAILFS_ROOT			-10004 /* Root of the failfs filesystem */
++#define FD_NULL_NS			-10005 /* No namespace, for setns(2) */
+ #define FD_INVALID			-10009 /* Invalid file descriptor: -10000 - EBADF = -10009 */
+ 
+ /* Generic flags for the *at(2) family of syscalls. */
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..f3c694c6fffc 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -20,6 +20,7 @@
+ #include <net/net_namespace.h>
+ #include <linux/ipc_namespace.h>
+ #include <linux/time_namespace.h>
++#include <linux/fcntl.h>
+ #include <linux/fs_struct.h>
+ #include <linux/proc_fs.h>
+ #include <linux/proc_ns.h>
+@@ -394,6 +395,18 @@ static inline int validate_ns(struct nsset *nsset, struct ns_common *ns)
+ 	return ns->ops->install(nsset, ns);
  }
  
- static int hook_namespace_install(const struct nsset *const nsset,
- 				  struct ns_common *const ns)
- {
--	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-+	return check_ns_type(ns->ns_type, ns->ns_id,
-+			     LANDLOCK_REQUEST_NAMESPACE_ENTER);
++/* The validate_ns() of leaving the mount namespace without joining another. */
++static int validate_null_mnt_ns(struct nsset *nsset)
++{
++	int ret;
++
++	ret = security_namespace_install_null(nsset, CLONE_NEWNS);
++	if (ret)
++		return ret;
++
++	return mntns_install_null(nsset);
 +}
 +
-+static int hook_namespace_install_null(const struct nsset *const nsset,
-+				       const u32 ns_type)
-+{
-+	return check_ns_type(ns_type, 0, LANDLOCK_REQUEST_NAMESPACE_ENTER);
+ /*
+  * This is the inverse operation to unshare().
+  * Ordering is equivalent to the standard ordering used everywhere else
+@@ -466,7 +479,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ #endif
+ 
+ 	if (flags & CLONE_NEWNS) {
+-		ret = validate_ns(nsset, from_mnt_ns(nsp->mnt_ns));
++		/*
++		 * Joining the mount namespace of a task that is not in any
++		 * means leaving the caller's own, as setns(FD_NULL_NS) does.
++		 */
++		if (nsp->mnt_ns)
++			ret = validate_ns(nsset, from_mnt_ns(nsp->mnt_ns));
++		else
++			ret = validate_null_mnt_ns(nsset);
+ 		if (ret)
+ 			goto out;
+ 	}
+@@ -572,6 +592,32 @@ static void commit_nsset(struct nsset *nsset)
+ 	nsset->nsproxy = NULL;
  }
  
- static struct security_hook_list landlock_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
- 	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
-+	LSM_HOOK_INIT(namespace_install_null, hook_namespace_install_null),
- };
- 
- __init void landlock_add_ns_hooks(void)
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6..3776adaf713a 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -3445,6 +3445,22 @@ int security_namespace_install(const struct nsset *nsset, struct ns_common *ns)
- 	return call_int_hook(namespace_install, nsset, ns);
- }
- 
-+/**
-+ * security_namespace_install_null() - Check permission to leave a namespace
-+ * @nsset: the target nsset being configured
-+ * @ns_type: the type of the namespace being left (CLONE_NEW*)
-+ *
-+ * Check permission before allowing setns(2) to leave the process without any
-+ * namespace of type @ns_type. This is the counterpart of
-+ * security_namespace_install() for when there is no namespace to install.
-+ *
-+ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
++/*
++ * setns(FD_NULL_NS, flags): enter the null namespace of each type in
++ * @flags. There is no fd to infer the type from, so @flags must name it.
++ * Only the mount namespace can be null so far.
 + */
-+int security_namespace_install_null(const struct nsset *nsset, u32 ns_type)
++static int setns_null(int flags)
 +{
-+	return call_int_hook(namespace_install_null, nsset, ns_type);
++	struct nsset nsset = {};
++	int err;
++
++	if (flags != CLONE_NEWNS)
++		return -EINVAL;
++
++	err = prepare_nsset(flags, &nsset);
++	if (err)
++		return err;
++
++	err = validate_null_mnt_ns(&nsset);
++	if (!err) {
++		commit_nsset(&nsset);
++		perf_event_namespaces(current);
++	}
++	put_nsset(&nsset);
++	return err;
 +}
 +
- /**
-  * security_ipc_permission() - Check if sysv ipc access is allowed
-  * @ipcp: ipc permission structure
+ SYSCALL_DEFINE2(setns, int, fd, int, flags)
+ {
+ 	CLASS(fd, f)(fd);
+@@ -579,6 +625,9 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
+ 	struct nsset nsset = {};
+ 	int err = 0;
+ 
++	if (fd == FD_NULL_NS)
++		return setns_null(flags);
++
+ 	if (fd_empty(f))
+ 		return -EBADF;
+ 
 
 -- 
 2.56.1
