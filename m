@@ -1,115 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926233;
-	b=dVAjU5dYiAy48KFIlSoDuTiUYv4xDE7wY11h1+LskhxsJ+KIaxkyo1EN7l2aHWsEKD2V
-	 viJyDNcbBgmEscVyWZJ2wKqBlNBnO5vNga7wp1Wzj08r/Crct4KrpK9dZOwejQbhAq9Ob
-	 gdoYYfi5SgdyZnV0HLzcOm2ozFkQKnO2vpyaXq2kgrZJlfVNJVVyQm6Mm8diSigxE1gge
-	 QCYeNZs6ZWNnMN3i0N9qK3ycS/c90+zb7eLVjb6gki8OoxkN8JeMrx2q6Ao5oyZF5nVR7
-	 K3kSXPcEl+xCa3JylaRe8JBA9FfIMGITTMuyUU22ezG5aoQg5q3aRc6cJHx05n6FAgA==
+	t=1797926241;
+	b=PiuK/I08I8YIZ77waNiET0cbPN1x42AcnPeI40CV7Yo1bgD//h4YJUBIU22cSgobreA3
+	 75bXQSXzqIDU6mG0Dm4ukttOcMf5dWYgPLzjl+aSAS+8fz1c6wxSkAYyPJSqWFKMI6+Os
+	 HdCgynwB1IrHc+sRVloPeyewE1pb37bY2LaIHOa+rqVNBlKphXwFOw+GcFC4EsO8pV2Yc
+	 0ySlKWkBxui4GlA1eFEIn9jh+I/CQGh0gl0u6Vg4CsgzHoGikcRVWTeorHzPTUBf8w97Z
+	 rKlMSWy7FB+mUy0bulAN7K34y6lMbA4aEV/VXZQ0SXrF8jVHS0ifaEPc5efIs9DJ3tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926241;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=;
-	b=CxcQhvWYWMF0iOTFfzV/gUVmgWvCNX4oyqEuofwW3dHzx4UtwxBaMZe/tJbTb6Q3GUiv
-	 QToBWYZjYFPZziLqbJdE7KHR1ajkwime6LZGllLZUV4GMpk9yNKZFa6cmGFNl5M+ZQiuT
-	 /cI3mjbUxGnvFrh7wezDzPZx8DdJLgViyqyeSfpP/7XlK87igdvCmcCRC9BbVQcQp4CpU
-	 KwCMUcQbAearDhqMV+a0Nn87lxkMWwK8zu7aoM/lsdkuFpDWsf97zJ3zWmK7rc3qeas+L
-	 +bAXbw8IAGIcinlgL+7DRvBhhT9W+amCPgl6S5lhyQjSWqNwmLli6DeK98CHxrJhHtw==
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=wrDYSlULi/s3p7xC9rnWre5WqF3+qEp81yHBqO90kcA=;
+	b=fVOxzGiAk3qODSZKFMlfiDasTKFFSyZE9VnnRHYLH+4UxX/e54Q+hUi+OrglvoQfdPi2
+	 ZZ7vwoDo1cEEbHpcI3CcHwn9Z25eze927lM+67wYucubp9JLKbCAXCQUtYUKsj1YWGOvH
+	 oZI3zfc3OXcZS72hfn7swh2yyGSWjkYiQcB9VAnPxWXRaUlXx1jvNabf3netepMGMYQcE
+	 FqyYT72Rt2o8UbiOkFCc8XU9JecZv0WhxP46coZLfKmro8L2ZTTJGT4sHTv3zMs7kkdBP
+	 Obvf9ctMhhPwceGM7If5MBGJ8VOR55do80SmDdYGc1i17s2TWFht8tAgPpDpD605wxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=JohnEricson.me;
 	spf=pass smtp.mailfrom=JohnEricson.me;
-	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b="Z8RsIu/M";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=hTR5qCZE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DdyXXOwh;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8432606A336
-	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 07:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8432606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA4C606A333
+	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 07:57:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA4C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Z8RsIu/M;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 1D71F7A016D
-	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 02:57:11 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=hTR5qCZE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DdyXXOwh
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfout.stl.internal (Postfix) with ESMTP id D62C81D0013F
+	for <linux-api@vger.kernel.org>; Tue, 22 Dec 2026 02:57:19 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 02:57:12 -0500
+  by phl-compute-07.internal (MEProxy); Tue, 22 Dec 2026 02:57:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
 	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:message-id:mime-version
-	:reply-to:subject:subject:to:to; s=fm3; t=1797926230; x=
-	1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=; b=Z
-	8RsIu/MguyCokXvcROiLxhpXEjiMjo79mxUl+M1eEgFlW0cf9TKbyjV2S47G7Wz1
-	Q/K/K9RclIMVK9X6cB2C5zjCseXyp8SoPymGqdXLA5t/29ErRY53pQXRl+1Ixunk
-	5GBxu8Kk8pG/w3ZUKjtaXnTtOYv3TxLt+1u3wza/iAxZOaBAufIGx1Fkl/2YkqXt
-	GDT4+Ey0DaQER6dtRq2GSogVvF3b5txorsOdBCuWSsgkyzuZR5302vfkKBSRwa6b
-	46E4QLOdwHmeEod36vEpHaIojrghIKBJm7lwM+QZv1TqMPoFkD5J0spns9XLrJ0j
-	U2byh3cEUY/WqJKO1Ln0g==
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1797926238; x=1798012638; bh=wrDYSlULi/s3p7xC9rnWre5WqF3+qEp8
+	1yHBqO90kcA=; b=hTR5qCZEqbdwTmVbEvkMsilNKyVtTNrfWVU+FAuh7HjQEmhZ
+	GVz+5t6KIYNwNwh5bpEeZcufXAGfDoirK7rN0Zat8a0S6ZOUWIRHHof8XPG9lAmA
+	64ROfEa0/6kc7wWqt0kr+vEJ+LOF4k3ickczuxR0bdjSD6yv8M9qPHy9us4BpZl+
+	PDzBEUYdaJfBueHuzn5ilYKEMiRTUOLx/1y8mzCBj6nlJzUAe4dQr/s7HdI97vZ3
+	0qTf4Rz/y3qbdpH4hRPj8JQ15B7+g134fyrjtdwD/AG17ZY0Ci6ALmrTdDtA7+Af
+	6wB2A39VKXN66GEY/b1DDBUOHIr6Hhjrn6u8Sg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797926230; x=1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4f
-	p2lNk1kKQPW6vfk=; b=Enyzi2t6ZgfR7bEfHSn55luj8etYCG5k/CSfDc1gI6NR
-	bXRp6QLjXLnlKjQL7XQu1nwzGegv7t7yw97HPdPc0+ZJXATo4YIN6WC5cq1rj9Fs
-	LEq62bDyB0Ue7mxwqeJwltY+I61bAl83lB0m7uvkLkj1nGUnrVluERZVSnqJxQmz
-	ZInvlPihKJ/SWQvJv/Ue13dbaFliOrlo6wnVdxEC7hhIkE93IqVsI9W08jyPuInJ
-	2Ecf3rVz3G0KOI0K4hM0Wz01XAa/1aBySAtGoHZtLcCZNzEb/QzbnryNyvj4BoJ1
-	34BnHL635rE2sFqlnXz3gI3hNgM/CAmldSa0AnjU7Q==
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797926238; x=
+	1798012638; bh=wrDYSlULi/s3p7xC9rnWre5WqF3+qEp81yHBqO90kcA=; b=D
+	dyXXOwhkofbYJKQINHShtZ+0/Gv83OegOgsqt8Kbl9hMUPY9UcMOgmsD4xQFjl1i
+	Jkah42zBgBzQf71C0TgCB89zvNyCLSphb4kz3oDZ6aI89TXWiz3jZ0FEACwEIHfJ
+	j4bLcg/bIB3km/5/o14JFazYNy+KZDJQJQSM1wn+CvR+LKWg44y60DsOrfUDRySm
+	/eMbqD66XTMIfzu0lVyfw/UNOTeYc5mBfmoS7aFwWYtxCYENKQv/q8IR35Sxb6nA
+	+DlpEgdqcEGWEplidwNb9VF7ROwNzzw+tZmBUY/mcwloDd+RODnX+8E8d+J8KyU6
+	gFW2EZaWTxCnrBg8Rjdbg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=johnericson.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797926230; d=johnericson.me;
+DKIM2-Signature: i=1; m=1; t=1797926238; d=johnericson.me;
 	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
 	rt=PGxpbnV4LWFwaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:EnjM63kp6zkeJ+yVTD9WhkLyDXVl+BQUf/yhEenrrINhdpN
-	jfDu4CDSuYBnNFsVh3l+YQfT3YQaayIlr3BmZDqZDQbvDDCmfYfrj4CeuyDIXrsz
-	pwDHl0mS93cQbLUNugf0wBcoBkfIFgNJmzBoM96Dnfw0J7sX3UE2uJDXixh5Pzyw
-	SmF4UxnnQYjlcXkp/5XXyDLDCBgKUpsdlBvfwcZsClBOLmD3Hd/S2sHLPSLVAKBL
-	deNRW+AcPcBFNIkXiAQqJybGfk4JUVKlcUy3jPrjSCcdRc7jDIjQqerceaHbgNqh
-	dwpPhU7CpmhAoyG2GNyR3dnxcucMdgdWvTV1PYw==;
+	s=fm3:rsa-sha256:J2aOoCYUn6sf4mUUAjmQ0VEzcOjTanGv2k8lwpPibrstJmJ
+	Kd9a5OZtJ0PZKF+XfMuMO9fNSWVOGPjrnXWtLRuXC0IWphcFASB2BBvKlAAff+fa
+	kUNfPiaK0hQDvfOoTz4pDR3/GEPzL3MLni3CnvaadENzZZ2/gUhFu5KmyJm/Sdby
+	9x5RNWVVGOSEGspBRiPI7COtiPdVb7yMLIc+3oGOuVmKn6bwRtf+UKZKqVP1h2tE
+	pggb6pAa6y/7rD8GsJEJgjtxqhPJMFWixBrl3uprNi/oHbNJk7d/6U5YsjcfFQEK
+	Vikbj0M/mjB+wKNrRZtN86ooNMxG8iAEZARvOkQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
+	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:z+reiCj3hcDqP2T4jbxVKDleYsCpdLXyYy59xXr5rsA=:4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
-X-ME-Sender: <xms:VS0qazS6NfjA7qPHcYhDjXrNYiKCqCNzLxU5m0mwjZsbB5INFthtQQ>
-    <xme:VS0qa7llO1jeZg-ZOB4nAKvSCufVddjPaZHRmjfTbrXwHu3zc5RgKoRwlFu3S_fFC
-    p9O6LeR5uCw10eIl5uVTMyGcX6les4J-OIiK7PN_wG2M-E47pIpGKb2>
-X-ME-Received: <xmr:VS0qaxwcyAAQoIdNmPGBhvH4TVs0r5oyCpiLgeJRgqHNMyi73Sq6rtR1FJzH>
-X-ME-Proxy-Cause: dmFkZTGHRpqnx6HijZ6DswqfX+jaVAvrhlR/Op49GetiNTItU9jt6+M2OZowgBhohYV4Wf
-    wScf3MGQA7BHL/DJPGr23QMJF+VfyQF5Yjg3TpaAnZFCqXYceNpbVVeEQ73/7weu79yY2C
-    VK1Pdsw8NhGIh57oHzz2X4wivy0GPH1d3vN0cOeDEzIzmo05cTeRFj7EpQUqeZiBrI0ghK
-    dWML9HT90uxUvaAwS5zwYdXAktnULmivF4fRaiHll9M/EEzrfaugnohLHkNhIP89USfyfF
-    0vpsi5kcXfF6A1/WLxEmqiY7ioOnNSrzcYquRwrFIXQeaN3jdoutQEAnaHytsZ6wuH32ac
-    yVLwYGY9JPMdHVmjc3aFYIvm+k2YcvXORqRxrKiS1mCkXYUJNYE4VLgHE6p4H9CMA1btRq
-    BxM2Yxl6jPDehcAUtsDKIRyjT44/ZJcgiGeJFx8niRgiBT1zaAcVQcRJ1IbGMRL6o2npiF
-    zUyRnhNOLhSkkt/k+W9m6NC4gfoNk/Vn40iUdTao+MrtX/UclKRd2Ex8TMRJPmLVSfx+EW
-    INe5yZFLtQy0gfDQnSMfyM0Uy8heQrsNt/V+1BC0NfYOj652+VDJOataH/PnzfemQExSpI
-    VTCYAlIfI6e2umEi4jiXsA0lS4aoBeOFj86kAa1cuz+UtblyMfUlY6A7oeiA
-X-ME-Proxy: <xmx:VS0qa13rRmgfkK4f0z_DZE1bYkLGrjOwTcH6GHKGF5ClfJEVHjjdGQ>
-    <xmx:VS0qawxIFN2qj1ibDHJzYNVXuhihBXTHmOqY9OIss26LbTCv1CmkSA>
-    <xmx:VS0qa2LdW5CjEXKZLXFXPoULbeVQj-2fKjIOeGisYjQaKOGVD7kUPg>
-    <xmx:VS0qa2-LGx2cJ1-Kc__oi20QsOi-9ElQ-_aq1jF3nGoBVf5Y72v8Aw>
-    <xmx:Vi0qa4aoIn0rIAXdy5BvBrBTYRc5Abbduawh8fPhHM_Md_ksjMztDV2m>
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:dl5bYwoNK2klUUIFCMU2Evv6Jppw2hf6PIJ0YtNvtVg=:I/ZdJVTSkjDxJK+/YML3wsnguG4RiZAqFZUUIWafiz8=;
+X-ME-Sender: <xms:Xi0qaww5x-RVYR-glgSY50ARQVZUYNkoA_MxjKxy00aacRPSCBjb0Q>
+    <xme:Xi0qa7F3RAkoahxxUB9bnjAXiZYav7hYRTGGPrg2yBLrAfWURpY8hXGmSy4NcKple
+    y0XZRKwhsu5AEjzcUBU1-j35f4tWfU-dNK-v_WeNiCWAdGlG0EMDTs>
+X-ME-Received: <xmr:Xi0qa7SSaSgYyMjCxErqX8NCysgiB1SZGrzZkT4ijqT5EutR2_2u8zOX0YkZ>
+X-ME-Proxy-Cause: dmFkZTEOGw8qj7a8okKxs9lzCkgqyiPcpXdljshiaotfmCDPWArPEb9pFkHXTwACuh5Xwz
+    4G2n2x/09AwfhYx93w72Qj/GSOj46iQ8F+Lo8y2nHAIJXxJAFs38MiTzlzlSKP17azeb4F
+    rGj9O2DEf4YWATIp0S2q2lKs+KhLDeb/hh+oc0Di1oWqBoPp7WLbTZZw4l2NtFgOflsckz
+    Eamfv/vfTZhpHfFWCK/Fbwh/1T1Fuf+TqTd4Ay4Q23peUDY+HDNeHNo/QKGNiuOGA94Pbt
+    lQldSjnwdDi5DY8nyCLvvtKklT+/tZ6qAhYx+D3Rvlp6M3Fq4XlPTucud6SBR6e61WygY0
+    n2fGzeAAClVPVBjgEXElbvNzUg2t3CpDVwmOYJtbIPYU+LKwWE3rxR2itTzFUkC9nsU3YI
+    Vr2RsTYVhH8voJOirtrtNVomZCCb8V77IXm5Wf4HJZjXtdPEA74VPWObVZAH9jD4+DfmSe
+    tNo0462/aNE4VjU/9YiTt2zXfV7ops5da2X3BsVxl/uFDJb9kbTzuEhNb2WtaSOUS1bpmJ
+    JrgPdINDBqTxQUUOREBsHTlXdZGnLem/4bIXVLVqmStkAaBoGcHjitixlR+JUs4jZFZWMt
+    mOodECdO4UtNyPWjj15DlO987qHhtvCN7Wznlw66XLaM2HljOoFuYWfgjRpg
+X-ME-Proxy: <xmx:Xi0qaxX6sny1W4FDLOhFTZHnoKI9Wt3B4DB0didi4T3Te-4fFObc0Q>
+    <xmx:Xi0qa2Tc78VsoSIFL5-M16VY7wYZ8kzubrs3OMGiM3yRZKqInNYSlg>
+    <xmx:Xi0qa9oWQQ6eiIFhX00B9xY4yZLwpa3twGkZwA5COjWoGisLjrSwzw>
+    <xmx:Xi0qa4fT9rMlcaVuUbfe8TNclQHmjnAtqthyh9ff_Awani9f6lk6jg>
+    <xmx:Xi0qa_F1pYe-_noo7JczUvIlhgssQZ1gn377jSba6VXEVJBart3zcToK>
 Feedback-ID: ieb4144f1:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 02:57:09 -0500 (EST)
+ 22 Dec 2026 02:57:17 -0500 (EST)
 From: John Ericson <mail@JohnEricson.me>
-Subject: [PATCH RFC 0/4] Null mount namespaces
-Date: Tue, 22 Dec 2026 02:56:48 -0500
-Message-Id: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
+Date: Tue, 22 Dec 2026 02:56:49 -0500
+Subject: [PATCH RFC 1/4] fs/namespace: tolerate tasks with a NULL mount
+ namespace
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -121,10 +122,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EKziGCvgg/wKh6SdKsr7bZkm
- 1Io/btRjzMws4FxEjZoqg0SL2IyagF3qCC+vD4ZpS0MVNPJERFq7nscxqwzqh/YJh8Z247CmVw
- 4esdQ0ilxJ+tve4fb9QKPv7Qc3hzn7xD2/QNhVoLxfQAAAA==
-X-Change-ID: 20261222-null-mount-namespace-df2b921b4a1e
+Message-Id: <20261222-null-mount-namespace-v1-1-72d42cfeb1f9@Obsidian.Systems>
+References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
+In-Reply-To: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 To: Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
  Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
  Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
@@ -147,139 +147,277 @@ Cc: autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
  John Ericson <mail@JohnEricson.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=6464;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=9155;
  i=mail@JohnEricson.me; h=from:subject:message-id;
- bh=4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+ bh=I/ZdJVTSkjDxJK+/YML3wsnguG4RiZAqFZUUIWafiz8=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghiSsK0HJNL8ArLkD8hZpDncaYj5ig
  cCfQK5OKb7cUQEAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QKUQnU9FHJseecQuctBGpk8dEWkrXAlN29XMtGMajonJMfRNYu8x26gFJJHqhqQH2imu0inoLyW
- CWc1b/oYvQQI=
+ QL8yZsyQyHavNlYhkNcU9RazHcVdr7J71NkDlsFy0qqJRdtqaViv2R/hDzju8891TVcwMXZMG8i
+ BVZXptOH/mwI=
 X-Developer-Key: i=mail@JohnEricson.me; a=openssh;
  fpr=SHA256:WOrtYhAGdLAWP8AigfIoVlLxWFnjbXf85XbhR8MKtZM
 
-In [1] I proposed the general idea of "null namespaces", including some
-preliminary code. The feedback was that I should start with one
-namespace at a time. Now I am returning with the first such null
-namespace.
+Introduce the notion of a "null" mount namespace: a task whose
+nsproxy->mnt_ns is NULL. Such a task has no mount tree and must never
+be able to modify mount state, no matter how privileged.
 
-Also in that thread, I realized that before we should land any null
-mount namespace change, there would need to be some notion of null root
-and current working directories. I initially had something different in
-mind, but where that ended up was failfs [2], which is now landed.
-That's great; it suffices for this task, so now we can get back to null
-mount namespaces themselves.
+For now, nothing actually sets mnt_ns to NULL for userspace tasks, but
+that will be added in a later commit in this series.
 
-The code changes are pretty simple, and I will also immediately reply (b4
-I guess cannot send them together) with a man page change. The man page
-change might even be best to review first, as it lays out a "spec" for
-the code changes to implement.
+Make the VFS safe and fail-closed for such tasks:
 
-Usage is like this:
+- may_mount() returns false. This covers mount, umount, pivot_root,
+  move_mount, mount_setattr, open_tree with OPEN_TREE_CLONE, fsopen and
+  fspick.
 
-    prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0); /* if lacking CAP_SYS_CHROOT */
-    setns(FD_NULL_NS, CLONE_NEWNS);
-    /* root and current working directories are now failfs */
-    /* no mount commands work, there is no ambient mount tree */
-    /* any other command authorized with the current mount namespace
-    also fails, because there is none */
+- The paths that bypass may_mount() get explicit -EPERM checks:
+  fsmount and open_tree with their *_NAMESPACE flags, fsconfig
+  create/reconfigure, autofs setpipefd and automounting. An fscontext
+  fd may be inherited from a more privileged ancestor, so blocking
+  fsopen is not enough.
 
-The original email gives a much fuller description of the null namespace
-idea, but to briefly recap:
+- check_mnt() never matches. An unmounted mount has a NULL mnt_ns too,
+  and would otherwise be taken for a mount in the caller's namespace.
+  mnt_may_suid() would then honour setuid bits and file capabilities on
+  it, and our_mnt() would tell AppArmor that it is connected.
 
-To me the purpose of a regular, non-null namespace is not just to
-isolate a process, but to convince it that everything is "normal" ---
-this is most clear perhaps with user namespaces where one process gets
-"root". That is a fine feature, but sometimes there is no need to
-virtualize anything for the process, and only increased isolation is
-needed.
+- copy_mnt_ns() replaces BUG_ON(!ns): forks inherit the NULL namespace,
+  with or without CLONE_NEWNS, since not being in any mount namespace is
+  trivially both cloned and shared. The flag keeps its other effects: it
+  needs CAP_SYS_ADMIN and unshares the fs_struct. CLONE_EMPTY_MNTNS
+  fails with -EPERM instead: it asks for a new root mount with root and
+  cwd reset to it, and succeeding without that would leave the caller
+  with access it meant to drop.
 
-Null namespaces are meant to be for that case. The process is just as
-isolated as being in a namespace --- in some cases more isolated as we
-liberally make operations fail --- but there is no attempt to virtualize
-anything. The process will be quite aware it is in an "abnormal"
-environment where many things do not work.
+- /proc/PID/ns/mnt and the PIDFD_GET_MNT_NAMESPACE ioctl yield -ENOENT,
+  and statmount/listmount without an explicit namespace id fail with
+  -ENOENT.
 
-It is conceptually a lot closer to FreeBSD's Capsicum "capability mode",
-but instead of being a single toggle, it is implemented on a
-per-namespace-type basis and in a somewhat "deeper" way (we don't really
-need to worry about individual syscalls so much, the namespace
-mechanisms already handle that for us).
+- __is_local_mountpoint() treats every mountpoint as local, so rmdir,
+  unlink and rename through an inherited dirfd get -EBUSY instead of
+  detaching mounts. current_chrooted() reports the task as chrooted,
+  which makes unshare(CLONE_NEWUSER) and unprivileged
+  fchroot(FD_FAILFS_ROOT) refuse rather than dereference the missing
+  namespace.
 
-Concretely, null mount namespaces can be compared to the recently-added
-CLONE_EMPTY_MNTNS. The initial state is somewhat similar, since
-CLONE_EMPTY_MNTNS starts out with nothing but nullfs. But whereas every
-empty mount namespace is its own separate namespace, and usually
-intended to be initialized into something richer, there are not multiple
-null mount namespaces, and there is nothing to mutate into anything
-else. The only way to mount anything from a null mount namespace is to
-leave and enter some other (non-null) mount namespace.
-
-This is a very much reworked version of what I originally linked in [1]
-for null mount namespaces before. The coding was done with an LLM. The
-actual kernel changes are quite small, and so it was easy for me to
-review them though. (The tests however, I have not yet looked at as
-closely. I am happy to review them more, but didn't want to block on
-getting broad feedback on the change itself for that.) All the new tests
-were run booting the kernel with QEMU. The first draft of the man page
-changes was done by the LLM, essentially to document what it thought I
-had done. I then heavily rewrote it, hopefully bringing the man pages
-change back in compliance with that repo's AI policy, and also made sure
-to keep the implementation and man page in sync.
-
-----
-
-A small note for context. I had mentioned in the original thread that I
-want this change for a new process spawning interface. It is far from
-ready to submit, but I have a draft of that in [3], and garbled LLM
-notes in [4] linking to a branch of Nix where process spawning is done
-using the new API. (I am a Nix developer. Our process spawning code is
-quite complex, so it is a good test case for the flexibility of such a
-feature.)
-
-None of that needs to be read by anyone or discussed in this thread (if
-and when I get those commits into a more polished shape, I will submit
-patch series for them), but I am referencing it here anyways just in
-case anyone is curious and wants a sneak peek.
-
-[1]: https://lore.kernel.org/all/a49ce818-f38d-41b0-bbf7-80b8aad998b1@app.fastmail.com/
-[2]: Documentation/filesystems/failfs.rst
-[3]: https://github.com/Ericson2314/linux/commits/spawn-exec-split
-[4]: https://github.com/Ericson2314/linux/blob/meta/PLAN.md
+A process with a null mount namespace can switch to a real one via
+setns(). put_mnt_ns() and get_mnt_ns() were already NULL-safe, and so
+needed no modification.
 
 Signed-off-by: John Ericson <mail@JohnEricson.me>
 ---
-John Ericson (4):
-      fs/namespace: tolerate tasks with a NULL mount namespace
-      lsm,landlock: add a hook for leaving a namespace without joining another
-      nsproxy: let setns() enter the null mount namespace
-      selftests: add null mount namespace tests
+ fs/autofs/dev-ioctl.c |  8 +++++++
+ fs/fsopen.c           | 14 +++++++++++++
+ fs/namei.c            |  7 +++++++
+ fs/namespace.c        | 58 +++++++++++++++++++++++++++++++++++++++++++++++----
+ fs/pidfs.c            |  3 +++
+ 5 files changed, 86 insertions(+), 4 deletions(-)
 
- Documentation/admin-guide/LSM/landlock.rst         |   3 +-
- Documentation/filesystems/failfs.rst               |  28 +-
- Documentation/userspace-api/landlock.rst           |   3 +-
- fs/autofs/dev-ioctl.c                              |   8 +
- fs/fsopen.c                                        |  14 +
- fs/namei.c                                         |   7 +
- fs/namespace.c                                     | 117 +++-
- fs/pidfs.c                                         |   3 +
- include/linux/lsm_hook_defs.h                      |   1 +
- include/linux/mnt_namespace.h                      |   2 +
- include/linux/security.h                           |   7 +
- include/uapi/linux/fcntl.h                         |   1 +
- kernel/nsproxy.c                                   |  51 +-
- security/landlock/ns.c                             |  34 +-
- security/security.c                                |  16 +
- tools/testing/selftests/Makefile                   |   1 +
- .../selftests/filesystems/null_mntns/.gitignore    |   2 +
- .../selftests/filesystems/null_mntns/Makefile      |   5 +
- .../filesystems/null_mntns/null_mntns_test.c       | 719 +++++++++++++++++++++
- tools/testing/selftests/landlock/ns_test.c         |  73 +++
- 20 files changed, 1075 insertions(+), 20 deletions(-)
----
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-change-id: 20261222-null-mount-namespace-df2b921b4a1e
+diff --git a/fs/autofs/dev-ioctl.c b/fs/autofs/dev-ioctl.c
+index 6743b3b64217..3077590e7cfc 100644
+--- a/fs/autofs/dev-ioctl.c
++++ b/fs/autofs/dev-ioctl.c
+@@ -330,6 +330,14 @@ static int autofs_dev_ioctl_setpipefd(struct file *fp,
+ 	int err = 0;
+ 	struct pid *new_pid = NULL;
+ 
++	/*
++	 * The mount namespace of the new owner is recorded below; a task
++	 * in a null mount namespace (no mount namespace at all) cannot
++	 * take ownership.
++	 */
++	if (!current->nsproxy->mnt_ns)
++		return -EPERM;
++
+ 	if (param->setpipefd.pipefd == -1)
+ 		return -EINVAL;
+ 
+diff --git a/fs/fsopen.c b/fs/fsopen.c
+index c139cec2f1fe..e4cd8da37fec 100644
+--- a/fs/fsopen.c
++++ b/fs/fsopen.c
+@@ -293,6 +293,20 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
+ 	ret = finish_clean_context(fc);
+ 	if (ret)
+ 		return ret;
++
++	/*
++	 * Tasks without a mount namespace can't create or reconfigure
++	 * superblocks, not even through an fscontext fd inherited from a
++	 * more privileged ancestor.
++	 */
++	switch (cmd) {
++	case FSCONFIG_CMD_CREATE:
++	case FSCONFIG_CMD_CREATE_EXCL:
++	case FSCONFIG_CMD_RECONFIGURE:
++		if (!current->nsproxy->mnt_ns)
++			return -EPERM;
++	}
++
+ 	switch (cmd) {
+ 	case FSCONFIG_CMD_CREATE:
+ 		return vfs_cmd_create(fc, false);
+diff --git a/fs/namei.c b/fs/namei.c
+index de0b71dd3734..f38f6414be63 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -1571,6 +1571,13 @@ static int follow_automount(struct path *path, int *count, unsigned lookup_flags
+ 	if (lookup_flags & LOOKUP_NO_XDEV)
+ 		return -EXDEV;
+ 
++	/*
++	 * Tasks in a null mount namespace may not create mounts, and the
++	 * attach path (attach_recursive_mnt()) requires a mount namespace.
++	 */
++	if (unlikely(!current->nsproxy->mnt_ns))
++		return -EPERM;
++
+ 	if (count && (*count)++ >= MAXSYMLINKS)
+ 		return -ELOOP;
+ 
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 6de2da797e70..a1b3fd5d51bd 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -894,6 +894,14 @@ bool __is_local_mountpoint(const struct dentry *dentry)
+ 	struct mnt_namespace *ns = current->nsproxy->mnt_ns;
+ 	struct mount *mnt, *n;
+ 
++	/*
++	 * Without a mount namespace every mountpoint counts as local, so a
++	 * task holding an inherited dirfd gets -EBUSY rather than detaching
++	 * mounts from rmdir/unlink/rename on a mountpoint.
++	 */
++	if (!ns)
++		return true;
++
+ 	guard(namespace_shared)();
+ 
+ 	rbtree_postorder_for_each_entry_safe(mnt, n, &ns->mounts, mnt_node)
+@@ -1011,7 +1019,13 @@ static void unpin_mountpoint(struct pinned_mountpoint *m)
+ 
+ static inline int check_mnt(const struct mount *mnt)
+ {
+-	return mnt->mnt_ns == current->nsproxy->mnt_ns;
++	const struct mnt_namespace *ns = current->nsproxy->mnt_ns;
++
++	/*
++	 * An unmounted mount has no mount namespace either. Don't mistake it
++	 * for a mount of a caller that isn't in any mount namespace.
++	 */
++	return ns && mnt->mnt_ns == ns;
+ }
+ 
+ static inline bool check_anonymous_mnt(struct mount *mnt)
+@@ -2193,10 +2207,14 @@ void __detach_mounts(struct dentry *dentry)
+ 
+ /*
+  * Is the caller allowed to modify his namespace?
++ *
++ * Tasks in a "null" mount namespace (nsproxy->mnt_ns == NULL) have no
++ * mount tree and may never modify mount state, no matter how privileged.
+  */
+ bool may_mount(void)
+ {
+-	return ns_capable(current->nsproxy->mnt_ns->user_ns, CAP_SYS_ADMIN);
++	return current->nsproxy->mnt_ns &&
++	       ns_capable(current->nsproxy->mnt_ns->user_ns, CAP_SYS_ADMIN);
+ }
+ 
+ static void warn_mandlock(void)
+@@ -3518,7 +3536,8 @@ static struct file *vfs_open_tree(int dfd, const char __user *filename, unsigned
+ 	 * The new mount namespace will be owned by it.
+ 	 */
+ 	if ((flags & OPEN_TREE_NAMESPACE) &&
+-	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
++	    (!current->nsproxy->mnt_ns ||
++	     !ns_capable(current_user_ns(), CAP_SYS_ADMIN)))
+ 		return ERR_PTR(-EPERM);
+ 
+ 	if ((flags & OPEN_TREE_CLONE) && !may_mount())
+@@ -4594,6 +4613,20 @@ struct mnt_namespace *copy_mnt_ns(u64 flags, struct mnt_namespace *ns,
+ 	struct mount *new;
+ 	int copy_flags;
+ 
++	/*
++	 * The caller is not in any mount namespace. That absence is
++	 * trivially both cloned and shared, so there is nothing to do here
++	 * with or without CLONE_NEWNS.
++	 *
++	 * CLONE_EMPTY_MNTNS however asks for a root mount, with root and pwd
++	 * reset to it. Such a caller may not create mounts, so fail.
++	 */
++	if (unlikely(!ns)) {
++		if (flags & CLONE_EMPTY_MNTNS)
++			return ERR_PTR(-EPERM);
++		return NULL;
++	}
++
+ 	if (likely(!(flags & CLONE_NEWNS))) {
+ 		get_mnt_ns(ns);
+ 		return ns;
+@@ -4807,6 +4840,14 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 	if ((flags & ~(FSMOUNT_CLOEXEC | FSMOUNT_NAMESPACE)) != 0)
+ 		return -EINVAL;
+ 
++	/*
++	 * Tasks without a mount namespace can't create mounts, not even
++	 * in a new mount namespace; the fscontext fd may have been
++	 * inherited from a more privileged ancestor.
++	 */
++	if (!current->nsproxy->mnt_ns)
++		return -EPERM;
++
+ 	if ((flags & FSMOUNT_NAMESPACE) &&
+ 	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
+ 		return -EPERM;
+@@ -6340,6 +6381,8 @@ static struct mnt_namespace *grab_requested_mnt_ns(const struct mnt_id_req *kreq
+ 		refcount_inc(&mnt_ns->passive);
+ 	} else {
+ 		mnt_ns = current->nsproxy->mnt_ns;
++		if (!mnt_ns)
++			return ERR_PTR(-ENOENT);
+ 		refcount_inc(&mnt_ns->passive);
+ 	}
+ 
+@@ -6764,6 +6807,13 @@ bool current_chrooted(void)
+ 	struct path fs_root __free(path_put) = {};
+ 	struct mount *root;
+ 
++	/*
++	 * Without a mount namespace there is no namespace root to compare
++	 * against; fail closed and treat the task as chrooted.
++	 */
++	if (!current->nsproxy->mnt_ns)
++		return true;
++
+ 	get_fs_root(current->fs, &fs_root);
+ 
+ 	/* Find the namespace root */
+@@ -6891,7 +6941,7 @@ static struct ns_common *mntns_get(struct task_struct *task)
+ 
+ 	task_lock(task);
+ 	nsproxy = task->nsproxy;
+-	if (nsproxy) {
++	if (nsproxy && nsproxy->mnt_ns) {
+ 		ns = &nsproxy->mnt_ns->ns;
+ 		get_mnt_ns(to_mnt_ns(ns));
+ 	}
+diff --git a/fs/pidfs.c b/fs/pidfs.c
+index 8cede01a1bf8..f2f93d14e581 100644
+--- a/fs/pidfs.c
++++ b/fs/pidfs.c
+@@ -651,6 +651,9 @@ static struct ns_common *pidfd_get_namespace(struct pid *pid,
+ #endif
+ 		break;
+ 	case PIDFD_GET_MNT_NAMESPACE:
++		/* Not in any mount namespace, fail like /proc/PID/ns/mnt. */
++		if (!nsp->mnt_ns)
++			return ERR_PTR(-ENOENT);
+ 		if (!ns_ref_get(nsp->mnt_ns))
+ 			break;
+ 		ns_common = to_ns_common(nsp->mnt_ns);
 
-Best regards,
---  
-John Ericson <John.Ericson@Obsidian.Systems>
+-- 
+2.56.1
 
