@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046060;
-	b=yHcJ+VBezlXkJxiNfrqKoahW6eoigzQyeKErFVem1wz0omKHFTc0YbZU/5BM0fn/czsC
-	 0xForx4nmeLUc2/4kwAakvKNBm2oj4wzhGno7IQJhBQGN+DD1FrizB7HOTdn6qglW2M2M
-	 DOehHryy/FHxeJ1cFxmm90Kx1JchK+aHi7WMcI93oA9AciT2czInjNyRKhC50pQQxk1Y2
-	 sV8ZmUJlDtyrdCDjHAPaOXNlpU0zX5GYsDDSzvPsxC56vqDP1Tzq6XAN3q6pt8k9lEytE
-	 V8JgJ2AWcErAl2mXHJXhU6IPBoDruLe6SzNx9QDQ65TSD4O6W9L8o93ktGY7DwDQOTw==
+	t=1798046061;
+	b=ueMTavwxwAJ+D8FPEWYzDITi+RQRyPDg5hdeqQ3b73U+Kg67hLRLxSpnOAH+bye7T1SH
+	 ASYfgqWVr/bDGrXNIMbm9W0uXlKP9pwd7n1WVVBy54nHt1bR76K9/0IuWBU4jSfxROfzl
+	 x7sjC99jlTGqV8yMTWuE71ety9FOFVW1SpdKN1wyDfo5BwuKHtSeERPOJNRKHvbChtw0c
+	 65pJcENqAOTlhaYcan9IxA7JhmJogmBRIm/o4KdC7z8TqDZ+CB3yqqrQPldveQH/UwvP3
+	 1xcH1nUcZ0nnOsux7rnepaipEq/CTbrN0Cx2Ept1NVLxyXY9rhEl/X0vImXeskGquzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046061;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l+kJ/WvaoOOAZixd0YCydfiMyyrcOAhrNnawukwHaJw=;
-	b=4l3bLt5d430FVn/KE6zo2VSB3FOzE/nWvkCcFggDqq9BMMw4oATtEeBnfS0a/KoHN6yi
-	 bIiv2rtUuckAs0NZqZ/Odplif0glvpMnaMVUkzcRTxulkqQ96IY4sVIW9GBS8WLtWlZz3
-	 1K258TnXSUFUs7hkhpDgO1i2X2cqEbQFW39RCFyHCxZ8SHQNcYAcrpTSdP7U54GRU7vRp
-	 26LagsK1SN+gijehQO1O+qSlXG0lS+N6hHNjJixAs0yVDLlk0ZXpul6+m1G2dUZTwKtbz
-	 8RtVMShL9bi3H41t/3THRL/aungA8jECgV02d/LUMEqP3zQLckAhM3oxLhMDMrBb6iQ==
+	bh=Lxr/ivOz9EsHFvqTn3gHdl5ENf2527QxgE/31GpQ31Q=;
+	b=dRobabbPU3shj1wLZCnGhxj5UlL8paxsXFy3Q2/QSy/1clfWZyMnvw+AoGlWC0sWcsyu
+	 o2rkSV0soOT6vZkSPCH6kd85Ep90e3gC3Ot6vxPNISEky3xbr+DSMtJ6TwNeakr0FafDy
+	 gQOu+hr5TrgvS04zLNfNro8un1GOXHla2ROJCrPn8y0HMPpiRJ1DTPM0ETuslc/FjdKZa
+	 q6slVtHAPNacY39blAGGEsp8wY+FXkaxDKjah6cmRNbI3odMda3NJwxJLN3LsumCHHWYh
+	 Xn/prWP95sGs0BN9LT/ib074392bMrx7NzqiNEHwmVE0hzJ50VqxoK/obW0vz5IhRLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rtcp8Nw3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QInqOjvN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30256606A337;
-	Wed, 23 Dec 2026 17:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45285606A6A6;
+	Wed, 23 Dec 2026 17:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rtcp8Nw3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38C01F000DA;
-	Wed, 23 Dec 2026 17:14:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QInqOjvN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE07D1F000D9;
+	Wed, 23 Dec 2026 17:14:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046059;
-	bh=l+kJ/WvaoOOAZixd0YCydfiMyyrcOAhrNnawukwHaJw=;
+	s=k20260515; t=1798046060;
+	bh=Lxr/ivOz9EsHFvqTn3gHdl5ENf2527QxgE/31GpQ31Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rtcp8Nw3bc/yMRTuO9IUv6NnHNqzKPrwBlT3xEPuyjvH6HrODxA/2w6Y2bUW2JQD6
-	 gQdAf4dj325gIt4tRTig4Rbc8KT36SR42FFFKTDKslK4LBlNSL0Q+v2dQDR40s0055
-	 /rxi0rs/rXfmd6JL6f9+HzWzm396hODAMw1u8n0i4WCepO52jtO1kz/qspS8OQJ5W8
-	 vjvl+J3xFt9rinROCexKJhLWfiHTe7WyT+vei1v/fF61Qp7+q7jJp0ypnXrGumIlTA
-	 X3vAK7hj/wgV12m+5UU3++g0S4S5fjWqq5xeIL38jnlkmFrLB2J1y3VN95L1ST3Uuz
-	 En9/Wnx0kVO6g==
+	b=QInqOjvNgvyM8/71iF4BwCIKykZigjvqcHh/9bRX3CQQzryUG1J4a1D64sqmdu1N9
+	 sA56bT7AvaaAYV8BLWQEGGAhZrn1E2V54YUcg+eD4+dyk7Q43j4B4AZ+83DOiaRt/C
+	 EVuq/rBjb9fn66OLh2/ZEURK4D+TQpq8gsA/K/aoKEyGFYYuAtrflVfFlTg/O22H1s
+	 Oz/18hy2iQiNV8Gx6/wUd0angV/Sp0ZBZoAN7+6IE5mJfHqnKGtUOJX0JjrMxlO3hb
+	 dvyiW1dpLpKpcTcyPJk7WmNVHG+klLq0Ue91pViXEgpqF8jIt5zIjUsGtmqwmuVLy3
+	 YigI5FXmR7Uqw==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	corbet@lwn.net,
@@ -54,9 +54,9 @@ Cc: graf@amazon.com,
 	liveupdate@lists.linux.dev,
 	rdunlap@infradead.org,
 	skhan@linuxfoundation.org
-Subject: [PATCH v7 2/6] liveupdate: luo_session: support incremental session serialization
-Date: Wed, 23 Dec 2026 12:13:56 -0500
-Message-ID: <20261223171414.2923988-3-tatashin@kernel.org>
+Subject: [PATCH v7 3/6] liveupdate: luo_flb: serialize outgoing FLBs incrementally
+Date: Wed, 23 Dec 2026 12:13:57 -0500
+Message-ID: <20261223171414.2923988-4-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261223171414.2923988-1-tatashin@kernel.org>
 References: <20261223171414.2923988-1-tatashin@kernel.org>
@@ -71,284 +71,294 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-To allow sessions to be committed before reboot, keep the append
-iterator in the outgoing session header and skip sessions that have
-already been serialized.
+Currently, outgoing FLB metadata is written in a single pass by
+luo_flb_serialize() during liveupdate_reboot(). When sessions are
+serialized ahead of reboot, any FLBs their files depend on must also
+be serialized at that time so the outgoing KHO state stays consistent.
 
-At kexec, reserve a slot for each remaining session, freeze its files
-and fill in the slot. Mark the sessions serialized in a second pass,
-only after all reservations and freeze callbacks have succeeded.
-Otherwise, a failure in a later session would leave earlier sessions
-frozen and cause a retry to reuse their stale state.
+Serialize each file's FLB dependencies in luo_session_commit_one()
+and drop the separate pass from liveupdate_reboot(). This keeps FLB
+counts unchanged if session preparation fails. Hold the registration
+rwsem for read once per nonempty session.
 
-Save the iterator before the first pass. A reservation also updates
-the entry count in the block header, so restoring the iterator alone
-is not enough. Replace kho_block_set_it_prev() with
-kho_block_set_it_truncate() to restore the block counts on failure
-and undo only the freezes performed during this attempt.
-
-Reset the iterator when the last outgoing session is removed so it
-cannot retain a pointer to a freed block after a failed kexec.
+Serialized files stay preserved until reboot, so their FLB handles
+remain valid. Cache each FLB's slot in the outgoing KHO array on first
+use. For subsequent files, increment the slot's count under the outgoing
+session header write lock without scanning the array or taking the FLB
+mutex again.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- include/linux/kho/block.h        |   2 +-
- kernel/liveupdate/kho_block.c    |  27 +++-----
- kernel/liveupdate/luo_internal.h |   3 +
- kernel/liveupdate/luo_session.c  | 106 +++++++++++++++++++++----------
- 4 files changed, 88 insertions(+), 50 deletions(-)
+ include/linux/liveupdate.h       |  2 +
+ kernel/liveupdate/luo_core.c     | 21 +++-----
+ kernel/liveupdate/luo_file.c     | 19 +++++++
+ kernel/liveupdate/luo_flb.c      | 91 +++++++++++++++++++-------------
+ kernel/liveupdate/luo_internal.h |  9 +++-
+ kernel/liveupdate/luo_session.c  |  8 +++
+ 6 files changed, 97 insertions(+), 53 deletions(-)
 
-diff --git a/include/linux/kho/block.h b/include/linux/kho/block.h
-index 93a7cc2be5f5..ce160392abec 100644
---- a/include/linux/kho/block.h
-+++ b/include/linux/kho/block.h
-@@ -101,6 +101,6 @@ static inline bool kho_block_set_is_empty(struct kho_block_set *bs)
- void kho_block_set_it_init(struct kho_block_set_it *it, struct kho_block_set *bs);
- void *kho_block_set_it_reserve_entry(struct kho_block_set_it *it);
- void *kho_block_set_it_read_entry(struct kho_block_set_it *it);
--void *kho_block_set_it_prev(struct kho_block_set_it *it);
-+void kho_block_set_it_truncate(const struct kho_block_set_it *it);
+diff --git a/include/linux/liveupdate.h b/include/linux/liveupdate.h
+index f01e9ab68d99..3837739d2d72 100644
+--- a/include/linux/liveupdate.h
++++ b/include/linux/liveupdate.h
+@@ -198,6 +198,7 @@ struct luo_flb_private_state {
+  *               (preserve/unpreserve) lifecycle.
+  * @incoming:    The runtime state for the post-reboot (retrieve/finish)
+  *               lifecycle.
++ * @outgoing_ser: Cached KHO slot protected by the outgoing session header rwsem.
+  * @users:       With how many File-Handlers this FLB is registered.
+  * @initialized: true when private fields have been initialized.
+  */
+@@ -205,6 +206,7 @@ struct luo_flb_private {
+ 	struct list_head list;
+ 	struct luo_flb_private_state outgoing;
+ 	struct luo_flb_private_state incoming;
++	struct luo_flb_ser *outgoing_ser;
+ 	int users;
+ 	bool initialized;
+ };
+diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
+index 34422b81beaf..d386bde87028 100644
+--- a/kernel/liveupdate/luo_core.c
++++ b/kernel/liveupdate/luo_core.c
+@@ -208,29 +208,20 @@ late_initcall(luo_late_startup);
+ /* Public Functions */
  
- #endif /* _LINUX_KHO_BLOCK_H */
-diff --git a/kernel/liveupdate/kho_block.c b/kernel/liveupdate/kho_block.c
-index 6cedcd36bfd2..962042ebf312 100644
---- a/kernel/liveupdate/kho_block.c
-+++ b/kernel/liveupdate/kho_block.c
-@@ -391,26 +391,19 @@ void *kho_block_set_it_read_entry(struct kho_block_set_it *it)
+ /**
+- * liveupdate_reboot() - Kernel reboot notifier for live update final
+- * serialization.
++ * liveupdate_reboot() - Prepare live update sessions for kexec.
+  *
+- * This function is invoked directly from the reboot() syscall pathway
+- * if kexec is in progress.
++ * On failure, LUO undoes only the freezes performed during this reboot
++ * attempt. Previously committed sessions are unaffected.
+  *
+- * If any callback fails, this function aborts KHO, undoes the freeze()
+- * callbacks, and returns an error.
++ * Return: 0 on success or if live update is disabled, or a negative errno
++ * to abort kexec.
+  */
+ int liveupdate_reboot(void)
+ {
+-	int err;
+-
+ 	if (!liveupdate_enabled())
+ 		return 0;
+ 
+-	err = luo_session_serialize();
+-	if (err)
+-		return err;
+-
+-	luo_flb_serialize();
+-
+-	return 0;
++	return luo_session_serialize();
  }
  
  /**
-- * kho_block_set_it_prev - Return the previous entry slot in the block set.
-- * @it: The block iterator.
-- *
-- * If the current index is at the start of a block, it automatically moves to
-- * the end of the previous block.
-+ * kho_block_set_it_truncate - Discard entries appended since a saved position.
-+ * @it: Iterator saved before appending to the block set.
-  *
-- * Return: A pointer to the previous entry slot, or NULL if at the very
-- * beginning of the block set.
-+ * Restore the block counts without freeing storage or clearing the slots.
-  */
--void *kho_block_set_it_prev(struct kho_block_set_it *it)
-+void kho_block_set_it_truncate(const struct kho_block_set_it *it)
- {
--	if (!it->block)
--		return NULL;
-+	struct kho_block *block = it->block;
- 
--	if (it->i == 0) {
--		if (list_is_first(&it->block->list, &it->bs->blocks))
--			return NULL;
--		it->block = list_prev_entry(it->block, list);
--		it->i = it->bs->count_per_block;
--	}
-+	if (!block)
-+		return;
- 
--	return kho_block_entry(it, --it->i);
-+	block->ser->count = it->i;
-+	list_for_each_entry_continue(block, &it->bs->blocks, list)
-+		block->ser->count = 0;
+diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+index 7b8eab21e2b8..3efa0222e5ff 100644
+--- a/kernel/liveupdate/luo_file.c
++++ b/kernel/liveupdate/luo_file.c
+@@ -381,6 +381,25 @@ void luo_file_unpreserve_files(struct luo_file_set *file_set)
+ 	kho_block_set_destroy(&file_set->block_set);
  }
+ 
++/**
++ * luo_file_serialize_flbs - Serialize FLBs for all preserved files in a file_set.
++ * @file_set: The file_set being serialized.
++ *
++ * Context: Caller holds the outgoing session header rwsem for write and
++ *          the owning session's mutex.
++ */
++void luo_file_serialize_flbs(struct luo_file_set *file_set)
++{
++	struct luo_file *luo_file;
++
++	if (!file_set->count)
++		return;
++
++	guard(rwsem_read)(&luo_register_rwlock);
++	list_for_each_entry(luo_file, &file_set->files_list, list)
++		luo_flb_file_serialize(luo_file->fh);
++}
++
+ static int luo_file_freeze_one(struct luo_file_set *file_set,
+ 			       struct luo_file *luo_file)
+ {
+diff --git a/kernel/liveupdate/luo_flb.c b/kernel/liveupdate/luo_flb.c
+index cd715a7c1d99..01d8ceb65394 100644
+--- a/kernel/liveupdate/luo_flb.c
++++ b/kernel/liveupdate/luo_flb.c
+@@ -34,6 +34,10 @@
+  * This reference-counted approach ensures that shared state is saved exactly
+  * once and restored exactly once, regardless of how many files depend on it,
+  * and that its lifecycle is correctly managed across the kexec transition.
++ *
++ * LUO stores each FLB's handle in KHO once and counts the serialized files
++ * that depend on it. These files stay preserved until reboot, so the handle
++ * remains valid. Handlers may still update shared state under their own locks.
+  */
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+@@ -296,6 +300,56 @@ void luo_flb_file_unpreserve(struct liveupdate_file_handler *fh)
+ 		liveupdate_flb_put_outgoing(iter->flb);
+ }
+ 
++/**
++ * luo_flb_file_serialize - Serialize FLB metadata for a preserved file's handler.
++ * @fh: The file handler of the preserved file being serialized.
++ *
++ * Adds each FLB associated with @fh to the outgoing KHO FLB array on first
++ * use, or increments its serialized file reference count by one.
++ *
++ * Lock hierarchy:
++ *   luo_session_serialize_rwsem -> outgoing sh->rwsem -> session->mutex ->
++ *   luo_register_rwlock -> private->outgoing.lock
++ *
++ * Context: Caller holds the outgoing session header rwsem for write and
++ *          luo_register_rwlock for read. The write lock serializes updates
++ *          to outgoing.header_ser, outgoing.ser[] and the cached slots.
++ */
++void luo_flb_file_serialize(struct liveupdate_file_handler *fh)
++{
++	struct luo_flb_header *out = &luo_flb_global.outgoing;
++	struct list_head *flb_list = &ACCESS_PRIVATE(fh, flb_list);
++	struct luo_flb_link *iter;
++
++	luo_session_assert_outgoing_write_locked();
++	lockdep_assert_held_read(&luo_register_rwlock);
++	list_for_each_entry(iter, flb_list, list) {
++		struct luo_flb_private *private = luo_flb_get_private(iter->flb);
++		struct luo_flb_ser *ser = private->outgoing_ser;
++		u64 nr;
++
++		if (ser) {
++			ser->count++;
++			continue;
++		}
++
++		guard(mutex)(&private->outgoing.lock);
++		if (WARN_ON_ONCE(!refcount_read(&private->outgoing.count)))
++			continue;
++
++		nr = out->header_ser->count;
++		if (WARN_ON_ONCE(nr >= LUO_FLB_MAX))
++			continue;
++
++		ser = &out->ser[nr];
++		strscpy(ser->name, iter->flb->compatible, sizeof(ser->name));
++		ser->data = private->outgoing.data;
++		ser->count = 1;
++		out->header_ser->count = nr + 1;
++		private->outgoing_ser = ser;
++	}
++}
++
+ /**
+  * luo_flb_file_finish - Notifies FLBs that a dependent file has been finished.
+  * @fh: The file handler for the finished file.
+@@ -587,40 +641,3 @@ void __init luo_flb_setup_incoming(u64 flbs_pa)
+ 	luo_flb_global.incoming.ser = (void *)(header_ser + 1);
+ 	luo_flb_global.incoming.active = true;
+ }
+-
+-/**
+- * luo_flb_serialize - Serializes all active FLB objects for KHO.
+- *
+- * This function is called from the reboot path. It iterates through all
+- * registered File-Lifecycle-Bound (FLB) objects. For each FLB that has been
+- * preserved (i.e., its reference count is greater than zero), it writes its
+- * metadata into the memory region designated for Kexec Handover.
+- *
+- * The serialized data includes the FLB's compatibility string, its opaque
+- * data handle, and the final reference count. This allows the new kernel to
+- * find the appropriate handler and reconstruct the FLB's state.
+- *
+- * Context: Called from liveupdate_reboot() just before kho_finalize().
+- */
+-void luo_flb_serialize(void)
+-{
+-	struct luo_flb_header *fh = &luo_flb_global.outgoing;
+-	struct liveupdate_flb *gflb;
+-	int i = 0;
+-
+-	guard(rwsem_read)(&luo_register_rwlock);
+-	list_private_for_each_entry(gflb, &luo_flb_global.list, private.list) {
+-		struct luo_flb_private *private = luo_flb_get_private(gflb);
+-		long count = refcount_read(&private->outgoing.count);
+-
+-		if (count > 0) {
+-			strscpy(fh->ser[i].name, gflb->compatible,
+-				sizeof(fh->ser[i].name));
+-			fh->ser[i].data = private->outgoing.data;
+-			fh->ser[i].count = count;
+-			i++;
+-		}
+-	}
+-
+-	fh->header_ser->count = i;
+-}
 diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
-index 4d67d94db2bb..afca10c473d4 100644
+index afca10c473d4..9acc428d63e8 100644
 --- a/kernel/liveupdate/luo_internal.h
 +++ b/kernel/liveupdate/luo_internal.h
-@@ -64,6 +64,8 @@ struct luo_file_set {
-  *              previous kernel) sessions.
-  * @retrieved:  A boolean flag indicating whether this session has been
-  *              retrieved by a consumer in the new kernel.
-+ * @serialized: A boolean flag indicating whether this outgoing session has
-+ *              been serialized into KHO.
-  * @file_set:   A set of files that belong to this session.
-  * @mutex:      protects fields in the luo_session.
-  */
-@@ -71,6 +73,7 @@ struct luo_session {
- 	char name[LIVEUPDATE_SESSION_NAME_LENGTH];
- 	struct list_head list;
- 	bool retrieved;
-+	bool serialized;
- 	struct luo_file_set file_set;
- 	struct mutex mutex;
- };
+@@ -104,8 +104,15 @@ int __init luo_session_setup_incoming(u64 sessions_pa);
+ int luo_session_serialize(void);
+ int luo_session_deserialize(void);
+ 
++#ifdef CONFIG_LOCKDEP
++void luo_session_assert_outgoing_write_locked(void);
++#else
++static inline void luo_session_assert_outgoing_write_locked(void) { }
++#endif
++
+ int luo_preserve_file(struct luo_file_set *file_set, u64 token, int fd);
+ void luo_file_unpreserve_files(struct luo_file_set *file_set);
++void luo_file_serialize_flbs(struct luo_file_set *file_set);
+ int luo_file_freeze(struct luo_file_set *file_set);
+ void luo_file_unfreeze(struct luo_file_set *file_set);
+ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
+@@ -118,11 +125,11 @@ void luo_file_set_destroy(struct luo_file_set *file_set);
+ 
+ int luo_flb_file_preserve(struct liveupdate_file_handler *fh);
+ void luo_flb_file_unpreserve(struct liveupdate_file_handler *fh);
++void luo_flb_file_serialize(struct liveupdate_file_handler *fh);
+ void luo_flb_file_finish(struct liveupdate_file_handler *fh);
+ void luo_flb_unregister_all(struct liveupdate_file_handler *fh);
+ int __init luo_flb_setup_outgoing(u64 *flbs_pa);
+ void __init luo_flb_setup_incoming(u64 flbs_pa);
+-void luo_flb_serialize(void);
+ 
+ #ifdef CONFIG_LIVEUPDATE_TEST
+ void liveupdate_test_register(struct liveupdate_file_handler *fh);
 diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
-index 5f51022bf05e..24f5cfa2cd6f 100644
+index 24f5cfa2cd6f..0ad4d218d48f 100644
 --- a/kernel/liveupdate/luo_session.c
 +++ b/kernel/liveupdate/luo_session.c
-@@ -94,6 +94,7 @@
- #include <linux/kho/abi/luo.h>
- #include <linux/list.h>
- #include <linux/liveupdate.h>
-+#include <linux/lockdep.h>
- #include <linux/mutex.h>
- #include <linux/rwsem.h>
- #include <linux/slab.h>
-@@ -108,6 +109,8 @@ static DECLARE_RWSEM(luo_session_serialize_rwsem);
-  * @rwsem:       A read-write semaphore providing synchronized access to the
-  *               session list and other fields in this structure.
-  * @block_set:   The set of serialization blocks.
-+ * @it:          Iterator tracking the next slot in @block_set for outgoing
-+ *               session serialization.
-  * @sessions_pa: Points to the location of sessions_pa within struct luo_ser.
-  * @active:      Set to true when first initialized. If previous kernel did not
-  *               send session data, active stays false for incoming.
-@@ -117,6 +120,7 @@ struct luo_session_header {
- 	struct list_head list;
- 	struct rw_semaphore rwsem;
- 	struct kho_block_set block_set;
-+	struct kho_block_set_it it;
- 	u64 *sessions_pa;
- 	bool active;
- };
-@@ -203,14 +207,59 @@ static int luo_session_insert(struct luo_session_header *sh,
+@@ -207,6 +207,13 @@ static int luo_session_insert(struct luo_session_header *sh,
  	return 0;
  }
  
-+/*
-+ * If freezing fails, the slot remains reserved. The caller must restore
-+ * sh->it and truncate the block set to the saved position.
-+ */
-+static int luo_session_prepare_one(struct luo_session *session)
++#ifdef CONFIG_LOCKDEP
++void luo_session_assert_outgoing_write_locked(void)
 +{
-+	struct luo_session_header *sh = &luo_session_global.outgoing;
-+	struct luo_session_ser *ser;
-+	int err;
-+
-+	lockdep_assert_held_write(&sh->rwsem);
-+	lockdep_assert_held(&session->mutex);
-+
-+	/* Reserve the preallocated slot before freezing this session. */
-+	ser = kho_block_set_it_reserve_entry(&sh->it);
-+	if (WARN_ON_ONCE(!ser))
-+		return -ENOSPC;
-+
-+	err = luo_file_freeze(&session->file_set);
-+	if (err)
-+		return err;
-+
-+	strscpy_pad(ser->name, session->name, sizeof(ser->name));
-+	ser->file_set_ser.count = session->file_set.count;
-+	ser->file_set_ser.files =
-+		kho_block_set_head_pa(&session->file_set.block_set);
-+
-+	return 0;
++	lockdep_assert_held_write(&luo_session_global.outgoing.rwsem);
 +}
++#endif
 +
-+static void luo_session_commit_one(struct luo_session *session)
-+{
-+	struct luo_session_header *sh = &luo_session_global.outgoing;
-+
-+	lockdep_assert_held_write(&sh->rwsem);
-+	lockdep_assert_held(&session->mutex);
-+
-+	if (!*sh->sessions_pa)
-+		*sh->sessions_pa = kho_block_set_head_pa(&sh->block_set);
-+	session->serialized = true;
-+}
-+
- static void luo_session_remove(struct luo_session_header *sh,
- 			       struct luo_session *session)
- {
- 	guard(rwsem_write)(&sh->rwsem);
- 	list_del(&session->list);
- 	sh->count--;
--	if (sh == &luo_session_global.outgoing)
-+	if (sh == &luo_session_global.outgoing) {
- 		kho_block_set_shrink(&sh->block_set, sh->count);
-+		if (!sh->count)
-+			kho_block_set_it_init(&sh->it, &sh->block_set);
-+	}
- }
+ /*
+  * If freezing fails, the slot remains reserved. The caller must restore
+  * sh->it and truncate the block set to the saved position.
+@@ -244,6 +251,7 @@ static void luo_session_commit_one(struct luo_session *session)
+ 	lockdep_assert_held_write(&sh->rwsem);
+ 	lockdep_assert_held(&session->mutex);
  
- static int luo_session_finish_one(struct luo_session *session)
-@@ -225,12 +274,6 @@ static void luo_session_unfreeze_one(struct luo_session *session)
- 	luo_file_unfreeze(&session->file_set);
- }
- 
--static int luo_session_freeze_one(struct luo_session *session)
--{
--	guard(mutex)(&session->mutex);
--	return luo_file_freeze(&session->file_set);
--}
--
- static int luo_session_release(struct inode *inodep, struct file *filep)
- {
- 	struct luo_session *session = filep->private_data;
-@@ -634,49 +677,48 @@ int luo_session_deserialize(void)
- int luo_session_serialize(void)
- {
- 	struct luo_session_header *sh = &luo_session_global.outgoing;
-+	struct kho_block_set_it saved;
- 	struct luo_session *session;
--	struct kho_block_set_it it;
- 	int err;
- 
- 	down_write(&luo_session_serialize_rwsem);
- 	down_write(&sh->rwsem);
--	*sh->sessions_pa = 0;
- 
--	kho_block_set_it_init(&it, &sh->block_set);
-+	if (!*sh->sessions_pa)
-+		kho_block_set_it_init(&sh->it, &sh->block_set);
-+	saved = sh->it;
- 
- 	list_for_each_entry(session, &sh->list, list) {
--		struct luo_session_ser *ser = kho_block_set_it_reserve_entry(&it);
-+		if (session->serialized)
-+			continue;
- 
--		/* This should not fail normally as blocks were pre-allocated */
--		if (WARN_ON_ONCE(!ser)) {
--			err = -ENOSPC;
--			goto err_undo;
--		}
-+		mutex_lock(&session->mutex);
-+		err = luo_session_prepare_one(session);
-+		mutex_unlock(&session->mutex);
-+		if (err)
-+			goto err_unfreeze;
-+	}
- 
--		err = luo_session_freeze_one(session);
--		if (err) {
--			kho_block_set_it_prev(&it);
--			goto err_undo;
--		}
-+	/* Commit only after all reservations and freeze callbacks succeed. */
-+	list_for_each_entry(session, &sh->list, list) {
-+		if (session->serialized)
-+			continue;
- 
--		strscpy(ser->name, session->name, sizeof(ser->name));
--		ser->file_set_ser.count = session->file_set.count;
--		ser->file_set_ser.files =
--			kho_block_set_head_pa(&session->file_set.block_set);
-+		mutex_lock(&session->mutex);
-+		luo_session_commit_one(session);
-+		mutex_unlock(&session->mutex);
- 	}
- 
--	if (sh->count > 0)
--		*sh->sessions_pa = kho_block_set_head_pa(&sh->block_set);
- 	up_write(&sh->rwsem);
- 
- 	return 0;
- 
--err_undo:
-+err_unfreeze:
-+	sh->it = saved;
-+	kho_block_set_it_truncate(&sh->it);
- 	list_for_each_entry_continue_reverse(session, &sh->list, list) {
--		struct luo_session_ser *ser = kho_block_set_it_prev(&it);
--
--		luo_session_unfreeze_one(session);
--		memset(ser, 0, sizeof(*ser));
-+		if (!session->serialized)
-+			luo_session_unfreeze_one(session);
- 	}
- 	up_write(&sh->rwsem);
- 	up_write(&luo_session_serialize_rwsem);
++	luo_file_serialize_flbs(&session->file_set);
+ 	if (!*sh->sessions_pa)
+ 		*sh->sessions_pa = kho_block_set_head_pa(&sh->block_set);
+ 	session->serialized = true;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
