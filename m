@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046064;
-	b=CwoNbxzYScbL33kYduflCpHWK54i5H7mDNRDEv3F3a/xBeCUeNgDeZf2twNVRFLxW0ST
-	 vwdgoglwaZlPAmUDiHNfX4XB/ide/CvnV9sZ7rSGMS5BKDluLEuDaDKz4Czbibc9D+kme
-	 0qxNTA2rAcXonbdnJZtQ5nLdodc5jKO5D2FxIGFVUbr8LL0enksdP1/sMUCp1ivxLaOc4
-	 HUI9yDBb/kc2Ukaumpolq0gx7rJRHyJhFjHEtgUwOuCgJK3q8kWb/hOrOGWSviZfnO6Dp
-	 rQYhq3ZcXexktsRk0heD4avasKijFSLgz8ASdJAYyVCrfOdZURYmAkSZjKkCbari7bQ==
+	t=1798120697;
+	b=waqNmAX85sX/w66/ZZuzj2CfQIUcxbflYX50MTRapFjhqim9UrKLj7pV49rh/B8nuICA
+	 Lp6FXIpeiW0BnBJvVlWPtbXzt7VN7ysthN6haVwTXLBQvhN1gfQyOe6NLLNJpknRZbtx1
+	 MU+istAN0bjM6mSGsM2SN15V8iqZC8qX9G8gTXDDwaJKFxUcWY81n1X7g0FFuZnW1rlvY
+	 E6bWD20UcpmU2ZacsgpR0f6g42GI+U7EZnzcf8qik+js422o1yFuDVJLDR97LgCWu8lxo
+	 sbWb11xHOApQA01+zh1qzba7lwyqPZdcGQSRfiHcKCKZctZSoBvMeTqK4ojhrDb4XiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046064;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AtXrN4E8NjhvRSVC5z1O6d0vUSEYsfct57MMXjKQRNw=;
-	b=lGXbxHnko2sbsbdFEx2B4L6vOavPQmnXFTllLaA49HqPDXWO7Pv/iMK83meEvsdEAzV4
-	 XJSmMCPamsKFR+RE8wMFkNdcpKRPtA0JbVsM2OE1btXtNrYdY7UZ9aphF0UMR6AgNYjcL
-	 VmMEp+7fGpNHzq+yaKspP6kIt2q4TUMPIZkMZjQzOg69MSkWerhSUVegSgubXtveshYMT
-	 2AM2ln0QgJZM5/JWjszqhl4em97XOVaQoMUp3E6eFN/ATtIOiH/fROyNKBcCltgpfPblE
-	 27cIpX43sOfLlba+u9fp9709PNCPeJOZrEdBbDNriCX+pkBirpHIu/zzD48rLP/laBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120697;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=s8QsGxFfp+y5Y3fVnXFzJahE2zMf1QIx1JRy71l8RYY=;
+	b=0q3jh6cAuc5ljgAzaEV2tFYrDOzVm0ka0VvFjzqNIFielEGjH1CiPze9mpzK4JimObS9
+	 Rsg2vYAF1Jxsv8lQq07gkQDNTSFegizf6oI9LpEq+UY6l1PfCxVVRavTxo5vIgdreul+R
+	 lvVhSidaZTBTqamGLPG4wpZUoMJ83K8BLUlhtvEbHs5DxlPALGLNA0wpLkajopzpl0wMe
+	 TnDbqC29Za4JeJlSFAoW0cWRSVgjEylOkTEXOaZyLuWcgv70R/dzUjgAdUu0JkGedCGq0
+	 g0i2Y6Rc8zRVTFFKrfX6XuOmdAL2cqoXGOBQEeTn/2dz98z1/6PQE+ywQ1k3VKuz8gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knSrpJ47;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=DftYSGHe;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4CC606A687;
-	Wed, 23 Dec 2026 17:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F93606A31A;
+	Thu, 24 Dec 2026 13:58:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F93606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knSrpJ47
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899891F00AE7;
-	Wed, 23 Dec 2026 17:14:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046064;
-	bh=AtXrN4E8NjhvRSVC5z1O6d0vUSEYsfct57MMXjKQRNw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=knSrpJ4761vK5mVGa/fXvM0ZeIOL/FGY7X2vFfv9Mxsom/acEebco/clqrpiCGiYp
-	 eBCHZheosnw6Mg9uph394M0+oEe6li0maZEygE9b89YGzcBCdnAs5LVe+S1DYN9gfi
-	 FzKuVHElQ5TG2UU+uIfl48HZ6wVLAu9mIq7Dct1ATHyM1GsrsSaLqzqn+KjIruRJLl
-	 1lt/yk96jzQrsaJxD+tutAzJ1I+p/NmsU++SyIGOdraAeD/0MX/F1om15I/JzGr2+r
-	 hb7cwe9FxkEq/7e0FUJ61bbx+aDwnl7L+KuS9B/5yR8P5lp+5ol2voVgAbFtRXjR+B
-	 Ehu+mdjucSghQ==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: akpm@linux-foundation.org,
-	corbet@lwn.net,
-	linux-api@vger.kernel.org,
-	pratyush@kernel.org,
-	rppt@kernel.org,
-	tatashin@kernel.org
-Cc: graf@amazon.com,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	liveupdate@lists.linux.dev,
-	rdunlap@infradead.org,
-	skhan@linuxfoundation.org
-Subject: [PATCH v7 6/6] selftests: liveupdate: Test LIVEUPDATE_SESSION_FREEZE across kexec
-Date: Wed, 23 Dec 2026 12:14:00 -0500
-Message-ID: <20261223171414.2923988-7-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223171414.2923988-1-tatashin@kernel.org>
-References: <20261223171414.2923988-1-tatashin@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=DftYSGHe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798120692; bh=YhOm1XxVIBPcw+WtHxY+F2MpuPiXkWJXd3kusLWyMnc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=DftYSGHejwZLTn9+giCLkdSONV6CI0gnJ6ofKpobJW3w+4o7K/2OnZBG3hBBv3sgp
+	 OReM2LmW5JoCYzwx3nAqlpTDkrGDO1OUAzTAlXWxjV7ecXJBRJhvOsSZggDLPjACma
+	 gycZiUvwS+Z9sUvhnDKZlyLYmDPFJ6hyMmQdRRtFxJWkukU5PEGmbxG/S0FBSc8JpO
+	 I3aY6xoPegJ9OWaLkCORmk2FbW+sAUpXBErLUZsy8NQ3hkWCXgFRhup3tiGRh1U3Gt
+	 B9ge86abnRHWxVpflF9bytUka22cr2ahYgje3wXM9NgNWmJ0BX5JRjZ+ORmxUIkCJb
+	 pzqr0nD7+cIGw==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id EBB613FE; Thu, 24 Dec 2026 07:58:12 -0600 (CST)
+Date: Thu, 24 Dec 2026 07:58:12 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Ron Harel <rharel@drivenets.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Niv Bromberg <nbromberg@drivenets.com>,
+	Eyal Kazula <ekazula@drivenets.com>,
+	Gal Raifen <graifen@drivenets.com>, linux-fsdevel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: Re: [RFC] Delegating network namespace entry without CAP_SYS_ADMIN
+Message-ID: <ay0k9NjCSGxRWagQ@hallyn.com>
+References: <010201a25f722c90-0c396e17-2e43-48ac-b124-6c640f9a71fc-000000@eu-west-1.amazonses.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -69,258 +67,112 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <010201a25f722c90-0c396e17-2e43-48ac-b124-6c640f9a71fc-000000@eu-west-1.amazonses.com>
 
-Exercise both one-step and two-step commit in the multi-session VM
-test. Check that a committed session rejects further freezes and new
-files, and that closing it releases neither its name nor its memfds.
+On Thu, Dec 10, 2026 at 10:14:07AM +0000, Ron Harel wrote:
+> Hi,
+> 
+> As part of DriveNets' ongoing security and hardening work, our team has
+> been working to reduce the privileges our NOS runs with. One obstacle we
+> keep running into is network namespace entry. I'd like to discuss
+> allowing an administrator to delegate entry into specific network
+> namespaces, without requiring CAP_SYS_ADMIN for it.
+> 
+> CAP_SYS_ADMIN is a catch-all, and for software that switches between
+> administrator-provisioned network namespaces, it grants much broader
+> authority than is necessary. CAP_PERFMON, CAP_BPF, and
+> CAP_CHECKPOINT_RESTORE were split out of it for similar reasons, and we
+> think network namespace entry is another operation worth making
+> independently delegable. Concretely, the goal is for an administrator to
+> be able to authorize an ordinary process to enter selected network
+> namespaces while it remains in its existing user namespace.
+> 
+> We're limiting this proposal to network namespaces because this
+> delegation model may be unsuitable for more sensitive namespace types,
+> such as mount namespaces. A type-specific rule would be consistent with
+> how setns() already authorizes other namespace types (e.g. PID
+> namespaces).
+> 
+> The approach we have in mind is to express this delegation through
+> ownership and permission bits on the network namespace's nsfs object. An
+> administrator would call chown/chgrp and chmod on the namespace handle,
+> such as one created by iproute2 under /run/netns, to grant entry to a
+> user or group. Either the write bits or the execute bits could authorize
+> setns(), whichever is considered more appropriate.
 
-Change a memfd's position between FREEZE and COMMIT and check that
-kexec restores the position captured by FREEZE, not the later one.
+As an alternative to chown/chgrp, this would seem like a good candidate
+for extension to 20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io .
 
-Verify across kexec that committed sessions and frozen sessions left
-open are restored alongside automatically frozen sessions, while a
-closed uncommitted session is not. Check that freezing an incoming
-session returns -EINVAL.
+My concern with re-using file permission bits on existing nsfs fd
+is that existing software won't know to carefully audit those bits.
 
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
----
- .../selftests/liveupdate/luo_multi_session.c  | 150 +++++++++++++++++-
- 1 file changed, 148 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/liveupdate/luo_multi_session.c b/tools/testing/selftests/liveupdate/luo_multi_session.c
-index aac24a5f5ce3..9fb16d2d456b 100644
---- a/tools/testing/selftests/liveupdate/luo_multi_session.c
-+++ b/tools/testing/selftests/liveupdate/luo_multi_session.c
-@@ -9,28 +9,103 @@
-  * files.
-  */
- 
-+#include <errno.h>
-+#include <stdbool.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
- #include <libliveupdate.h>
- 
- #define SESSION_EMPTY_1 "multi-test-empty-1"
- #define SESSION_EMPTY_2 "multi-test-empty-2"
- #define SESSION_FILES_1 "multi-test-files-1"
- #define SESSION_FILES_2 "multi-test-files-2"
-+#define SESSION_FROZEN_COMMIT "multi-test-frozen-commit"
-+#define SESSION_CLOSED "multi-test-closed"
- 
- #define MFD1_TOKEN 0x1001
- #define MFD2_TOKEN 0x2002
- #define MFD3_TOKEN 0x3003
-+#define MFD_CLOSED_TOKEN 0x4004
-+#define MFD_FROZEN_COMMIT_TOKEN 0x5005
-+#define MFD_CHECK_TOKEN 0x6006
-+#define MFD_EXTRA_TOKEN 0x7007
-+
-+#define MFD_FREEZE_POS 111
-+#define MFD_COMMIT_POS 222
- 
- #define MFD1_DATA "Data for session files 1"
- #define MFD2_DATA "First file for session files 2"
- #define MFD3_DATA "Second file for session files 2"
-+#define MFD_CLOSED_DATA "Closed session data"
-+#define MFD_FROZEN_COMMIT_DATA "Two-step frozen then committed data"
- 
- #define STATE_SESSION_NAME "kexec_multi_state"
- #define STATE_MEMFD_TOKEN 998
- 
-+static void expect_error(int ret, int expected, const char *op, const char *name)
-+{
-+	if (ret != expected)
-+		ksft_exit_fail_msg("%s '%s': expected %d, got %d\n",
-+				   op, name, expected, ret);
-+}
-+
-+/* COMMIT retains the session until reboot, so only test it in the VM. */
-+static void commit_and_check(int luo_fd, int session_fd, const char *name,
-+			     bool freeze_first)
-+{
-+	int mfd, extra_fd, check_fd;
-+
-+	/* Keep this memfd open to check ownership after closing the session. */
-+	mfd = memfd_create("commit-check", 0);
-+	if (mfd < 0 || luo_session_preserve_fd(session_fd, mfd, MFD_CHECK_TOKEN))
-+		fail_exit("Failed to preserve check memfd for '%s'", name);
-+
-+	if (freeze_first) {
-+		if (lseek(mfd, MFD_FREEZE_POS, SEEK_SET) != MFD_FREEZE_POS)
-+			fail_exit("Set position before freezing '%s'", name);
-+		if (luo_session_freeze(session_fd, 0))
-+			fail_exit("Failed to freeze '%s'", name);
-+		expect_error(luo_session_freeze(session_fd, 0), -EBUSY,
-+			     "repeat freeze on", name);
-+
-+		/* COMMIT must not take a second snapshot. */
-+		if (lseek(mfd, MFD_COMMIT_POS, SEEK_SET) != MFD_COMMIT_POS)
-+			fail_exit("Change position after freezing '%s'", name);
-+	}
-+
-+	if (luo_session_freeze(session_fd, LIVEUPDATE_SESSION_FREEZE_COMMIT))
-+		fail_exit("Failed to commit '%s'", name);
-+	expect_error(luo_session_freeze(session_fd, 0), -EBUSY,
-+		     "freeze committed session", name);
-+	expect_error(luo_session_freeze(session_fd, LIVEUPDATE_SESSION_FREEZE_COMMIT),
-+		     -EBUSY, "repeat commit on", name);
-+
-+	extra_fd = memfd_create("extra", 0);
-+	if (extra_fd < 0)
-+		fail_exit("Failed to create extra memfd for '%s'", name);
-+	expect_error(luo_session_preserve_fd(session_fd, extra_fd, MFD_EXTRA_TOKEN),
-+		     -EBUSY, "add file to committed session", name);
-+	close(extra_fd);
-+	if (close(session_fd))
-+		fail_exit("Failed to close committed session '%s'", name);
-+
-+	expect_error(luo_create_session(luo_fd, name), -EEXIST,
-+		     "reuse session name", name);
-+	check_fd = luo_create_session(luo_fd, "commit-check");
-+	if (check_fd < 0)
-+		fail_exit("Failed to create check session for '%s'", name);
-+	expect_error(luo_session_preserve_fd(check_fd, mfd, MFD_CHECK_TOKEN),
-+		     -EBUSY, "reuse memfd from committed session", name);
-+	close(check_fd);
-+	close(mfd);
-+}
-+
- /* Stage 1: Executed before the kexec reboot. */
- static void run_stage_1(int luo_fd)
- {
- 	int s_empty1_fd, s_empty2_fd, s_files1_fd, s_files2_fd;
-+	int s_frozen_commit_fd, s_closed_fd;
- 
- 	ksft_print_msg("[STAGE 1] Starting pre-kexec setup for multi-session test...\n");
- 
-@@ -57,8 +132,10 @@ static void run_stage_1(int luo_fd)
- 		fail_exit("create_and_preserve_memfd for token %#x",
- 			  MFD1_TOKEN);
- 	}
-+	if (luo_session_freeze(s_files1_fd, 0) < 0)
-+		fail_exit("luo_session_freeze for '%s'", SESSION_FILES_1);
- 
--	ksft_print_msg("[STAGE 1] Creating session '%s' with two memfds...\n",
-+	ksft_print_msg("[STAGE 1] Creating session '%s' for single-step commit...\n",
- 		       SESSION_FILES_2);
- 
- 	s_files2_fd = luo_create_session(luo_fd, SESSION_FILES_2);
-@@ -72,6 +149,34 @@ static void run_stage_1(int luo_fd)
- 		fail_exit("create_and_preserve_memfd for token %#x",
- 			  MFD3_TOKEN);
- 	}
-+	commit_and_check(luo_fd, s_files2_fd, SESSION_FILES_2, false);
-+
-+	ksft_print_msg("[STAGE 1] Creating session '%s' for two-step freeze and commit...\n",
-+		       SESSION_FROZEN_COMMIT);
-+	s_frozen_commit_fd = luo_create_session(luo_fd, SESSION_FROZEN_COMMIT);
-+	if (s_frozen_commit_fd < 0)
-+		fail_exit("luo_create_session for '%s'", SESSION_FROZEN_COMMIT);
-+	if (create_and_preserve_memfd(s_frozen_commit_fd,
-+				      MFD_FROZEN_COMMIT_TOKEN,
-+				      MFD_FROZEN_COMMIT_DATA) < 0) {
-+		fail_exit("create_and_preserve_memfd for token %#x",
-+			  MFD_FROZEN_COMMIT_TOKEN);
-+	}
-+	commit_and_check(luo_fd, s_frozen_commit_fd, SESSION_FROZEN_COMMIT, true);
-+
-+	ksft_print_msg("[STAGE 1] Creating frozen uncommitted session '%s' and closing FD...\n",
-+		       SESSION_CLOSED);
-+	s_closed_fd = luo_create_session(luo_fd, SESSION_CLOSED);
-+	if (s_closed_fd < 0)
-+		fail_exit("luo_create_session for '%s'", SESSION_CLOSED);
-+	if (create_and_preserve_memfd(s_closed_fd, MFD_CLOSED_TOKEN,
-+				      MFD_CLOSED_DATA) < 0) {
-+		fail_exit("create_and_preserve_memfd for token %#x",
-+			  MFD_CLOSED_TOKEN);
-+	}
-+	if (luo_session_freeze(s_closed_fd, 0) < 0)
-+		fail_exit("luo_session_freeze for '%s'", SESSION_CLOSED);
-+	close(s_closed_fd);
- 
- 	close(luo_fd);
- 	daemonize_and_wait();
-@@ -81,7 +186,9 @@ static void run_stage_1(int luo_fd)
- static void run_stage_2(int luo_fd, int state_session_fd)
- {
- 	int s_empty1_fd, s_empty2_fd, s_files1_fd, s_files2_fd;
--	int mfd1, mfd2, mfd3, stage;
-+	int s_frozen_commit_fd;
-+	int mfd1, mfd2, mfd3, mfd_fc, stage;
-+	off_t pos;
- 
- 	ksft_print_msg("[STAGE 2] Starting post-kexec verification...\n");
- 
-@@ -91,6 +198,11 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 			  stage);
- 	}
- 
-+	ksft_print_msg("[STAGE 2] Verifying closed uncommitted session '%s' was not preserved...\n",
-+		       SESSION_CLOSED);
-+	expect_error(luo_retrieve_session(luo_fd, SESSION_CLOSED), -ENOENT,
-+		     "retrieve closed uncommitted session", SESSION_CLOSED);
-+
- 	ksft_print_msg("[STAGE 2] Retrieving all sessions...\n");
- 	s_empty1_fd = luo_retrieve_session(luo_fd, SESSION_EMPTY_1);
- 	if (s_empty1_fd < 0)
-@@ -108,6 +220,15 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 	if (s_files2_fd < 0)
- 		fail_exit("luo_retrieve_session for '%s'", SESSION_FILES_2);
- 
-+	s_frozen_commit_fd = luo_retrieve_session(luo_fd,
-+						  SESSION_FROZEN_COMMIT);
-+	if (s_frozen_commit_fd < 0)
-+		fail_exit("luo_retrieve_session for '%s'",
-+			  SESSION_FROZEN_COMMIT);
-+
-+	expect_error(luo_session_freeze(s_files2_fd, 0), -EINVAL,
-+		     "freeze incoming session", SESSION_FILES_2);
-+
- 	ksft_print_msg("[STAGE 2] Verifying contents of session '%s'...\n",
- 		       SESSION_FILES_1);
- 	mfd1 = restore_and_verify_memfd(s_files1_fd, MFD1_TOKEN, MFD1_DATA);
-@@ -128,6 +249,27 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 		fail_exit("restore_and_verify_memfd for token %#x", MFD3_TOKEN);
- 	close(mfd3);
- 
-+	ksft_print_msg("[STAGE 2] Verifying contents of session '%s'...\n",
-+		       SESSION_FROZEN_COMMIT);
-+	mfd_fc = restore_and_verify_memfd(s_frozen_commit_fd,
-+					  MFD_FROZEN_COMMIT_TOKEN,
-+					  MFD_FROZEN_COMMIT_DATA);
-+	if (mfd_fc < 0)
-+		fail_exit("restore_and_verify_memfd for token %#x",
-+			  MFD_FROZEN_COMMIT_TOKEN);
-+	close(mfd_fc);
-+
-+	mfd_fc = luo_session_retrieve_fd(s_frozen_commit_fd, MFD_CHECK_TOKEN);
-+	if (mfd_fc < 0)
-+		fail_exit("Retrieve check memfd for '%s'", SESSION_FROZEN_COMMIT);
-+	pos = lseek(mfd_fc, 0, SEEK_CUR);
-+	if (pos < 0)
-+		fail_exit("Read restored position");
-+	if (pos != MFD_FREEZE_POS)
-+		ksft_exit_fail_msg("Expected freeze position %d, got %lld\n",
-+				   MFD_FREEZE_POS, (long long)pos);
-+	close(mfd_fc);
-+
- 	ksft_print_msg("[STAGE 2] Test data verified successfully.\n");
- 
- 	ksft_print_msg("[STAGE 2] Finalizing all test sessions...\n");
-@@ -147,6 +289,10 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 		fail_exit("luo_session_finish for '%s'", SESSION_FILES_2);
- 	close(s_files2_fd);
- 
-+	if (luo_session_finish(s_frozen_commit_fd) < 0)
-+		fail_exit("luo_session_finish for '%s'", SESSION_FROZEN_COMMIT);
-+	close(s_frozen_commit_fd);
-+
- 	ksft_print_msg("[STAGE 2] Finalizing state session...\n");
- 	if (luo_session_finish(state_session_fd) < 0)
- 		fail_exit("luo_session_finish for state session");
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+> A dedicated capability, like those earlier splits, would be a simpler
+> alternative, but it would still be all-or-nothing, allowing entry into
+> every network namespace within its scope. Delegating through the nsfs
+> object instead lets an administrator granularly choose both which
+> namespaces may be entered and by whom.
+> 
+> Delegation would be disabled by default, with network namespace inodes
+> retaining today's root:root ownership in the initial user namespace and
+> read-only mode 0444. Since nsfs inodes are currently immutable, enabling
+> it would require network namespace inodes to accept changes to ownership
+> and the selected delegation bits while still rejecting unrelated
+> attribute changes; other namespace types would remain immutable.
+> Changing the ownership or the delegation bits would require
+> CAP_SYS_ADMIN in the network namespace's owning user namespace. Managing
+> delegation would therefore require more authority than ordinary file
+> metadata changes, so file ownership, CAP_CHOWN, or CAP_FOWNER alone
+> would not suffice.
+> 
+> At setns() time, the existing capability-based authorization would
+> remain available for backward compatibility, and this delegation would
+> provide an additional path. This path's permission check would use the
+> caller's kernel-mapped credentials and standard owner/group/other
+> selection, including supplementary groups, without allowing
+> CAP_DAC_OVERRIDE to bypass it, so file-access privilege cannot
+> implicitly grant network namespace entry. It would go through
+> inode_permission() to retain VFS and LSM mediation, and would live in
+> netns_install(), which covers both namespace-FD and pidfd-based setns().
+> 
+> Permission via this delegation alone would not be sufficient, so a
+> caller relying on this mechanism would also need the target's owning
+> user namespace to be the same as, or an ancestor of, the caller's
+> resulting user namespace. Without this, an unprivileged user could
+> create a child user namespace, gain CAP_SYS_ADMIN within it, and then
+> create a network namespace owned by that child user namespace, delegate
+> entry back to their host UID, and then execute host setuid programs in
+> an attacker-controlled network environment. The ancestry restriction
+> prevents this on the delegated path, since only parties already
+> privileged over the caller's user namespace could configure an eligible
+> namespace; the existing CAP_SYS_ADMIN path remains unchanged.
+> 
+> Under this rule, a host administrator could still delegate entry into a
+> network namespace owned by the initial user namespace to an ordinary
+> host process, and that process could subsequently execute setuid or
+> file-capability programs as usual. What this delegation path would not
+> permit is a process in the initial user namespace entering a network
+> namespace owned by a descendant user namespace, even if the namespace's
+> permission bits would otherwise allow it.
+> 
+> The delegation policy would belong to the namespace object, so procfs
+> paths, bind-mounted handles, and transferred FDs would all use the same
+> policy. That policy should persist for the network namespace's lifetime,
+> including across inode-cache eviction and recreation of its nsfs inode.
+> Authorization would also be checked at each setns() call, including
+> calls using already-open FDs, so administrators could change or revoke
+> delegation for subsequent calls.
+> 
+> We would be happy to send patches, but wanted to get feedback on the
+> security model and interface first. Does this seem like a reasonable
+> model for delegating network namespace entry? In particular, is the
+> user-namespace ancestry restriction sufficient to preserve the relevant
+> security boundary, including subsequent privileged execution? Are nsfs
+> ownership and permission bits an appropriate interface, and if so,
+> should the write or the execute bit carry the delegation?
+> 
+> If I missed anyone who should be included, please CC them.
+> 
+> Thanks and happy holidays,
+> Ron
