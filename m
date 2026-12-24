@@ -1,63 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798120697;
-	b=waqNmAX85sX/w66/ZZuzj2CfQIUcxbflYX50MTRapFjhqim9UrKLj7pV49rh/B8nuICA
-	 Lp6FXIpeiW0BnBJvVlWPtbXzt7VN7ysthN6haVwTXLBQvhN1gfQyOe6NLLNJpknRZbtx1
-	 MU+istAN0bjM6mSGsM2SN15V8iqZC8qX9G8gTXDDwaJKFxUcWY81n1X7g0FFuZnW1rlvY
-	 E6bWD20UcpmU2ZacsgpR0f6g42GI+U7EZnzcf8qik+js422o1yFuDVJLDR97LgCWu8lxo
-	 sbWb11xHOApQA01+zh1qzba7lwyqPZdcGQSRfiHcKCKZctZSoBvMeTqK4ojhrDb4XiA==
+	t=1798121807;
+	b=464/HQv2Kj6vSVx1KYxJyfUbQ9mwLVfwMDLGFAdYnSeo6K9G/NftOWwEEZ0GQvKh4rmY
+	 MQRhZpmuODmkM8myD3CWtIm7s+rXSDnuUPjWq7Mv4Ctlp0xdznht3SMUEK6oIqEwXT9xw
+	 pJ2Y0XVmLL9qWw9Sd7ELqEPax20JYYwpdotnRe5QS28ykVDWQRzLSowZgWjXTjCAs28F3
+	 cQXCto6eoQ9QklEV9N9oOzj8pM+TJ0sQjYWvJygbQOxQmr27cD+BJmtpJlUm/rnAaO0O7
+	 Rfp/TY4ZzUSCEJtpu5Z59qlAcgDPKNOet0q2l8/ArUQgz4kA9H6auUB5K+PWw6ONUpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121807;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=s8QsGxFfp+y5Y3fVnXFzJahE2zMf1QIx1JRy71l8RYY=;
-	b=0q3jh6cAuc5ljgAzaEV2tFYrDOzVm0ka0VvFjzqNIFielEGjH1CiPze9mpzK4JimObS9
-	 Rsg2vYAF1Jxsv8lQq07gkQDNTSFegizf6oI9LpEq+UY6l1PfCxVVRavTxo5vIgdreul+R
-	 lvVhSidaZTBTqamGLPG4wpZUoMJ83K8BLUlhtvEbHs5DxlPALGLNA0wpLkajopzpl0wMe
-	 TnDbqC29Za4JeJlSFAoW0cWRSVgjEylOkTEXOaZyLuWcgv70R/dzUjgAdUu0JkGedCGq0
-	 g0i2Y6Rc8zRVTFFKrfX6XuOmdAL2cqoXGOBQEeTn/2dz98z1/6PQE+ywQ1k3VKuz8gA==
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=XrZBZetF9/gTLxklP6IJrnRZKX6TnzTpxsnsbRHnjyk=;
+	b=eYg1oWiz0Jr3DNk8Z65Qsj/qqrGzVBoQabc4HMsp3+qaQS1HRpzS1Dsy783xr0B8+jf2
+	 69Gf7lkehzAr02+6dHzALN558z+fU0F6htpUmkP1iLg8XHQ9mpzl/q0DGsCvzaINL65ta
+	 Aec75aZ1ip/ebMnYTwnxzxZujWhmdKlDPAr90bRm5PNNtvdTGwRQgnODoGEdLdAE6WnBj
+	 X16AqLIUOlFKz5PL18Zuv4WE5lfJ+9HTc4NsOvAt9PO5dmBWhoxTnwkdZZjssmFOcIJue
+	 aununCXFwPcvQnRmpl24qd+nH5ur2j9HKJvxAaf1Ehqg1hW0Ca5RzqvAVhfbsGjREgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=DftYSGHe;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=zYUncaPw;
 	arc=none smtp.remote-ip=178.63.66.53
 Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F93606A31A;
-	Thu, 24 Dec 2026 13:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F93606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33D1606A31F;
+	Thu, 24 Dec 2026 14:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F33D1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=DftYSGHe
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=zYUncaPw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1798120692; bh=YhOm1XxVIBPcw+WtHxY+F2MpuPiXkWJXd3kusLWyMnc=;
+	t=1798121803; bh=OGsuwi4BtK2Xl+oMGMb+pF1eOX6bNab0UpBuJF28Y40=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DftYSGHejwZLTn9+giCLkdSONV6CI0gnJ6ofKpobJW3w+4o7K/2OnZBG3hBBv3sgp
-	 OReM2LmW5JoCYzwx3nAqlpTDkrGDO1OUAzTAlXWxjV7ecXJBRJhvOsSZggDLPjACma
-	 gycZiUvwS+Z9sUvhnDKZlyLYmDPFJ6hyMmQdRRtFxJWkukU5PEGmbxG/S0FBSc8JpO
-	 I3aY6xoPegJ9OWaLkCORmk2FbW+sAUpXBErLUZsy8NQ3hkWCXgFRhup3tiGRh1U3Gt
-	 B9ge86abnRHWxVpflF9bytUka22cr2ahYgje3wXM9NgNWmJ0BX5JRjZ+ORmxUIkCJb
-	 pzqr0nD7+cIGw==
+	b=zYUncaPwciNnHidjYhtXA8Nq4OD3KHNba75Y5lZNh8Ii4aC0yP0qg5YJOUFM8l3iK
+	 SlW/9/3I6Ls2Dz/SXkZ19+Spu8j09DJTFZeB0q7POydPQ85QdAzLJDOlzb+IBC9bSO
+	 idtjfrC64pm2zqQwypK0XZgJTfNZkUWd/ULhmiwFQQqoXCh2YlLrWXTx+msjBPcwLv
+	 Ss5cWut7W78OXGL/uFZc09O0jYoRomA7+13Y86UfUiIRwkq1qvH/XEBuwAz4wKg8L5
+	 N03GsUOWvR93aVmkDeWgKKvFd1KWp9Wv6W8NwugKQj0ng7DUSChZF/V1Oqp/+e/AS8
+	 4oc8aTp2/Uw+Q==
 Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id EBB613FE; Thu, 24 Dec 2026 07:58:12 -0600 (CST)
-Date: Thu, 24 Dec 2026 07:58:12 -0600
+	id BB1413FE; Thu, 24 Dec 2026 08:16:43 -0600 (CST)
+Date: Thu, 24 Dec 2026 08:16:43 -0600
 From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Ron Harel <rharel@drivenets.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Niv Bromberg <nbromberg@drivenets.com>,
-	Eyal Kazula <ekazula@drivenets.com>,
-	Gal Raifen <graifen@drivenets.com>, linux-fsdevel@vger.kernel.org,
-	netdev@vger.kernel.org, linux-api@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: Re: [RFC] Delegating network namespace entry without CAP_SYS_ADMIN
-Message-ID: <ay0k9NjCSGxRWagQ@hallyn.com>
-References: <010201a25f722c90-0c396e17-2e43-48ac-b124-6c640f9a71fc-000000@eu-west-1.amazonses.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <ay0pS3yYavthp5cS@hallyn.com>
+References: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org>
+ <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+ <ayiJ2TSMqSwcV6EK@hallyn.com>
+ <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -67,112 +92,166 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <010201a25f722c90-0c396e17-2e43-48ac-b124-6c640f9a71fc-000000@eu-west-1.amazonses.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
 
-On Thu, Dec 10, 2026 at 10:14:07AM +0000, Ron Harel wrote:
-> Hi,
+On Mon, Dec 21, 2026 at 09:23:22AM -0800, Andy Lutomirski wrote:
+> On Sun, Dec 20, 2026 at 6:07 PM Serge E. Hallyn <serge@hallyn.com> wrote:
+> >
+> > On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> > > On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
+> > > >
+> > > > I think you're right about the hooks. NNP needs them because an LSM policy
+> > > > may rely on it, but nobody can rely on a new flag that's documented to
+> > > > go away with the next user namespace.
+> > > >
+> > > > I'd want two things from it:
+> > > >
+> > > > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> > > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> > > >   would keep reporting only NNP.
+> > > > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+> > > >   and io_uring.
+> > >
+> > > I think this latter one may almost completely defeat the purpose.
+> > >
+> > > I thought about all this yesterday and overnight, and here's a sort of
+> > > philosophical answer in the form of a counterfactual scenario:
+> > >
+> > > Suppose we we back in time (or had enormous staffing or, um, enormous
+> > > LLM resources) and we designed a spiritually Linux-like system from
+> > > scratch.  And we wanted to get the security model right, remembering
+> > > all the lessons from the last few decades.  I bet we would settle on
+> > > something where exec (or spawn) just starts a process and does nothing
+> > > that that a process couldn't do itself.  The evolution of a task's
+> >
+> > I haven't read this thread in enough detail, but felt I should point out
+> > that this idea flies in the face of "type enforcement" in systems like
+> > selinux, a well thought out and studied system where the new execution
+> > domain very much is dependant on what is being executed.  Exec is in
+> > fact the main place where auto transitions happen.
+> >
+> > Can you be a bit more precise about what you do propose as the
+> > credential or privilege switching mechanism?  It sounds like you are
+> > suggesting that new privilege only comes in a VM or a container?  So
+> > once init launches something, it can never change privilege again?
 > 
-> As part of DriveNets' ongoing security and hardening work, our team has
-> been working to reduce the privileges our NOS runs with. One obstacle we
-> keep running into is network namespace entry. I'd like to discuss
-> allowing an administrator to delegate entry into specific network
-> namespaces, without requiring CAP_SYS_ADMIN for it.
+> No, that's not what I'm trying to say.
 > 
-> CAP_SYS_ADMIN is a catch-all, and for software that switches between
-> administrator-provisioned network namespaces, it grants much broader
-> authority than is necessary. CAP_PERFMON, CAP_BPF, and
-> CAP_CHECKPOINT_RESTORE were split out of it for similar reasons, and we
-> think network namespace entry is another operation worth making
-> independently delegable. Concretely, the goal is for an administrator to
-> be able to authorize an ordinary process to enter selected network
-> namespaces while it remains in its existing user namespace.
+> In my idealized model, processes/tasks would have a tree (just like in
+> most OSes including Linux).  But there would be two rules that Linux
+> does not have:
 > 
-> We're limiting this proposal to network namespaces because this
-> delegation model may be unsuitable for more sensitive namespace types,
-> such as mount namespaces. A type-specific rule would be consistent with
-> how setns() already authorizes other namespace types (e.g. PID
-> namespaces).
+> 1. The ordinary spawn API never grants privilege: if task A directly
+> spawns task B, then task B cannot do anything that task A could not
+> have done.
 > 
-> The approach we have in mind is to express this delegation through
-> ownership and permission bits on the network namespace's nsfs object. An
-> administrator would call chown/chgrp and chmod on the namespace handle,
-> such as one created by iproute2 under /run/netns, to grant entry to a
-> user or group. Either the write bits or the execute bits could authorize
-> setns(), whichever is considered more appropriate.
+> 2. The ordinary spawn API grants complete control over the child: if
+> task A directly spawns task B, then task A may fully control task B.
+> 
+> and there would be a couple features that Linux makes somewhat
+> awkward.  First, there would be real capability passing.  Second, the
+> process tree would be less entangled with terminals and such -- it
+> should be completely non-awkward for task C to ask task I to spawn D
+> where D lives in C's terminal.  And third, I'm fine with having tasks
+> have types, labels, etc, and even a way to attest to their labels (but
+> labels need to have an appropriately transitive definition here: a
+> task should not be able to arbitrarily label its children).
+> 
+> In this model, no_new_privs is basically implicit.
+> 
+> But I think that TE works even better than it does in Linux.  It just
+> feels a little different.  Let's suppose that we want to use TE to
+> make some rules: let's make it so that /home/user/.ssh can only be
+> accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
+> ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
+> tricky.
+> 
+> In Linux, if I'm in bash and I do:
+> 
+> $ ssh host
+> 
+> then, with SELinux running, a transition rule gets evaluated
+> implicitly as part of the execve() call and, if no_new_privs is not
+> set, then ssh gets labeled ssh_t:user. [0]
+> 
+> In my hypothetical system, that doesn't work at all.  If bash is
+> labeled user:user/bash, then at best ssh can get labeled
+> user:user/bash/ssh, and user:user/bash/ssh can only do things that
+> user:user/bash can do, which had better not include accessing
+> /home/user/.ssh.
+> 
+> So instead bash doesn't directly spawn ssh.  Bash observes that the
+> user wants to run ssh and calls out to the user's service manager,
+> which is part of the user's TCB.  So bash says:
+> 
+> "Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
+> terminal.  Here's the capability to launch into my terminal."
+> 
+> the service manager runs its AAA code and decides that this is okay.
+> It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
+> MAC policy grants the appopriate access.
+> 
+> sshd, in contrast, can probably get its label directly as
+> systemd/service:sshd or something.
+> 
+> Notably, bash is free to set seccomp and io_uring task restrictions,
+> but those restrictions are not inherited by ssh, because ssh is not
+> actually bash's direct child.
+> 
+> 
+> Now we run a Linux container.  Per #2 above, it's completely fine for
+> a task (whatever unprivileged program decided to run the container) to
+> start the container tasks under completely different rules, so long as
+> the container itself can't do anything that the parent can't do.  If
+> that means that no_new_privs=0 inside the container, that's fine --
+> nothing in the container will ever gain a privilege that the parent
+> didn't have unless the container convinces an outside service to grant
+> a privilege.  (And the container can't even *talk to* outside services
+> without permission from the manager.)
+> 
+> 
+> 
+> [0] I'm pretending that ssh_t:user is the label for this particular
+> user's ssh client.  I imagine that selinux can do this, possibly with
+> extreme awkwardness.  I try to never write selinux policies.
+> 
+> >
+> > There's a strong push right now to use large centralized network
+> > services to hand out credentials and resources (like user namespace
+> > ranges) and ban setuid (or filecap) executables entirely.  I've also
+> > previously submitted p9auth patches, but centralized services have
+> > their downsides (for instance challenge in providing separation that
+> > TE provides) and completely lose their advantage when they become
+> > large, complicated, consolidated, and frequently updated.  So I'm
+> > curious what you're envisioning.
+> 
+> Did the above answer the question?
 
-As an alternative to chown/chgrp, this would seem like a good candidate
-for extension to 20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io .
+Yes, thank you.
 
-My concern with re-using file permission bits on existing nsfs fd
-is that existing software won't know to carefully audit those bits.
+The "task A asks task C to start task D in A's terminal" is scary
+given that A may be able to greatly control D through the terminal,
+but I'm sure that's solvable.
 
-> A dedicated capability, like those earlier splits, would be a simpler
-> alternative, but it would still be all-or-nothing, allowing entry into
-> every network namespace within its scope. Delegating through the nsfs
-> object instead lets an administrator granularly choose both which
-> namespaces may be entered and by whom.
+> (FWIW, I really really dislike selinux, primarily because it does not
+> work the way
 > 
-> Delegation would be disabled by default, with network namespace inodes
-> retaining today's root:root ownership in the initial user namespace and
-> read-only mode 0444. Since nsfs inodes are currently immutable, enabling
-> it would require network namespace inodes to accept changes to ownership
-> and the selected delegation bits while still rejecting unrelated
-> attribute changes; other namespace types would remain immutable.
-> Changing the ownership or the delegation bits would require
-> CAP_SYS_ADMIN in the network namespace's owning user namespace. Managing
-> delegation would therefore require more authority than ordinary file
-> metadata changes, so file ownership, CAP_CHOWN, or CAP_FOWNER alone
-> would not suffice.
 > 
-> At setns() time, the existing capability-based authorization would
-> remain available for backward compatibility, and this delegation would
-> provide an additional path. This path's permission check would use the
-> caller's kernel-mapped credentials and standard owner/group/other
-> selection, including supplementary groups, without allowing
-> CAP_DAC_OVERRIDE to bypass it, so file-access privilege cannot
-> implicitly grant network namespace entry. It would go through
-> inode_permission() to retain VFS and LSM mediation, and would live in
-> netns_install(), which covers both namespace-FD and pidfd-based setns().
-> 
-> Permission via this delegation alone would not be sufficient, so a
-> caller relying on this mechanism would also need the target's owning
-> user namespace to be the same as, or an ancestor of, the caller's
-> resulting user namespace. Without this, an unprivileged user could
-> create a child user namespace, gain CAP_SYS_ADMIN within it, and then
-> create a network namespace owned by that child user namespace, delegate
-> entry back to their host UID, and then execute host setuid programs in
-> an attacker-controlled network environment. The ancestry restriction
-> prevents this on the delegated path, since only parties already
-> privileged over the caller's user namespace could configure an eligible
-> namespace; the existing CAP_SYS_ADMIN path remains unchanged.
-> 
-> Under this rule, a host administrator could still delegate entry into a
-> network namespace owned by the initial user namespace to an ordinary
-> host process, and that process could subsequently execute setuid or
-> file-capability programs as usual. What this delegation path would not
-> permit is a process in the initial user namespace entering a network
-> namespace owned by a descendant user namespace, even if the namespace's
-> permission bits would otherwise allow it.
-> 
-> The delegation policy would belong to the namespace object, so procfs
-> paths, bind-mounted handles, and transferred FDs would all use the same
-> policy. That policy should persist for the network namespace's lifetime,
-> including across inode-cache eviction and recreation of its nsfs inode.
-> Authorization would also be checked at each setns() call, including
-> calls using already-open FDs, so administrators could change or revoke
-> delegation for subsequent calls.
-> 
-> We would be happy to send patches, but wanted to get feedback on the
-> security model and interface first. Does this seem like a reasonable
-> model for delegating network namespace entry? In particular, is the
-> user-namespace ancestry restriction sufficient to preserve the relevant
-> security boundary, including subsequent privileged execution? Are nsfs
-> ownership and permission bits an appropriate interface, and if so,
-> should the write or the execute bit carry the delegation?
-> 
-> If I missed anyone who should be included, please CC them.
-> 
-> Thanks and happy holidays,
-> Ron
+> In any case, I'm not actually advocating that Linux fully implement my
+> dream, although I think it would be nice.  But I am trying to argue
+> that no_new_privs=1 is a bit like my dream, and this sort of
+> interpretation of no_new_privs=1 is fully compatible with running a
+> container that has no_new_privs=0 inside.  And Linux could spell that
+> CLONE_CLEAR_NNP | CLONE_NEWUSER.
+
+I'm not a big NNP user, but I'd have two comments,
+
+1. If you do CLONE_CLEAR_NNP | CLONE_NEWUSER, then you should not be
+   allowed to map uid 0 into the container, right?
+2. If people use NNP with the expectation that it prevent exercising
+   less-trusted kernel code, then I guess this would not be ok unless
+   the new user namespace continues to have no capabilities.  If that's
+   not the case, then that's no problem.
