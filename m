@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798267251;
-	b=MoGUnheNkdzOpwc7qaOROihL76EyMRCusi8pDwlT9lPLqlkfhKp1o8hKgJohru06JHFO
-	 QPygz4zueererF3OXVnBMFe4O8IxRi3BF2zAsj0G1G6bDZVQQk+Djzl28VsmTjX7MgGK2
-	 E93p6V/yRIjJRoGN8DbvNgdAf37MZKUCmW5NuYpYk1FqjYcKf6n9s4Nmt5lXzBPPd0SsQ
-	 qyY9b7wRO8H665aUnKnCv/LW1iDB1X6UsjjVYrMB92NRxOWUVy/zTFkYBh9F7dmyF3Ixv
-	 EhL4uhgjnR6OePwIBBfLh4Lu/mxG8D3kaeodhVb8rSG5ZUs9wLRRIL0RaITMHgyw9NA==
+	t=1798267262;
+	b=g09hSgEbf+kan4iv0N0eHNLSEdXMee1DpuR0hqOUmflAOGk1O6q9lwiWIEIeWOcxHk3+
+	 q8ZStGCbOsQrnexK1PMitm1CTzLC+z2LxBPcHZRmrLhpabkhTCjc/f0kXqAzrFWajdTeV
+	 bYZQTncHgTpisDknAdsVe0bJh8kazzx7yw6YMgIbw6oGPAlp8bAMzL/+RR17EvHkInzTb
+	 j8Zb4Oa7GpHf9NZxFvZ59eZrU8ldwTEe8tJAjpfDNO7THi25J/MfKJeTPl0l3uqvsQy30
+	 yYJxdTxG7se4uq3srMLAdyY/fTSxnGzXrsg920fg6uBmEhxNWQHxHJfeXK1dPaQVGwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798267251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798267262;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=p0E31kutLzKySKlEYN2DiVD37yYIINMWqBzeKTK3Cjw=;
-	b=2fBUe7hkGtYuz0mO7D4vcVX4neo43YZbremsbyvaybXFa9Qu2VKkx26FMSBu23rVFqgD
-	 G4CRl58k5vhuaY30ujRAtxmXWgybHnSgz6uBpkn9bqZdRa288a/c+K8ydynEreaZXIPdI
-	 1V+syh/CLcpbBN9fIcq3lZIhAmjPUBmDZkKMkAA4ujL3F02euPwmBW8cQ38vFJ0z9I4Sl
-	 eoIiJd0Oky8j9cauQXghRnXO9aNuqPYq6SKYO028WpmQQqG+UL7g7PgthsFIxcXDXWT5U
-	 FCiWTOU5zaUjhYmxIFK5hjcJv+6KqYSTqnDYIinhd1MkQLZh3xOuM8vU+08PJQyqSRQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=J83Orb5Jf6dcg1VYTOE+nKSsTKX5+N5MKWNaGirjkto=;
+	b=Xr1Io7n8ZLRjyVxbBc8VxYZq6+r80O7Ar8gHYPByrRq6nDnnLz527hUSYVJB4rsWlhKL
+	 jh9WAI2tzvDC7IrF5hQmNdHhmwF0zoXIt0QQQVRGv6XqK+sZp4j0+DZTzrRimUt/RGs4J
+	 jn9V/36cwn2QL0o9MFexnMhhCkSH3s9Wbd0yV5M+rFunUUGdZ3mrwKwI4O5w6sVqfQg7a
+	 Z7ImN1dvUslca8RCcKop7yERedtSCoK1hp3IJ3sAtvyr1Fc4c4Cyws5KXuVgKxJ9qxiEn
+	 nBIUlyutU0T8QKx7W6SGnKSputBuOz/1OQ/sv1zxWXmWg7PZ8lxc3tnwMCDXwLuk+yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KsiAGa3y;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw0XtrP0;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AB0606A31A
-	for <linux-api@vger.kernel.org>; Sat, 26 Dec 2026 06:40:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9AB0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF710606A322
+	for <linux-api@vger.kernel.org>; Sat, 26 Dec 2026 06:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF710606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KsiAGa3y
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f71743cfafso23808425ad.1
-        for <linux-api@vger.kernel.org>; Fri, 25 Dec 2026 22:40:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw0XtrP0
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f72cbf9d45so27699075ad.0
+        for <linux-api@vger.kernel.org>; Fri, 25 Dec 2026 22:41:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798267250; x=1798872050; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p0E31kutLzKySKlEYN2DiVD37yYIINMWqBzeKTK3Cjw=;
-        b=KsiAGa3yF0v8hSVb9mr0PM2yKqZ3Ktoh1AY3nLE9x96pwH9XnEVernhGylzAyOUwjk
-         BjxcmQMqbAOOP4PSg5MM2sIq23a2CnAPBLld5nhz7z+U1C10s/GNE32k5+zjgjgyeeCn
-         6RIKKnRrASgCphwu6WWUX7Zqzxq/8AwrAe0N5N6tALSprip4/6IlwjarwzVgGYYHS65A
-         Hv8CExrxl6ZHw+jVUn6IuAvI1jgvuRIQLft0kESDtiTqRwpYvT9CBzf4ONVIMJv1JP/7
-         xbI0ySOnk4CKU08xtAX4gSLKHhIF1pfcZodiwjYP+nVanfU7Lz8UZCZ4aNg8D4Rl4aKD
-         xrxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798267250; x=1798872050;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798267261; x=1798872061; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p0E31kutLzKySKlEYN2DiVD37yYIINMWqBzeKTK3Cjw=;
-        b=UEcTkNPtw1eU8H7zRc6EhB/wf3x+ts+4FAuZzSavHGsbJjsFWetDlAJk1JVExEN+XO
-         SgPq9iXxZJDnOl5mfPsfG6Zx6yniAI/0wdBaliVs2Hp1ewzQoaBHgw5CIKjhf6nUup3Y
-         5FSvnQrzLFhwNZecbm7J/aX++/rJAeNS8MJSuHVRhDjx/Pbh/drSJPvLHWeamQQiLvJl
-         +Ji5s6MO7HaxQjKdCckXNYXWCVuswk0nAfhBteGUdelTHrxtKjzXBA9zLADzxFBL2Y5G
-         xs/0ylJKoxqkSqb/fM+akHGZh4pB1WBEFjGMu4MZcJqWb9gz7JCYw4fpBxV9nuV6AVkq
-         YiVw==
-X-Forwarded-Encrypted: i=1; AL+hErG7EOxjuzYDc72STWrd1NGYCefNuyYmee0tnRMInF8O7wGCw8gfDvearVRe5mObRT0DhzhBlboaxgk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEv8KTUI8tA0UOrN8+Bt/wf3rGt7rqebhLrgLidbYqKoVFEBf8L
-	Hl6kf07pE85lxbZRyeuL1x1UNIRqI1w4TnHWAxJO4YufJeb+uLD0RL+g
-X-Gm-Gg: AZFdTZeNOLuU3qwhMgfeZxz1h03Ol9P/u+jC74uhQjhmir7v5q9Kq7jwRLgtdDk35wV
-	U9mFrKzCNfswAB/9Kxixs4UD4F1Dlm8C/8e11sqzCVN1ltsT5mo4Ap7k1Jj5N6e6ep2eO2t3laJ
-	YI8EBF4gi73bzBEssJ7D39DU7plt4kG58BxYiqPyfF5AGFa89mI7cvwWDtCL8rSYtJva84RrAkl
-	NAR8b60MMUIT+pXwSu6GyhsYBC/Ty3vK9FCVIYP9c33xWO5qMRg4d/OWVunMMC+/DLsn4wR/93S
-	OH48bfB4kD+kdpbJs+WhNksJlym8ggo2CZ3x8HuUpUUvq8nZHOOa1mpc/rJVhZ0EpjcaqaE61MA
-	EoLXmsihy70kDtQegAupW93X1mi9kkGOvF5UEiqHWqEz3HX6uH8YSmGF/xYzwowJQy+sdMT5WbV
-	vpNtUGOA3szTgaUs8F7kSyJvVpkJKPEZIsqFzcow1r7Yur7Xi4SF1oHfXdg7zjE/1pk7aaXrEve
-	foKdJu8pP0S1DcXctsi2pSqa2slsHpAlZlibVwe9ITnNYeymwcPDIPXwIH2PWvL+PuUkGArCHVA
-	uVxzF8pSHcLyKfLffd9XkzCMHSSbRYwG7QAA3B2/vtRCn9ZUZ9vAj0jbkI5j4YnF77FqKxL1+sG
-	TFAFUpjbPlIcVPg8iFQAb
-X-Received: by 2002:a17:903:298f:b0:2f7:23a1:d67e with SMTP id d9443c01a7336-2f7722fdd4amr110656335ad.47.1798267249499;
-        Fri, 25 Dec 2026 22:40:49 -0800 (PST)
+        bh=J83Orb5Jf6dcg1VYTOE+nKSsTKX5+N5MKWNaGirjkto=;
+        b=hw0XtrP0jj3M+5Z8xckcH7IGp6wUjaIuponMK1g+KUg92q0lSOGLHn5a47tlkcY/z9
+         iDTLT0nVmbKoTQz+bqsRmX+unfvosQprNKpzCXK1AhMedCYveEEw2CJQNyfGUpU6+pGD
+         vd4T1oX8hHn1PpqCzZChN6EA/yqOM4r5DKQ+116uuhHhiGcWHWvBGKZbzli1UuYYuJwc
+         Fvx5W8W0VMOsdj2djS0q9cRgueXDy54Dywk+3FiEg3g9FBsOmagXkbYRkghBitNGDSRN
+         4sZZggspvujiCyxUNX5PCYKJJjFAyLHXKHsmnrpnd6vRxpM74A1NopGWogHTJuK5DJq/
+         m1AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798267261; x=1798872061;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J83Orb5Jf6dcg1VYTOE+nKSsTKX5+N5MKWNaGirjkto=;
+        b=fwBqt2wJgAtA9v91Dlobz43sF/uxHdwF7xbPWQvlMwhs03KWayXCaBR2r/UgbQ5ZvB
+         x/MfOQklx1ISff3Mz6R10lzyXlF+jbTcmyVG61sriPz8SBXGZ4dJOVCtSna1IXrRs6fk
+         +uJ6bQRtKrAmWgVeA2Nh/hf4khVTBFVQbN+cO63Gy2jL8pwySdLyE2wMaKqyyy9LNYIf
+         SucVQrUXEflu2gnOD638k5krJNsSD9xo9uliL04D8uCtxf2zz0MhgaYiz/Dsi/Zzsq8h
+         HEFB8Wq/yJSTW9hFHsM15JBCjxpNoYot9SmI3+S5clRP9Y5iI5bWMjsZwSQ1qECcQu9W
+         tMDw==
+X-Forwarded-Encrypted: i=1; AL+hErElDuJEHD3/13csqkpzSYaVBizMQUUZEUR57oo7tjNXbCceawSbjX1TR5+Pg1dcZWfITMPgaqHhaHc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOJV8J5ZFywIuseLWR1gtHhOfRLz8h0TK7YvJUGh95ezIpDgKq
+	NKvb0sMF/3t0jkJ+U3VpPW7XvV0DL0zXVEBybi3W2h3c/SEfqyn4khPC
+X-Gm-Gg: AZFdTZfPGa8s9eqbqkowaxfGYJZx+zaKTBHFLhTU5DOrhbsqfZZ907FHPzu1rsiunZg
+	9wqic2cSC/u0+v1XQdz0JK/N9bcmxaI39Pm0/qRuI6m16ykZNSwJe0KuOLDfQdttzponlyCDkQI
+	iuYiLNSW8+M81R95qBTYdPDdsVSkSF2dANUQdPLAUMkYVlDSxcnr88nt/KCz05fzq/jLdYxi93M
+	A8ZqoWw8AXohS/tbQcgPO4XXSW4NcFz4WhpwF/PnaLzUsLikNkhlT8a7X6MPhh9tMa20c52WJpq
+	0cbidfK370dzQCiaLydMXkPpJqgkfNocuZf6PMNIuzXfS5a6LCPaZ0QGHetDK+dL7pTYhkYa+Wr
+	V4Z+RJ2TV4CMxt+e13LoQPtN2qtcxkyI37p2FIsW57OPM5HBfZ8/6FSq8zyd2lNrTNmOzx7141c
+	LkTgOxLJlnzKdfYEjdJmDDqJuMT0O9BoIt3PS61otAF4ehfPLIfwhp17nh9LorWa4s/i2pzfWzI
+	+1vQd/Y0zS0rQWV1O+DN5xfJlUSfrcX249689cFfJ+c5uf0rGu83Dso8APsSqyTfIMWYLrQe6c1
+	Y9SEnzFSkg5AHwDTxn5NBbfs79zhXQNPnVT+pJhcmxyXSTepHhi1qYOIBKsP3QR8jdg9KHmeTDY
+	nmGUybVT/yl0+eJDj8GqC
+X-Received: by 2002:a17:903:2cb:b0:2f7:1f0c:8fdb with SMTP id d9443c01a7336-2f77216027cmr101387645ad.62.1798267260603;
+        Fri, 25 Dec 2026 22:41:00 -0800 (PST)
 Received: from zhenzhongw-System-Product-Name.tail07b66e.ts.net ([188.253.121.157])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b3cb9493sm40953315ad.27.2026.12.25.22.40.42
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b3cb9493sm40953315ad.27.2026.12.25.22.40.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 22:40:48 -0800 (PST)
+        Fri, 25 Dec 2026 22:41:00 -0800 (PST)
 From: Zhenzhong Wu <jt26wzz@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -100,10 +101,12 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	linux-api@vger.kernel.org,
 	Alejandro Colomar <alx@kernel.org>,
 	linux-man@vger.kernel.org
-Subject: [PATCH bpf-next 0/2] Report the expected attach type in BPF program info
-Date: Sat, 26 Dec 2026 14:38:45 +0800
-Message-ID: <20261226063847.400359-1-jt26wzz@gmail.com>
+Subject: [PATCH bpf-next 1/2] bpf: Expose expected_attach_type in bpf_prog_info
+Date: Sat, 26 Dec 2026 14:38:46 +0800
+Message-ID: <20261226063847.400359-2-jt26wzz@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261226063847.400359-1-jt26wzz@gmail.com>
+References: <20261226063847.400359-1-jt26wzz@gmail.com>
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -115,61 +118,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On older kernels, attaching a multi-kprobe program to a perf event
-could succeed. A call to bpf_get_attach_cookie() could then crash the
-kernel because the helper expected a different run context. Both the
-perf link path [1] and the PERF_EVENT_IOC_SET_BPF ioctl [2] now reject
-this combination. Userspace still cannot determine the correct
-attachment mode from the program FD alone.
+A process reopening a pinned program may need to attach it without
+access to the original ELF object. For example, a regular kprobe and
+a multi-kprobe both report BPF_PROG_TYPE_KPROBE, but require different
+attachment mechanisms.
 
-This came up while adding multi-kprobe support to Aya. When Aya
-reopens a pinned program, both regular kprobes and multi-kprobes
-report BPF_PROG_TYPE_KPROBE. Asking the caller to supply the original
-attach mode still leaves room for the same mistake.
+Expose prog->expected_attach_type through bpf_prog_info so userspace
+can determine how to attach an already loaded program.
 
-The kernel uses expected_attach_type to distinguish programs of the
-same type that require different attachment mechanisms. Userspace
-needs the same information to decide how to attach a program when
-all it has is a program FD.
+Signed-off-by: Zhenzhong Wu <jt26wzz@gmail.com>
+---
+ include/uapi/linux/bpf.h                               | 1 +
+ kernel/bpf/syscall.c                                   | 3 ++-
+ tools/include/uapi/linux/bpf.h                         | 1 +
+ tools/testing/selftests/bpf/prog_tests/bpf_attr_size.c | 2 +-
+ tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c | 2 ++
+ 5 files changed, 7 insertions(+), 2 deletions(-)
 
-This series exposes expected_attach_type in bpf_prog_info so libraries
-like Aya can choose between a perf event and a multi-kprobe link
-without asking the caller or trying an attachment first.
-
-Patch 1 extends bpf_prog_info, updates the padding test and checks
-the expected attach type in the existing fentry_to_cgroup_bpf test.
-Patch 2 adds plain and JSON output to bpftool.
-
-This focused test run passed under QEMU on x86-64.
-
-  test_progs -t bpf_attr_size,bpf_obj_id,fexit_bpf2bpf/fentry_to_cgroup_bpf
-
-I also checked bpftool output for five pinned programs on the patched
-kernel and an older kernel. On the older kernel bpftool omitted the
-field in both output formats.
-
-I used Codex to trace how the kernel stores the attach type, draft the
-changes and commit messages, and run the builds and QEMU tests.
-
-[1] bpf: Force kprobe multi expected_attach_type for kprobe_multi link
-    https://git.kernel.org/linus/db8eae6bc5c702d8e3ab2d0c6bb5976c131576eb
-[2] bpf: Reject multi kprobe programs in perf event attach
-    https://git.kernel.org/linus/6a6beb501ee74e8cfdd6f620f0a1d1f97cae245e
-
-Zhenzhong Wu (2):
-  bpf: Expose expected_attach_type in bpf_prog_info
-  bpftool: Show the expected attach type in prog show
-
- include/uapi/linux/bpf.h                      |  1 +
- kernel/bpf/syscall.c                          |  3 +-
- tools/bpf/bpftool/prog.c                      | 43 +++++++++++++++++--
- tools/include/uapi/linux/bpf.h                |  1 +
- .../selftests/bpf/prog_tests/bpf_attr_size.c  |  2 +-
- .../selftests/bpf/prog_tests/fexit_bpf2bpf.c  |  2 +
- 6 files changed, 46 insertions(+), 6 deletions(-)
-
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+index 4cc342c8163a..d88261897f85 100644
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -6919,6 +6919,7 @@ struct bpf_prog_info {
+ 	__u32 attach_btf_obj_id;
+ 	__u32 attach_btf_id;
+ 	__u32 owner_prog_id; /* the program that has the code, see struct bpf_prog_entry */
++	__u32 expected_attach_type;
+ } __attribute__((aligned(8)));
+ 
+ struct bpf_map_info {
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 53b4d5c840fc..800e7548bdfa 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -5468,7 +5468,7 @@ static int bpf_prog_get_info_by_fd(struct file *file,
+ 	u32 ulen, len;
+ 	int err;
+ 
+-	len = offsetofend(struct bpf_prog_info, owner_prog_id);
++	len = offsetofend(struct bpf_prog_info, expected_attach_type);
+ 	err = bpf_check_uarg_tail_zero(USER_BPFPTR(uinfo), len, info_len);
+ 	if (err)
+ 		return err;
+@@ -5479,6 +5479,7 @@ static int bpf_prog_get_info_by_fd(struct file *file,
+ 		return -EFAULT;
+ 
+ 	info.type = prog->type;
++	info.expected_attach_type = prog->expected_attach_type;
+ 	info.id = prog->aux->id;
+ 	info.load_time = prog->aux->load_time;
+ 	info.created_by_uid = from_kuid_munged(current_user_ns(),
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+index 4cc342c8163a..d88261897f85 100644
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -6919,6 +6919,7 @@ struct bpf_prog_info {
+ 	__u32 attach_btf_obj_id;
+ 	__u32 attach_btf_id;
+ 	__u32 owner_prog_id; /* the program that has the code, see struct bpf_prog_entry */
++	__u32 expected_attach_type;
+ } __attribute__((aligned(8)));
+ 
+ struct bpf_map_info {
+diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_attr_size.c b/tools/testing/selftests/bpf/prog_tests/bpf_attr_size.c
+index 559e4aa5f56d..2b58c6fea011 100644
+--- a/tools/testing/selftests/bpf/prog_tests/bpf_attr_size.c
++++ b/tools/testing/selftests/bpf/prog_tests/bpf_attr_size.c
+@@ -93,7 +93,7 @@ static void test_prog_info_tail_zero(void)
+ 		BPF_EXIT_INSN(),
+ 	};
+ 	struct bpf_prog_info_fake {
+-		__u8 info[offsetofend(struct bpf_prog_info, owner_prog_id)];
++		__u8 info[offsetofend(struct bpf_prog_info, expected_attach_type)];
+ 		__u32 pad;
+ 	} info = {
+ 		.pad = 1,
+diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
+index d2f2dcc0f2e1..648a38ce1f70 100644
+--- a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
++++ b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
+@@ -538,6 +538,8 @@ static void test_fentry_to_cgroup_bpf(void)
+ 		  "bpf_prog_get_info_by_fd");
+ 
+ 	ASSERT_EQ(info.btf_id, 0, "info.btf_id");
++	ASSERT_EQ(info.expected_attach_type, BPF_TRACE_FENTRY,
++		  "info.expected_attach_type");
+ 	ASSERT_EQ(info.attach_btf_id, btf_id, "info.attach_btf_id");
+ 	ASSERT_GT(info.attach_btf_obj_id, 0, "info.attach_btf_obj_id");
+ 
 -- 
 2.43.0
 
