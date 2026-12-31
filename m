@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565007;
-	b=n4IPRJTQ1rTgL9Toy0SVbSonf8OUfdpss9PfqTn81meR2dOueB+/irwGP+uFsdHdJ+vo
-	 04OJyapZFBwym5maVZVW+cpApr0O24pUuUItcfMOoA9iSAh/wCreuDIu5hrJRVgLjxYY8
-	 L0lzx+zp+0NQiOYIs1cK8vlmz2qdng9x3sp8Ta67SvkwITX0sC0K0WXzpkKWieHabMokM
-	 d7ulfr9+Mg5EAIQzXWsHbP+fCAvenQWHz4E/SntnQIL7CAQ3cMh8cLwFZ1y2IEmQ+YWU1
-	 xqzUk84a0CadCMXN5pIEtSgjiSPi9ln6moqQbHmqKeVRtFpPwzJapVTcOk3tUTNFEqA==
+	t=1798730419;
+	b=A714Y0wrFkkLxEKtCcGTkUYgQH9h0bBsn0WbhJdrowTLSaOwPptTfGzGdUFElsGwG1X9
+	 9UBLYjLb3S26ov8ZiTgsLAOvdPDrjzjeuhWpaWT9NY0oWEBI0Oyp0su5paMg3cHRs86iN
+	 S4aRAy5NSQ2ZeDZFEBmD/lYvPajXksnVOuU6MPRmNFjnI+VrD0tymf5XIYwS9aWIC2MHy
+	 rQO03TUMzG8TMkr/js1Wg+eLzMa+bNOK9ClHSxiSwCy4Av5T+QeIDSkm7iimSPshTsHd6
+	 IJPz13JeU+U69d7LhruQSObx+ukZvetTulliyGoKZBoiYonPlr5saYFA1JKKBFJpo2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=ta0you9Q0VtUAOny53Y+eLYFVA28P5TK4TNmrIfLj8t+u9mo1+sEDv5/Qtdls2BaTpAv
-	 7xDMi9P1lDPNQ0ba9rW+AIaxH5/jS8feFqvb7PvoerzXsH5Sc/LGKB3KnLqDYXH/Fj8f3
-	 f8seQNTyLt/CxmWzVfS95mG/UXu0fEmOKIh5fzUpZozbnaWIRAUrIurYN3kNyyLXOKSxl
-	 heEKptwauk8hYbLFcgdva7tXkWJxy+2xWhndG8E7fLOXPDcDdQvq2cdTMAi9BVxEL21zT
-	 EVUqsuPIn1PoDj3v5v2vFX6VXY+3wvqEvPBrEa+BCZyXsE+1Bzxz8CB1krBdF7JoWLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730419;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=wBrHBoVAs3SKThSUL5Y5X6IAfXpYb0GgLMJv7EeLWFM=;
+	b=cB5P9ea0mWs4GuJTmIJczaw9B20ViWtfieh1iGrQXYuK+7QgfvCt3bSKXeIcpha6ywlw
+	 fbcHMeo+UWz3KFIgMQ/jBkvP+CNYPes92HWgp+tytFtjCxXGOAE2hzxdJaVqQXzubvnV5
+	 GBApt6zpYrlBqobZQjYX++6PY1qPN1xps0/kOJkkvGkNV3PQWHmYyCfl3DZUCb9J0jzav
+	 IvluqENRcYEYejX8Vhm2BDrIdTUdoUFx1bVKvLHHU0sNiQNVDe7eJVLsB8cflxvweuruk
+	 ephLFmFllziMkEbquKJQVI48m+4OmycfRnkFzl7Ws25TglUktGIO00W3xYXnQeUs5pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
-	arc=none smtp.remote-ip=195.121.94.184
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1ECB606A682
-	for <linux-api@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1ECB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBCD606A684;
+	Thu, 31 Dec 2026 15:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBCD606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
-X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 88c29857-03ac-11f2-98aa-005056994fde;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 88c0649b-03ac-11f2-92cf-0050569977a2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
-	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
-	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
-	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
-	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
-X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
- dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
-X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
- gSwnX7BF2D89DWFEP9VzHiQ==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
-	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
-	"linux-security-module@vger.kernel.org"
- <linux-security-module@vger.kernel.org>,
-	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>
-Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
-Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1798730416;
+	bh=pkGWZo658Rr3XS4xVhYXnmG+9cfkv9pZHcNbpSO6flI=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=GMDORGJCLZHdANi+EoN9iJ3uLw2TshJ2hIUr++5Mj+YtukpDW6UJNGuRx70hrIYxW
+	 BbY7Iz2hKV8RWQKo1VYXMMRuGS19J1kBskH6V54RbMSzvcTYbhGhkBPUe4rxKVioro
+	 LNSML85CibFap2TvaxmK2ZOHCrbKpuRVshN51vIg=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id A3B7C1C01C3;
+	Thu, 31 Dec 2026 10:20:15 -0500 (EST)
+Message-ID: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro	
+ <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton	
+ <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein	
+ <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai	
+ <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+ =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
+ =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Colin Walters
+ <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, Serge Hallyn
+ <sergeh@kernel.org>,  David Howells <dhowells@redhat.com>, Jarkko Sakkinen
+ <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, Eric Dumazet
+ <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, Paolo
+ Abeni	 <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "David
+ S. Miller"	 <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon
+ Horman	 <horms@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Jiri Slaby	 <jirislaby@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
+	netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 31 Dec 2026 10:20:15 -0500
+In-Reply-To: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+	 <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-api@vger.kernel.org
 List-Id: <linux-api.vger.kernel.org>
 List-Post: <mailto:linux-api@vger.kernel.org>
@@ -104,64 +113,29 @@ List-Unsubscribe: <mailto:linux-api+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-api+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
 
-On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
-> Whoever has a file can open it again through /proc/self/fd or with an empty
-> path, and only the mode of the inode decides how.  So the read end of a
-> pipe can become a write end, and a file that was passed read-only can
-> become writable.  The new open file doesn't have the seals either.
-> 
-> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
-> to an open file without walking a name, nd_lands_on_file() checks for the
-> seal.  stat(), readlink() and access() with F_OK still work, because they
-> pass LOOKUP_INSPECT.
-> 
-> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
-> do a lookup, but can also lead to another open file, so they check for it
-> too.
-> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
-> tracers use it.
+On Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
+> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wro=
+te:
+[...]
+> > - Only the process that opened a file can seal it now, instead of
+> > everybody with the same uid.=C2=A0 Otherwise a child could use it
+> > against its parent (G=C3=BCnther).
+>=20
+> I continue to think that this is problematic.=C2=A0 And I still kind of
+> think the best solution is to make sealing be an open/reopen-time
+> operation instead of something that one does to an existing OFD.
 
-Presumably, when you open a file read-only, you also want to block any
-kind of write action on it, not just through a reopen.
+For container managers that's not going to work because a container
+manager likely wants to do privileged operations on the fd before
+sealing it and passing it on to the container (say
+creation/modification of configuration or attestation data and passing
+it on read only).  If the system only trusts the container manager so
+far, the latter may only have the bare fd to work with and so might not
+have enough access to reopen ... unless we add some kind of new
+O_REOPEN flag to openat that actually does a reopen of the underlying
+struct file*.
 
-This specific case has a long history on the LKML. I gave a talk about
-some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
-you are interested. One of the issues is that there are just so many
-ways that an fd may be used within the kernel to circumvent the
-intention of something like your F_OFD_SEAL_REOPEN restriction.
+Regards,
 
-I only took a quick look at the code so far, but you also have to deal
-with truncate(2) and you can do things such as
-
-  char buf[64];
-  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
-  mount(buf, "target", NULL, MS_BIND, NULL);
-
-or
-
-  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
-  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
-
-where fd was opened as read-only.
-
-And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
-to be sure none of those options suddently break your seal.
-
-This is not saying it can't be done (and LLMs make this easier), but
-just to provide some context for other readers.
-
-Please CC me on next iterations, I am very much interested in this work :)
-
-> 
-> All the other seals are going to add this one as well, or it would be easy
-> to get around them.
-> 
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-
-Thanks,
-Jori.
+James
